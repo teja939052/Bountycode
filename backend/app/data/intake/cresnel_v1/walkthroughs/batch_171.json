@@ -1,0 +1,3817 @@
+{
+  "schema": 1,
+  "source_blob": "ae88c207d876b7a412308a9f8deeaa62f06e580f",
+  "source_batch": 171,
+  "family": "parametric:pseudo-while-double-threshold",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "items": [
+    {
+      "id": "bc-g20-param-pseudo-while-double-threshold-001",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo while double threshold",
+        "answer": "2",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Threshold",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Condition true: double x and increment count.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "1"
+              },
+              {
+                "label": "x",
+                "value": "2"
+              },
+              {
+                "label": "threshold",
+                "value": "3"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Condition true: double x and increment count.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "2"
+              },
+              {
+                "label": "x",
+                "value": "4"
+              },
+              {
+                "label": "threshold",
+                "value": "3"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Condition false; stop without another increment.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "4"
+              },
+              {
+                "label": "threshold",
+                "value": "3"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: The final failed condition is not an update.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "2"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(log n)",
+          "space": "O(1)",
+          "assumptions": "Positive threshold."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-while-double-threshold-002",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo while double threshold",
+        "answer": "4",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Threshold",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Condition true: double x and increment count.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "1"
+              },
+              {
+                "label": "x",
+                "value": "2"
+              },
+              {
+                "label": "threshold",
+                "value": "10"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Condition true: double x and increment count.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "2"
+              },
+              {
+                "label": "x",
+                "value": "4"
+              },
+              {
+                "label": "threshold",
+                "value": "10"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Condition true: double x and increment count.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "4"
+              },
+              {
+                "label": "x",
+                "value": "8"
+              },
+              {
+                "label": "threshold",
+                "value": "10"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Condition true: double x and increment count.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "8"
+              },
+              {
+                "label": "x",
+                "value": "16"
+              },
+              {
+                "label": "threshold",
+                "value": "10"
+              },
+              {
+                "label": "count",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Condition false; stop without another increment.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "16"
+              },
+              {
+                "label": "threshold",
+                "value": "10"
+              },
+              {
+                "label": "count",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: The final failed condition is not an update.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "4"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(log n)",
+          "space": "O(1)",
+          "assumptions": "Positive threshold."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-while-double-threshold-003",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo while double threshold",
+        "answer": "5",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Threshold",
+                "value": "17"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Condition true: double x and increment count.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "1"
+              },
+              {
+                "label": "x",
+                "value": "2"
+              },
+              {
+                "label": "threshold",
+                "value": "17"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Condition true: double x and increment count.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "2"
+              },
+              {
+                "label": "x",
+                "value": "4"
+              },
+              {
+                "label": "threshold",
+                "value": "17"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Condition true: double x and increment count.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "4"
+              },
+              {
+                "label": "x",
+                "value": "8"
+              },
+              {
+                "label": "threshold",
+                "value": "17"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Condition true: double x and increment count.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "8"
+              },
+              {
+                "label": "x",
+                "value": "16"
+              },
+              {
+                "label": "threshold",
+                "value": "17"
+              },
+              {
+                "label": "count",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Condition true: double x and increment count.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "16"
+              },
+              {
+                "label": "x",
+                "value": "32"
+              },
+              {
+                "label": "threshold",
+                "value": "17"
+              },
+              {
+                "label": "count",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Condition false; stop without another increment.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "32"
+              },
+              {
+                "label": "threshold",
+                "value": "17"
+              },
+              {
+                "label": "count",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: The final failed condition is not an update.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "5"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(log n)",
+          "space": "O(1)",
+          "assumptions": "Positive threshold."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-while-double-threshold-004",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo while double threshold",
+        "answer": "5",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Threshold",
+                "value": "24"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Condition true: double x and increment count.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "1"
+              },
+              {
+                "label": "x",
+                "value": "2"
+              },
+              {
+                "label": "threshold",
+                "value": "24"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Condition true: double x and increment count.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "2"
+              },
+              {
+                "label": "x",
+                "value": "4"
+              },
+              {
+                "label": "threshold",
+                "value": "24"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Condition true: double x and increment count.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "4"
+              },
+              {
+                "label": "x",
+                "value": "8"
+              },
+              {
+                "label": "threshold",
+                "value": "24"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Condition true: double x and increment count.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "8"
+              },
+              {
+                "label": "x",
+                "value": "16"
+              },
+              {
+                "label": "threshold",
+                "value": "24"
+              },
+              {
+                "label": "count",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Condition true: double x and increment count.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "16"
+              },
+              {
+                "label": "x",
+                "value": "32"
+              },
+              {
+                "label": "threshold",
+                "value": "24"
+              },
+              {
+                "label": "count",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Condition false; stop without another increment.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "32"
+              },
+              {
+                "label": "threshold",
+                "value": "24"
+              },
+              {
+                "label": "count",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: The final failed condition is not an update.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "5"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(log n)",
+          "space": "O(1)",
+          "assumptions": "Positive threshold."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-while-double-threshold-005",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo while double threshold",
+        "answer": "5",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Threshold",
+                "value": "31"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Condition true: double x and increment count.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "1"
+              },
+              {
+                "label": "x",
+                "value": "2"
+              },
+              {
+                "label": "threshold",
+                "value": "31"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Condition true: double x and increment count.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "2"
+              },
+              {
+                "label": "x",
+                "value": "4"
+              },
+              {
+                "label": "threshold",
+                "value": "31"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Condition true: double x and increment count.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "4"
+              },
+              {
+                "label": "x",
+                "value": "8"
+              },
+              {
+                "label": "threshold",
+                "value": "31"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Condition true: double x and increment count.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "8"
+              },
+              {
+                "label": "x",
+                "value": "16"
+              },
+              {
+                "label": "threshold",
+                "value": "31"
+              },
+              {
+                "label": "count",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Condition true: double x and increment count.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "16"
+              },
+              {
+                "label": "x",
+                "value": "32"
+              },
+              {
+                "label": "threshold",
+                "value": "31"
+              },
+              {
+                "label": "count",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Condition false; stop without another increment.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "32"
+              },
+              {
+                "label": "threshold",
+                "value": "31"
+              },
+              {
+                "label": "count",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: The final failed condition is not an update.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "5"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(log n)",
+          "space": "O(1)",
+          "assumptions": "Positive threshold."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-while-double-threshold-006",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo while double threshold",
+        "answer": "6",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Threshold",
+                "value": "38"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Condition true: double x and increment count.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "1"
+              },
+              {
+                "label": "x",
+                "value": "2"
+              },
+              {
+                "label": "threshold",
+                "value": "38"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Condition true: double x and increment count.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "2"
+              },
+              {
+                "label": "x",
+                "value": "4"
+              },
+              {
+                "label": "threshold",
+                "value": "38"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Condition true: double x and increment count.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "4"
+              },
+              {
+                "label": "x",
+                "value": "8"
+              },
+              {
+                "label": "threshold",
+                "value": "38"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Condition true: double x and increment count.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "8"
+              },
+              {
+                "label": "x",
+                "value": "16"
+              },
+              {
+                "label": "threshold",
+                "value": "38"
+              },
+              {
+                "label": "count",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Condition true: double x and increment count.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "16"
+              },
+              {
+                "label": "x",
+                "value": "32"
+              },
+              {
+                "label": "threshold",
+                "value": "38"
+              },
+              {
+                "label": "count",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Condition true: double x and increment count.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "32"
+              },
+              {
+                "label": "x",
+                "value": "64"
+              },
+              {
+                "label": "threshold",
+                "value": "38"
+              },
+              {
+                "label": "count",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Condition false; stop without another increment.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "64"
+              },
+              {
+                "label": "threshold",
+                "value": "38"
+              },
+              {
+                "label": "count",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: The final failed condition is not an update.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "6"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(log n)",
+          "space": "O(1)",
+          "assumptions": "Positive threshold."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-while-double-threshold-007",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo while double threshold",
+        "answer": "6",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Threshold",
+                "value": "45"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Condition true: double x and increment count.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "1"
+              },
+              {
+                "label": "x",
+                "value": "2"
+              },
+              {
+                "label": "threshold",
+                "value": "45"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Condition true: double x and increment count.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "2"
+              },
+              {
+                "label": "x",
+                "value": "4"
+              },
+              {
+                "label": "threshold",
+                "value": "45"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Condition true: double x and increment count.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "4"
+              },
+              {
+                "label": "x",
+                "value": "8"
+              },
+              {
+                "label": "threshold",
+                "value": "45"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Condition true: double x and increment count.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "8"
+              },
+              {
+                "label": "x",
+                "value": "16"
+              },
+              {
+                "label": "threshold",
+                "value": "45"
+              },
+              {
+                "label": "count",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Condition true: double x and increment count.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "16"
+              },
+              {
+                "label": "x",
+                "value": "32"
+              },
+              {
+                "label": "threshold",
+                "value": "45"
+              },
+              {
+                "label": "count",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Condition true: double x and increment count.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "32"
+              },
+              {
+                "label": "x",
+                "value": "64"
+              },
+              {
+                "label": "threshold",
+                "value": "45"
+              },
+              {
+                "label": "count",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Condition false; stop without another increment.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "64"
+              },
+              {
+                "label": "threshold",
+                "value": "45"
+              },
+              {
+                "label": "count",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: The final failed condition is not an update.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "6"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(log n)",
+          "space": "O(1)",
+          "assumptions": "Positive threshold."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-while-double-threshold-008",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo while double threshold",
+        "answer": "6",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Threshold",
+                "value": "52"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Condition true: double x and increment count.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "1"
+              },
+              {
+                "label": "x",
+                "value": "2"
+              },
+              {
+                "label": "threshold",
+                "value": "52"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Condition true: double x and increment count.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "2"
+              },
+              {
+                "label": "x",
+                "value": "4"
+              },
+              {
+                "label": "threshold",
+                "value": "52"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Condition true: double x and increment count.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "4"
+              },
+              {
+                "label": "x",
+                "value": "8"
+              },
+              {
+                "label": "threshold",
+                "value": "52"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Condition true: double x and increment count.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "8"
+              },
+              {
+                "label": "x",
+                "value": "16"
+              },
+              {
+                "label": "threshold",
+                "value": "52"
+              },
+              {
+                "label": "count",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Condition true: double x and increment count.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "16"
+              },
+              {
+                "label": "x",
+                "value": "32"
+              },
+              {
+                "label": "threshold",
+                "value": "52"
+              },
+              {
+                "label": "count",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Condition true: double x and increment count.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "32"
+              },
+              {
+                "label": "x",
+                "value": "64"
+              },
+              {
+                "label": "threshold",
+                "value": "52"
+              },
+              {
+                "label": "count",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Condition false; stop without another increment.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "64"
+              },
+              {
+                "label": "threshold",
+                "value": "52"
+              },
+              {
+                "label": "count",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: The final failed condition is not an update.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "6"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(log n)",
+          "space": "O(1)",
+          "assumptions": "Positive threshold."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-while-double-threshold-009",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo while double threshold",
+        "answer": "6",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Threshold",
+                "value": "59"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Condition true: double x and increment count.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "1"
+              },
+              {
+                "label": "x",
+                "value": "2"
+              },
+              {
+                "label": "threshold",
+                "value": "59"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Condition true: double x and increment count.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "2"
+              },
+              {
+                "label": "x",
+                "value": "4"
+              },
+              {
+                "label": "threshold",
+                "value": "59"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Condition true: double x and increment count.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "4"
+              },
+              {
+                "label": "x",
+                "value": "8"
+              },
+              {
+                "label": "threshold",
+                "value": "59"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Condition true: double x and increment count.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "8"
+              },
+              {
+                "label": "x",
+                "value": "16"
+              },
+              {
+                "label": "threshold",
+                "value": "59"
+              },
+              {
+                "label": "count",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Condition true: double x and increment count.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "16"
+              },
+              {
+                "label": "x",
+                "value": "32"
+              },
+              {
+                "label": "threshold",
+                "value": "59"
+              },
+              {
+                "label": "count",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Condition true: double x and increment count.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "32"
+              },
+              {
+                "label": "x",
+                "value": "64"
+              },
+              {
+                "label": "threshold",
+                "value": "59"
+              },
+              {
+                "label": "count",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Condition false; stop without another increment.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "64"
+              },
+              {
+                "label": "threshold",
+                "value": "59"
+              },
+              {
+                "label": "count",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: The final failed condition is not an update.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "6"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(log n)",
+          "space": "O(1)",
+          "assumptions": "Positive threshold."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-while-double-threshold-010",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo while double threshold",
+        "answer": "7",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Threshold",
+                "value": "66"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Condition true: double x and increment count.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "1"
+              },
+              {
+                "label": "x",
+                "value": "2"
+              },
+              {
+                "label": "threshold",
+                "value": "66"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Condition true: double x and increment count.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "2"
+              },
+              {
+                "label": "x",
+                "value": "4"
+              },
+              {
+                "label": "threshold",
+                "value": "66"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Condition true: double x and increment count.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "4"
+              },
+              {
+                "label": "x",
+                "value": "8"
+              },
+              {
+                "label": "threshold",
+                "value": "66"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Condition true: double x and increment count.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "8"
+              },
+              {
+                "label": "x",
+                "value": "16"
+              },
+              {
+                "label": "threshold",
+                "value": "66"
+              },
+              {
+                "label": "count",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Condition true: double x and increment count.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "16"
+              },
+              {
+                "label": "x",
+                "value": "32"
+              },
+              {
+                "label": "threshold",
+                "value": "66"
+              },
+              {
+                "label": "count",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Condition true: double x and increment count.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "32"
+              },
+              {
+                "label": "x",
+                "value": "64"
+              },
+              {
+                "label": "threshold",
+                "value": "66"
+              },
+              {
+                "label": "count",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Condition true: double x and increment count.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "64"
+              },
+              {
+                "label": "x",
+                "value": "128"
+              },
+              {
+                "label": "threshold",
+                "value": "66"
+              },
+              {
+                "label": "count",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Condition false; stop without another increment.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "128"
+              },
+              {
+                "label": "threshold",
+                "value": "66"
+              },
+              {
+                "label": "count",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: The final failed condition is not an update.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "7"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(log n)",
+          "space": "O(1)",
+          "assumptions": "Positive threshold."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-while-double-threshold-011",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo while double threshold",
+        "answer": "7",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Threshold",
+                "value": "73"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Condition true: double x and increment count.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "1"
+              },
+              {
+                "label": "x",
+                "value": "2"
+              },
+              {
+                "label": "threshold",
+                "value": "73"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Condition true: double x and increment count.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "2"
+              },
+              {
+                "label": "x",
+                "value": "4"
+              },
+              {
+                "label": "threshold",
+                "value": "73"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Condition true: double x and increment count.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "4"
+              },
+              {
+                "label": "x",
+                "value": "8"
+              },
+              {
+                "label": "threshold",
+                "value": "73"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Condition true: double x and increment count.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "8"
+              },
+              {
+                "label": "x",
+                "value": "16"
+              },
+              {
+                "label": "threshold",
+                "value": "73"
+              },
+              {
+                "label": "count",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Condition true: double x and increment count.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "16"
+              },
+              {
+                "label": "x",
+                "value": "32"
+              },
+              {
+                "label": "threshold",
+                "value": "73"
+              },
+              {
+                "label": "count",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Condition true: double x and increment count.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "32"
+              },
+              {
+                "label": "x",
+                "value": "64"
+              },
+              {
+                "label": "threshold",
+                "value": "73"
+              },
+              {
+                "label": "count",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Condition true: double x and increment count.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "64"
+              },
+              {
+                "label": "x",
+                "value": "128"
+              },
+              {
+                "label": "threshold",
+                "value": "73"
+              },
+              {
+                "label": "count",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Condition false; stop without another increment.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "128"
+              },
+              {
+                "label": "threshold",
+                "value": "73"
+              },
+              {
+                "label": "count",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: The final failed condition is not an update.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "7"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(log n)",
+          "space": "O(1)",
+          "assumptions": "Positive threshold."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-while-double-threshold-012",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo while double threshold",
+        "answer": "7",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Threshold",
+                "value": "80"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Condition true: double x and increment count.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "1"
+              },
+              {
+                "label": "x",
+                "value": "2"
+              },
+              {
+                "label": "threshold",
+                "value": "80"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Condition true: double x and increment count.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "2"
+              },
+              {
+                "label": "x",
+                "value": "4"
+              },
+              {
+                "label": "threshold",
+                "value": "80"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Condition true: double x and increment count.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "4"
+              },
+              {
+                "label": "x",
+                "value": "8"
+              },
+              {
+                "label": "threshold",
+                "value": "80"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Condition true: double x and increment count.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "8"
+              },
+              {
+                "label": "x",
+                "value": "16"
+              },
+              {
+                "label": "threshold",
+                "value": "80"
+              },
+              {
+                "label": "count",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Condition true: double x and increment count.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "16"
+              },
+              {
+                "label": "x",
+                "value": "32"
+              },
+              {
+                "label": "threshold",
+                "value": "80"
+              },
+              {
+                "label": "count",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Condition true: double x and increment count.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "32"
+              },
+              {
+                "label": "x",
+                "value": "64"
+              },
+              {
+                "label": "threshold",
+                "value": "80"
+              },
+              {
+                "label": "count",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Condition true: double x and increment count.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "64"
+              },
+              {
+                "label": "x",
+                "value": "128"
+              },
+              {
+                "label": "threshold",
+                "value": "80"
+              },
+              {
+                "label": "count",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Condition false; stop without another increment.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "128"
+              },
+              {
+                "label": "threshold",
+                "value": "80"
+              },
+              {
+                "label": "count",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: The final failed condition is not an update.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "7"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(log n)",
+          "space": "O(1)",
+          "assumptions": "Positive threshold."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-while-double-threshold-013",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo while double threshold",
+        "answer": "7",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Threshold",
+                "value": "87"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Condition true: double x and increment count.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "1"
+              },
+              {
+                "label": "x",
+                "value": "2"
+              },
+              {
+                "label": "threshold",
+                "value": "87"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Condition true: double x and increment count.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "2"
+              },
+              {
+                "label": "x",
+                "value": "4"
+              },
+              {
+                "label": "threshold",
+                "value": "87"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Condition true: double x and increment count.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "4"
+              },
+              {
+                "label": "x",
+                "value": "8"
+              },
+              {
+                "label": "threshold",
+                "value": "87"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Condition true: double x and increment count.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "8"
+              },
+              {
+                "label": "x",
+                "value": "16"
+              },
+              {
+                "label": "threshold",
+                "value": "87"
+              },
+              {
+                "label": "count",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Condition true: double x and increment count.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "16"
+              },
+              {
+                "label": "x",
+                "value": "32"
+              },
+              {
+                "label": "threshold",
+                "value": "87"
+              },
+              {
+                "label": "count",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Condition true: double x and increment count.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "32"
+              },
+              {
+                "label": "x",
+                "value": "64"
+              },
+              {
+                "label": "threshold",
+                "value": "87"
+              },
+              {
+                "label": "count",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Condition true: double x and increment count.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "64"
+              },
+              {
+                "label": "x",
+                "value": "128"
+              },
+              {
+                "label": "threshold",
+                "value": "87"
+              },
+              {
+                "label": "count",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Condition false; stop without another increment.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "128"
+              },
+              {
+                "label": "threshold",
+                "value": "87"
+              },
+              {
+                "label": "count",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: The final failed condition is not an update.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "7"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(log n)",
+          "space": "O(1)",
+          "assumptions": "Positive threshold."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-while-double-threshold-014",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo while double threshold",
+        "answer": "7",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Threshold",
+                "value": "94"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Condition true: double x and increment count.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "1"
+              },
+              {
+                "label": "x",
+                "value": "2"
+              },
+              {
+                "label": "threshold",
+                "value": "94"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Condition true: double x and increment count.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "2"
+              },
+              {
+                "label": "x",
+                "value": "4"
+              },
+              {
+                "label": "threshold",
+                "value": "94"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Condition true: double x and increment count.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "4"
+              },
+              {
+                "label": "x",
+                "value": "8"
+              },
+              {
+                "label": "threshold",
+                "value": "94"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Condition true: double x and increment count.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "8"
+              },
+              {
+                "label": "x",
+                "value": "16"
+              },
+              {
+                "label": "threshold",
+                "value": "94"
+              },
+              {
+                "label": "count",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Condition true: double x and increment count.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "16"
+              },
+              {
+                "label": "x",
+                "value": "32"
+              },
+              {
+                "label": "threshold",
+                "value": "94"
+              },
+              {
+                "label": "count",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Condition true: double x and increment count.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "32"
+              },
+              {
+                "label": "x",
+                "value": "64"
+              },
+              {
+                "label": "threshold",
+                "value": "94"
+              },
+              {
+                "label": "count",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Condition true: double x and increment count.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "64"
+              },
+              {
+                "label": "x",
+                "value": "128"
+              },
+              {
+                "label": "threshold",
+                "value": "94"
+              },
+              {
+                "label": "count",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Condition false; stop without another increment.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "128"
+              },
+              {
+                "label": "threshold",
+                "value": "94"
+              },
+              {
+                "label": "count",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: The final failed condition is not an update.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "7"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(log n)",
+          "space": "O(1)",
+          "assumptions": "Positive threshold."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-while-double-threshold-015",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo while double threshold",
+        "answer": "7",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Threshold",
+                "value": "101"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Condition true: double x and increment count.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "1"
+              },
+              {
+                "label": "x",
+                "value": "2"
+              },
+              {
+                "label": "threshold",
+                "value": "101"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Condition true: double x and increment count.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "2"
+              },
+              {
+                "label": "x",
+                "value": "4"
+              },
+              {
+                "label": "threshold",
+                "value": "101"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Condition true: double x and increment count.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "4"
+              },
+              {
+                "label": "x",
+                "value": "8"
+              },
+              {
+                "label": "threshold",
+                "value": "101"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Condition true: double x and increment count.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "8"
+              },
+              {
+                "label": "x",
+                "value": "16"
+              },
+              {
+                "label": "threshold",
+                "value": "101"
+              },
+              {
+                "label": "count",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Condition true: double x and increment count.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "16"
+              },
+              {
+                "label": "x",
+                "value": "32"
+              },
+              {
+                "label": "threshold",
+                "value": "101"
+              },
+              {
+                "label": "count",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Condition true: double x and increment count.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "32"
+              },
+              {
+                "label": "x",
+                "value": "64"
+              },
+              {
+                "label": "threshold",
+                "value": "101"
+              },
+              {
+                "label": "count",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Condition true: double x and increment count.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "64"
+              },
+              {
+                "label": "x",
+                "value": "128"
+              },
+              {
+                "label": "threshold",
+                "value": "101"
+              },
+              {
+                "label": "count",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Condition false; stop without another increment.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "128"
+              },
+              {
+                "label": "threshold",
+                "value": "101"
+              },
+              {
+                "label": "count",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: The final failed condition is not an update.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "7"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(log n)",
+          "space": "O(1)",
+          "assumptions": "Positive threshold."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-while-double-threshold-016",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo while double threshold",
+        "answer": "7",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Threshold",
+                "value": "108"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Condition true: double x and increment count.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "1"
+              },
+              {
+                "label": "x",
+                "value": "2"
+              },
+              {
+                "label": "threshold",
+                "value": "108"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Condition true: double x and increment count.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "2"
+              },
+              {
+                "label": "x",
+                "value": "4"
+              },
+              {
+                "label": "threshold",
+                "value": "108"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Condition true: double x and increment count.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "4"
+              },
+              {
+                "label": "x",
+                "value": "8"
+              },
+              {
+                "label": "threshold",
+                "value": "108"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Condition true: double x and increment count.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "8"
+              },
+              {
+                "label": "x",
+                "value": "16"
+              },
+              {
+                "label": "threshold",
+                "value": "108"
+              },
+              {
+                "label": "count",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Condition true: double x and increment count.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "16"
+              },
+              {
+                "label": "x",
+                "value": "32"
+              },
+              {
+                "label": "threshold",
+                "value": "108"
+              },
+              {
+                "label": "count",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Condition true: double x and increment count.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "32"
+              },
+              {
+                "label": "x",
+                "value": "64"
+              },
+              {
+                "label": "threshold",
+                "value": "108"
+              },
+              {
+                "label": "count",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Condition true: double x and increment count.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "64"
+              },
+              {
+                "label": "x",
+                "value": "128"
+              },
+              {
+                "label": "threshold",
+                "value": "108"
+              },
+              {
+                "label": "count",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Condition false; stop without another increment.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "128"
+              },
+              {
+                "label": "threshold",
+                "value": "108"
+              },
+              {
+                "label": "count",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: The final failed condition is not an update.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "7"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(log n)",
+          "space": "O(1)",
+          "assumptions": "Positive threshold."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-while-double-threshold-017",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo while double threshold",
+        "answer": "7",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Threshold",
+                "value": "115"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Condition true: double x and increment count.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "1"
+              },
+              {
+                "label": "x",
+                "value": "2"
+              },
+              {
+                "label": "threshold",
+                "value": "115"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Condition true: double x and increment count.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "2"
+              },
+              {
+                "label": "x",
+                "value": "4"
+              },
+              {
+                "label": "threshold",
+                "value": "115"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Condition true: double x and increment count.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "4"
+              },
+              {
+                "label": "x",
+                "value": "8"
+              },
+              {
+                "label": "threshold",
+                "value": "115"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Condition true: double x and increment count.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "8"
+              },
+              {
+                "label": "x",
+                "value": "16"
+              },
+              {
+                "label": "threshold",
+                "value": "115"
+              },
+              {
+                "label": "count",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Condition true: double x and increment count.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "16"
+              },
+              {
+                "label": "x",
+                "value": "32"
+              },
+              {
+                "label": "threshold",
+                "value": "115"
+              },
+              {
+                "label": "count",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Condition true: double x and increment count.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "32"
+              },
+              {
+                "label": "x",
+                "value": "64"
+              },
+              {
+                "label": "threshold",
+                "value": "115"
+              },
+              {
+                "label": "count",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Condition true: double x and increment count.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "64"
+              },
+              {
+                "label": "x",
+                "value": "128"
+              },
+              {
+                "label": "threshold",
+                "value": "115"
+              },
+              {
+                "label": "count",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Condition false; stop without another increment.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "128"
+              },
+              {
+                "label": "threshold",
+                "value": "115"
+              },
+              {
+                "label": "count",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: The final failed condition is not an update.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "7"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(log n)",
+          "space": "O(1)",
+          "assumptions": "Positive threshold."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-while-double-threshold-018",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo while double threshold",
+        "answer": "7",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Threshold",
+                "value": "122"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Condition true: double x and increment count.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "1"
+              },
+              {
+                "label": "x",
+                "value": "2"
+              },
+              {
+                "label": "threshold",
+                "value": "122"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Condition true: double x and increment count.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "2"
+              },
+              {
+                "label": "x",
+                "value": "4"
+              },
+              {
+                "label": "threshold",
+                "value": "122"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Condition true: double x and increment count.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "4"
+              },
+              {
+                "label": "x",
+                "value": "8"
+              },
+              {
+                "label": "threshold",
+                "value": "122"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Condition true: double x and increment count.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "8"
+              },
+              {
+                "label": "x",
+                "value": "16"
+              },
+              {
+                "label": "threshold",
+                "value": "122"
+              },
+              {
+                "label": "count",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Condition true: double x and increment count.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "16"
+              },
+              {
+                "label": "x",
+                "value": "32"
+              },
+              {
+                "label": "threshold",
+                "value": "122"
+              },
+              {
+                "label": "count",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Condition true: double x and increment count.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "32"
+              },
+              {
+                "label": "x",
+                "value": "64"
+              },
+              {
+                "label": "threshold",
+                "value": "122"
+              },
+              {
+                "label": "count",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Condition true: double x and increment count.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "64"
+              },
+              {
+                "label": "x",
+                "value": "128"
+              },
+              {
+                "label": "threshold",
+                "value": "122"
+              },
+              {
+                "label": "count",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Condition false; stop without another increment.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "128"
+              },
+              {
+                "label": "threshold",
+                "value": "122"
+              },
+              {
+                "label": "count",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: The final failed condition is not an update.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "7"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(log n)",
+          "space": "O(1)",
+          "assumptions": "Positive threshold."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-while-double-threshold-019",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo while double threshold",
+        "answer": "8",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Threshold",
+                "value": "129"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Condition true: double x and increment count.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "1"
+              },
+              {
+                "label": "x",
+                "value": "2"
+              },
+              {
+                "label": "threshold",
+                "value": "129"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Condition true: double x and increment count.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "2"
+              },
+              {
+                "label": "x",
+                "value": "4"
+              },
+              {
+                "label": "threshold",
+                "value": "129"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Condition true: double x and increment count.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "4"
+              },
+              {
+                "label": "x",
+                "value": "8"
+              },
+              {
+                "label": "threshold",
+                "value": "129"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Condition true: double x and increment count.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "8"
+              },
+              {
+                "label": "x",
+                "value": "16"
+              },
+              {
+                "label": "threshold",
+                "value": "129"
+              },
+              {
+                "label": "count",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Condition true: double x and increment count.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "16"
+              },
+              {
+                "label": "x",
+                "value": "32"
+              },
+              {
+                "label": "threshold",
+                "value": "129"
+              },
+              {
+                "label": "count",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Condition true: double x and increment count.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "32"
+              },
+              {
+                "label": "x",
+                "value": "64"
+              },
+              {
+                "label": "threshold",
+                "value": "129"
+              },
+              {
+                "label": "count",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Condition true: double x and increment count.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "64"
+              },
+              {
+                "label": "x",
+                "value": "128"
+              },
+              {
+                "label": "threshold",
+                "value": "129"
+              },
+              {
+                "label": "count",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Condition true: double x and increment count.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "128"
+              },
+              {
+                "label": "x",
+                "value": "256"
+              },
+              {
+                "label": "threshold",
+                "value": "129"
+              },
+              {
+                "label": "count",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Condition false; stop without another increment.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "256"
+              },
+              {
+                "label": "threshold",
+                "value": "129"
+              },
+              {
+                "label": "count",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: The final failed condition is not an update.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "8"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(log n)",
+          "space": "O(1)",
+          "assumptions": "Positive threshold."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-while-double-threshold-020",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo while double threshold",
+        "answer": "8",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Threshold",
+                "value": "136"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Condition true: double x and increment count.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "1"
+              },
+              {
+                "label": "x",
+                "value": "2"
+              },
+              {
+                "label": "threshold",
+                "value": "136"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Condition true: double x and increment count.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "2"
+              },
+              {
+                "label": "x",
+                "value": "4"
+              },
+              {
+                "label": "threshold",
+                "value": "136"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Condition true: double x and increment count.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "4"
+              },
+              {
+                "label": "x",
+                "value": "8"
+              },
+              {
+                "label": "threshold",
+                "value": "136"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Condition true: double x and increment count.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "8"
+              },
+              {
+                "label": "x",
+                "value": "16"
+              },
+              {
+                "label": "threshold",
+                "value": "136"
+              },
+              {
+                "label": "count",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Condition true: double x and increment count.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "16"
+              },
+              {
+                "label": "x",
+                "value": "32"
+              },
+              {
+                "label": "threshold",
+                "value": "136"
+              },
+              {
+                "label": "count",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Condition true: double x and increment count.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "32"
+              },
+              {
+                "label": "x",
+                "value": "64"
+              },
+              {
+                "label": "threshold",
+                "value": "136"
+              },
+              {
+                "label": "count",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Condition true: double x and increment count.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "64"
+              },
+              {
+                "label": "x",
+                "value": "128"
+              },
+              {
+                "label": "threshold",
+                "value": "136"
+              },
+              {
+                "label": "count",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Condition true: double x and increment count.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "128"
+              },
+              {
+                "label": "x",
+                "value": "256"
+              },
+              {
+                "label": "threshold",
+                "value": "136"
+              },
+              {
+                "label": "count",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Condition false; stop without another increment.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "256"
+              },
+              {
+                "label": "threshold",
+                "value": "136"
+              },
+              {
+                "label": "count",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: The final failed condition is not an update.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "8"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(log n)",
+          "space": "O(1)",
+          "assumptions": "Positive threshold."
+        }
+      }
+    }
+  ]
+}

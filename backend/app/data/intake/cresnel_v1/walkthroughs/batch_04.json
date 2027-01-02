@@ -1,0 +1,2769 @@
+{
+  "schema": 1,
+  "source_blob": "0ebf495f81be586e1bf6409ce37dcfd93f2eacae",
+  "source_batch": 4,
+  "family": "parametric:range-count",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "items": [
+    {
+      "id": "bc-g20-param-range-count-001",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through range count",
+        "answer": "3",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Start",
+                "value": "1"
+              },
+              {
+                "label": "Exclusive stop",
+                "value": "6"
+              },
+              {
+                "label": "Step",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Visit 1; increment the iteration count.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "1"
+              },
+              {
+                "label": "visited",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Visit 3; increment the iteration count.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "3"
+              },
+              {
+                "label": "visited",
+                "value": "1, 3"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Visit 5; increment the iteration count.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "5"
+              },
+              {
+                "label": "visited",
+                "value": "1, 3, 5"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "The next value reaches or exceeds the exclusive stop.",
+            "cells": [
+              {
+                "label": "visited",
+                "value": "1, 3, 5"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(k)",
+          "space": "O(1)",
+          "assumptions": "k iterations, if only counting; the teaching display stores visited values."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-range-count-002",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through range count",
+        "answer": "3",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Start",
+                "value": "2"
+              },
+              {
+                "label": "Exclusive stop",
+                "value": "9"
+              },
+              {
+                "label": "Step",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Visit 2; increment the iteration count.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "2"
+              },
+              {
+                "label": "visited",
+                "value": "2"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Visit 5; increment the iteration count.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "5"
+              },
+              {
+                "label": "visited",
+                "value": "2, 5"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Visit 8; increment the iteration count.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "8"
+              },
+              {
+                "label": "visited",
+                "value": "2, 5, 8"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "The next value reaches or exceeds the exclusive stop.",
+            "cells": [
+              {
+                "label": "visited",
+                "value": "2, 5, 8"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(k)",
+          "space": "O(1)",
+          "assumptions": "k iterations, if only counting; the teaching display stores visited values."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-range-count-003",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through range count",
+        "answer": "3",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Start",
+                "value": "3"
+              },
+              {
+                "label": "Exclusive stop",
+                "value": "12"
+              },
+              {
+                "label": "Step",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Visit 3; increment the iteration count.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "3"
+              },
+              {
+                "label": "visited",
+                "value": "3"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Visit 7; increment the iteration count.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "7"
+              },
+              {
+                "label": "visited",
+                "value": "3, 7"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Visit 11; increment the iteration count.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "11"
+              },
+              {
+                "label": "visited",
+                "value": "3, 7, 11"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "The next value reaches or exceeds the exclusive stop.",
+            "cells": [
+              {
+                "label": "visited",
+                "value": "3, 7, 11"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(k)",
+          "space": "O(1)",
+          "assumptions": "k iterations, if only counting; the teaching display stores visited values."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-range-count-004",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through range count",
+        "answer": "3",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Start",
+                "value": "4"
+              },
+              {
+                "label": "Exclusive stop",
+                "value": "9"
+              },
+              {
+                "label": "Step",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Visit 4; increment the iteration count.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "4"
+              },
+              {
+                "label": "visited",
+                "value": "4"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Visit 6; increment the iteration count.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "6"
+              },
+              {
+                "label": "visited",
+                "value": "4, 6"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Visit 8; increment the iteration count.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "8"
+              },
+              {
+                "label": "visited",
+                "value": "4, 6, 8"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "The next value reaches or exceeds the exclusive stop.",
+            "cells": [
+              {
+                "label": "visited",
+                "value": "4, 6, 8"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(k)",
+          "space": "O(1)",
+          "assumptions": "k iterations, if only counting; the teaching display stores visited values."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-range-count-005",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through range count",
+        "answer": "4",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Start",
+                "value": "1"
+              },
+              {
+                "label": "Exclusive stop",
+                "value": "11"
+              },
+              {
+                "label": "Step",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Visit 1; increment the iteration count.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "1"
+              },
+              {
+                "label": "visited",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Visit 4; increment the iteration count.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "4"
+              },
+              {
+                "label": "visited",
+                "value": "1, 4"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Visit 7; increment the iteration count.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "7"
+              },
+              {
+                "label": "visited",
+                "value": "1, 4, 7"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Visit 10; increment the iteration count.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "10"
+              },
+              {
+                "label": "visited",
+                "value": "1, 4, 7, 10"
+              },
+              {
+                "label": "count",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "The next value reaches or exceeds the exclusive stop.",
+            "cells": [
+              {
+                "label": "visited",
+                "value": "1, 4, 7, 10"
+              },
+              {
+                "label": "count",
+                "value": "4"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(k)",
+          "space": "O(1)",
+          "assumptions": "k iterations, if only counting; the teaching display stores visited values."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-range-count-006",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through range count",
+        "answer": "4",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Start",
+                "value": "2"
+              },
+              {
+                "label": "Exclusive stop",
+                "value": "15"
+              },
+              {
+                "label": "Step",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Visit 2; increment the iteration count.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "2"
+              },
+              {
+                "label": "visited",
+                "value": "2"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Visit 6; increment the iteration count.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "6"
+              },
+              {
+                "label": "visited",
+                "value": "2, 6"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Visit 10; increment the iteration count.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "10"
+              },
+              {
+                "label": "visited",
+                "value": "2, 6, 10"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Visit 14; increment the iteration count.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "14"
+              },
+              {
+                "label": "visited",
+                "value": "2, 6, 10, 14"
+              },
+              {
+                "label": "count",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "The next value reaches or exceeds the exclusive stop.",
+            "cells": [
+              {
+                "label": "visited",
+                "value": "2, 6, 10, 14"
+              },
+              {
+                "label": "count",
+                "value": "4"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(k)",
+          "space": "O(1)",
+          "assumptions": "k iterations, if only counting; the teaching display stores visited values."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-range-count-007",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through range count",
+        "answer": "4",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Start",
+                "value": "3"
+              },
+              {
+                "label": "Exclusive stop",
+                "value": "10"
+              },
+              {
+                "label": "Step",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Visit 3; increment the iteration count.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "3"
+              },
+              {
+                "label": "visited",
+                "value": "3"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Visit 5; increment the iteration count.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "5"
+              },
+              {
+                "label": "visited",
+                "value": "3, 5"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Visit 7; increment the iteration count.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "7"
+              },
+              {
+                "label": "visited",
+                "value": "3, 5, 7"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Visit 9; increment the iteration count.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "9"
+              },
+              {
+                "label": "visited",
+                "value": "3, 5, 7, 9"
+              },
+              {
+                "label": "count",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "The next value reaches or exceeds the exclusive stop.",
+            "cells": [
+              {
+                "label": "visited",
+                "value": "3, 5, 7, 9"
+              },
+              {
+                "label": "count",
+                "value": "4"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(k)",
+          "space": "O(1)",
+          "assumptions": "k iterations, if only counting; the teaching display stores visited values."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-range-count-008",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through range count",
+        "answer": "4",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Start",
+                "value": "4"
+              },
+              {
+                "label": "Exclusive stop",
+                "value": "14"
+              },
+              {
+                "label": "Step",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Visit 4; increment the iteration count.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "4"
+              },
+              {
+                "label": "visited",
+                "value": "4"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Visit 7; increment the iteration count.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "7"
+              },
+              {
+                "label": "visited",
+                "value": "4, 7"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Visit 10; increment the iteration count.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "10"
+              },
+              {
+                "label": "visited",
+                "value": "4, 7, 10"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Visit 13; increment the iteration count.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "13"
+              },
+              {
+                "label": "visited",
+                "value": "4, 7, 10, 13"
+              },
+              {
+                "label": "count",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "The next value reaches or exceeds the exclusive stop.",
+            "cells": [
+              {
+                "label": "visited",
+                "value": "4, 7, 10, 13"
+              },
+              {
+                "label": "count",
+                "value": "4"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(k)",
+          "space": "O(1)",
+          "assumptions": "k iterations, if only counting; the teaching display stores visited values."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-range-count-009",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through range count",
+        "answer": "5",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Start",
+                "value": "1"
+              },
+              {
+                "label": "Exclusive stop",
+                "value": "18"
+              },
+              {
+                "label": "Step",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Visit 1; increment the iteration count.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "1"
+              },
+              {
+                "label": "visited",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Visit 5; increment the iteration count.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "5"
+              },
+              {
+                "label": "visited",
+                "value": "1, 5"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Visit 9; increment the iteration count.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "9"
+              },
+              {
+                "label": "visited",
+                "value": "1, 5, 9"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Visit 13; increment the iteration count.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "13"
+              },
+              {
+                "label": "visited",
+                "value": "1, 5, 9, 13"
+              },
+              {
+                "label": "count",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Visit 17; increment the iteration count.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "17"
+              },
+              {
+                "label": "visited",
+                "value": "1, 5, 9, 13, 17"
+              },
+              {
+                "label": "count",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "The next value reaches or exceeds the exclusive stop.",
+            "cells": [
+              {
+                "label": "visited",
+                "value": "1, 5, 9, 13, 17"
+              },
+              {
+                "label": "count",
+                "value": "5"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(k)",
+          "space": "O(1)",
+          "assumptions": "k iterations, if only counting; the teaching display stores visited values."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-range-count-010",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through range count",
+        "answer": "5",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Start",
+                "value": "2"
+              },
+              {
+                "label": "Exclusive stop",
+                "value": "11"
+              },
+              {
+                "label": "Step",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Visit 2; increment the iteration count.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "2"
+              },
+              {
+                "label": "visited",
+                "value": "2"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Visit 4; increment the iteration count.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "4"
+              },
+              {
+                "label": "visited",
+                "value": "2, 4"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Visit 6; increment the iteration count.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "6"
+              },
+              {
+                "label": "visited",
+                "value": "2, 4, 6"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Visit 8; increment the iteration count.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "8"
+              },
+              {
+                "label": "visited",
+                "value": "2, 4, 6, 8"
+              },
+              {
+                "label": "count",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Visit 10; increment the iteration count.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "10"
+              },
+              {
+                "label": "visited",
+                "value": "2, 4, 6, 8, 10"
+              },
+              {
+                "label": "count",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "The next value reaches or exceeds the exclusive stop.",
+            "cells": [
+              {
+                "label": "visited",
+                "value": "2, 4, 6, 8, 10"
+              },
+              {
+                "label": "count",
+                "value": "5"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(k)",
+          "space": "O(1)",
+          "assumptions": "k iterations, if only counting; the teaching display stores visited values."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-range-count-011",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through range count",
+        "answer": "5",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Start",
+                "value": "3"
+              },
+              {
+                "label": "Exclusive stop",
+                "value": "16"
+              },
+              {
+                "label": "Step",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Visit 3; increment the iteration count.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "3"
+              },
+              {
+                "label": "visited",
+                "value": "3"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Visit 6; increment the iteration count.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "6"
+              },
+              {
+                "label": "visited",
+                "value": "3, 6"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Visit 9; increment the iteration count.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "9"
+              },
+              {
+                "label": "visited",
+                "value": "3, 6, 9"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Visit 12; increment the iteration count.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "12"
+              },
+              {
+                "label": "visited",
+                "value": "3, 6, 9, 12"
+              },
+              {
+                "label": "count",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Visit 15; increment the iteration count.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "15"
+              },
+              {
+                "label": "visited",
+                "value": "3, 6, 9, 12, 15"
+              },
+              {
+                "label": "count",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "The next value reaches or exceeds the exclusive stop.",
+            "cells": [
+              {
+                "label": "visited",
+                "value": "3, 6, 9, 12, 15"
+              },
+              {
+                "label": "count",
+                "value": "5"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(k)",
+          "space": "O(1)",
+          "assumptions": "k iterations, if only counting; the teaching display stores visited values."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-range-count-012",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through range count",
+        "answer": "5",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Start",
+                "value": "4"
+              },
+              {
+                "label": "Exclusive stop",
+                "value": "21"
+              },
+              {
+                "label": "Step",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Visit 4; increment the iteration count.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "4"
+              },
+              {
+                "label": "visited",
+                "value": "4"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Visit 8; increment the iteration count.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "8"
+              },
+              {
+                "label": "visited",
+                "value": "4, 8"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Visit 12; increment the iteration count.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "12"
+              },
+              {
+                "label": "visited",
+                "value": "4, 8, 12"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Visit 16; increment the iteration count.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "16"
+              },
+              {
+                "label": "visited",
+                "value": "4, 8, 12, 16"
+              },
+              {
+                "label": "count",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Visit 20; increment the iteration count.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "20"
+              },
+              {
+                "label": "visited",
+                "value": "4, 8, 12, 16, 20"
+              },
+              {
+                "label": "count",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "The next value reaches or exceeds the exclusive stop.",
+            "cells": [
+              {
+                "label": "visited",
+                "value": "4, 8, 12, 16, 20"
+              },
+              {
+                "label": "count",
+                "value": "5"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(k)",
+          "space": "O(1)",
+          "assumptions": "k iterations, if only counting; the teaching display stores visited values."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-range-count-013",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through range count",
+        "answer": "6",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Start",
+                "value": "1"
+              },
+              {
+                "label": "Exclusive stop",
+                "value": "12"
+              },
+              {
+                "label": "Step",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Visit 1; increment the iteration count.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "1"
+              },
+              {
+                "label": "visited",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Visit 3; increment the iteration count.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "3"
+              },
+              {
+                "label": "visited",
+                "value": "1, 3"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Visit 5; increment the iteration count.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "5"
+              },
+              {
+                "label": "visited",
+                "value": "1, 3, 5"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Visit 7; increment the iteration count.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "7"
+              },
+              {
+                "label": "visited",
+                "value": "1, 3, 5, 7"
+              },
+              {
+                "label": "count",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Visit 9; increment the iteration count.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "9"
+              },
+              {
+                "label": "visited",
+                "value": "1, 3, 5, 7, 9"
+              },
+              {
+                "label": "count",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Visit 11; increment the iteration count.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "11"
+              },
+              {
+                "label": "visited",
+                "value": "1, 3, 5, 7, 9, 11"
+              },
+              {
+                "label": "count",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "The next value reaches or exceeds the exclusive stop.",
+            "cells": [
+              {
+                "label": "visited",
+                "value": "1, 3, 5, 7, 9, 11"
+              },
+              {
+                "label": "count",
+                "value": "6"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(k)",
+          "space": "O(1)",
+          "assumptions": "k iterations, if only counting; the teaching display stores visited values."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-range-count-014",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through range count",
+        "answer": "6",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Start",
+                "value": "2"
+              },
+              {
+                "label": "Exclusive stop",
+                "value": "18"
+              },
+              {
+                "label": "Step",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Visit 2; increment the iteration count.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "2"
+              },
+              {
+                "label": "visited",
+                "value": "2"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Visit 5; increment the iteration count.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "5"
+              },
+              {
+                "label": "visited",
+                "value": "2, 5"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Visit 8; increment the iteration count.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "8"
+              },
+              {
+                "label": "visited",
+                "value": "2, 5, 8"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Visit 11; increment the iteration count.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "11"
+              },
+              {
+                "label": "visited",
+                "value": "2, 5, 8, 11"
+              },
+              {
+                "label": "count",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Visit 14; increment the iteration count.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "14"
+              },
+              {
+                "label": "visited",
+                "value": "2, 5, 8, 11, 14"
+              },
+              {
+                "label": "count",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Visit 17; increment the iteration count.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "17"
+              },
+              {
+                "label": "visited",
+                "value": "2, 5, 8, 11, 14, 17"
+              },
+              {
+                "label": "count",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "The next value reaches or exceeds the exclusive stop.",
+            "cells": [
+              {
+                "label": "visited",
+                "value": "2, 5, 8, 11, 14, 17"
+              },
+              {
+                "label": "count",
+                "value": "6"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(k)",
+          "space": "O(1)",
+          "assumptions": "k iterations, if only counting; the teaching display stores visited values."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-range-count-015",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through range count",
+        "answer": "6",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Start",
+                "value": "3"
+              },
+              {
+                "label": "Exclusive stop",
+                "value": "24"
+              },
+              {
+                "label": "Step",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Visit 3; increment the iteration count.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "3"
+              },
+              {
+                "label": "visited",
+                "value": "3"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Visit 7; increment the iteration count.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "7"
+              },
+              {
+                "label": "visited",
+                "value": "3, 7"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Visit 11; increment the iteration count.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "11"
+              },
+              {
+                "label": "visited",
+                "value": "3, 7, 11"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Visit 15; increment the iteration count.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "15"
+              },
+              {
+                "label": "visited",
+                "value": "3, 7, 11, 15"
+              },
+              {
+                "label": "count",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Visit 19; increment the iteration count.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "19"
+              },
+              {
+                "label": "visited",
+                "value": "3, 7, 11, 15, 19"
+              },
+              {
+                "label": "count",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Visit 23; increment the iteration count.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "23"
+              },
+              {
+                "label": "visited",
+                "value": "3, 7, 11, 15, 19, 23"
+              },
+              {
+                "label": "count",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "The next value reaches or exceeds the exclusive stop.",
+            "cells": [
+              {
+                "label": "visited",
+                "value": "3, 7, 11, 15, 19, 23"
+              },
+              {
+                "label": "count",
+                "value": "6"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(k)",
+          "space": "O(1)",
+          "assumptions": "k iterations, if only counting; the teaching display stores visited values."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-range-count-016",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through range count",
+        "answer": "6",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Start",
+                "value": "4"
+              },
+              {
+                "label": "Exclusive stop",
+                "value": "15"
+              },
+              {
+                "label": "Step",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Visit 4; increment the iteration count.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "4"
+              },
+              {
+                "label": "visited",
+                "value": "4"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Visit 6; increment the iteration count.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "6"
+              },
+              {
+                "label": "visited",
+                "value": "4, 6"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Visit 8; increment the iteration count.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "8"
+              },
+              {
+                "label": "visited",
+                "value": "4, 6, 8"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Visit 10; increment the iteration count.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "10"
+              },
+              {
+                "label": "visited",
+                "value": "4, 6, 8, 10"
+              },
+              {
+                "label": "count",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Visit 12; increment the iteration count.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "12"
+              },
+              {
+                "label": "visited",
+                "value": "4, 6, 8, 10, 12"
+              },
+              {
+                "label": "count",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Visit 14; increment the iteration count.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "14"
+              },
+              {
+                "label": "visited",
+                "value": "4, 6, 8, 10, 12, 14"
+              },
+              {
+                "label": "count",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "The next value reaches or exceeds the exclusive stop.",
+            "cells": [
+              {
+                "label": "visited",
+                "value": "4, 6, 8, 10, 12, 14"
+              },
+              {
+                "label": "count",
+                "value": "6"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(k)",
+          "space": "O(1)",
+          "assumptions": "k iterations, if only counting; the teaching display stores visited values."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-range-count-017",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through range count",
+        "answer": "7",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Start",
+                "value": "1"
+              },
+              {
+                "label": "Exclusive stop",
+                "value": "20"
+              },
+              {
+                "label": "Step",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Visit 1; increment the iteration count.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "1"
+              },
+              {
+                "label": "visited",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Visit 4; increment the iteration count.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "4"
+              },
+              {
+                "label": "visited",
+                "value": "1, 4"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Visit 7; increment the iteration count.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "7"
+              },
+              {
+                "label": "visited",
+                "value": "1, 4, 7"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Visit 10; increment the iteration count.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "10"
+              },
+              {
+                "label": "visited",
+                "value": "1, 4, 7, 10"
+              },
+              {
+                "label": "count",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Visit 13; increment the iteration count.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "13"
+              },
+              {
+                "label": "visited",
+                "value": "1, 4, 7, 10, 13"
+              },
+              {
+                "label": "count",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Visit 16; increment the iteration count.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "16"
+              },
+              {
+                "label": "visited",
+                "value": "1, 4, 7, 10, 13, 16"
+              },
+              {
+                "label": "count",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Visit 19; increment the iteration count.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "19"
+              },
+              {
+                "label": "visited",
+                "value": "1, 4, 7, 10, 13, 16, 19"
+              },
+              {
+                "label": "count",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "The next value reaches or exceeds the exclusive stop.",
+            "cells": [
+              {
+                "label": "visited",
+                "value": "1, 4, 7, 10, 13, 16, 19"
+              },
+              {
+                "label": "count",
+                "value": "7"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(k)",
+          "space": "O(1)",
+          "assumptions": "k iterations, if only counting; the teaching display stores visited values."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-range-count-018",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through range count",
+        "answer": "7",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Start",
+                "value": "2"
+              },
+              {
+                "label": "Exclusive stop",
+                "value": "27"
+              },
+              {
+                "label": "Step",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Visit 2; increment the iteration count.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "2"
+              },
+              {
+                "label": "visited",
+                "value": "2"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Visit 6; increment the iteration count.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "6"
+              },
+              {
+                "label": "visited",
+                "value": "2, 6"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Visit 10; increment the iteration count.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "10"
+              },
+              {
+                "label": "visited",
+                "value": "2, 6, 10"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Visit 14; increment the iteration count.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "14"
+              },
+              {
+                "label": "visited",
+                "value": "2, 6, 10, 14"
+              },
+              {
+                "label": "count",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Visit 18; increment the iteration count.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "18"
+              },
+              {
+                "label": "visited",
+                "value": "2, 6, 10, 14, 18"
+              },
+              {
+                "label": "count",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Visit 22; increment the iteration count.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "22"
+              },
+              {
+                "label": "visited",
+                "value": "2, 6, 10, 14, 18, 22"
+              },
+              {
+                "label": "count",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Visit 26; increment the iteration count.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "26"
+              },
+              {
+                "label": "visited",
+                "value": "2, 6, 10, 14, 18, 22, 26"
+              },
+              {
+                "label": "count",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "The next value reaches or exceeds the exclusive stop.",
+            "cells": [
+              {
+                "label": "visited",
+                "value": "2, 6, 10, 14, 18, 22, 26"
+              },
+              {
+                "label": "count",
+                "value": "7"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(k)",
+          "space": "O(1)",
+          "assumptions": "k iterations, if only counting; the teaching display stores visited values."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-range-count-019",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through range count",
+        "answer": "7",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Start",
+                "value": "3"
+              },
+              {
+                "label": "Exclusive stop",
+                "value": "16"
+              },
+              {
+                "label": "Step",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Visit 3; increment the iteration count.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "3"
+              },
+              {
+                "label": "visited",
+                "value": "3"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Visit 5; increment the iteration count.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "5"
+              },
+              {
+                "label": "visited",
+                "value": "3, 5"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Visit 7; increment the iteration count.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "7"
+              },
+              {
+                "label": "visited",
+                "value": "3, 5, 7"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Visit 9; increment the iteration count.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "9"
+              },
+              {
+                "label": "visited",
+                "value": "3, 5, 7, 9"
+              },
+              {
+                "label": "count",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Visit 11; increment the iteration count.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "11"
+              },
+              {
+                "label": "visited",
+                "value": "3, 5, 7, 9, 11"
+              },
+              {
+                "label": "count",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Visit 13; increment the iteration count.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "13"
+              },
+              {
+                "label": "visited",
+                "value": "3, 5, 7, 9, 11, 13"
+              },
+              {
+                "label": "count",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Visit 15; increment the iteration count.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "15"
+              },
+              {
+                "label": "visited",
+                "value": "3, 5, 7, 9, 11, 13, 15"
+              },
+              {
+                "label": "count",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "The next value reaches or exceeds the exclusive stop.",
+            "cells": [
+              {
+                "label": "visited",
+                "value": "3, 5, 7, 9, 11, 13, 15"
+              },
+              {
+                "label": "count",
+                "value": "7"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(k)",
+          "space": "O(1)",
+          "assumptions": "k iterations, if only counting; the teaching display stores visited values."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-range-count-020",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through range count",
+        "answer": "7",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Start",
+                "value": "4"
+              },
+              {
+                "label": "Exclusive stop",
+                "value": "23"
+              },
+              {
+                "label": "Step",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Visit 4; increment the iteration count.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "4"
+              },
+              {
+                "label": "visited",
+                "value": "4"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Visit 7; increment the iteration count.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "7"
+              },
+              {
+                "label": "visited",
+                "value": "4, 7"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Visit 10; increment the iteration count.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "10"
+              },
+              {
+                "label": "visited",
+                "value": "4, 7, 10"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Visit 13; increment the iteration count.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "13"
+              },
+              {
+                "label": "visited",
+                "value": "4, 7, 10, 13"
+              },
+              {
+                "label": "count",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Visit 16; increment the iteration count.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "16"
+              },
+              {
+                "label": "visited",
+                "value": "4, 7, 10, 13, 16"
+              },
+              {
+                "label": "count",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Visit 19; increment the iteration count.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "19"
+              },
+              {
+                "label": "visited",
+                "value": "4, 7, 10, 13, 16, 19"
+              },
+              {
+                "label": "count",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Visit 22; increment the iteration count.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "22"
+              },
+              {
+                "label": "visited",
+                "value": "4, 7, 10, 13, 16, 19, 22"
+              },
+              {
+                "label": "count",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "The next value reaches or exceeds the exclusive stop.",
+            "cells": [
+              {
+                "label": "visited",
+                "value": "4, 7, 10, 13, 16, 19, 22"
+              },
+              {
+                "label": "count",
+                "value": "7"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(k)",
+          "space": "O(1)",
+          "assumptions": "k iterations, if only counting; the teaching display stores visited values."
+        }
+      }
+    }
+  ]
+}

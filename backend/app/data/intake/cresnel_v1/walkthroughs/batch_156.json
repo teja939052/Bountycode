@@ -1,0 +1,5709 @@
+{
+  "schema": 1,
+  "source_blob": "97c60fe9ce2745370eca91437340b95a83f100d8",
+  "source_batch": 156,
+  "family": "parametric:graph-dag-path-count-diamond",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "items": [
+    {
+      "id": "bc-g20-param-graph-dag-path-count-diamond-001",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through graph dag path count diamond",
+        "answer": "1",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Vertices",
+                "value": "3"
+              },
+              {
+                "label": "Intermediate",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The source has one empty path.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "0"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "1"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "2"
+              },
+              {
+                "label": "sinkWays",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: This recurrence assumes a DAG.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "1"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(V+E)",
+          "space": "O(V)",
+          "assumptions": "Topological path-counting algorithm."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-graph-dag-path-count-diamond-002",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through graph dag path count diamond",
+        "answer": "2",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Vertices",
+                "value": "4"
+              },
+              {
+                "label": "Intermediate",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The source has one empty path.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "0"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "1"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "3"
+              },
+              {
+                "label": "sinkWays",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "2"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "3"
+              },
+              {
+                "label": "sinkWays",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: This recurrence assumes a DAG.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "2"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(V+E)",
+          "space": "O(V)",
+          "assumptions": "Topological path-counting algorithm."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-graph-dag-path-count-diamond-003",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through graph dag path count diamond",
+        "answer": "3",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Vertices",
+                "value": "5"
+              },
+              {
+                "label": "Intermediate",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The source has one empty path.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "0"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "1"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "4"
+              },
+              {
+                "label": "sinkWays",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "2"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "4"
+              },
+              {
+                "label": "sinkWays",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "3"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "4"
+              },
+              {
+                "label": "sinkWays",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: This recurrence assumes a DAG.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "3"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(V+E)",
+          "space": "O(V)",
+          "assumptions": "Topological path-counting algorithm."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-graph-dag-path-count-diamond-004",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through graph dag path count diamond",
+        "answer": "4",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Vertices",
+                "value": "6"
+              },
+              {
+                "label": "Intermediate",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The source has one empty path.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "0"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "1"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "5"
+              },
+              {
+                "label": "sinkWays",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "2"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "5"
+              },
+              {
+                "label": "sinkWays",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "3"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "5"
+              },
+              {
+                "label": "sinkWays",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "4"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "5"
+              },
+              {
+                "label": "sinkWays",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: This recurrence assumes a DAG.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "4"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(V+E)",
+          "space": "O(V)",
+          "assumptions": "Topological path-counting algorithm."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-graph-dag-path-count-diamond-005",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through graph dag path count diamond",
+        "answer": "5",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Vertices",
+                "value": "7"
+              },
+              {
+                "label": "Intermediate",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The source has one empty path.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "0"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "1"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "6"
+              },
+              {
+                "label": "sinkWays",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "2"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "6"
+              },
+              {
+                "label": "sinkWays",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "3"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "6"
+              },
+              {
+                "label": "sinkWays",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "4"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "6"
+              },
+              {
+                "label": "sinkWays",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "5"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "6"
+              },
+              {
+                "label": "sinkWays",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: This recurrence assumes a DAG.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "5"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(V+E)",
+          "space": "O(V)",
+          "assumptions": "Topological path-counting algorithm."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-graph-dag-path-count-diamond-006",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through graph dag path count diamond",
+        "answer": "6",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Vertices",
+                "value": "8"
+              },
+              {
+                "label": "Intermediate",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The source has one empty path.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "0"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "1"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "7"
+              },
+              {
+                "label": "sinkWays",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "2"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "7"
+              },
+              {
+                "label": "sinkWays",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "3"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "7"
+              },
+              {
+                "label": "sinkWays",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "4"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "7"
+              },
+              {
+                "label": "sinkWays",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "5"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "7"
+              },
+              {
+                "label": "sinkWays",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "6"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "7"
+              },
+              {
+                "label": "sinkWays",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: This recurrence assumes a DAG.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "6"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(V+E)",
+          "space": "O(V)",
+          "assumptions": "Topological path-counting algorithm."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-graph-dag-path-count-diamond-007",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through graph dag path count diamond",
+        "answer": "7",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Vertices",
+                "value": "9"
+              },
+              {
+                "label": "Intermediate",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The source has one empty path.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "0"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "1"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "8"
+              },
+              {
+                "label": "sinkWays",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "2"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "8"
+              },
+              {
+                "label": "sinkWays",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "3"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "8"
+              },
+              {
+                "label": "sinkWays",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "4"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "8"
+              },
+              {
+                "label": "sinkWays",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "5"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "8"
+              },
+              {
+                "label": "sinkWays",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "6"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "8"
+              },
+              {
+                "label": "sinkWays",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "7"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "8"
+              },
+              {
+                "label": "sinkWays",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: This recurrence assumes a DAG.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "7"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(V+E)",
+          "space": "O(V)",
+          "assumptions": "Topological path-counting algorithm."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-graph-dag-path-count-diamond-008",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through graph dag path count diamond",
+        "answer": "8",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Vertices",
+                "value": "10"
+              },
+              {
+                "label": "Intermediate",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The source has one empty path.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "0"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "1"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "9"
+              },
+              {
+                "label": "sinkWays",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "2"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "9"
+              },
+              {
+                "label": "sinkWays",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "3"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "9"
+              },
+              {
+                "label": "sinkWays",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "4"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "9"
+              },
+              {
+                "label": "sinkWays",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "5"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "9"
+              },
+              {
+                "label": "sinkWays",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "6"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "9"
+              },
+              {
+                "label": "sinkWays",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "7"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "9"
+              },
+              {
+                "label": "sinkWays",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "8"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "9"
+              },
+              {
+                "label": "sinkWays",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: This recurrence assumes a DAG.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "8"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(V+E)",
+          "space": "O(V)",
+          "assumptions": "Topological path-counting algorithm."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-graph-dag-path-count-diamond-009",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through graph dag path count diamond",
+        "answer": "9",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Vertices",
+                "value": "11"
+              },
+              {
+                "label": "Intermediate",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The source has one empty path.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "0"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "1"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "10"
+              },
+              {
+                "label": "sinkWays",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "2"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "10"
+              },
+              {
+                "label": "sinkWays",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "3"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "10"
+              },
+              {
+                "label": "sinkWays",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "4"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "10"
+              },
+              {
+                "label": "sinkWays",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "5"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "10"
+              },
+              {
+                "label": "sinkWays",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "6"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "10"
+              },
+              {
+                "label": "sinkWays",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "7"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "10"
+              },
+              {
+                "label": "sinkWays",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "8"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "10"
+              },
+              {
+                "label": "sinkWays",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "9"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "10"
+              },
+              {
+                "label": "sinkWays",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: This recurrence assumes a DAG.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "9"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(V+E)",
+          "space": "O(V)",
+          "assumptions": "Topological path-counting algorithm."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-graph-dag-path-count-diamond-010",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through graph dag path count diamond",
+        "answer": "10",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Vertices",
+                "value": "12"
+              },
+              {
+                "label": "Intermediate",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The source has one empty path.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "0"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "1"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "11"
+              },
+              {
+                "label": "sinkWays",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "2"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "11"
+              },
+              {
+                "label": "sinkWays",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "3"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "11"
+              },
+              {
+                "label": "sinkWays",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "4"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "11"
+              },
+              {
+                "label": "sinkWays",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "5"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "11"
+              },
+              {
+                "label": "sinkWays",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "6"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "11"
+              },
+              {
+                "label": "sinkWays",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "7"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "11"
+              },
+              {
+                "label": "sinkWays",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "8"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "11"
+              },
+              {
+                "label": "sinkWays",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "9"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "11"
+              },
+              {
+                "label": "sinkWays",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "10"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "11"
+              },
+              {
+                "label": "sinkWays",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: This recurrence assumes a DAG.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "10"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(V+E)",
+          "space": "O(V)",
+          "assumptions": "Topological path-counting algorithm."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-graph-dag-path-count-diamond-011",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through graph dag path count diamond",
+        "answer": "11",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Vertices",
+                "value": "13"
+              },
+              {
+                "label": "Intermediate",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The source has one empty path.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "0"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "1"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "12"
+              },
+              {
+                "label": "sinkWays",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "2"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "12"
+              },
+              {
+                "label": "sinkWays",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "3"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "12"
+              },
+              {
+                "label": "sinkWays",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "4"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "12"
+              },
+              {
+                "label": "sinkWays",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "5"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "12"
+              },
+              {
+                "label": "sinkWays",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "6"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "12"
+              },
+              {
+                "label": "sinkWays",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "7"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "12"
+              },
+              {
+                "label": "sinkWays",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "8"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "12"
+              },
+              {
+                "label": "sinkWays",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "9"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "12"
+              },
+              {
+                "label": "sinkWays",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "10"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "12"
+              },
+              {
+                "label": "sinkWays",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "11"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "12"
+              },
+              {
+                "label": "sinkWays",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: This recurrence assumes a DAG.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "11"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(V+E)",
+          "space": "O(V)",
+          "assumptions": "Topological path-counting algorithm."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-graph-dag-path-count-diamond-012",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through graph dag path count diamond",
+        "answer": "12",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Vertices",
+                "value": "14"
+              },
+              {
+                "label": "Intermediate",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The source has one empty path.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "0"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "1"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "13"
+              },
+              {
+                "label": "sinkWays",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "2"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "13"
+              },
+              {
+                "label": "sinkWays",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "3"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "13"
+              },
+              {
+                "label": "sinkWays",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "4"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "13"
+              },
+              {
+                "label": "sinkWays",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "5"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "13"
+              },
+              {
+                "label": "sinkWays",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "6"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "13"
+              },
+              {
+                "label": "sinkWays",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "7"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "13"
+              },
+              {
+                "label": "sinkWays",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "8"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "13"
+              },
+              {
+                "label": "sinkWays",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "9"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "13"
+              },
+              {
+                "label": "sinkWays",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "10"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "13"
+              },
+              {
+                "label": "sinkWays",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "11"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "13"
+              },
+              {
+                "label": "sinkWays",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "12"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "13"
+              },
+              {
+                "label": "sinkWays",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: This recurrence assumes a DAG.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "12"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(V+E)",
+          "space": "O(V)",
+          "assumptions": "Topological path-counting algorithm."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-graph-dag-path-count-diamond-013",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through graph dag path count diamond",
+        "answer": "13",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Vertices",
+                "value": "15"
+              },
+              {
+                "label": "Intermediate",
+                "value": "13"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The source has one empty path.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "0"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "1"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "14"
+              },
+              {
+                "label": "sinkWays",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "2"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "14"
+              },
+              {
+                "label": "sinkWays",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "3"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "14"
+              },
+              {
+                "label": "sinkWays",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "4"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "14"
+              },
+              {
+                "label": "sinkWays",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "5"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "14"
+              },
+              {
+                "label": "sinkWays",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "6"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "14"
+              },
+              {
+                "label": "sinkWays",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "7"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "14"
+              },
+              {
+                "label": "sinkWays",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "8"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "14"
+              },
+              {
+                "label": "sinkWays",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "9"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "14"
+              },
+              {
+                "label": "sinkWays",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "10"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "14"
+              },
+              {
+                "label": "sinkWays",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "11"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "14"
+              },
+              {
+                "label": "sinkWays",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "12"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "14"
+              },
+              {
+                "label": "sinkWays",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "13"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "14"
+              },
+              {
+                "label": "sinkWays",
+                "value": "13"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: This recurrence assumes a DAG.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "13"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(V+E)",
+          "space": "O(V)",
+          "assumptions": "Topological path-counting algorithm."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-graph-dag-path-count-diamond-014",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through graph dag path count diamond",
+        "answer": "14",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Vertices",
+                "value": "16"
+              },
+              {
+                "label": "Intermediate",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The source has one empty path.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "0"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "1"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "15"
+              },
+              {
+                "label": "sinkWays",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "2"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "15"
+              },
+              {
+                "label": "sinkWays",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "3"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "15"
+              },
+              {
+                "label": "sinkWays",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "4"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "15"
+              },
+              {
+                "label": "sinkWays",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "5"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "15"
+              },
+              {
+                "label": "sinkWays",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "6"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "15"
+              },
+              {
+                "label": "sinkWays",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "7"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "15"
+              },
+              {
+                "label": "sinkWays",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "8"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "15"
+              },
+              {
+                "label": "sinkWays",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "9"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "15"
+              },
+              {
+                "label": "sinkWays",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "10"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "15"
+              },
+              {
+                "label": "sinkWays",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "11"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "15"
+              },
+              {
+                "label": "sinkWays",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "12"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "15"
+              },
+              {
+                "label": "sinkWays",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "13"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "15"
+              },
+              {
+                "label": "sinkWays",
+                "value": "13"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "14"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "15"
+              },
+              {
+                "label": "sinkWays",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: This recurrence assumes a DAG.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "14"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(V+E)",
+          "space": "O(V)",
+          "assumptions": "Topological path-counting algorithm."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-graph-dag-path-count-diamond-015",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through graph dag path count diamond",
+        "answer": "15",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Vertices",
+                "value": "17"
+              },
+              {
+                "label": "Intermediate",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The source has one empty path.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "0"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "1"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "16"
+              },
+              {
+                "label": "sinkWays",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "2"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "16"
+              },
+              {
+                "label": "sinkWays",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "3"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "16"
+              },
+              {
+                "label": "sinkWays",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "4"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "16"
+              },
+              {
+                "label": "sinkWays",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "5"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "16"
+              },
+              {
+                "label": "sinkWays",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "6"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "16"
+              },
+              {
+                "label": "sinkWays",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "7"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "16"
+              },
+              {
+                "label": "sinkWays",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "8"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "16"
+              },
+              {
+                "label": "sinkWays",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "9"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "16"
+              },
+              {
+                "label": "sinkWays",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "10"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "16"
+              },
+              {
+                "label": "sinkWays",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "11"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "16"
+              },
+              {
+                "label": "sinkWays",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "12"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "16"
+              },
+              {
+                "label": "sinkWays",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "13"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "16"
+              },
+              {
+                "label": "sinkWays",
+                "value": "13"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "14"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "16"
+              },
+              {
+                "label": "sinkWays",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "15"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "16"
+              },
+              {
+                "label": "sinkWays",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: This recurrence assumes a DAG.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "15"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(V+E)",
+          "space": "O(V)",
+          "assumptions": "Topological path-counting algorithm."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-graph-dag-path-count-diamond-016",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through graph dag path count diamond",
+        "answer": "16",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Vertices",
+                "value": "18"
+              },
+              {
+                "label": "Intermediate",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The source has one empty path.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "0"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "1"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "17"
+              },
+              {
+                "label": "sinkWays",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "2"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "17"
+              },
+              {
+                "label": "sinkWays",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "3"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "17"
+              },
+              {
+                "label": "sinkWays",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "4"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "17"
+              },
+              {
+                "label": "sinkWays",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "5"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "17"
+              },
+              {
+                "label": "sinkWays",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "6"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "17"
+              },
+              {
+                "label": "sinkWays",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "7"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "17"
+              },
+              {
+                "label": "sinkWays",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "8"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "17"
+              },
+              {
+                "label": "sinkWays",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "9"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "17"
+              },
+              {
+                "label": "sinkWays",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "10"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "17"
+              },
+              {
+                "label": "sinkWays",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "11"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "17"
+              },
+              {
+                "label": "sinkWays",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "12"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "17"
+              },
+              {
+                "label": "sinkWays",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "13"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "17"
+              },
+              {
+                "label": "sinkWays",
+                "value": "13"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "14"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "17"
+              },
+              {
+                "label": "sinkWays",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "15"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "17"
+              },
+              {
+                "label": "sinkWays",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "16"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "17"
+              },
+              {
+                "label": "sinkWays",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: This recurrence assumes a DAG.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "16"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(V+E)",
+          "space": "O(V)",
+          "assumptions": "Topological path-counting algorithm."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-graph-dag-path-count-diamond-017",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through graph dag path count diamond",
+        "answer": "17",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Vertices",
+                "value": "19"
+              },
+              {
+                "label": "Intermediate",
+                "value": "17"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The source has one empty path.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "0"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "1"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "18"
+              },
+              {
+                "label": "sinkWays",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "2"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "18"
+              },
+              {
+                "label": "sinkWays",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "3"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "18"
+              },
+              {
+                "label": "sinkWays",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "4"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "18"
+              },
+              {
+                "label": "sinkWays",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "5"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "18"
+              },
+              {
+                "label": "sinkWays",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "6"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "18"
+              },
+              {
+                "label": "sinkWays",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "7"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "18"
+              },
+              {
+                "label": "sinkWays",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "8"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "18"
+              },
+              {
+                "label": "sinkWays",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "9"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "18"
+              },
+              {
+                "label": "sinkWays",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "10"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "18"
+              },
+              {
+                "label": "sinkWays",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "11"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "18"
+              },
+              {
+                "label": "sinkWays",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "12"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "18"
+              },
+              {
+                "label": "sinkWays",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "13"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "18"
+              },
+              {
+                "label": "sinkWays",
+                "value": "13"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "14"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "18"
+              },
+              {
+                "label": "sinkWays",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "15"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "18"
+              },
+              {
+                "label": "sinkWays",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "16"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "18"
+              },
+              {
+                "label": "sinkWays",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "17"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "18"
+              },
+              {
+                "label": "sinkWays",
+                "value": "17"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: This recurrence assumes a DAG.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "17"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(V+E)",
+          "space": "O(V)",
+          "assumptions": "Topological path-counting algorithm."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-graph-dag-path-count-diamond-018",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through graph dag path count diamond",
+        "answer": "18",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Vertices",
+                "value": "20"
+              },
+              {
+                "label": "Intermediate",
+                "value": "18"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The source has one empty path.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "0"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "1"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "19"
+              },
+              {
+                "label": "sinkWays",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "2"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "19"
+              },
+              {
+                "label": "sinkWays",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "3"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "19"
+              },
+              {
+                "label": "sinkWays",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "4"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "19"
+              },
+              {
+                "label": "sinkWays",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "5"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "19"
+              },
+              {
+                "label": "sinkWays",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "6"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "19"
+              },
+              {
+                "label": "sinkWays",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "7"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "19"
+              },
+              {
+                "label": "sinkWays",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "8"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "19"
+              },
+              {
+                "label": "sinkWays",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "9"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "19"
+              },
+              {
+                "label": "sinkWays",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "10"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "19"
+              },
+              {
+                "label": "sinkWays",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "11"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "19"
+              },
+              {
+                "label": "sinkWays",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "12"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "19"
+              },
+              {
+                "label": "sinkWays",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "13"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "19"
+              },
+              {
+                "label": "sinkWays",
+                "value": "13"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "14"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "19"
+              },
+              {
+                "label": "sinkWays",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "15"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "19"
+              },
+              {
+                "label": "sinkWays",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "16"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "19"
+              },
+              {
+                "label": "sinkWays",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "17"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "19"
+              },
+              {
+                "label": "sinkWays",
+                "value": "17"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "18"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "19"
+              },
+              {
+                "label": "sinkWays",
+                "value": "18"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: This recurrence assumes a DAG.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "18"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(V+E)",
+          "space": "O(V)",
+          "assumptions": "Topological path-counting algorithm."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-graph-dag-path-count-diamond-019",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through graph dag path count diamond",
+        "answer": "19",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Vertices",
+                "value": "21"
+              },
+              {
+                "label": "Intermediate",
+                "value": "19"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The source has one empty path.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "0"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "1"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "20"
+              },
+              {
+                "label": "sinkWays",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "2"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "20"
+              },
+              {
+                "label": "sinkWays",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "3"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "20"
+              },
+              {
+                "label": "sinkWays",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "4"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "20"
+              },
+              {
+                "label": "sinkWays",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "5"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "20"
+              },
+              {
+                "label": "sinkWays",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "6"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "20"
+              },
+              {
+                "label": "sinkWays",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "7"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "20"
+              },
+              {
+                "label": "sinkWays",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "8"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "20"
+              },
+              {
+                "label": "sinkWays",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "9"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "20"
+              },
+              {
+                "label": "sinkWays",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "10"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "20"
+              },
+              {
+                "label": "sinkWays",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "11"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "20"
+              },
+              {
+                "label": "sinkWays",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "12"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "20"
+              },
+              {
+                "label": "sinkWays",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "13"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "20"
+              },
+              {
+                "label": "sinkWays",
+                "value": "13"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "14"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "20"
+              },
+              {
+                "label": "sinkWays",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "15"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "20"
+              },
+              {
+                "label": "sinkWays",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "16"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "20"
+              },
+              {
+                "label": "sinkWays",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "17"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "20"
+              },
+              {
+                "label": "sinkWays",
+                "value": "17"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "18"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "20"
+              },
+              {
+                "label": "sinkWays",
+                "value": "18"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "19"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "20"
+              },
+              {
+                "label": "sinkWays",
+                "value": "19"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: This recurrence assumes a DAG.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "19"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(V+E)",
+          "space": "O(V)",
+          "assumptions": "Topological path-counting algorithm."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-graph-dag-path-count-diamond-020",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through graph dag path count diamond",
+        "answer": "20",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Vertices",
+                "value": "22"
+              },
+              {
+                "label": "Intermediate",
+                "value": "20"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The source has one empty path.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "0"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "1"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "21"
+              },
+              {
+                "label": "sinkWays",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "2"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "21"
+              },
+              {
+                "label": "sinkWays",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "3"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "21"
+              },
+              {
+                "label": "sinkWays",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "4"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "21"
+              },
+              {
+                "label": "sinkWays",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "5"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "21"
+              },
+              {
+                "label": "sinkWays",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "6"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "21"
+              },
+              {
+                "label": "sinkWays",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "7"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "21"
+              },
+              {
+                "label": "sinkWays",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "8"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "21"
+              },
+              {
+                "label": "sinkWays",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "9"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "21"
+              },
+              {
+                "label": "sinkWays",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "10"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "21"
+              },
+              {
+                "label": "sinkWays",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "11"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "21"
+              },
+              {
+                "label": "sinkWays",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "12"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "21"
+              },
+              {
+                "label": "sinkWays",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "13"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "21"
+              },
+              {
+                "label": "sinkWays",
+                "value": "13"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "14"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "21"
+              },
+              {
+                "label": "sinkWays",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "15"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "21"
+              },
+              {
+                "label": "sinkWays",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "16"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "21"
+              },
+              {
+                "label": "sinkWays",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "17"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "21"
+              },
+              {
+                "label": "sinkWays",
+                "value": "17"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "18"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "21"
+              },
+              {
+                "label": "sinkWays",
+                "value": "18"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "19"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "21"
+              },
+              {
+                "label": "sinkWays",
+                "value": "19"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The intermediate vertex gets one path and contributes it to the sink.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "20"
+              },
+              {
+                "label": "ways",
+                "value": "1"
+              },
+              {
+                "label": "sink",
+                "value": "21"
+              },
+              {
+                "label": "sinkWays",
+                "value": "20"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: This recurrence assumes a DAG.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "20"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(V+E)",
+          "space": "O(V)",
+          "assumptions": "Topological path-counting algorithm."
+        }
+      }
+    }
+  ]
+}

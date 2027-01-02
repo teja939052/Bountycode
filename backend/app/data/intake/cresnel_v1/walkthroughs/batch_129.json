@@ -1,0 +1,1729 @@
+{
+  "schema": 1,
+  "source_blob": "9660be585d043375d07f05ef515ea9567705e75d",
+  "source_batch": 129,
+  "family": "parametric:pseudo-value-parameter",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "items": [
+    {
+      "id": "bc-g20-param-pseudo-value-parameter-001",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo value parameter",
+        "answer": "16",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "4"
+              },
+              {
+                "label": "Increment",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Copy x into local parameter p.",
+            "cells": [
+              {
+                "label": "caller",
+                "value": "4"
+              },
+              {
+                "label": "p",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Update only p and return twice its value.",
+            "cells": [
+              {
+                "label": "caller",
+                "value": "4"
+              },
+              {
+                "label": "p",
+                "value": "6"
+              },
+              {
+                "label": "returned",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Combine the unchanged caller value with the return.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "4"
+              },
+              {
+                "label": "y",
+                "value": "12"
+              },
+              {
+                "label": "result",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: A by-value parameter does not update the caller's integer.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "16"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-value-parameter-002",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo value parameter",
+        "answer": "21",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "5"
+              },
+              {
+                "label": "Increment",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Copy x into local parameter p.",
+            "cells": [
+              {
+                "label": "caller",
+                "value": "5"
+              },
+              {
+                "label": "p",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Update only p and return twice its value.",
+            "cells": [
+              {
+                "label": "caller",
+                "value": "5"
+              },
+              {
+                "label": "p",
+                "value": "8"
+              },
+              {
+                "label": "returned",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Combine the unchanged caller value with the return.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "5"
+              },
+              {
+                "label": "y",
+                "value": "16"
+              },
+              {
+                "label": "result",
+                "value": "21"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: A by-value parameter does not update the caller's integer.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "21"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-value-parameter-003",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo value parameter",
+        "answer": "26",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "6"
+              },
+              {
+                "label": "Increment",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Copy x into local parameter p.",
+            "cells": [
+              {
+                "label": "caller",
+                "value": "6"
+              },
+              {
+                "label": "p",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Update only p and return twice its value.",
+            "cells": [
+              {
+                "label": "caller",
+                "value": "6"
+              },
+              {
+                "label": "p",
+                "value": "10"
+              },
+              {
+                "label": "returned",
+                "value": "20"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Combine the unchanged caller value with the return.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "6"
+              },
+              {
+                "label": "y",
+                "value": "20"
+              },
+              {
+                "label": "result",
+                "value": "26"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: A by-value parameter does not update the caller's integer.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "26"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-value-parameter-004",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo value parameter",
+        "answer": "31",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "7"
+              },
+              {
+                "label": "Increment",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Copy x into local parameter p.",
+            "cells": [
+              {
+                "label": "caller",
+                "value": "7"
+              },
+              {
+                "label": "p",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Update only p and return twice its value.",
+            "cells": [
+              {
+                "label": "caller",
+                "value": "7"
+              },
+              {
+                "label": "p",
+                "value": "12"
+              },
+              {
+                "label": "returned",
+                "value": "24"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Combine the unchanged caller value with the return.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "7"
+              },
+              {
+                "label": "y",
+                "value": "24"
+              },
+              {
+                "label": "result",
+                "value": "31"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: A by-value parameter does not update the caller's integer.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "31"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-value-parameter-005",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo value parameter",
+        "answer": "28",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "8"
+              },
+              {
+                "label": "Increment",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Copy x into local parameter p.",
+            "cells": [
+              {
+                "label": "caller",
+                "value": "8"
+              },
+              {
+                "label": "p",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Update only p and return twice its value.",
+            "cells": [
+              {
+                "label": "caller",
+                "value": "8"
+              },
+              {
+                "label": "p",
+                "value": "10"
+              },
+              {
+                "label": "returned",
+                "value": "20"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Combine the unchanged caller value with the return.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "8"
+              },
+              {
+                "label": "y",
+                "value": "20"
+              },
+              {
+                "label": "result",
+                "value": "28"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: A by-value parameter does not update the caller's integer.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "28"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-value-parameter-006",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo value parameter",
+        "answer": "33",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "9"
+              },
+              {
+                "label": "Increment",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Copy x into local parameter p.",
+            "cells": [
+              {
+                "label": "caller",
+                "value": "9"
+              },
+              {
+                "label": "p",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Update only p and return twice its value.",
+            "cells": [
+              {
+                "label": "caller",
+                "value": "9"
+              },
+              {
+                "label": "p",
+                "value": "12"
+              },
+              {
+                "label": "returned",
+                "value": "24"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Combine the unchanged caller value with the return.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "9"
+              },
+              {
+                "label": "y",
+                "value": "24"
+              },
+              {
+                "label": "result",
+                "value": "33"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: A by-value parameter does not update the caller's integer.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "33"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-value-parameter-007",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo value parameter",
+        "answer": "38",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "10"
+              },
+              {
+                "label": "Increment",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Copy x into local parameter p.",
+            "cells": [
+              {
+                "label": "caller",
+                "value": "10"
+              },
+              {
+                "label": "p",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Update only p and return twice its value.",
+            "cells": [
+              {
+                "label": "caller",
+                "value": "10"
+              },
+              {
+                "label": "p",
+                "value": "14"
+              },
+              {
+                "label": "returned",
+                "value": "28"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Combine the unchanged caller value with the return.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "10"
+              },
+              {
+                "label": "y",
+                "value": "28"
+              },
+              {
+                "label": "result",
+                "value": "38"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: A by-value parameter does not update the caller's integer.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "38"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-value-parameter-008",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo value parameter",
+        "answer": "43",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "11"
+              },
+              {
+                "label": "Increment",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Copy x into local parameter p.",
+            "cells": [
+              {
+                "label": "caller",
+                "value": "11"
+              },
+              {
+                "label": "p",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Update only p and return twice its value.",
+            "cells": [
+              {
+                "label": "caller",
+                "value": "11"
+              },
+              {
+                "label": "p",
+                "value": "16"
+              },
+              {
+                "label": "returned",
+                "value": "32"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Combine the unchanged caller value with the return.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "11"
+              },
+              {
+                "label": "y",
+                "value": "32"
+              },
+              {
+                "label": "result",
+                "value": "43"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: A by-value parameter does not update the caller's integer.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "43"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-value-parameter-009",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo value parameter",
+        "answer": "40",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "12"
+              },
+              {
+                "label": "Increment",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Copy x into local parameter p.",
+            "cells": [
+              {
+                "label": "caller",
+                "value": "12"
+              },
+              {
+                "label": "p",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Update only p and return twice its value.",
+            "cells": [
+              {
+                "label": "caller",
+                "value": "12"
+              },
+              {
+                "label": "p",
+                "value": "14"
+              },
+              {
+                "label": "returned",
+                "value": "28"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Combine the unchanged caller value with the return.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "12"
+              },
+              {
+                "label": "y",
+                "value": "28"
+              },
+              {
+                "label": "result",
+                "value": "40"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: A by-value parameter does not update the caller's integer.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "40"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-value-parameter-010",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo value parameter",
+        "answer": "45",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "13"
+              },
+              {
+                "label": "Increment",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Copy x into local parameter p.",
+            "cells": [
+              {
+                "label": "caller",
+                "value": "13"
+              },
+              {
+                "label": "p",
+                "value": "13"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Update only p and return twice its value.",
+            "cells": [
+              {
+                "label": "caller",
+                "value": "13"
+              },
+              {
+                "label": "p",
+                "value": "16"
+              },
+              {
+                "label": "returned",
+                "value": "32"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Combine the unchanged caller value with the return.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "13"
+              },
+              {
+                "label": "y",
+                "value": "32"
+              },
+              {
+                "label": "result",
+                "value": "45"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: A by-value parameter does not update the caller's integer.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "45"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-value-parameter-011",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo value parameter",
+        "answer": "50",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "14"
+              },
+              {
+                "label": "Increment",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Copy x into local parameter p.",
+            "cells": [
+              {
+                "label": "caller",
+                "value": "14"
+              },
+              {
+                "label": "p",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Update only p and return twice its value.",
+            "cells": [
+              {
+                "label": "caller",
+                "value": "14"
+              },
+              {
+                "label": "p",
+                "value": "18"
+              },
+              {
+                "label": "returned",
+                "value": "36"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Combine the unchanged caller value with the return.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "14"
+              },
+              {
+                "label": "y",
+                "value": "36"
+              },
+              {
+                "label": "result",
+                "value": "50"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: A by-value parameter does not update the caller's integer.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "50"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-value-parameter-012",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo value parameter",
+        "answer": "55",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "15"
+              },
+              {
+                "label": "Increment",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Copy x into local parameter p.",
+            "cells": [
+              {
+                "label": "caller",
+                "value": "15"
+              },
+              {
+                "label": "p",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Update only p and return twice its value.",
+            "cells": [
+              {
+                "label": "caller",
+                "value": "15"
+              },
+              {
+                "label": "p",
+                "value": "20"
+              },
+              {
+                "label": "returned",
+                "value": "40"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Combine the unchanged caller value with the return.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "15"
+              },
+              {
+                "label": "y",
+                "value": "40"
+              },
+              {
+                "label": "result",
+                "value": "55"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: A by-value parameter does not update the caller's integer.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "55"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-value-parameter-013",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo value parameter",
+        "answer": "52",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "16"
+              },
+              {
+                "label": "Increment",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Copy x into local parameter p.",
+            "cells": [
+              {
+                "label": "caller",
+                "value": "16"
+              },
+              {
+                "label": "p",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Update only p and return twice its value.",
+            "cells": [
+              {
+                "label": "caller",
+                "value": "16"
+              },
+              {
+                "label": "p",
+                "value": "18"
+              },
+              {
+                "label": "returned",
+                "value": "36"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Combine the unchanged caller value with the return.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "16"
+              },
+              {
+                "label": "y",
+                "value": "36"
+              },
+              {
+                "label": "result",
+                "value": "52"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: A by-value parameter does not update the caller's integer.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "52"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-value-parameter-014",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo value parameter",
+        "answer": "57",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "17"
+              },
+              {
+                "label": "Increment",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Copy x into local parameter p.",
+            "cells": [
+              {
+                "label": "caller",
+                "value": "17"
+              },
+              {
+                "label": "p",
+                "value": "17"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Update only p and return twice its value.",
+            "cells": [
+              {
+                "label": "caller",
+                "value": "17"
+              },
+              {
+                "label": "p",
+                "value": "20"
+              },
+              {
+                "label": "returned",
+                "value": "40"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Combine the unchanged caller value with the return.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "17"
+              },
+              {
+                "label": "y",
+                "value": "40"
+              },
+              {
+                "label": "result",
+                "value": "57"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: A by-value parameter does not update the caller's integer.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "57"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-value-parameter-015",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo value parameter",
+        "answer": "62",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "18"
+              },
+              {
+                "label": "Increment",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Copy x into local parameter p.",
+            "cells": [
+              {
+                "label": "caller",
+                "value": "18"
+              },
+              {
+                "label": "p",
+                "value": "18"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Update only p and return twice its value.",
+            "cells": [
+              {
+                "label": "caller",
+                "value": "18"
+              },
+              {
+                "label": "p",
+                "value": "22"
+              },
+              {
+                "label": "returned",
+                "value": "44"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Combine the unchanged caller value with the return.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "18"
+              },
+              {
+                "label": "y",
+                "value": "44"
+              },
+              {
+                "label": "result",
+                "value": "62"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: A by-value parameter does not update the caller's integer.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "62"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-value-parameter-016",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo value parameter",
+        "answer": "67",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "19"
+              },
+              {
+                "label": "Increment",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Copy x into local parameter p.",
+            "cells": [
+              {
+                "label": "caller",
+                "value": "19"
+              },
+              {
+                "label": "p",
+                "value": "19"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Update only p and return twice its value.",
+            "cells": [
+              {
+                "label": "caller",
+                "value": "19"
+              },
+              {
+                "label": "p",
+                "value": "24"
+              },
+              {
+                "label": "returned",
+                "value": "48"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Combine the unchanged caller value with the return.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "19"
+              },
+              {
+                "label": "y",
+                "value": "48"
+              },
+              {
+                "label": "result",
+                "value": "67"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: A by-value parameter does not update the caller's integer.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "67"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-value-parameter-017",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo value parameter",
+        "answer": "64",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "20"
+              },
+              {
+                "label": "Increment",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Copy x into local parameter p.",
+            "cells": [
+              {
+                "label": "caller",
+                "value": "20"
+              },
+              {
+                "label": "p",
+                "value": "20"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Update only p and return twice its value.",
+            "cells": [
+              {
+                "label": "caller",
+                "value": "20"
+              },
+              {
+                "label": "p",
+                "value": "22"
+              },
+              {
+                "label": "returned",
+                "value": "44"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Combine the unchanged caller value with the return.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "20"
+              },
+              {
+                "label": "y",
+                "value": "44"
+              },
+              {
+                "label": "result",
+                "value": "64"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: A by-value parameter does not update the caller's integer.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "64"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-value-parameter-018",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo value parameter",
+        "answer": "69",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "21"
+              },
+              {
+                "label": "Increment",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Copy x into local parameter p.",
+            "cells": [
+              {
+                "label": "caller",
+                "value": "21"
+              },
+              {
+                "label": "p",
+                "value": "21"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Update only p and return twice its value.",
+            "cells": [
+              {
+                "label": "caller",
+                "value": "21"
+              },
+              {
+                "label": "p",
+                "value": "24"
+              },
+              {
+                "label": "returned",
+                "value": "48"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Combine the unchanged caller value with the return.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "21"
+              },
+              {
+                "label": "y",
+                "value": "48"
+              },
+              {
+                "label": "result",
+                "value": "69"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: A by-value parameter does not update the caller's integer.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "69"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-value-parameter-019",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo value parameter",
+        "answer": "74",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "22"
+              },
+              {
+                "label": "Increment",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Copy x into local parameter p.",
+            "cells": [
+              {
+                "label": "caller",
+                "value": "22"
+              },
+              {
+                "label": "p",
+                "value": "22"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Update only p and return twice its value.",
+            "cells": [
+              {
+                "label": "caller",
+                "value": "22"
+              },
+              {
+                "label": "p",
+                "value": "26"
+              },
+              {
+                "label": "returned",
+                "value": "52"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Combine the unchanged caller value with the return.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "22"
+              },
+              {
+                "label": "y",
+                "value": "52"
+              },
+              {
+                "label": "result",
+                "value": "74"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: A by-value parameter does not update the caller's integer.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "74"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-value-parameter-020",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo value parameter",
+        "answer": "79",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "23"
+              },
+              {
+                "label": "Increment",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Copy x into local parameter p.",
+            "cells": [
+              {
+                "label": "caller",
+                "value": "23"
+              },
+              {
+                "label": "p",
+                "value": "23"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Update only p and return twice its value.",
+            "cells": [
+              {
+                "label": "caller",
+                "value": "23"
+              },
+              {
+                "label": "p",
+                "value": "28"
+              },
+              {
+                "label": "returned",
+                "value": "56"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Combine the unchanged caller value with the return.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "23"
+              },
+              {
+                "label": "y",
+                "value": "56"
+              },
+              {
+                "label": "result",
+                "value": "79"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: A by-value parameter does not update the caller's integer.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "79"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    }
+  ]
+}

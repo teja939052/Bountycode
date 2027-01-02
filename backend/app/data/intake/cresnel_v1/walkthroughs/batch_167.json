@@ -1,0 +1,2491 @@
+{
+  "schema": 1,
+  "source_blob": "0a412d6b484a41c77e736b5ac7fe611acb56ebb5",
+  "source_batch": 167,
+  "family": "parametric:math-lcm-two-positive",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "items": [
+    {
+      "id": "bc-g20-param-math-lcm-two-positive-001",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through math lcm two positive",
+        "answer": "6",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "First",
+                "value": "2"
+              },
+              {
+                "label": "Second",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Apply Euclid's remainder step.",
+            "cells": [
+              {
+                "label": "p",
+                "value": "2"
+              },
+              {
+                "label": "q",
+                "value": "6"
+              },
+              {
+                "label": "remainder",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Apply Euclid's remainder step.",
+            "cells": [
+              {
+                "label": "p",
+                "value": "6"
+              },
+              {
+                "label": "q",
+                "value": "2"
+              },
+              {
+                "label": "remainder",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Divide one input by the gcd, then multiply by the other.",
+            "cells": [
+              {
+                "label": "gcd",
+                "value": "2"
+              },
+              {
+                "label": "first",
+                "value": "2"
+              },
+              {
+                "label": "second",
+                "value": "6"
+              },
+              {
+                "label": "lcm",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: Divide before multiplying to reduce overflow risk.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "6"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(log min(a,b))",
+          "space": "O(1)",
+          "assumptions": "Positive inputs, unit-cost integer arithmetic."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-math-lcm-two-positive-002",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through math lcm two positive",
+        "answer": "24",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "First",
+                "value": "3"
+              },
+              {
+                "label": "Second",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Apply Euclid's remainder step.",
+            "cells": [
+              {
+                "label": "p",
+                "value": "3"
+              },
+              {
+                "label": "q",
+                "value": "8"
+              },
+              {
+                "label": "remainder",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Apply Euclid's remainder step.",
+            "cells": [
+              {
+                "label": "p",
+                "value": "8"
+              },
+              {
+                "label": "q",
+                "value": "3"
+              },
+              {
+                "label": "remainder",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Apply Euclid's remainder step.",
+            "cells": [
+              {
+                "label": "p",
+                "value": "3"
+              },
+              {
+                "label": "q",
+                "value": "2"
+              },
+              {
+                "label": "remainder",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Apply Euclid's remainder step.",
+            "cells": [
+              {
+                "label": "p",
+                "value": "2"
+              },
+              {
+                "label": "q",
+                "value": "1"
+              },
+              {
+                "label": "remainder",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Divide one input by the gcd, then multiply by the other.",
+            "cells": [
+              {
+                "label": "gcd",
+                "value": "1"
+              },
+              {
+                "label": "first",
+                "value": "3"
+              },
+              {
+                "label": "second",
+                "value": "8"
+              },
+              {
+                "label": "lcm",
+                "value": "24"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: Divide before multiplying to reduce overflow risk.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "24"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(log min(a,b))",
+          "space": "O(1)",
+          "assumptions": "Positive inputs, unit-cost integer arithmetic."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-math-lcm-two-positive-003",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through math lcm two positive",
+        "answer": "20",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "First",
+                "value": "4"
+              },
+              {
+                "label": "Second",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Apply Euclid's remainder step.",
+            "cells": [
+              {
+                "label": "p",
+                "value": "4"
+              },
+              {
+                "label": "q",
+                "value": "10"
+              },
+              {
+                "label": "remainder",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Apply Euclid's remainder step.",
+            "cells": [
+              {
+                "label": "p",
+                "value": "10"
+              },
+              {
+                "label": "q",
+                "value": "4"
+              },
+              {
+                "label": "remainder",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Apply Euclid's remainder step.",
+            "cells": [
+              {
+                "label": "p",
+                "value": "4"
+              },
+              {
+                "label": "q",
+                "value": "2"
+              },
+              {
+                "label": "remainder",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Divide one input by the gcd, then multiply by the other.",
+            "cells": [
+              {
+                "label": "gcd",
+                "value": "2"
+              },
+              {
+                "label": "first",
+                "value": "4"
+              },
+              {
+                "label": "second",
+                "value": "10"
+              },
+              {
+                "label": "lcm",
+                "value": "20"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: Divide before multiplying to reduce overflow risk.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "20"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(log min(a,b))",
+          "space": "O(1)",
+          "assumptions": "Positive inputs, unit-cost integer arithmetic."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-math-lcm-two-positive-004",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through math lcm two positive",
+        "answer": "60",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "First",
+                "value": "5"
+              },
+              {
+                "label": "Second",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Apply Euclid's remainder step.",
+            "cells": [
+              {
+                "label": "p",
+                "value": "5"
+              },
+              {
+                "label": "q",
+                "value": "12"
+              },
+              {
+                "label": "remainder",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Apply Euclid's remainder step.",
+            "cells": [
+              {
+                "label": "p",
+                "value": "12"
+              },
+              {
+                "label": "q",
+                "value": "5"
+              },
+              {
+                "label": "remainder",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Apply Euclid's remainder step.",
+            "cells": [
+              {
+                "label": "p",
+                "value": "5"
+              },
+              {
+                "label": "q",
+                "value": "2"
+              },
+              {
+                "label": "remainder",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Apply Euclid's remainder step.",
+            "cells": [
+              {
+                "label": "p",
+                "value": "2"
+              },
+              {
+                "label": "q",
+                "value": "1"
+              },
+              {
+                "label": "remainder",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Divide one input by the gcd, then multiply by the other.",
+            "cells": [
+              {
+                "label": "gcd",
+                "value": "1"
+              },
+              {
+                "label": "first",
+                "value": "5"
+              },
+              {
+                "label": "second",
+                "value": "12"
+              },
+              {
+                "label": "lcm",
+                "value": "60"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: Divide before multiplying to reduce overflow risk.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "60"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(log min(a,b))",
+          "space": "O(1)",
+          "assumptions": "Positive inputs, unit-cost integer arithmetic."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-math-lcm-two-positive-005",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through math lcm two positive",
+        "answer": "42",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "First",
+                "value": "6"
+              },
+              {
+                "label": "Second",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Apply Euclid's remainder step.",
+            "cells": [
+              {
+                "label": "p",
+                "value": "6"
+              },
+              {
+                "label": "q",
+                "value": "14"
+              },
+              {
+                "label": "remainder",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Apply Euclid's remainder step.",
+            "cells": [
+              {
+                "label": "p",
+                "value": "14"
+              },
+              {
+                "label": "q",
+                "value": "6"
+              },
+              {
+                "label": "remainder",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Apply Euclid's remainder step.",
+            "cells": [
+              {
+                "label": "p",
+                "value": "6"
+              },
+              {
+                "label": "q",
+                "value": "2"
+              },
+              {
+                "label": "remainder",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Divide one input by the gcd, then multiply by the other.",
+            "cells": [
+              {
+                "label": "gcd",
+                "value": "2"
+              },
+              {
+                "label": "first",
+                "value": "6"
+              },
+              {
+                "label": "second",
+                "value": "14"
+              },
+              {
+                "label": "lcm",
+                "value": "42"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: Divide before multiplying to reduce overflow risk.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "42"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(log min(a,b))",
+          "space": "O(1)",
+          "assumptions": "Positive inputs, unit-cost integer arithmetic."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-math-lcm-two-positive-006",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through math lcm two positive",
+        "answer": "112",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "First",
+                "value": "7"
+              },
+              {
+                "label": "Second",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Apply Euclid's remainder step.",
+            "cells": [
+              {
+                "label": "p",
+                "value": "7"
+              },
+              {
+                "label": "q",
+                "value": "16"
+              },
+              {
+                "label": "remainder",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Apply Euclid's remainder step.",
+            "cells": [
+              {
+                "label": "p",
+                "value": "16"
+              },
+              {
+                "label": "q",
+                "value": "7"
+              },
+              {
+                "label": "remainder",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Apply Euclid's remainder step.",
+            "cells": [
+              {
+                "label": "p",
+                "value": "7"
+              },
+              {
+                "label": "q",
+                "value": "2"
+              },
+              {
+                "label": "remainder",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Apply Euclid's remainder step.",
+            "cells": [
+              {
+                "label": "p",
+                "value": "2"
+              },
+              {
+                "label": "q",
+                "value": "1"
+              },
+              {
+                "label": "remainder",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Divide one input by the gcd, then multiply by the other.",
+            "cells": [
+              {
+                "label": "gcd",
+                "value": "1"
+              },
+              {
+                "label": "first",
+                "value": "7"
+              },
+              {
+                "label": "second",
+                "value": "16"
+              },
+              {
+                "label": "lcm",
+                "value": "112"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: Divide before multiplying to reduce overflow risk.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "112"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(log min(a,b))",
+          "space": "O(1)",
+          "assumptions": "Positive inputs, unit-cost integer arithmetic."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-math-lcm-two-positive-007",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through math lcm two positive",
+        "answer": "72",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "First",
+                "value": "8"
+              },
+              {
+                "label": "Second",
+                "value": "18"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Apply Euclid's remainder step.",
+            "cells": [
+              {
+                "label": "p",
+                "value": "8"
+              },
+              {
+                "label": "q",
+                "value": "18"
+              },
+              {
+                "label": "remainder",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Apply Euclid's remainder step.",
+            "cells": [
+              {
+                "label": "p",
+                "value": "18"
+              },
+              {
+                "label": "q",
+                "value": "8"
+              },
+              {
+                "label": "remainder",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Apply Euclid's remainder step.",
+            "cells": [
+              {
+                "label": "p",
+                "value": "8"
+              },
+              {
+                "label": "q",
+                "value": "2"
+              },
+              {
+                "label": "remainder",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Divide one input by the gcd, then multiply by the other.",
+            "cells": [
+              {
+                "label": "gcd",
+                "value": "2"
+              },
+              {
+                "label": "first",
+                "value": "8"
+              },
+              {
+                "label": "second",
+                "value": "18"
+              },
+              {
+                "label": "lcm",
+                "value": "72"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: Divide before multiplying to reduce overflow risk.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "72"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(log min(a,b))",
+          "space": "O(1)",
+          "assumptions": "Positive inputs, unit-cost integer arithmetic."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-math-lcm-two-positive-008",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through math lcm two positive",
+        "answer": "180",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "First",
+                "value": "9"
+              },
+              {
+                "label": "Second",
+                "value": "20"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Apply Euclid's remainder step.",
+            "cells": [
+              {
+                "label": "p",
+                "value": "9"
+              },
+              {
+                "label": "q",
+                "value": "20"
+              },
+              {
+                "label": "remainder",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Apply Euclid's remainder step.",
+            "cells": [
+              {
+                "label": "p",
+                "value": "20"
+              },
+              {
+                "label": "q",
+                "value": "9"
+              },
+              {
+                "label": "remainder",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Apply Euclid's remainder step.",
+            "cells": [
+              {
+                "label": "p",
+                "value": "9"
+              },
+              {
+                "label": "q",
+                "value": "2"
+              },
+              {
+                "label": "remainder",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Apply Euclid's remainder step.",
+            "cells": [
+              {
+                "label": "p",
+                "value": "2"
+              },
+              {
+                "label": "q",
+                "value": "1"
+              },
+              {
+                "label": "remainder",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Divide one input by the gcd, then multiply by the other.",
+            "cells": [
+              {
+                "label": "gcd",
+                "value": "1"
+              },
+              {
+                "label": "first",
+                "value": "9"
+              },
+              {
+                "label": "second",
+                "value": "20"
+              },
+              {
+                "label": "lcm",
+                "value": "180"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: Divide before multiplying to reduce overflow risk.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "180"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(log min(a,b))",
+          "space": "O(1)",
+          "assumptions": "Positive inputs, unit-cost integer arithmetic."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-math-lcm-two-positive-009",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through math lcm two positive",
+        "answer": "110",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "First",
+                "value": "10"
+              },
+              {
+                "label": "Second",
+                "value": "22"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Apply Euclid's remainder step.",
+            "cells": [
+              {
+                "label": "p",
+                "value": "10"
+              },
+              {
+                "label": "q",
+                "value": "22"
+              },
+              {
+                "label": "remainder",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Apply Euclid's remainder step.",
+            "cells": [
+              {
+                "label": "p",
+                "value": "22"
+              },
+              {
+                "label": "q",
+                "value": "10"
+              },
+              {
+                "label": "remainder",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Apply Euclid's remainder step.",
+            "cells": [
+              {
+                "label": "p",
+                "value": "10"
+              },
+              {
+                "label": "q",
+                "value": "2"
+              },
+              {
+                "label": "remainder",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Divide one input by the gcd, then multiply by the other.",
+            "cells": [
+              {
+                "label": "gcd",
+                "value": "2"
+              },
+              {
+                "label": "first",
+                "value": "10"
+              },
+              {
+                "label": "second",
+                "value": "22"
+              },
+              {
+                "label": "lcm",
+                "value": "110"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: Divide before multiplying to reduce overflow risk.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "110"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(log min(a,b))",
+          "space": "O(1)",
+          "assumptions": "Positive inputs, unit-cost integer arithmetic."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-math-lcm-two-positive-010",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through math lcm two positive",
+        "answer": "264",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "First",
+                "value": "11"
+              },
+              {
+                "label": "Second",
+                "value": "24"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Apply Euclid's remainder step.",
+            "cells": [
+              {
+                "label": "p",
+                "value": "11"
+              },
+              {
+                "label": "q",
+                "value": "24"
+              },
+              {
+                "label": "remainder",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Apply Euclid's remainder step.",
+            "cells": [
+              {
+                "label": "p",
+                "value": "24"
+              },
+              {
+                "label": "q",
+                "value": "11"
+              },
+              {
+                "label": "remainder",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Apply Euclid's remainder step.",
+            "cells": [
+              {
+                "label": "p",
+                "value": "11"
+              },
+              {
+                "label": "q",
+                "value": "2"
+              },
+              {
+                "label": "remainder",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Apply Euclid's remainder step.",
+            "cells": [
+              {
+                "label": "p",
+                "value": "2"
+              },
+              {
+                "label": "q",
+                "value": "1"
+              },
+              {
+                "label": "remainder",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Divide one input by the gcd, then multiply by the other.",
+            "cells": [
+              {
+                "label": "gcd",
+                "value": "1"
+              },
+              {
+                "label": "first",
+                "value": "11"
+              },
+              {
+                "label": "second",
+                "value": "24"
+              },
+              {
+                "label": "lcm",
+                "value": "264"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: Divide before multiplying to reduce overflow risk.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "264"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(log min(a,b))",
+          "space": "O(1)",
+          "assumptions": "Positive inputs, unit-cost integer arithmetic."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-math-lcm-two-positive-011",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through math lcm two positive",
+        "answer": "156",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "First",
+                "value": "12"
+              },
+              {
+                "label": "Second",
+                "value": "26"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Apply Euclid's remainder step.",
+            "cells": [
+              {
+                "label": "p",
+                "value": "12"
+              },
+              {
+                "label": "q",
+                "value": "26"
+              },
+              {
+                "label": "remainder",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Apply Euclid's remainder step.",
+            "cells": [
+              {
+                "label": "p",
+                "value": "26"
+              },
+              {
+                "label": "q",
+                "value": "12"
+              },
+              {
+                "label": "remainder",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Apply Euclid's remainder step.",
+            "cells": [
+              {
+                "label": "p",
+                "value": "12"
+              },
+              {
+                "label": "q",
+                "value": "2"
+              },
+              {
+                "label": "remainder",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Divide one input by the gcd, then multiply by the other.",
+            "cells": [
+              {
+                "label": "gcd",
+                "value": "2"
+              },
+              {
+                "label": "first",
+                "value": "12"
+              },
+              {
+                "label": "second",
+                "value": "26"
+              },
+              {
+                "label": "lcm",
+                "value": "156"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: Divide before multiplying to reduce overflow risk.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "156"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(log min(a,b))",
+          "space": "O(1)",
+          "assumptions": "Positive inputs, unit-cost integer arithmetic."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-math-lcm-two-positive-012",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through math lcm two positive",
+        "answer": "364",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "First",
+                "value": "13"
+              },
+              {
+                "label": "Second",
+                "value": "28"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Apply Euclid's remainder step.",
+            "cells": [
+              {
+                "label": "p",
+                "value": "13"
+              },
+              {
+                "label": "q",
+                "value": "28"
+              },
+              {
+                "label": "remainder",
+                "value": "13"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Apply Euclid's remainder step.",
+            "cells": [
+              {
+                "label": "p",
+                "value": "28"
+              },
+              {
+                "label": "q",
+                "value": "13"
+              },
+              {
+                "label": "remainder",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Apply Euclid's remainder step.",
+            "cells": [
+              {
+                "label": "p",
+                "value": "13"
+              },
+              {
+                "label": "q",
+                "value": "2"
+              },
+              {
+                "label": "remainder",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Apply Euclid's remainder step.",
+            "cells": [
+              {
+                "label": "p",
+                "value": "2"
+              },
+              {
+                "label": "q",
+                "value": "1"
+              },
+              {
+                "label": "remainder",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Divide one input by the gcd, then multiply by the other.",
+            "cells": [
+              {
+                "label": "gcd",
+                "value": "1"
+              },
+              {
+                "label": "first",
+                "value": "13"
+              },
+              {
+                "label": "second",
+                "value": "28"
+              },
+              {
+                "label": "lcm",
+                "value": "364"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: Divide before multiplying to reduce overflow risk.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "364"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(log min(a,b))",
+          "space": "O(1)",
+          "assumptions": "Positive inputs, unit-cost integer arithmetic."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-math-lcm-two-positive-013",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through math lcm two positive",
+        "answer": "210",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "First",
+                "value": "14"
+              },
+              {
+                "label": "Second",
+                "value": "30"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Apply Euclid's remainder step.",
+            "cells": [
+              {
+                "label": "p",
+                "value": "14"
+              },
+              {
+                "label": "q",
+                "value": "30"
+              },
+              {
+                "label": "remainder",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Apply Euclid's remainder step.",
+            "cells": [
+              {
+                "label": "p",
+                "value": "30"
+              },
+              {
+                "label": "q",
+                "value": "14"
+              },
+              {
+                "label": "remainder",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Apply Euclid's remainder step.",
+            "cells": [
+              {
+                "label": "p",
+                "value": "14"
+              },
+              {
+                "label": "q",
+                "value": "2"
+              },
+              {
+                "label": "remainder",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Divide one input by the gcd, then multiply by the other.",
+            "cells": [
+              {
+                "label": "gcd",
+                "value": "2"
+              },
+              {
+                "label": "first",
+                "value": "14"
+              },
+              {
+                "label": "second",
+                "value": "30"
+              },
+              {
+                "label": "lcm",
+                "value": "210"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: Divide before multiplying to reduce overflow risk.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "210"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(log min(a,b))",
+          "space": "O(1)",
+          "assumptions": "Positive inputs, unit-cost integer arithmetic."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-math-lcm-two-positive-014",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through math lcm two positive",
+        "answer": "480",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "First",
+                "value": "15"
+              },
+              {
+                "label": "Second",
+                "value": "32"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Apply Euclid's remainder step.",
+            "cells": [
+              {
+                "label": "p",
+                "value": "15"
+              },
+              {
+                "label": "q",
+                "value": "32"
+              },
+              {
+                "label": "remainder",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Apply Euclid's remainder step.",
+            "cells": [
+              {
+                "label": "p",
+                "value": "32"
+              },
+              {
+                "label": "q",
+                "value": "15"
+              },
+              {
+                "label": "remainder",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Apply Euclid's remainder step.",
+            "cells": [
+              {
+                "label": "p",
+                "value": "15"
+              },
+              {
+                "label": "q",
+                "value": "2"
+              },
+              {
+                "label": "remainder",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Apply Euclid's remainder step.",
+            "cells": [
+              {
+                "label": "p",
+                "value": "2"
+              },
+              {
+                "label": "q",
+                "value": "1"
+              },
+              {
+                "label": "remainder",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Divide one input by the gcd, then multiply by the other.",
+            "cells": [
+              {
+                "label": "gcd",
+                "value": "1"
+              },
+              {
+                "label": "first",
+                "value": "15"
+              },
+              {
+                "label": "second",
+                "value": "32"
+              },
+              {
+                "label": "lcm",
+                "value": "480"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: Divide before multiplying to reduce overflow risk.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "480"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(log min(a,b))",
+          "space": "O(1)",
+          "assumptions": "Positive inputs, unit-cost integer arithmetic."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-math-lcm-two-positive-015",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through math lcm two positive",
+        "answer": "272",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "First",
+                "value": "16"
+              },
+              {
+                "label": "Second",
+                "value": "34"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Apply Euclid's remainder step.",
+            "cells": [
+              {
+                "label": "p",
+                "value": "16"
+              },
+              {
+                "label": "q",
+                "value": "34"
+              },
+              {
+                "label": "remainder",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Apply Euclid's remainder step.",
+            "cells": [
+              {
+                "label": "p",
+                "value": "34"
+              },
+              {
+                "label": "q",
+                "value": "16"
+              },
+              {
+                "label": "remainder",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Apply Euclid's remainder step.",
+            "cells": [
+              {
+                "label": "p",
+                "value": "16"
+              },
+              {
+                "label": "q",
+                "value": "2"
+              },
+              {
+                "label": "remainder",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Divide one input by the gcd, then multiply by the other.",
+            "cells": [
+              {
+                "label": "gcd",
+                "value": "2"
+              },
+              {
+                "label": "first",
+                "value": "16"
+              },
+              {
+                "label": "second",
+                "value": "34"
+              },
+              {
+                "label": "lcm",
+                "value": "272"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: Divide before multiplying to reduce overflow risk.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "272"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(log min(a,b))",
+          "space": "O(1)",
+          "assumptions": "Positive inputs, unit-cost integer arithmetic."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-math-lcm-two-positive-016",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through math lcm two positive",
+        "answer": "612",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "First",
+                "value": "17"
+              },
+              {
+                "label": "Second",
+                "value": "36"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Apply Euclid's remainder step.",
+            "cells": [
+              {
+                "label": "p",
+                "value": "17"
+              },
+              {
+                "label": "q",
+                "value": "36"
+              },
+              {
+                "label": "remainder",
+                "value": "17"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Apply Euclid's remainder step.",
+            "cells": [
+              {
+                "label": "p",
+                "value": "36"
+              },
+              {
+                "label": "q",
+                "value": "17"
+              },
+              {
+                "label": "remainder",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Apply Euclid's remainder step.",
+            "cells": [
+              {
+                "label": "p",
+                "value": "17"
+              },
+              {
+                "label": "q",
+                "value": "2"
+              },
+              {
+                "label": "remainder",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Apply Euclid's remainder step.",
+            "cells": [
+              {
+                "label": "p",
+                "value": "2"
+              },
+              {
+                "label": "q",
+                "value": "1"
+              },
+              {
+                "label": "remainder",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Divide one input by the gcd, then multiply by the other.",
+            "cells": [
+              {
+                "label": "gcd",
+                "value": "1"
+              },
+              {
+                "label": "first",
+                "value": "17"
+              },
+              {
+                "label": "second",
+                "value": "36"
+              },
+              {
+                "label": "lcm",
+                "value": "612"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: Divide before multiplying to reduce overflow risk.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "612"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(log min(a,b))",
+          "space": "O(1)",
+          "assumptions": "Positive inputs, unit-cost integer arithmetic."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-math-lcm-two-positive-017",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through math lcm two positive",
+        "answer": "342",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "First",
+                "value": "18"
+              },
+              {
+                "label": "Second",
+                "value": "38"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Apply Euclid's remainder step.",
+            "cells": [
+              {
+                "label": "p",
+                "value": "18"
+              },
+              {
+                "label": "q",
+                "value": "38"
+              },
+              {
+                "label": "remainder",
+                "value": "18"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Apply Euclid's remainder step.",
+            "cells": [
+              {
+                "label": "p",
+                "value": "38"
+              },
+              {
+                "label": "q",
+                "value": "18"
+              },
+              {
+                "label": "remainder",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Apply Euclid's remainder step.",
+            "cells": [
+              {
+                "label": "p",
+                "value": "18"
+              },
+              {
+                "label": "q",
+                "value": "2"
+              },
+              {
+                "label": "remainder",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Divide one input by the gcd, then multiply by the other.",
+            "cells": [
+              {
+                "label": "gcd",
+                "value": "2"
+              },
+              {
+                "label": "first",
+                "value": "18"
+              },
+              {
+                "label": "second",
+                "value": "38"
+              },
+              {
+                "label": "lcm",
+                "value": "342"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: Divide before multiplying to reduce overflow risk.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "342"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(log min(a,b))",
+          "space": "O(1)",
+          "assumptions": "Positive inputs, unit-cost integer arithmetic."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-math-lcm-two-positive-018",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through math lcm two positive",
+        "answer": "760",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "First",
+                "value": "19"
+              },
+              {
+                "label": "Second",
+                "value": "40"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Apply Euclid's remainder step.",
+            "cells": [
+              {
+                "label": "p",
+                "value": "19"
+              },
+              {
+                "label": "q",
+                "value": "40"
+              },
+              {
+                "label": "remainder",
+                "value": "19"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Apply Euclid's remainder step.",
+            "cells": [
+              {
+                "label": "p",
+                "value": "40"
+              },
+              {
+                "label": "q",
+                "value": "19"
+              },
+              {
+                "label": "remainder",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Apply Euclid's remainder step.",
+            "cells": [
+              {
+                "label": "p",
+                "value": "19"
+              },
+              {
+                "label": "q",
+                "value": "2"
+              },
+              {
+                "label": "remainder",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Apply Euclid's remainder step.",
+            "cells": [
+              {
+                "label": "p",
+                "value": "2"
+              },
+              {
+                "label": "q",
+                "value": "1"
+              },
+              {
+                "label": "remainder",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Divide one input by the gcd, then multiply by the other.",
+            "cells": [
+              {
+                "label": "gcd",
+                "value": "1"
+              },
+              {
+                "label": "first",
+                "value": "19"
+              },
+              {
+                "label": "second",
+                "value": "40"
+              },
+              {
+                "label": "lcm",
+                "value": "760"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: Divide before multiplying to reduce overflow risk.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "760"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(log min(a,b))",
+          "space": "O(1)",
+          "assumptions": "Positive inputs, unit-cost integer arithmetic."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-math-lcm-two-positive-019",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through math lcm two positive",
+        "answer": "420",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "First",
+                "value": "20"
+              },
+              {
+                "label": "Second",
+                "value": "42"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Apply Euclid's remainder step.",
+            "cells": [
+              {
+                "label": "p",
+                "value": "20"
+              },
+              {
+                "label": "q",
+                "value": "42"
+              },
+              {
+                "label": "remainder",
+                "value": "20"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Apply Euclid's remainder step.",
+            "cells": [
+              {
+                "label": "p",
+                "value": "42"
+              },
+              {
+                "label": "q",
+                "value": "20"
+              },
+              {
+                "label": "remainder",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Apply Euclid's remainder step.",
+            "cells": [
+              {
+                "label": "p",
+                "value": "20"
+              },
+              {
+                "label": "q",
+                "value": "2"
+              },
+              {
+                "label": "remainder",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Divide one input by the gcd, then multiply by the other.",
+            "cells": [
+              {
+                "label": "gcd",
+                "value": "2"
+              },
+              {
+                "label": "first",
+                "value": "20"
+              },
+              {
+                "label": "second",
+                "value": "42"
+              },
+              {
+                "label": "lcm",
+                "value": "420"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: Divide before multiplying to reduce overflow risk.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "420"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(log min(a,b))",
+          "space": "O(1)",
+          "assumptions": "Positive inputs, unit-cost integer arithmetic."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-math-lcm-two-positive-020",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through math lcm two positive",
+        "answer": "924",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "First",
+                "value": "21"
+              },
+              {
+                "label": "Second",
+                "value": "44"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Apply Euclid's remainder step.",
+            "cells": [
+              {
+                "label": "p",
+                "value": "21"
+              },
+              {
+                "label": "q",
+                "value": "44"
+              },
+              {
+                "label": "remainder",
+                "value": "21"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Apply Euclid's remainder step.",
+            "cells": [
+              {
+                "label": "p",
+                "value": "44"
+              },
+              {
+                "label": "q",
+                "value": "21"
+              },
+              {
+                "label": "remainder",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Apply Euclid's remainder step.",
+            "cells": [
+              {
+                "label": "p",
+                "value": "21"
+              },
+              {
+                "label": "q",
+                "value": "2"
+              },
+              {
+                "label": "remainder",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Apply Euclid's remainder step.",
+            "cells": [
+              {
+                "label": "p",
+                "value": "2"
+              },
+              {
+                "label": "q",
+                "value": "1"
+              },
+              {
+                "label": "remainder",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Divide one input by the gcd, then multiply by the other.",
+            "cells": [
+              {
+                "label": "gcd",
+                "value": "1"
+              },
+              {
+                "label": "first",
+                "value": "21"
+              },
+              {
+                "label": "second",
+                "value": "44"
+              },
+              {
+                "label": "lcm",
+                "value": "924"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: Divide before multiplying to reduce overflow risk.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "924"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(log min(a,b))",
+          "space": "O(1)",
+          "assumptions": "Positive inputs, unit-cost integer arithmetic."
+        }
+      }
+    }
+  ]
+}

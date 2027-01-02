@@ -1,0 +1,1449 @@
+{
+  "schema": 1,
+  "source_blob": "dfd72b546012c25f22452de3069618884733709c",
+  "source_batch": 65,
+  "family": "parametric:page-number",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "items": [
+    {
+      "id": "bc-g20-param-page-number-001",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through page number",
+        "answer": "2",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Address",
+                "value": "529"
+              },
+              {
+                "label": "Page size",
+                "value": "256"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Divide the byte address by the page size using integer quotient.",
+            "cells": [
+              {
+                "label": "address",
+                "value": "529"
+              },
+              {
+                "label": "size",
+                "value": "256"
+              },
+              {
+                "label": "page",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "The remainder is the byte offset within that page.",
+            "cells": [
+              {
+                "label": "page",
+                "value": "2"
+              },
+              {
+                "label": "pageStart",
+                "value": "512"
+              },
+              {
+                "label": "offset",
+                "value": "17"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: An exact multiple of page size has offset zero; page numbering here is zero-based.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "2"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-page-number-002",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through page number",
+        "answer": "3",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Address",
+                "value": "1554"
+              },
+              {
+                "label": "Page size",
+                "value": "512"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Divide the byte address by the page size using integer quotient.",
+            "cells": [
+              {
+                "label": "address",
+                "value": "1554"
+              },
+              {
+                "label": "size",
+                "value": "512"
+              },
+              {
+                "label": "page",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "The remainder is the byte offset within that page.",
+            "cells": [
+              {
+                "label": "page",
+                "value": "3"
+              },
+              {
+                "label": "pageStart",
+                "value": "1536"
+              },
+              {
+                "label": "offset",
+                "value": "18"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: An exact multiple of page size has offset zero; page numbering here is zero-based.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "3"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-page-number-003",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through page number",
+        "answer": "4",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Address",
+                "value": "4115"
+              },
+              {
+                "label": "Page size",
+                "value": "1024"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Divide the byte address by the page size using integer quotient.",
+            "cells": [
+              {
+                "label": "address",
+                "value": "4115"
+              },
+              {
+                "label": "size",
+                "value": "1024"
+              },
+              {
+                "label": "page",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "The remainder is the byte offset within that page.",
+            "cells": [
+              {
+                "label": "page",
+                "value": "4"
+              },
+              {
+                "label": "pageStart",
+                "value": "4096"
+              },
+              {
+                "label": "offset",
+                "value": "19"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: An exact multiple of page size has offset zero; page numbering here is zero-based.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "4"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-page-number-004",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through page number",
+        "answer": "5",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Address",
+                "value": "10260"
+              },
+              {
+                "label": "Page size",
+                "value": "2048"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Divide the byte address by the page size using integer quotient.",
+            "cells": [
+              {
+                "label": "address",
+                "value": "10260"
+              },
+              {
+                "label": "size",
+                "value": "2048"
+              },
+              {
+                "label": "page",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "The remainder is the byte offset within that page.",
+            "cells": [
+              {
+                "label": "page",
+                "value": "5"
+              },
+              {
+                "label": "pageStart",
+                "value": "10240"
+              },
+              {
+                "label": "offset",
+                "value": "20"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: An exact multiple of page size has offset zero; page numbering here is zero-based.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "5"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-page-number-005",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through page number",
+        "answer": "6",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Address",
+                "value": "24597"
+              },
+              {
+                "label": "Page size",
+                "value": "4096"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Divide the byte address by the page size using integer quotient.",
+            "cells": [
+              {
+                "label": "address",
+                "value": "24597"
+              },
+              {
+                "label": "size",
+                "value": "4096"
+              },
+              {
+                "label": "page",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "The remainder is the byte offset within that page.",
+            "cells": [
+              {
+                "label": "page",
+                "value": "6"
+              },
+              {
+                "label": "pageStart",
+                "value": "24576"
+              },
+              {
+                "label": "offset",
+                "value": "21"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: An exact multiple of page size has offset zero; page numbering here is zero-based.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "6"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-page-number-006",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through page number",
+        "answer": "7",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Address",
+                "value": "1814"
+              },
+              {
+                "label": "Page size",
+                "value": "256"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Divide the byte address by the page size using integer quotient.",
+            "cells": [
+              {
+                "label": "address",
+                "value": "1814"
+              },
+              {
+                "label": "size",
+                "value": "256"
+              },
+              {
+                "label": "page",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "The remainder is the byte offset within that page.",
+            "cells": [
+              {
+                "label": "page",
+                "value": "7"
+              },
+              {
+                "label": "pageStart",
+                "value": "1792"
+              },
+              {
+                "label": "offset",
+                "value": "22"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: An exact multiple of page size has offset zero; page numbering here is zero-based.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "7"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-page-number-007",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through page number",
+        "answer": "8",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Address",
+                "value": "4119"
+              },
+              {
+                "label": "Page size",
+                "value": "512"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Divide the byte address by the page size using integer quotient.",
+            "cells": [
+              {
+                "label": "address",
+                "value": "4119"
+              },
+              {
+                "label": "size",
+                "value": "512"
+              },
+              {
+                "label": "page",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "The remainder is the byte offset within that page.",
+            "cells": [
+              {
+                "label": "page",
+                "value": "8"
+              },
+              {
+                "label": "pageStart",
+                "value": "4096"
+              },
+              {
+                "label": "offset",
+                "value": "23"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: An exact multiple of page size has offset zero; page numbering here is zero-based.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "8"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-page-number-008",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through page number",
+        "answer": "9",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Address",
+                "value": "9240"
+              },
+              {
+                "label": "Page size",
+                "value": "1024"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Divide the byte address by the page size using integer quotient.",
+            "cells": [
+              {
+                "label": "address",
+                "value": "9240"
+              },
+              {
+                "label": "size",
+                "value": "1024"
+              },
+              {
+                "label": "page",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "The remainder is the byte offset within that page.",
+            "cells": [
+              {
+                "label": "page",
+                "value": "9"
+              },
+              {
+                "label": "pageStart",
+                "value": "9216"
+              },
+              {
+                "label": "offset",
+                "value": "24"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: An exact multiple of page size has offset zero; page numbering here is zero-based.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "9"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-page-number-009",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through page number",
+        "answer": "10",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Address",
+                "value": "20505"
+              },
+              {
+                "label": "Page size",
+                "value": "2048"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Divide the byte address by the page size using integer quotient.",
+            "cells": [
+              {
+                "label": "address",
+                "value": "20505"
+              },
+              {
+                "label": "size",
+                "value": "2048"
+              },
+              {
+                "label": "page",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "The remainder is the byte offset within that page.",
+            "cells": [
+              {
+                "label": "page",
+                "value": "10"
+              },
+              {
+                "label": "pageStart",
+                "value": "20480"
+              },
+              {
+                "label": "offset",
+                "value": "25"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: An exact multiple of page size has offset zero; page numbering here is zero-based.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "10"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-page-number-010",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through page number",
+        "answer": "11",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Address",
+                "value": "45082"
+              },
+              {
+                "label": "Page size",
+                "value": "4096"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Divide the byte address by the page size using integer quotient.",
+            "cells": [
+              {
+                "label": "address",
+                "value": "45082"
+              },
+              {
+                "label": "size",
+                "value": "4096"
+              },
+              {
+                "label": "page",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "The remainder is the byte offset within that page.",
+            "cells": [
+              {
+                "label": "page",
+                "value": "11"
+              },
+              {
+                "label": "pageStart",
+                "value": "45056"
+              },
+              {
+                "label": "offset",
+                "value": "26"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: An exact multiple of page size has offset zero; page numbering here is zero-based.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "11"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-page-number-011",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through page number",
+        "answer": "12",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Address",
+                "value": "3099"
+              },
+              {
+                "label": "Page size",
+                "value": "256"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Divide the byte address by the page size using integer quotient.",
+            "cells": [
+              {
+                "label": "address",
+                "value": "3099"
+              },
+              {
+                "label": "size",
+                "value": "256"
+              },
+              {
+                "label": "page",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "The remainder is the byte offset within that page.",
+            "cells": [
+              {
+                "label": "page",
+                "value": "12"
+              },
+              {
+                "label": "pageStart",
+                "value": "3072"
+              },
+              {
+                "label": "offset",
+                "value": "27"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: An exact multiple of page size has offset zero; page numbering here is zero-based.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "12"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-page-number-012",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through page number",
+        "answer": "13",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Address",
+                "value": "6684"
+              },
+              {
+                "label": "Page size",
+                "value": "512"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Divide the byte address by the page size using integer quotient.",
+            "cells": [
+              {
+                "label": "address",
+                "value": "6684"
+              },
+              {
+                "label": "size",
+                "value": "512"
+              },
+              {
+                "label": "page",
+                "value": "13"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "The remainder is the byte offset within that page.",
+            "cells": [
+              {
+                "label": "page",
+                "value": "13"
+              },
+              {
+                "label": "pageStart",
+                "value": "6656"
+              },
+              {
+                "label": "offset",
+                "value": "28"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: An exact multiple of page size has offset zero; page numbering here is zero-based.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "13"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-page-number-013",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through page number",
+        "answer": "14",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Address",
+                "value": "14365"
+              },
+              {
+                "label": "Page size",
+                "value": "1024"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Divide the byte address by the page size using integer quotient.",
+            "cells": [
+              {
+                "label": "address",
+                "value": "14365"
+              },
+              {
+                "label": "size",
+                "value": "1024"
+              },
+              {
+                "label": "page",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "The remainder is the byte offset within that page.",
+            "cells": [
+              {
+                "label": "page",
+                "value": "14"
+              },
+              {
+                "label": "pageStart",
+                "value": "14336"
+              },
+              {
+                "label": "offset",
+                "value": "29"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: An exact multiple of page size has offset zero; page numbering here is zero-based.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "14"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-page-number-014",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through page number",
+        "answer": "15",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Address",
+                "value": "30750"
+              },
+              {
+                "label": "Page size",
+                "value": "2048"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Divide the byte address by the page size using integer quotient.",
+            "cells": [
+              {
+                "label": "address",
+                "value": "30750"
+              },
+              {
+                "label": "size",
+                "value": "2048"
+              },
+              {
+                "label": "page",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "The remainder is the byte offset within that page.",
+            "cells": [
+              {
+                "label": "page",
+                "value": "15"
+              },
+              {
+                "label": "pageStart",
+                "value": "30720"
+              },
+              {
+                "label": "offset",
+                "value": "30"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: An exact multiple of page size has offset zero; page numbering here is zero-based.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "15"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-page-number-015",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through page number",
+        "answer": "16",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Address",
+                "value": "65567"
+              },
+              {
+                "label": "Page size",
+                "value": "4096"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Divide the byte address by the page size using integer quotient.",
+            "cells": [
+              {
+                "label": "address",
+                "value": "65567"
+              },
+              {
+                "label": "size",
+                "value": "4096"
+              },
+              {
+                "label": "page",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "The remainder is the byte offset within that page.",
+            "cells": [
+              {
+                "label": "page",
+                "value": "16"
+              },
+              {
+                "label": "pageStart",
+                "value": "65536"
+              },
+              {
+                "label": "offset",
+                "value": "31"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: An exact multiple of page size has offset zero; page numbering here is zero-based.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "16"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-page-number-016",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through page number",
+        "answer": "17",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Address",
+                "value": "4384"
+              },
+              {
+                "label": "Page size",
+                "value": "256"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Divide the byte address by the page size using integer quotient.",
+            "cells": [
+              {
+                "label": "address",
+                "value": "4384"
+              },
+              {
+                "label": "size",
+                "value": "256"
+              },
+              {
+                "label": "page",
+                "value": "17"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "The remainder is the byte offset within that page.",
+            "cells": [
+              {
+                "label": "page",
+                "value": "17"
+              },
+              {
+                "label": "pageStart",
+                "value": "4352"
+              },
+              {
+                "label": "offset",
+                "value": "32"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: An exact multiple of page size has offset zero; page numbering here is zero-based.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "17"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-page-number-017",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through page number",
+        "answer": "18",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Address",
+                "value": "9249"
+              },
+              {
+                "label": "Page size",
+                "value": "512"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Divide the byte address by the page size using integer quotient.",
+            "cells": [
+              {
+                "label": "address",
+                "value": "9249"
+              },
+              {
+                "label": "size",
+                "value": "512"
+              },
+              {
+                "label": "page",
+                "value": "18"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "The remainder is the byte offset within that page.",
+            "cells": [
+              {
+                "label": "page",
+                "value": "18"
+              },
+              {
+                "label": "pageStart",
+                "value": "9216"
+              },
+              {
+                "label": "offset",
+                "value": "33"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: An exact multiple of page size has offset zero; page numbering here is zero-based.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "18"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-page-number-018",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through page number",
+        "answer": "19",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Address",
+                "value": "19490"
+              },
+              {
+                "label": "Page size",
+                "value": "1024"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Divide the byte address by the page size using integer quotient.",
+            "cells": [
+              {
+                "label": "address",
+                "value": "19490"
+              },
+              {
+                "label": "size",
+                "value": "1024"
+              },
+              {
+                "label": "page",
+                "value": "19"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "The remainder is the byte offset within that page.",
+            "cells": [
+              {
+                "label": "page",
+                "value": "19"
+              },
+              {
+                "label": "pageStart",
+                "value": "19456"
+              },
+              {
+                "label": "offset",
+                "value": "34"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: An exact multiple of page size has offset zero; page numbering here is zero-based.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "19"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-page-number-019",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through page number",
+        "answer": "20",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Address",
+                "value": "40995"
+              },
+              {
+                "label": "Page size",
+                "value": "2048"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Divide the byte address by the page size using integer quotient.",
+            "cells": [
+              {
+                "label": "address",
+                "value": "40995"
+              },
+              {
+                "label": "size",
+                "value": "2048"
+              },
+              {
+                "label": "page",
+                "value": "20"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "The remainder is the byte offset within that page.",
+            "cells": [
+              {
+                "label": "page",
+                "value": "20"
+              },
+              {
+                "label": "pageStart",
+                "value": "40960"
+              },
+              {
+                "label": "offset",
+                "value": "35"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: An exact multiple of page size has offset zero; page numbering here is zero-based.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "20"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-page-number-020",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through page number",
+        "answer": "21",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Address",
+                "value": "86052"
+              },
+              {
+                "label": "Page size",
+                "value": "4096"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Divide the byte address by the page size using integer quotient.",
+            "cells": [
+              {
+                "label": "address",
+                "value": "86052"
+              },
+              {
+                "label": "size",
+                "value": "4096"
+              },
+              {
+                "label": "page",
+                "value": "21"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "The remainder is the byte offset within that page.",
+            "cells": [
+              {
+                "label": "page",
+                "value": "21"
+              },
+              {
+                "label": "pageStart",
+                "value": "86016"
+              },
+              {
+                "label": "offset",
+                "value": "36"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: An exact multiple of page size has offset zero; page numbering here is zero-based.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "21"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    }
+  ]
+}

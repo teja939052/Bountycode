@@ -1,0 +1,2289 @@
+{
+  "schema": 1,
+  "source_blob": "c5a9214149f07b64fa8f9df404ca499c6568c3ab",
+  "source_batch": 178,
+  "family": "parametric:quant-three-club-union",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "items": [
+    {
+      "id": "bc-g20-param-quant-three-club-union-001",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through quant three club union",
+        "answer": "76",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Art",
+                "value": "40"
+              },
+              {
+                "label": "Books",
+                "value": "35"
+              },
+              {
+                "label": "Coding",
+                "value": "30"
+              },
+              {
+                "label": "Art∩Books",
+                "value": "13"
+              },
+              {
+                "label": "Art∩Coding",
+                "value": "11"
+              },
+              {
+                "label": "Books∩Coding",
+                "value": "9"
+              },
+              {
+                "label": "All three",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add memberships, including duplicate memberships.",
+            "cells": [
+              {
+                "label": "A",
+                "value": "40"
+              },
+              {
+                "label": "B",
+                "value": "35"
+              },
+              {
+                "label": "C",
+                "value": "30"
+              },
+              {
+                "label": "total",
+                "value": "105"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Subtract each pairwise overlap.",
+            "cells": [
+              {
+                "label": "AB",
+                "value": "13"
+              },
+              {
+                "label": "AC",
+                "value": "11"
+              },
+              {
+                "label": "BC",
+                "value": "9"
+              },
+              {
+                "label": "total",
+                "value": "72"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Restore the triple overlap once.",
+            "cells": [
+              {
+                "label": "ABC",
+                "value": "4"
+              },
+              {
+                "label": "union",
+                "value": "76"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Pairwise overlaps include the triple intersection.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "76"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-quant-three-club-union-002",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through quant three club union",
+        "answer": "77",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Art",
+                "value": "41"
+              },
+              {
+                "label": "Books",
+                "value": "36"
+              },
+              {
+                "label": "Coding",
+                "value": "31"
+              },
+              {
+                "label": "Art∩Books",
+                "value": "14"
+              },
+              {
+                "label": "Art∩Coding",
+                "value": "12"
+              },
+              {
+                "label": "Books∩Coding",
+                "value": "10"
+              },
+              {
+                "label": "All three",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add memberships, including duplicate memberships.",
+            "cells": [
+              {
+                "label": "A",
+                "value": "41"
+              },
+              {
+                "label": "B",
+                "value": "36"
+              },
+              {
+                "label": "C",
+                "value": "31"
+              },
+              {
+                "label": "total",
+                "value": "108"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Subtract each pairwise overlap.",
+            "cells": [
+              {
+                "label": "AB",
+                "value": "14"
+              },
+              {
+                "label": "AC",
+                "value": "12"
+              },
+              {
+                "label": "BC",
+                "value": "10"
+              },
+              {
+                "label": "total",
+                "value": "72"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Restore the triple overlap once.",
+            "cells": [
+              {
+                "label": "ABC",
+                "value": "5"
+              },
+              {
+                "label": "union",
+                "value": "77"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Pairwise overlaps include the triple intersection.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "77"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-quant-three-club-union-003",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through quant three club union",
+        "answer": "78",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Art",
+                "value": "42"
+              },
+              {
+                "label": "Books",
+                "value": "37"
+              },
+              {
+                "label": "Coding",
+                "value": "32"
+              },
+              {
+                "label": "Art∩Books",
+                "value": "15"
+              },
+              {
+                "label": "Art∩Coding",
+                "value": "13"
+              },
+              {
+                "label": "Books∩Coding",
+                "value": "9"
+              },
+              {
+                "label": "All three",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add memberships, including duplicate memberships.",
+            "cells": [
+              {
+                "label": "A",
+                "value": "42"
+              },
+              {
+                "label": "B",
+                "value": "37"
+              },
+              {
+                "label": "C",
+                "value": "32"
+              },
+              {
+                "label": "total",
+                "value": "111"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Subtract each pairwise overlap.",
+            "cells": [
+              {
+                "label": "AB",
+                "value": "15"
+              },
+              {
+                "label": "AC",
+                "value": "13"
+              },
+              {
+                "label": "BC",
+                "value": "9"
+              },
+              {
+                "label": "total",
+                "value": "74"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Restore the triple overlap once.",
+            "cells": [
+              {
+                "label": "ABC",
+                "value": "4"
+              },
+              {
+                "label": "union",
+                "value": "78"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Pairwise overlaps include the triple intersection.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "78"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-quant-three-club-union-004",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through quant three club union",
+        "answer": "82",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Art",
+                "value": "43"
+              },
+              {
+                "label": "Books",
+                "value": "38"
+              },
+              {
+                "label": "Coding",
+                "value": "33"
+              },
+              {
+                "label": "Art∩Books",
+                "value": "13"
+              },
+              {
+                "label": "Art∩Coding",
+                "value": "14"
+              },
+              {
+                "label": "Books∩Coding",
+                "value": "10"
+              },
+              {
+                "label": "All three",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add memberships, including duplicate memberships.",
+            "cells": [
+              {
+                "label": "A",
+                "value": "43"
+              },
+              {
+                "label": "B",
+                "value": "38"
+              },
+              {
+                "label": "C",
+                "value": "33"
+              },
+              {
+                "label": "total",
+                "value": "114"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Subtract each pairwise overlap.",
+            "cells": [
+              {
+                "label": "AB",
+                "value": "13"
+              },
+              {
+                "label": "AC",
+                "value": "14"
+              },
+              {
+                "label": "BC",
+                "value": "10"
+              },
+              {
+                "label": "total",
+                "value": "77"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Restore the triple overlap once.",
+            "cells": [
+              {
+                "label": "ABC",
+                "value": "5"
+              },
+              {
+                "label": "union",
+                "value": "82"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Pairwise overlaps include the triple intersection.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "82"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-quant-three-club-union-005",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through quant three club union",
+        "answer": "87",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Art",
+                "value": "44"
+              },
+              {
+                "label": "Books",
+                "value": "39"
+              },
+              {
+                "label": "Coding",
+                "value": "34"
+              },
+              {
+                "label": "Art∩Books",
+                "value": "14"
+              },
+              {
+                "label": "Art∩Coding",
+                "value": "11"
+              },
+              {
+                "label": "Books∩Coding",
+                "value": "9"
+              },
+              {
+                "label": "All three",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add memberships, including duplicate memberships.",
+            "cells": [
+              {
+                "label": "A",
+                "value": "44"
+              },
+              {
+                "label": "B",
+                "value": "39"
+              },
+              {
+                "label": "C",
+                "value": "34"
+              },
+              {
+                "label": "total",
+                "value": "117"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Subtract each pairwise overlap.",
+            "cells": [
+              {
+                "label": "AB",
+                "value": "14"
+              },
+              {
+                "label": "AC",
+                "value": "11"
+              },
+              {
+                "label": "BC",
+                "value": "9"
+              },
+              {
+                "label": "total",
+                "value": "83"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Restore the triple overlap once.",
+            "cells": [
+              {
+                "label": "ABC",
+                "value": "4"
+              },
+              {
+                "label": "union",
+                "value": "87"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Pairwise overlaps include the triple intersection.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "87"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-quant-three-club-union-006",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through quant three club union",
+        "answer": "88",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Art",
+                "value": "45"
+              },
+              {
+                "label": "Books",
+                "value": "40"
+              },
+              {
+                "label": "Coding",
+                "value": "35"
+              },
+              {
+                "label": "Art∩Books",
+                "value": "15"
+              },
+              {
+                "label": "Art∩Coding",
+                "value": "12"
+              },
+              {
+                "label": "Books∩Coding",
+                "value": "10"
+              },
+              {
+                "label": "All three",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add memberships, including duplicate memberships.",
+            "cells": [
+              {
+                "label": "A",
+                "value": "45"
+              },
+              {
+                "label": "B",
+                "value": "40"
+              },
+              {
+                "label": "C",
+                "value": "35"
+              },
+              {
+                "label": "total",
+                "value": "120"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Subtract each pairwise overlap.",
+            "cells": [
+              {
+                "label": "AB",
+                "value": "15"
+              },
+              {
+                "label": "AC",
+                "value": "12"
+              },
+              {
+                "label": "BC",
+                "value": "10"
+              },
+              {
+                "label": "total",
+                "value": "83"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Restore the triple overlap once.",
+            "cells": [
+              {
+                "label": "ABC",
+                "value": "5"
+              },
+              {
+                "label": "union",
+                "value": "88"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Pairwise overlaps include the triple intersection.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "88"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-quant-three-club-union-007",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through quant three club union",
+        "answer": "92",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Art",
+                "value": "46"
+              },
+              {
+                "label": "Books",
+                "value": "41"
+              },
+              {
+                "label": "Coding",
+                "value": "36"
+              },
+              {
+                "label": "Art∩Books",
+                "value": "13"
+              },
+              {
+                "label": "Art∩Coding",
+                "value": "13"
+              },
+              {
+                "label": "Books∩Coding",
+                "value": "9"
+              },
+              {
+                "label": "All three",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add memberships, including duplicate memberships.",
+            "cells": [
+              {
+                "label": "A",
+                "value": "46"
+              },
+              {
+                "label": "B",
+                "value": "41"
+              },
+              {
+                "label": "C",
+                "value": "36"
+              },
+              {
+                "label": "total",
+                "value": "123"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Subtract each pairwise overlap.",
+            "cells": [
+              {
+                "label": "AB",
+                "value": "13"
+              },
+              {
+                "label": "AC",
+                "value": "13"
+              },
+              {
+                "label": "BC",
+                "value": "9"
+              },
+              {
+                "label": "total",
+                "value": "88"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Restore the triple overlap once.",
+            "cells": [
+              {
+                "label": "ABC",
+                "value": "4"
+              },
+              {
+                "label": "union",
+                "value": "92"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Pairwise overlaps include the triple intersection.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "92"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-quant-three-club-union-008",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through quant three club union",
+        "answer": "93",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Art",
+                "value": "47"
+              },
+              {
+                "label": "Books",
+                "value": "42"
+              },
+              {
+                "label": "Coding",
+                "value": "37"
+              },
+              {
+                "label": "Art∩Books",
+                "value": "14"
+              },
+              {
+                "label": "Art∩Coding",
+                "value": "14"
+              },
+              {
+                "label": "Books∩Coding",
+                "value": "10"
+              },
+              {
+                "label": "All three",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add memberships, including duplicate memberships.",
+            "cells": [
+              {
+                "label": "A",
+                "value": "47"
+              },
+              {
+                "label": "B",
+                "value": "42"
+              },
+              {
+                "label": "C",
+                "value": "37"
+              },
+              {
+                "label": "total",
+                "value": "126"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Subtract each pairwise overlap.",
+            "cells": [
+              {
+                "label": "AB",
+                "value": "14"
+              },
+              {
+                "label": "AC",
+                "value": "14"
+              },
+              {
+                "label": "BC",
+                "value": "10"
+              },
+              {
+                "label": "total",
+                "value": "88"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Restore the triple overlap once.",
+            "cells": [
+              {
+                "label": "ABC",
+                "value": "5"
+              },
+              {
+                "label": "union",
+                "value": "93"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Pairwise overlaps include the triple intersection.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "93"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-quant-three-club-union-009",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through quant three club union",
+        "answer": "98",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Art",
+                "value": "48"
+              },
+              {
+                "label": "Books",
+                "value": "43"
+              },
+              {
+                "label": "Coding",
+                "value": "38"
+              },
+              {
+                "label": "Art∩Books",
+                "value": "15"
+              },
+              {
+                "label": "Art∩Coding",
+                "value": "11"
+              },
+              {
+                "label": "Books∩Coding",
+                "value": "9"
+              },
+              {
+                "label": "All three",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add memberships, including duplicate memberships.",
+            "cells": [
+              {
+                "label": "A",
+                "value": "48"
+              },
+              {
+                "label": "B",
+                "value": "43"
+              },
+              {
+                "label": "C",
+                "value": "38"
+              },
+              {
+                "label": "total",
+                "value": "129"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Subtract each pairwise overlap.",
+            "cells": [
+              {
+                "label": "AB",
+                "value": "15"
+              },
+              {
+                "label": "AC",
+                "value": "11"
+              },
+              {
+                "label": "BC",
+                "value": "9"
+              },
+              {
+                "label": "total",
+                "value": "94"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Restore the triple overlap once.",
+            "cells": [
+              {
+                "label": "ABC",
+                "value": "4"
+              },
+              {
+                "label": "union",
+                "value": "98"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Pairwise overlaps include the triple intersection.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "98"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-quant-three-club-union-010",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through quant three club union",
+        "answer": "102",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Art",
+                "value": "49"
+              },
+              {
+                "label": "Books",
+                "value": "44"
+              },
+              {
+                "label": "Coding",
+                "value": "39"
+              },
+              {
+                "label": "Art∩Books",
+                "value": "13"
+              },
+              {
+                "label": "Art∩Coding",
+                "value": "12"
+              },
+              {
+                "label": "Books∩Coding",
+                "value": "10"
+              },
+              {
+                "label": "All three",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add memberships, including duplicate memberships.",
+            "cells": [
+              {
+                "label": "A",
+                "value": "49"
+              },
+              {
+                "label": "B",
+                "value": "44"
+              },
+              {
+                "label": "C",
+                "value": "39"
+              },
+              {
+                "label": "total",
+                "value": "132"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Subtract each pairwise overlap.",
+            "cells": [
+              {
+                "label": "AB",
+                "value": "13"
+              },
+              {
+                "label": "AC",
+                "value": "12"
+              },
+              {
+                "label": "BC",
+                "value": "10"
+              },
+              {
+                "label": "total",
+                "value": "97"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Restore the triple overlap once.",
+            "cells": [
+              {
+                "label": "ABC",
+                "value": "5"
+              },
+              {
+                "label": "union",
+                "value": "102"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Pairwise overlaps include the triple intersection.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "102"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-quant-three-club-union-011",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through quant three club union",
+        "answer": "103",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Art",
+                "value": "50"
+              },
+              {
+                "label": "Books",
+                "value": "45"
+              },
+              {
+                "label": "Coding",
+                "value": "40"
+              },
+              {
+                "label": "Art∩Books",
+                "value": "14"
+              },
+              {
+                "label": "Art∩Coding",
+                "value": "13"
+              },
+              {
+                "label": "Books∩Coding",
+                "value": "9"
+              },
+              {
+                "label": "All three",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add memberships, including duplicate memberships.",
+            "cells": [
+              {
+                "label": "A",
+                "value": "50"
+              },
+              {
+                "label": "B",
+                "value": "45"
+              },
+              {
+                "label": "C",
+                "value": "40"
+              },
+              {
+                "label": "total",
+                "value": "135"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Subtract each pairwise overlap.",
+            "cells": [
+              {
+                "label": "AB",
+                "value": "14"
+              },
+              {
+                "label": "AC",
+                "value": "13"
+              },
+              {
+                "label": "BC",
+                "value": "9"
+              },
+              {
+                "label": "total",
+                "value": "99"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Restore the triple overlap once.",
+            "cells": [
+              {
+                "label": "ABC",
+                "value": "4"
+              },
+              {
+                "label": "union",
+                "value": "103"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Pairwise overlaps include the triple intersection.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "103"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-quant-three-club-union-012",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through quant three club union",
+        "answer": "104",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Art",
+                "value": "51"
+              },
+              {
+                "label": "Books",
+                "value": "46"
+              },
+              {
+                "label": "Coding",
+                "value": "41"
+              },
+              {
+                "label": "Art∩Books",
+                "value": "15"
+              },
+              {
+                "label": "Art∩Coding",
+                "value": "14"
+              },
+              {
+                "label": "Books∩Coding",
+                "value": "10"
+              },
+              {
+                "label": "All three",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add memberships, including duplicate memberships.",
+            "cells": [
+              {
+                "label": "A",
+                "value": "51"
+              },
+              {
+                "label": "B",
+                "value": "46"
+              },
+              {
+                "label": "C",
+                "value": "41"
+              },
+              {
+                "label": "total",
+                "value": "138"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Subtract each pairwise overlap.",
+            "cells": [
+              {
+                "label": "AB",
+                "value": "15"
+              },
+              {
+                "label": "AC",
+                "value": "14"
+              },
+              {
+                "label": "BC",
+                "value": "10"
+              },
+              {
+                "label": "total",
+                "value": "99"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Restore the triple overlap once.",
+            "cells": [
+              {
+                "label": "ABC",
+                "value": "5"
+              },
+              {
+                "label": "union",
+                "value": "104"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Pairwise overlaps include the triple intersection.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "104"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-quant-three-club-union-013",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through quant three club union",
+        "answer": "112",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Art",
+                "value": "52"
+              },
+              {
+                "label": "Books",
+                "value": "47"
+              },
+              {
+                "label": "Coding",
+                "value": "42"
+              },
+              {
+                "label": "Art∩Books",
+                "value": "13"
+              },
+              {
+                "label": "Art∩Coding",
+                "value": "11"
+              },
+              {
+                "label": "Books∩Coding",
+                "value": "9"
+              },
+              {
+                "label": "All three",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add memberships, including duplicate memberships.",
+            "cells": [
+              {
+                "label": "A",
+                "value": "52"
+              },
+              {
+                "label": "B",
+                "value": "47"
+              },
+              {
+                "label": "C",
+                "value": "42"
+              },
+              {
+                "label": "total",
+                "value": "141"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Subtract each pairwise overlap.",
+            "cells": [
+              {
+                "label": "AB",
+                "value": "13"
+              },
+              {
+                "label": "AC",
+                "value": "11"
+              },
+              {
+                "label": "BC",
+                "value": "9"
+              },
+              {
+                "label": "total",
+                "value": "108"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Restore the triple overlap once.",
+            "cells": [
+              {
+                "label": "ABC",
+                "value": "4"
+              },
+              {
+                "label": "union",
+                "value": "112"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Pairwise overlaps include the triple intersection.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "112"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-quant-three-club-union-014",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through quant three club union",
+        "answer": "113",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Art",
+                "value": "53"
+              },
+              {
+                "label": "Books",
+                "value": "48"
+              },
+              {
+                "label": "Coding",
+                "value": "43"
+              },
+              {
+                "label": "Art∩Books",
+                "value": "14"
+              },
+              {
+                "label": "Art∩Coding",
+                "value": "12"
+              },
+              {
+                "label": "Books∩Coding",
+                "value": "10"
+              },
+              {
+                "label": "All three",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add memberships, including duplicate memberships.",
+            "cells": [
+              {
+                "label": "A",
+                "value": "53"
+              },
+              {
+                "label": "B",
+                "value": "48"
+              },
+              {
+                "label": "C",
+                "value": "43"
+              },
+              {
+                "label": "total",
+                "value": "144"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Subtract each pairwise overlap.",
+            "cells": [
+              {
+                "label": "AB",
+                "value": "14"
+              },
+              {
+                "label": "AC",
+                "value": "12"
+              },
+              {
+                "label": "BC",
+                "value": "10"
+              },
+              {
+                "label": "total",
+                "value": "108"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Restore the triple overlap once.",
+            "cells": [
+              {
+                "label": "ABC",
+                "value": "5"
+              },
+              {
+                "label": "union",
+                "value": "113"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Pairwise overlaps include the triple intersection.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "113"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-quant-three-club-union-015",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through quant three club union",
+        "answer": "114",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Art",
+                "value": "54"
+              },
+              {
+                "label": "Books",
+                "value": "49"
+              },
+              {
+                "label": "Coding",
+                "value": "44"
+              },
+              {
+                "label": "Art∩Books",
+                "value": "15"
+              },
+              {
+                "label": "Art∩Coding",
+                "value": "13"
+              },
+              {
+                "label": "Books∩Coding",
+                "value": "9"
+              },
+              {
+                "label": "All three",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add memberships, including duplicate memberships.",
+            "cells": [
+              {
+                "label": "A",
+                "value": "54"
+              },
+              {
+                "label": "B",
+                "value": "49"
+              },
+              {
+                "label": "C",
+                "value": "44"
+              },
+              {
+                "label": "total",
+                "value": "147"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Subtract each pairwise overlap.",
+            "cells": [
+              {
+                "label": "AB",
+                "value": "15"
+              },
+              {
+                "label": "AC",
+                "value": "13"
+              },
+              {
+                "label": "BC",
+                "value": "9"
+              },
+              {
+                "label": "total",
+                "value": "110"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Restore the triple overlap once.",
+            "cells": [
+              {
+                "label": "ABC",
+                "value": "4"
+              },
+              {
+                "label": "union",
+                "value": "114"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Pairwise overlaps include the triple intersection.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "114"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-quant-three-club-union-016",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through quant three club union",
+        "answer": "118",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Art",
+                "value": "55"
+              },
+              {
+                "label": "Books",
+                "value": "50"
+              },
+              {
+                "label": "Coding",
+                "value": "45"
+              },
+              {
+                "label": "Art∩Books",
+                "value": "13"
+              },
+              {
+                "label": "Art∩Coding",
+                "value": "14"
+              },
+              {
+                "label": "Books∩Coding",
+                "value": "10"
+              },
+              {
+                "label": "All three",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add memberships, including duplicate memberships.",
+            "cells": [
+              {
+                "label": "A",
+                "value": "55"
+              },
+              {
+                "label": "B",
+                "value": "50"
+              },
+              {
+                "label": "C",
+                "value": "45"
+              },
+              {
+                "label": "total",
+                "value": "150"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Subtract each pairwise overlap.",
+            "cells": [
+              {
+                "label": "AB",
+                "value": "13"
+              },
+              {
+                "label": "AC",
+                "value": "14"
+              },
+              {
+                "label": "BC",
+                "value": "10"
+              },
+              {
+                "label": "total",
+                "value": "113"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Restore the triple overlap once.",
+            "cells": [
+              {
+                "label": "ABC",
+                "value": "5"
+              },
+              {
+                "label": "union",
+                "value": "118"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Pairwise overlaps include the triple intersection.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "118"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-quant-three-club-union-017",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through quant three club union",
+        "answer": "123",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Art",
+                "value": "56"
+              },
+              {
+                "label": "Books",
+                "value": "51"
+              },
+              {
+                "label": "Coding",
+                "value": "46"
+              },
+              {
+                "label": "Art∩Books",
+                "value": "14"
+              },
+              {
+                "label": "Art∩Coding",
+                "value": "11"
+              },
+              {
+                "label": "Books∩Coding",
+                "value": "9"
+              },
+              {
+                "label": "All three",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add memberships, including duplicate memberships.",
+            "cells": [
+              {
+                "label": "A",
+                "value": "56"
+              },
+              {
+                "label": "B",
+                "value": "51"
+              },
+              {
+                "label": "C",
+                "value": "46"
+              },
+              {
+                "label": "total",
+                "value": "153"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Subtract each pairwise overlap.",
+            "cells": [
+              {
+                "label": "AB",
+                "value": "14"
+              },
+              {
+                "label": "AC",
+                "value": "11"
+              },
+              {
+                "label": "BC",
+                "value": "9"
+              },
+              {
+                "label": "total",
+                "value": "119"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Restore the triple overlap once.",
+            "cells": [
+              {
+                "label": "ABC",
+                "value": "4"
+              },
+              {
+                "label": "union",
+                "value": "123"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Pairwise overlaps include the triple intersection.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "123"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-quant-three-club-union-018",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through quant three club union",
+        "answer": "124",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Art",
+                "value": "57"
+              },
+              {
+                "label": "Books",
+                "value": "52"
+              },
+              {
+                "label": "Coding",
+                "value": "47"
+              },
+              {
+                "label": "Art∩Books",
+                "value": "15"
+              },
+              {
+                "label": "Art∩Coding",
+                "value": "12"
+              },
+              {
+                "label": "Books∩Coding",
+                "value": "10"
+              },
+              {
+                "label": "All three",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add memberships, including duplicate memberships.",
+            "cells": [
+              {
+                "label": "A",
+                "value": "57"
+              },
+              {
+                "label": "B",
+                "value": "52"
+              },
+              {
+                "label": "C",
+                "value": "47"
+              },
+              {
+                "label": "total",
+                "value": "156"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Subtract each pairwise overlap.",
+            "cells": [
+              {
+                "label": "AB",
+                "value": "15"
+              },
+              {
+                "label": "AC",
+                "value": "12"
+              },
+              {
+                "label": "BC",
+                "value": "10"
+              },
+              {
+                "label": "total",
+                "value": "119"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Restore the triple overlap once.",
+            "cells": [
+              {
+                "label": "ABC",
+                "value": "5"
+              },
+              {
+                "label": "union",
+                "value": "124"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Pairwise overlaps include the triple intersection.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "124"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-quant-three-club-union-019",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through quant three club union",
+        "answer": "128",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Art",
+                "value": "58"
+              },
+              {
+                "label": "Books",
+                "value": "53"
+              },
+              {
+                "label": "Coding",
+                "value": "48"
+              },
+              {
+                "label": "Art∩Books",
+                "value": "13"
+              },
+              {
+                "label": "Art∩Coding",
+                "value": "13"
+              },
+              {
+                "label": "Books∩Coding",
+                "value": "9"
+              },
+              {
+                "label": "All three",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add memberships, including duplicate memberships.",
+            "cells": [
+              {
+                "label": "A",
+                "value": "58"
+              },
+              {
+                "label": "B",
+                "value": "53"
+              },
+              {
+                "label": "C",
+                "value": "48"
+              },
+              {
+                "label": "total",
+                "value": "159"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Subtract each pairwise overlap.",
+            "cells": [
+              {
+                "label": "AB",
+                "value": "13"
+              },
+              {
+                "label": "AC",
+                "value": "13"
+              },
+              {
+                "label": "BC",
+                "value": "9"
+              },
+              {
+                "label": "total",
+                "value": "124"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Restore the triple overlap once.",
+            "cells": [
+              {
+                "label": "ABC",
+                "value": "4"
+              },
+              {
+                "label": "union",
+                "value": "128"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Pairwise overlaps include the triple intersection.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "128"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-quant-three-club-union-020",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through quant three club union",
+        "answer": "129",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Art",
+                "value": "59"
+              },
+              {
+                "label": "Books",
+                "value": "54"
+              },
+              {
+                "label": "Coding",
+                "value": "49"
+              },
+              {
+                "label": "Art∩Books",
+                "value": "14"
+              },
+              {
+                "label": "Art∩Coding",
+                "value": "14"
+              },
+              {
+                "label": "Books∩Coding",
+                "value": "10"
+              },
+              {
+                "label": "All three",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add memberships, including duplicate memberships.",
+            "cells": [
+              {
+                "label": "A",
+                "value": "59"
+              },
+              {
+                "label": "B",
+                "value": "54"
+              },
+              {
+                "label": "C",
+                "value": "49"
+              },
+              {
+                "label": "total",
+                "value": "162"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Subtract each pairwise overlap.",
+            "cells": [
+              {
+                "label": "AB",
+                "value": "14"
+              },
+              {
+                "label": "AC",
+                "value": "14"
+              },
+              {
+                "label": "BC",
+                "value": "10"
+              },
+              {
+                "label": "total",
+                "value": "124"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Restore the triple overlap once.",
+            "cells": [
+              {
+                "label": "ABC",
+                "value": "5"
+              },
+              {
+                "label": "union",
+                "value": "129"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Pairwise overlaps include the triple intersection.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "129"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    }
+  ]
+}

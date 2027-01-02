@@ -1,0 +1,5309 @@
+{
+  "schema": 1,
+  "source_blob": "0b20ec486e3dacea5bbd5202be8db0a37da05512",
+  "source_batch": 154,
+  "family": "parametric:graph-bfs-level-count-star",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "items": [
+    {
+      "id": "bc-g20-param-graph-bfs-level-count-star-001",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through graph bfs level count star",
+        "answer": "2",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Vertices",
+                "value": "3"
+              },
+              {
+                "label": "Center",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Mark the center visited at distance zero.",
+            "cells": [
+              {
+                "label": "center",
+                "value": "0"
+              },
+              {
+                "label": "distance",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "1"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "2"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: The starting vertex belongs to layer zero, not layer one.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "2"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(V+E)",
+          "space": "O(V)",
+          "assumptions": "Standard BFS with adjacency lists and visited state."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-graph-bfs-level-count-star-002",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through graph bfs level count star",
+        "answer": "3",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Vertices",
+                "value": "4"
+              },
+              {
+                "label": "Center",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Mark the center visited at distance zero.",
+            "cells": [
+              {
+                "label": "center",
+                "value": "0"
+              },
+              {
+                "label": "distance",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "1"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "2"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "3"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: The starting vertex belongs to layer zero, not layer one.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "3"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(V+E)",
+          "space": "O(V)",
+          "assumptions": "Standard BFS with adjacency lists and visited state."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-graph-bfs-level-count-star-003",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through graph bfs level count star",
+        "answer": "4",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Vertices",
+                "value": "5"
+              },
+              {
+                "label": "Center",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Mark the center visited at distance zero.",
+            "cells": [
+              {
+                "label": "center",
+                "value": "0"
+              },
+              {
+                "label": "distance",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "1"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "2"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "3"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "4"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: The starting vertex belongs to layer zero, not layer one.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "4"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(V+E)",
+          "space": "O(V)",
+          "assumptions": "Standard BFS with adjacency lists and visited state."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-graph-bfs-level-count-star-004",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through graph bfs level count star",
+        "answer": "5",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Vertices",
+                "value": "6"
+              },
+              {
+                "label": "Center",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Mark the center visited at distance zero.",
+            "cells": [
+              {
+                "label": "center",
+                "value": "0"
+              },
+              {
+                "label": "distance",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "1"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "2"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "3"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "4"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "5"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: The starting vertex belongs to layer zero, not layer one.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "5"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(V+E)",
+          "space": "O(V)",
+          "assumptions": "Standard BFS with adjacency lists and visited state."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-graph-bfs-level-count-star-005",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through graph bfs level count star",
+        "answer": "6",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Vertices",
+                "value": "7"
+              },
+              {
+                "label": "Center",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Mark the center visited at distance zero.",
+            "cells": [
+              {
+                "label": "center",
+                "value": "0"
+              },
+              {
+                "label": "distance",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "1"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "2"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "3"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "4"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "5"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "6"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: The starting vertex belongs to layer zero, not layer one.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "6"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(V+E)",
+          "space": "O(V)",
+          "assumptions": "Standard BFS with adjacency lists and visited state."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-graph-bfs-level-count-star-006",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through graph bfs level count star",
+        "answer": "7",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Vertices",
+                "value": "8"
+              },
+              {
+                "label": "Center",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Mark the center visited at distance zero.",
+            "cells": [
+              {
+                "label": "center",
+                "value": "0"
+              },
+              {
+                "label": "distance",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "1"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "2"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "3"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "4"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "5"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "6"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "7"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: The starting vertex belongs to layer zero, not layer one.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "7"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(V+E)",
+          "space": "O(V)",
+          "assumptions": "Standard BFS with adjacency lists and visited state."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-graph-bfs-level-count-star-007",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through graph bfs level count star",
+        "answer": "8",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Vertices",
+                "value": "9"
+              },
+              {
+                "label": "Center",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Mark the center visited at distance zero.",
+            "cells": [
+              {
+                "label": "center",
+                "value": "0"
+              },
+              {
+                "label": "distance",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "1"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "2"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "3"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "4"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "5"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "6"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "7"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "8"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: The starting vertex belongs to layer zero, not layer one.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "8"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(V+E)",
+          "space": "O(V)",
+          "assumptions": "Standard BFS with adjacency lists and visited state."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-graph-bfs-level-count-star-008",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through graph bfs level count star",
+        "answer": "9",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Vertices",
+                "value": "10"
+              },
+              {
+                "label": "Center",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Mark the center visited at distance zero.",
+            "cells": [
+              {
+                "label": "center",
+                "value": "0"
+              },
+              {
+                "label": "distance",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "1"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "2"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "3"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "4"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "5"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "6"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "7"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "8"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "9"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: The starting vertex belongs to layer zero, not layer one.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "9"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(V+E)",
+          "space": "O(V)",
+          "assumptions": "Standard BFS with adjacency lists and visited state."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-graph-bfs-level-count-star-009",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through graph bfs level count star",
+        "answer": "10",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Vertices",
+                "value": "11"
+              },
+              {
+                "label": "Center",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Mark the center visited at distance zero.",
+            "cells": [
+              {
+                "label": "center",
+                "value": "0"
+              },
+              {
+                "label": "distance",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "1"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "2"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "3"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "4"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "5"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "6"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "7"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "8"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "9"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "10"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: The starting vertex belongs to layer zero, not layer one.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "10"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(V+E)",
+          "space": "O(V)",
+          "assumptions": "Standard BFS with adjacency lists and visited state."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-graph-bfs-level-count-star-010",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through graph bfs level count star",
+        "answer": "11",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Vertices",
+                "value": "12"
+              },
+              {
+                "label": "Center",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Mark the center visited at distance zero.",
+            "cells": [
+              {
+                "label": "center",
+                "value": "0"
+              },
+              {
+                "label": "distance",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "1"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "2"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "3"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "4"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "5"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "6"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "7"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "8"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "9"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "10"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "11"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: The starting vertex belongs to layer zero, not layer one.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "11"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(V+E)",
+          "space": "O(V)",
+          "assumptions": "Standard BFS with adjacency lists and visited state."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-graph-bfs-level-count-star-011",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through graph bfs level count star",
+        "answer": "12",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Vertices",
+                "value": "13"
+              },
+              {
+                "label": "Center",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Mark the center visited at distance zero.",
+            "cells": [
+              {
+                "label": "center",
+                "value": "0"
+              },
+              {
+                "label": "distance",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "1"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "2"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "3"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "4"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "5"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "6"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "7"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "8"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "9"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "10"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "11"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "12"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: The starting vertex belongs to layer zero, not layer one.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "12"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(V+E)",
+          "space": "O(V)",
+          "assumptions": "Standard BFS with adjacency lists and visited state."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-graph-bfs-level-count-star-012",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through graph bfs level count star",
+        "answer": "13",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Vertices",
+                "value": "14"
+              },
+              {
+                "label": "Center",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Mark the center visited at distance zero.",
+            "cells": [
+              {
+                "label": "center",
+                "value": "0"
+              },
+              {
+                "label": "distance",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "1"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "2"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "3"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "4"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "5"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "6"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "7"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "8"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "9"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "10"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "11"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "12"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "13"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "13"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: The starting vertex belongs to layer zero, not layer one.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "13"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(V+E)",
+          "space": "O(V)",
+          "assumptions": "Standard BFS with adjacency lists and visited state."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-graph-bfs-level-count-star-013",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through graph bfs level count star",
+        "answer": "14",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Vertices",
+                "value": "15"
+              },
+              {
+                "label": "Center",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Mark the center visited at distance zero.",
+            "cells": [
+              {
+                "label": "center",
+                "value": "0"
+              },
+              {
+                "label": "distance",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "1"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "2"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "3"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "4"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "5"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "6"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "7"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "8"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "9"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "10"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "11"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "12"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "13"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "13"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "14"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: The starting vertex belongs to layer zero, not layer one.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "14"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(V+E)",
+          "space": "O(V)",
+          "assumptions": "Standard BFS with adjacency lists and visited state."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-graph-bfs-level-count-star-014",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through graph bfs level count star",
+        "answer": "15",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Vertices",
+                "value": "16"
+              },
+              {
+                "label": "Center",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Mark the center visited at distance zero.",
+            "cells": [
+              {
+                "label": "center",
+                "value": "0"
+              },
+              {
+                "label": "distance",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "1"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "2"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "3"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "4"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "5"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "6"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "7"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "8"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "9"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "10"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "11"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "12"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "13"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "13"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "14"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "15"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: The starting vertex belongs to layer zero, not layer one.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "15"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(V+E)",
+          "space": "O(V)",
+          "assumptions": "Standard BFS with adjacency lists and visited state."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-graph-bfs-level-count-star-015",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through graph bfs level count star",
+        "answer": "16",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Vertices",
+                "value": "17"
+              },
+              {
+                "label": "Center",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Mark the center visited at distance zero.",
+            "cells": [
+              {
+                "label": "center",
+                "value": "0"
+              },
+              {
+                "label": "distance",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "1"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "2"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "3"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "4"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "5"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "6"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "7"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "8"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "9"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "10"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "11"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "12"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "13"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "13"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "14"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "15"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "16"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: The starting vertex belongs to layer zero, not layer one.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "16"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(V+E)",
+          "space": "O(V)",
+          "assumptions": "Standard BFS with adjacency lists and visited state."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-graph-bfs-level-count-star-016",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through graph bfs level count star",
+        "answer": "17",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Vertices",
+                "value": "18"
+              },
+              {
+                "label": "Center",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Mark the center visited at distance zero.",
+            "cells": [
+              {
+                "label": "center",
+                "value": "0"
+              },
+              {
+                "label": "distance",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "1"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "2"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "3"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "4"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "5"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "6"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "7"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "8"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "9"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "10"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "11"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "12"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "13"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "13"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "14"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "15"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "16"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "17"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "17"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: The starting vertex belongs to layer zero, not layer one.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "17"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(V+E)",
+          "space": "O(V)",
+          "assumptions": "Standard BFS with adjacency lists and visited state."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-graph-bfs-level-count-star-017",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through graph bfs level count star",
+        "answer": "18",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Vertices",
+                "value": "19"
+              },
+              {
+                "label": "Center",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Mark the center visited at distance zero.",
+            "cells": [
+              {
+                "label": "center",
+                "value": "0"
+              },
+              {
+                "label": "distance",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "1"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "2"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "3"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "4"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "5"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "6"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "7"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "8"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "9"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "10"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "11"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "12"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "13"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "13"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "14"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "15"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "16"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "17"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "17"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "18"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "18"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: The starting vertex belongs to layer zero, not layer one.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "18"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(V+E)",
+          "space": "O(V)",
+          "assumptions": "Standard BFS with adjacency lists and visited state."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-graph-bfs-level-count-star-018",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through graph bfs level count star",
+        "answer": "19",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Vertices",
+                "value": "20"
+              },
+              {
+                "label": "Center",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Mark the center visited at distance zero.",
+            "cells": [
+              {
+                "label": "center",
+                "value": "0"
+              },
+              {
+                "label": "distance",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "1"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "2"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "3"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "4"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "5"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "6"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "7"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "8"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "9"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "10"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "11"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "12"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "13"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "13"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "14"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "15"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "16"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "17"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "17"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "18"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "18"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "19"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "19"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: The starting vertex belongs to layer zero, not layer one.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "19"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(V+E)",
+          "space": "O(V)",
+          "assumptions": "Standard BFS with adjacency lists and visited state."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-graph-bfs-level-count-star-019",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through graph bfs level count star",
+        "answer": "20",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Vertices",
+                "value": "21"
+              },
+              {
+                "label": "Center",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Mark the center visited at distance zero.",
+            "cells": [
+              {
+                "label": "center",
+                "value": "0"
+              },
+              {
+                "label": "distance",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "1"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "2"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "3"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "4"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "5"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "6"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "7"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "8"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "9"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "10"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "11"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "12"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "13"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "13"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "14"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "15"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "16"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "17"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "17"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "18"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "18"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "19"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "19"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "20"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "20"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: The starting vertex belongs to layer zero, not layer one.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "20"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(V+E)",
+          "space": "O(V)",
+          "assumptions": "Standard BFS with adjacency lists and visited state."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-graph-bfs-level-count-star-020",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through graph bfs level count star",
+        "answer": "21",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Vertices",
+                "value": "22"
+              },
+              {
+                "label": "Center",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Mark the center visited at distance zero.",
+            "cells": [
+              {
+                "label": "center",
+                "value": "0"
+              },
+              {
+                "label": "distance",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "1"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "2"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "3"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "4"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "5"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "6"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "7"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "8"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "9"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "10"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "11"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "12"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "13"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "13"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "14"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "15"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "16"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "17"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "17"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "18"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "18"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "19"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "19"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "20"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "20"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Discover an unvisited leaf directly from the center.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "21"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "21"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: The starting vertex belongs to layer zero, not layer one.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "21"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(V+E)",
+          "space": "O(V)",
+          "assumptions": "Standard BFS with adjacency lists and visited state."
+        }
+      }
+    }
+  ]
+}

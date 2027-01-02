@@ -1,0 +1,2049 @@
+{
+  "schema": 1,
+  "source_blob": "ae35e08ea9a87e0c31970ae145709c13cac0ecda",
+  "source_batch": 58,
+  "family": "parametric:sql-left-join-count",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "items": [
+    {
+      "id": "bc-g20-param-sql-left-join-count-001",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through sql left join count",
+        "answer": "4",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Left keys",
+                "value": "1,2,3"
+              },
+              {
+                "label": "Right matches",
+                "value": "2, 1, 0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Emit one row for each right match.",
+            "cells": [
+              {
+                "label": "key",
+                "value": "1"
+              },
+              {
+                "label": "matches",
+                "value": "2"
+              },
+              {
+                "label": "emitted",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Emit one row for each right match.",
+            "cells": [
+              {
+                "label": "key",
+                "value": "2"
+              },
+              {
+                "label": "matches",
+                "value": "1"
+              },
+              {
+                "label": "emitted",
+                "value": "1"
+              },
+              {
+                "label": "total",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Preserve the unmatched left row with NULL right columns.",
+            "cells": [
+              {
+                "label": "key",
+                "value": "3"
+              },
+              {
+                "label": "matches",
+                "value": "0"
+              },
+              {
+                "label": "emitted",
+                "value": "1"
+              },
+              {
+                "label": "total",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: A right-only key is not retained by a left join; an unmatched left key still produces one row.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "4"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-left-join-count-002",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through sql left join count",
+        "answer": "6",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Left keys",
+                "value": "1,2,3"
+              },
+              {
+                "label": "Right matches",
+                "value": "3, 2, 0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Emit one row for each right match.",
+            "cells": [
+              {
+                "label": "key",
+                "value": "1"
+              },
+              {
+                "label": "matches",
+                "value": "3"
+              },
+              {
+                "label": "emitted",
+                "value": "3"
+              },
+              {
+                "label": "total",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Emit one row for each right match.",
+            "cells": [
+              {
+                "label": "key",
+                "value": "2"
+              },
+              {
+                "label": "matches",
+                "value": "2"
+              },
+              {
+                "label": "emitted",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Preserve the unmatched left row with NULL right columns.",
+            "cells": [
+              {
+                "label": "key",
+                "value": "3"
+              },
+              {
+                "label": "matches",
+                "value": "0"
+              },
+              {
+                "label": "emitted",
+                "value": "1"
+              },
+              {
+                "label": "total",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: A right-only key is not retained by a left join; an unmatched left key still produces one row.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "6"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-left-join-count-003",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through sql left join count",
+        "answer": "8",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Left keys",
+                "value": "1,2,3"
+              },
+              {
+                "label": "Right matches",
+                "value": "4, 3, 0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Emit one row for each right match.",
+            "cells": [
+              {
+                "label": "key",
+                "value": "1"
+              },
+              {
+                "label": "matches",
+                "value": "4"
+              },
+              {
+                "label": "emitted",
+                "value": "4"
+              },
+              {
+                "label": "total",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Emit one row for each right match.",
+            "cells": [
+              {
+                "label": "key",
+                "value": "2"
+              },
+              {
+                "label": "matches",
+                "value": "3"
+              },
+              {
+                "label": "emitted",
+                "value": "3"
+              },
+              {
+                "label": "total",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Preserve the unmatched left row with NULL right columns.",
+            "cells": [
+              {
+                "label": "key",
+                "value": "3"
+              },
+              {
+                "label": "matches",
+                "value": "0"
+              },
+              {
+                "label": "emitted",
+                "value": "1"
+              },
+              {
+                "label": "total",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: A right-only key is not retained by a left join; an unmatched left key still produces one row.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "8"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-left-join-count-004",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through sql left join count",
+        "answer": "7",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Left keys",
+                "value": "1,2,3"
+              },
+              {
+                "label": "Right matches",
+                "value": "5, 1, 0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Emit one row for each right match.",
+            "cells": [
+              {
+                "label": "key",
+                "value": "1"
+              },
+              {
+                "label": "matches",
+                "value": "5"
+              },
+              {
+                "label": "emitted",
+                "value": "5"
+              },
+              {
+                "label": "total",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Emit one row for each right match.",
+            "cells": [
+              {
+                "label": "key",
+                "value": "2"
+              },
+              {
+                "label": "matches",
+                "value": "1"
+              },
+              {
+                "label": "emitted",
+                "value": "1"
+              },
+              {
+                "label": "total",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Preserve the unmatched left row with NULL right columns.",
+            "cells": [
+              {
+                "label": "key",
+                "value": "3"
+              },
+              {
+                "label": "matches",
+                "value": "0"
+              },
+              {
+                "label": "emitted",
+                "value": "1"
+              },
+              {
+                "label": "total",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: A right-only key is not retained by a left join; an unmatched left key still produces one row.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "7"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-left-join-count-005",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through sql left join count",
+        "answer": "9",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Left keys",
+                "value": "1,2,3"
+              },
+              {
+                "label": "Right matches",
+                "value": "6, 2, 0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Emit one row for each right match.",
+            "cells": [
+              {
+                "label": "key",
+                "value": "1"
+              },
+              {
+                "label": "matches",
+                "value": "6"
+              },
+              {
+                "label": "emitted",
+                "value": "6"
+              },
+              {
+                "label": "total",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Emit one row for each right match.",
+            "cells": [
+              {
+                "label": "key",
+                "value": "2"
+              },
+              {
+                "label": "matches",
+                "value": "2"
+              },
+              {
+                "label": "emitted",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Preserve the unmatched left row with NULL right columns.",
+            "cells": [
+              {
+                "label": "key",
+                "value": "3"
+              },
+              {
+                "label": "matches",
+                "value": "0"
+              },
+              {
+                "label": "emitted",
+                "value": "1"
+              },
+              {
+                "label": "total",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: A right-only key is not retained by a left join; an unmatched left key still produces one row.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "9"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-left-join-count-006",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through sql left join count",
+        "answer": "11",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Left keys",
+                "value": "1,2,3"
+              },
+              {
+                "label": "Right matches",
+                "value": "7, 3, 0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Emit one row for each right match.",
+            "cells": [
+              {
+                "label": "key",
+                "value": "1"
+              },
+              {
+                "label": "matches",
+                "value": "7"
+              },
+              {
+                "label": "emitted",
+                "value": "7"
+              },
+              {
+                "label": "total",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Emit one row for each right match.",
+            "cells": [
+              {
+                "label": "key",
+                "value": "2"
+              },
+              {
+                "label": "matches",
+                "value": "3"
+              },
+              {
+                "label": "emitted",
+                "value": "3"
+              },
+              {
+                "label": "total",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Preserve the unmatched left row with NULL right columns.",
+            "cells": [
+              {
+                "label": "key",
+                "value": "3"
+              },
+              {
+                "label": "matches",
+                "value": "0"
+              },
+              {
+                "label": "emitted",
+                "value": "1"
+              },
+              {
+                "label": "total",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: A right-only key is not retained by a left join; an unmatched left key still produces one row.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "11"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-left-join-count-007",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through sql left join count",
+        "answer": "10",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Left keys",
+                "value": "1,2,3"
+              },
+              {
+                "label": "Right matches",
+                "value": "8, 1, 0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Emit one row for each right match.",
+            "cells": [
+              {
+                "label": "key",
+                "value": "1"
+              },
+              {
+                "label": "matches",
+                "value": "8"
+              },
+              {
+                "label": "emitted",
+                "value": "8"
+              },
+              {
+                "label": "total",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Emit one row for each right match.",
+            "cells": [
+              {
+                "label": "key",
+                "value": "2"
+              },
+              {
+                "label": "matches",
+                "value": "1"
+              },
+              {
+                "label": "emitted",
+                "value": "1"
+              },
+              {
+                "label": "total",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Preserve the unmatched left row with NULL right columns.",
+            "cells": [
+              {
+                "label": "key",
+                "value": "3"
+              },
+              {
+                "label": "matches",
+                "value": "0"
+              },
+              {
+                "label": "emitted",
+                "value": "1"
+              },
+              {
+                "label": "total",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: A right-only key is not retained by a left join; an unmatched left key still produces one row.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "10"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-left-join-count-008",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through sql left join count",
+        "answer": "12",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Left keys",
+                "value": "1,2,3"
+              },
+              {
+                "label": "Right matches",
+                "value": "9, 2, 0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Emit one row for each right match.",
+            "cells": [
+              {
+                "label": "key",
+                "value": "1"
+              },
+              {
+                "label": "matches",
+                "value": "9"
+              },
+              {
+                "label": "emitted",
+                "value": "9"
+              },
+              {
+                "label": "total",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Emit one row for each right match.",
+            "cells": [
+              {
+                "label": "key",
+                "value": "2"
+              },
+              {
+                "label": "matches",
+                "value": "2"
+              },
+              {
+                "label": "emitted",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Preserve the unmatched left row with NULL right columns.",
+            "cells": [
+              {
+                "label": "key",
+                "value": "3"
+              },
+              {
+                "label": "matches",
+                "value": "0"
+              },
+              {
+                "label": "emitted",
+                "value": "1"
+              },
+              {
+                "label": "total",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: A right-only key is not retained by a left join; an unmatched left key still produces one row.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "12"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-left-join-count-009",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through sql left join count",
+        "answer": "14",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Left keys",
+                "value": "1,2,3"
+              },
+              {
+                "label": "Right matches",
+                "value": "10, 3, 0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Emit one row for each right match.",
+            "cells": [
+              {
+                "label": "key",
+                "value": "1"
+              },
+              {
+                "label": "matches",
+                "value": "10"
+              },
+              {
+                "label": "emitted",
+                "value": "10"
+              },
+              {
+                "label": "total",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Emit one row for each right match.",
+            "cells": [
+              {
+                "label": "key",
+                "value": "2"
+              },
+              {
+                "label": "matches",
+                "value": "3"
+              },
+              {
+                "label": "emitted",
+                "value": "3"
+              },
+              {
+                "label": "total",
+                "value": "13"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Preserve the unmatched left row with NULL right columns.",
+            "cells": [
+              {
+                "label": "key",
+                "value": "3"
+              },
+              {
+                "label": "matches",
+                "value": "0"
+              },
+              {
+                "label": "emitted",
+                "value": "1"
+              },
+              {
+                "label": "total",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: A right-only key is not retained by a left join; an unmatched left key still produces one row.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "14"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-left-join-count-010",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through sql left join count",
+        "answer": "13",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Left keys",
+                "value": "1,2,3"
+              },
+              {
+                "label": "Right matches",
+                "value": "11, 1, 0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Emit one row for each right match.",
+            "cells": [
+              {
+                "label": "key",
+                "value": "1"
+              },
+              {
+                "label": "matches",
+                "value": "11"
+              },
+              {
+                "label": "emitted",
+                "value": "11"
+              },
+              {
+                "label": "total",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Emit one row for each right match.",
+            "cells": [
+              {
+                "label": "key",
+                "value": "2"
+              },
+              {
+                "label": "matches",
+                "value": "1"
+              },
+              {
+                "label": "emitted",
+                "value": "1"
+              },
+              {
+                "label": "total",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Preserve the unmatched left row with NULL right columns.",
+            "cells": [
+              {
+                "label": "key",
+                "value": "3"
+              },
+              {
+                "label": "matches",
+                "value": "0"
+              },
+              {
+                "label": "emitted",
+                "value": "1"
+              },
+              {
+                "label": "total",
+                "value": "13"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: A right-only key is not retained by a left join; an unmatched left key still produces one row.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "13"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-left-join-count-011",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through sql left join count",
+        "answer": "15",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Left keys",
+                "value": "1,2,3"
+              },
+              {
+                "label": "Right matches",
+                "value": "12, 2, 0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Emit one row for each right match.",
+            "cells": [
+              {
+                "label": "key",
+                "value": "1"
+              },
+              {
+                "label": "matches",
+                "value": "12"
+              },
+              {
+                "label": "emitted",
+                "value": "12"
+              },
+              {
+                "label": "total",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Emit one row for each right match.",
+            "cells": [
+              {
+                "label": "key",
+                "value": "2"
+              },
+              {
+                "label": "matches",
+                "value": "2"
+              },
+              {
+                "label": "emitted",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Preserve the unmatched left row with NULL right columns.",
+            "cells": [
+              {
+                "label": "key",
+                "value": "3"
+              },
+              {
+                "label": "matches",
+                "value": "0"
+              },
+              {
+                "label": "emitted",
+                "value": "1"
+              },
+              {
+                "label": "total",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: A right-only key is not retained by a left join; an unmatched left key still produces one row.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "15"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-left-join-count-012",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through sql left join count",
+        "answer": "17",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Left keys",
+                "value": "1,2,3"
+              },
+              {
+                "label": "Right matches",
+                "value": "13, 3, 0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Emit one row for each right match.",
+            "cells": [
+              {
+                "label": "key",
+                "value": "1"
+              },
+              {
+                "label": "matches",
+                "value": "13"
+              },
+              {
+                "label": "emitted",
+                "value": "13"
+              },
+              {
+                "label": "total",
+                "value": "13"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Emit one row for each right match.",
+            "cells": [
+              {
+                "label": "key",
+                "value": "2"
+              },
+              {
+                "label": "matches",
+                "value": "3"
+              },
+              {
+                "label": "emitted",
+                "value": "3"
+              },
+              {
+                "label": "total",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Preserve the unmatched left row with NULL right columns.",
+            "cells": [
+              {
+                "label": "key",
+                "value": "3"
+              },
+              {
+                "label": "matches",
+                "value": "0"
+              },
+              {
+                "label": "emitted",
+                "value": "1"
+              },
+              {
+                "label": "total",
+                "value": "17"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: A right-only key is not retained by a left join; an unmatched left key still produces one row.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "17"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-left-join-count-013",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through sql left join count",
+        "answer": "16",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Left keys",
+                "value": "1,2,3"
+              },
+              {
+                "label": "Right matches",
+                "value": "14, 1, 0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Emit one row for each right match.",
+            "cells": [
+              {
+                "label": "key",
+                "value": "1"
+              },
+              {
+                "label": "matches",
+                "value": "14"
+              },
+              {
+                "label": "emitted",
+                "value": "14"
+              },
+              {
+                "label": "total",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Emit one row for each right match.",
+            "cells": [
+              {
+                "label": "key",
+                "value": "2"
+              },
+              {
+                "label": "matches",
+                "value": "1"
+              },
+              {
+                "label": "emitted",
+                "value": "1"
+              },
+              {
+                "label": "total",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Preserve the unmatched left row with NULL right columns.",
+            "cells": [
+              {
+                "label": "key",
+                "value": "3"
+              },
+              {
+                "label": "matches",
+                "value": "0"
+              },
+              {
+                "label": "emitted",
+                "value": "1"
+              },
+              {
+                "label": "total",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: A right-only key is not retained by a left join; an unmatched left key still produces one row.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "16"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-left-join-count-014",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through sql left join count",
+        "answer": "18",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Left keys",
+                "value": "1,2,3"
+              },
+              {
+                "label": "Right matches",
+                "value": "15, 2, 0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Emit one row for each right match.",
+            "cells": [
+              {
+                "label": "key",
+                "value": "1"
+              },
+              {
+                "label": "matches",
+                "value": "15"
+              },
+              {
+                "label": "emitted",
+                "value": "15"
+              },
+              {
+                "label": "total",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Emit one row for each right match.",
+            "cells": [
+              {
+                "label": "key",
+                "value": "2"
+              },
+              {
+                "label": "matches",
+                "value": "2"
+              },
+              {
+                "label": "emitted",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "17"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Preserve the unmatched left row with NULL right columns.",
+            "cells": [
+              {
+                "label": "key",
+                "value": "3"
+              },
+              {
+                "label": "matches",
+                "value": "0"
+              },
+              {
+                "label": "emitted",
+                "value": "1"
+              },
+              {
+                "label": "total",
+                "value": "18"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: A right-only key is not retained by a left join; an unmatched left key still produces one row.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "18"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-left-join-count-015",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through sql left join count",
+        "answer": "20",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Left keys",
+                "value": "1,2,3"
+              },
+              {
+                "label": "Right matches",
+                "value": "16, 3, 0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Emit one row for each right match.",
+            "cells": [
+              {
+                "label": "key",
+                "value": "1"
+              },
+              {
+                "label": "matches",
+                "value": "16"
+              },
+              {
+                "label": "emitted",
+                "value": "16"
+              },
+              {
+                "label": "total",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Emit one row for each right match.",
+            "cells": [
+              {
+                "label": "key",
+                "value": "2"
+              },
+              {
+                "label": "matches",
+                "value": "3"
+              },
+              {
+                "label": "emitted",
+                "value": "3"
+              },
+              {
+                "label": "total",
+                "value": "19"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Preserve the unmatched left row with NULL right columns.",
+            "cells": [
+              {
+                "label": "key",
+                "value": "3"
+              },
+              {
+                "label": "matches",
+                "value": "0"
+              },
+              {
+                "label": "emitted",
+                "value": "1"
+              },
+              {
+                "label": "total",
+                "value": "20"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: A right-only key is not retained by a left join; an unmatched left key still produces one row.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "20"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-left-join-count-016",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through sql left join count",
+        "answer": "19",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Left keys",
+                "value": "1,2,3"
+              },
+              {
+                "label": "Right matches",
+                "value": "17, 1, 0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Emit one row for each right match.",
+            "cells": [
+              {
+                "label": "key",
+                "value": "1"
+              },
+              {
+                "label": "matches",
+                "value": "17"
+              },
+              {
+                "label": "emitted",
+                "value": "17"
+              },
+              {
+                "label": "total",
+                "value": "17"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Emit one row for each right match.",
+            "cells": [
+              {
+                "label": "key",
+                "value": "2"
+              },
+              {
+                "label": "matches",
+                "value": "1"
+              },
+              {
+                "label": "emitted",
+                "value": "1"
+              },
+              {
+                "label": "total",
+                "value": "18"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Preserve the unmatched left row with NULL right columns.",
+            "cells": [
+              {
+                "label": "key",
+                "value": "3"
+              },
+              {
+                "label": "matches",
+                "value": "0"
+              },
+              {
+                "label": "emitted",
+                "value": "1"
+              },
+              {
+                "label": "total",
+                "value": "19"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: A right-only key is not retained by a left join; an unmatched left key still produces one row.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "19"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-left-join-count-017",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through sql left join count",
+        "answer": "21",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Left keys",
+                "value": "1,2,3"
+              },
+              {
+                "label": "Right matches",
+                "value": "18, 2, 0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Emit one row for each right match.",
+            "cells": [
+              {
+                "label": "key",
+                "value": "1"
+              },
+              {
+                "label": "matches",
+                "value": "18"
+              },
+              {
+                "label": "emitted",
+                "value": "18"
+              },
+              {
+                "label": "total",
+                "value": "18"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Emit one row for each right match.",
+            "cells": [
+              {
+                "label": "key",
+                "value": "2"
+              },
+              {
+                "label": "matches",
+                "value": "2"
+              },
+              {
+                "label": "emitted",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "20"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Preserve the unmatched left row with NULL right columns.",
+            "cells": [
+              {
+                "label": "key",
+                "value": "3"
+              },
+              {
+                "label": "matches",
+                "value": "0"
+              },
+              {
+                "label": "emitted",
+                "value": "1"
+              },
+              {
+                "label": "total",
+                "value": "21"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: A right-only key is not retained by a left join; an unmatched left key still produces one row.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "21"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-left-join-count-018",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through sql left join count",
+        "answer": "23",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Left keys",
+                "value": "1,2,3"
+              },
+              {
+                "label": "Right matches",
+                "value": "19, 3, 0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Emit one row for each right match.",
+            "cells": [
+              {
+                "label": "key",
+                "value": "1"
+              },
+              {
+                "label": "matches",
+                "value": "19"
+              },
+              {
+                "label": "emitted",
+                "value": "19"
+              },
+              {
+                "label": "total",
+                "value": "19"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Emit one row for each right match.",
+            "cells": [
+              {
+                "label": "key",
+                "value": "2"
+              },
+              {
+                "label": "matches",
+                "value": "3"
+              },
+              {
+                "label": "emitted",
+                "value": "3"
+              },
+              {
+                "label": "total",
+                "value": "22"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Preserve the unmatched left row with NULL right columns.",
+            "cells": [
+              {
+                "label": "key",
+                "value": "3"
+              },
+              {
+                "label": "matches",
+                "value": "0"
+              },
+              {
+                "label": "emitted",
+                "value": "1"
+              },
+              {
+                "label": "total",
+                "value": "23"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: A right-only key is not retained by a left join; an unmatched left key still produces one row.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "23"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-left-join-count-019",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through sql left join count",
+        "answer": "22",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Left keys",
+                "value": "1,2,3"
+              },
+              {
+                "label": "Right matches",
+                "value": "20, 1, 0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Emit one row for each right match.",
+            "cells": [
+              {
+                "label": "key",
+                "value": "1"
+              },
+              {
+                "label": "matches",
+                "value": "20"
+              },
+              {
+                "label": "emitted",
+                "value": "20"
+              },
+              {
+                "label": "total",
+                "value": "20"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Emit one row for each right match.",
+            "cells": [
+              {
+                "label": "key",
+                "value": "2"
+              },
+              {
+                "label": "matches",
+                "value": "1"
+              },
+              {
+                "label": "emitted",
+                "value": "1"
+              },
+              {
+                "label": "total",
+                "value": "21"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Preserve the unmatched left row with NULL right columns.",
+            "cells": [
+              {
+                "label": "key",
+                "value": "3"
+              },
+              {
+                "label": "matches",
+                "value": "0"
+              },
+              {
+                "label": "emitted",
+                "value": "1"
+              },
+              {
+                "label": "total",
+                "value": "22"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: A right-only key is not retained by a left join; an unmatched left key still produces one row.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "22"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-left-join-count-020",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through sql left join count",
+        "answer": "24",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Left keys",
+                "value": "1,2,3"
+              },
+              {
+                "label": "Right matches",
+                "value": "21, 2, 0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Emit one row for each right match.",
+            "cells": [
+              {
+                "label": "key",
+                "value": "1"
+              },
+              {
+                "label": "matches",
+                "value": "21"
+              },
+              {
+                "label": "emitted",
+                "value": "21"
+              },
+              {
+                "label": "total",
+                "value": "21"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Emit one row for each right match.",
+            "cells": [
+              {
+                "label": "key",
+                "value": "2"
+              },
+              {
+                "label": "matches",
+                "value": "2"
+              },
+              {
+                "label": "emitted",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "23"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Preserve the unmatched left row with NULL right columns.",
+            "cells": [
+              {
+                "label": "key",
+                "value": "3"
+              },
+              {
+                "label": "matches",
+                "value": "0"
+              },
+              {
+                "label": "emitted",
+                "value": "1"
+              },
+              {
+                "label": "total",
+                "value": "24"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: A right-only key is not retained by a left join; an unmatched left key still produces one row.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "24"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    }
+  ]
+}

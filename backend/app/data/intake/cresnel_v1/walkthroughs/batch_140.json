@@ -1,0 +1,3329 @@
+{
+  "schema": 1,
+  "source_blob": "cbd3e5bf3ca93bc064ed2fda9234a02813306bc2",
+  "source_batch": 140,
+  "family": "parametric:array-count-strict-peaks",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "items": [
+    {
+      "id": "bc-g20-param-array-count-strict-peaks-001",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through array count strict peaks",
+        "answer": "1",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "0, 3, 1, 4, 4, 2, 5"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Both neighbors are smaller.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "1"
+              },
+              {
+                "label": "left",
+                "value": "0"
+              },
+              {
+                "label": "value",
+                "value": "3"
+              },
+              {
+                "label": "right",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Not a strict peak.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "2"
+              },
+              {
+                "label": "left",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "1"
+              },
+              {
+                "label": "right",
+                "value": "4"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Not a strict peak.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "3"
+              },
+              {
+                "label": "left",
+                "value": "1"
+              },
+              {
+                "label": "value",
+                "value": "4"
+              },
+              {
+                "label": "right",
+                "value": "4"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Not a strict peak.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "4"
+              },
+              {
+                "label": "left",
+                "value": "4"
+              },
+              {
+                "label": "value",
+                "value": "4"
+              },
+              {
+                "label": "right",
+                "value": "2"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Not a strict peak.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "5"
+              },
+              {
+                "label": "left",
+                "value": "4"
+              },
+              {
+                "label": "value",
+                "value": "2"
+              },
+              {
+                "label": "right",
+                "value": "5"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Equal values and endpoints never qualify.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "1"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Scan interior positions."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-count-strict-peaks-002",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through array count strict peaks",
+        "answer": "2",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "1, 4, 2, 5, 4, 3, 6"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Both neighbors are smaller.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "1"
+              },
+              {
+                "label": "left",
+                "value": "1"
+              },
+              {
+                "label": "value",
+                "value": "4"
+              },
+              {
+                "label": "right",
+                "value": "2"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Not a strict peak.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "2"
+              },
+              {
+                "label": "left",
+                "value": "4"
+              },
+              {
+                "label": "value",
+                "value": "2"
+              },
+              {
+                "label": "right",
+                "value": "5"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Both neighbors are smaller.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "3"
+              },
+              {
+                "label": "left",
+                "value": "2"
+              },
+              {
+                "label": "value",
+                "value": "5"
+              },
+              {
+                "label": "right",
+                "value": "4"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Not a strict peak.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "4"
+              },
+              {
+                "label": "left",
+                "value": "5"
+              },
+              {
+                "label": "value",
+                "value": "4"
+              },
+              {
+                "label": "right",
+                "value": "3"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Not a strict peak.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "5"
+              },
+              {
+                "label": "left",
+                "value": "4"
+              },
+              {
+                "label": "value",
+                "value": "3"
+              },
+              {
+                "label": "right",
+                "value": "6"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Equal values and endpoints never qualify.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "2"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Scan interior positions."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-count-strict-peaks-003",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through array count strict peaks",
+        "answer": "2",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "2, 5, 3, 6, 4, 4, 7"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Both neighbors are smaller.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "1"
+              },
+              {
+                "label": "left",
+                "value": "2"
+              },
+              {
+                "label": "value",
+                "value": "5"
+              },
+              {
+                "label": "right",
+                "value": "3"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Not a strict peak.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "2"
+              },
+              {
+                "label": "left",
+                "value": "5"
+              },
+              {
+                "label": "value",
+                "value": "3"
+              },
+              {
+                "label": "right",
+                "value": "6"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Both neighbors are smaller.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "3"
+              },
+              {
+                "label": "left",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "6"
+              },
+              {
+                "label": "right",
+                "value": "4"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Not a strict peak.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "4"
+              },
+              {
+                "label": "left",
+                "value": "6"
+              },
+              {
+                "label": "value",
+                "value": "4"
+              },
+              {
+                "label": "right",
+                "value": "4"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Not a strict peak.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "5"
+              },
+              {
+                "label": "left",
+                "value": "4"
+              },
+              {
+                "label": "value",
+                "value": "4"
+              },
+              {
+                "label": "right",
+                "value": "7"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Equal values and endpoints never qualify.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "2"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Scan interior positions."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-count-strict-peaks-004",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through array count strict peaks",
+        "answer": "1",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "3, 6, 4, 7, 7, 5, 8"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Both neighbors are smaller.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "1"
+              },
+              {
+                "label": "left",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "6"
+              },
+              {
+                "label": "right",
+                "value": "4"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Not a strict peak.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "2"
+              },
+              {
+                "label": "left",
+                "value": "6"
+              },
+              {
+                "label": "value",
+                "value": "4"
+              },
+              {
+                "label": "right",
+                "value": "7"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Not a strict peak.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "3"
+              },
+              {
+                "label": "left",
+                "value": "4"
+              },
+              {
+                "label": "value",
+                "value": "7"
+              },
+              {
+                "label": "right",
+                "value": "7"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Not a strict peak.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "4"
+              },
+              {
+                "label": "left",
+                "value": "7"
+              },
+              {
+                "label": "value",
+                "value": "7"
+              },
+              {
+                "label": "right",
+                "value": "5"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Not a strict peak.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "5"
+              },
+              {
+                "label": "left",
+                "value": "7"
+              },
+              {
+                "label": "value",
+                "value": "5"
+              },
+              {
+                "label": "right",
+                "value": "8"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Equal values and endpoints never qualify.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "1"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Scan interior positions."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-count-strict-peaks-005",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through array count strict peaks",
+        "answer": "2",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "4, 7, 5, 8, 7, 6, 9"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Both neighbors are smaller.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "1"
+              },
+              {
+                "label": "left",
+                "value": "4"
+              },
+              {
+                "label": "value",
+                "value": "7"
+              },
+              {
+                "label": "right",
+                "value": "5"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Not a strict peak.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "2"
+              },
+              {
+                "label": "left",
+                "value": "7"
+              },
+              {
+                "label": "value",
+                "value": "5"
+              },
+              {
+                "label": "right",
+                "value": "8"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Both neighbors are smaller.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "3"
+              },
+              {
+                "label": "left",
+                "value": "5"
+              },
+              {
+                "label": "value",
+                "value": "8"
+              },
+              {
+                "label": "right",
+                "value": "7"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Not a strict peak.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "4"
+              },
+              {
+                "label": "left",
+                "value": "8"
+              },
+              {
+                "label": "value",
+                "value": "7"
+              },
+              {
+                "label": "right",
+                "value": "6"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Not a strict peak.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "5"
+              },
+              {
+                "label": "left",
+                "value": "7"
+              },
+              {
+                "label": "value",
+                "value": "6"
+              },
+              {
+                "label": "right",
+                "value": "9"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Equal values and endpoints never qualify.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "2"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Scan interior positions."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-count-strict-peaks-006",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through array count strict peaks",
+        "answer": "2",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "5, 8, 6, 9, 7, 7, 10"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Both neighbors are smaller.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "1"
+              },
+              {
+                "label": "left",
+                "value": "5"
+              },
+              {
+                "label": "value",
+                "value": "8"
+              },
+              {
+                "label": "right",
+                "value": "6"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Not a strict peak.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "2"
+              },
+              {
+                "label": "left",
+                "value": "8"
+              },
+              {
+                "label": "value",
+                "value": "6"
+              },
+              {
+                "label": "right",
+                "value": "9"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Both neighbors are smaller.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "3"
+              },
+              {
+                "label": "left",
+                "value": "6"
+              },
+              {
+                "label": "value",
+                "value": "9"
+              },
+              {
+                "label": "right",
+                "value": "7"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Not a strict peak.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "4"
+              },
+              {
+                "label": "left",
+                "value": "9"
+              },
+              {
+                "label": "value",
+                "value": "7"
+              },
+              {
+                "label": "right",
+                "value": "7"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Not a strict peak.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "5"
+              },
+              {
+                "label": "left",
+                "value": "7"
+              },
+              {
+                "label": "value",
+                "value": "7"
+              },
+              {
+                "label": "right",
+                "value": "10"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Equal values and endpoints never qualify.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "2"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Scan interior positions."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-count-strict-peaks-007",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through array count strict peaks",
+        "answer": "1",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "6, 9, 7, 10, 10, 8, 11"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Both neighbors are smaller.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "1"
+              },
+              {
+                "label": "left",
+                "value": "6"
+              },
+              {
+                "label": "value",
+                "value": "9"
+              },
+              {
+                "label": "right",
+                "value": "7"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Not a strict peak.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "2"
+              },
+              {
+                "label": "left",
+                "value": "9"
+              },
+              {
+                "label": "value",
+                "value": "7"
+              },
+              {
+                "label": "right",
+                "value": "10"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Not a strict peak.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "3"
+              },
+              {
+                "label": "left",
+                "value": "7"
+              },
+              {
+                "label": "value",
+                "value": "10"
+              },
+              {
+                "label": "right",
+                "value": "10"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Not a strict peak.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "4"
+              },
+              {
+                "label": "left",
+                "value": "10"
+              },
+              {
+                "label": "value",
+                "value": "10"
+              },
+              {
+                "label": "right",
+                "value": "8"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Not a strict peak.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "5"
+              },
+              {
+                "label": "left",
+                "value": "10"
+              },
+              {
+                "label": "value",
+                "value": "8"
+              },
+              {
+                "label": "right",
+                "value": "11"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Equal values and endpoints never qualify.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "1"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Scan interior positions."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-count-strict-peaks-008",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through array count strict peaks",
+        "answer": "2",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "7, 10, 8, 11, 10, 9, 12"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Both neighbors are smaller.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "1"
+              },
+              {
+                "label": "left",
+                "value": "7"
+              },
+              {
+                "label": "value",
+                "value": "10"
+              },
+              {
+                "label": "right",
+                "value": "8"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Not a strict peak.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "2"
+              },
+              {
+                "label": "left",
+                "value": "10"
+              },
+              {
+                "label": "value",
+                "value": "8"
+              },
+              {
+                "label": "right",
+                "value": "11"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Both neighbors are smaller.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "3"
+              },
+              {
+                "label": "left",
+                "value": "8"
+              },
+              {
+                "label": "value",
+                "value": "11"
+              },
+              {
+                "label": "right",
+                "value": "10"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Not a strict peak.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "4"
+              },
+              {
+                "label": "left",
+                "value": "11"
+              },
+              {
+                "label": "value",
+                "value": "10"
+              },
+              {
+                "label": "right",
+                "value": "9"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Not a strict peak.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "5"
+              },
+              {
+                "label": "left",
+                "value": "10"
+              },
+              {
+                "label": "value",
+                "value": "9"
+              },
+              {
+                "label": "right",
+                "value": "12"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Equal values and endpoints never qualify.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "2"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Scan interior positions."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-count-strict-peaks-009",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through array count strict peaks",
+        "answer": "2",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "8, 11, 9, 12, 10, 10, 13"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Both neighbors are smaller.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "1"
+              },
+              {
+                "label": "left",
+                "value": "8"
+              },
+              {
+                "label": "value",
+                "value": "11"
+              },
+              {
+                "label": "right",
+                "value": "9"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Not a strict peak.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "2"
+              },
+              {
+                "label": "left",
+                "value": "11"
+              },
+              {
+                "label": "value",
+                "value": "9"
+              },
+              {
+                "label": "right",
+                "value": "12"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Both neighbors are smaller.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "3"
+              },
+              {
+                "label": "left",
+                "value": "9"
+              },
+              {
+                "label": "value",
+                "value": "12"
+              },
+              {
+                "label": "right",
+                "value": "10"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Not a strict peak.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "4"
+              },
+              {
+                "label": "left",
+                "value": "12"
+              },
+              {
+                "label": "value",
+                "value": "10"
+              },
+              {
+                "label": "right",
+                "value": "10"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Not a strict peak.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "5"
+              },
+              {
+                "label": "left",
+                "value": "10"
+              },
+              {
+                "label": "value",
+                "value": "10"
+              },
+              {
+                "label": "right",
+                "value": "13"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Equal values and endpoints never qualify.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "2"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Scan interior positions."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-count-strict-peaks-010",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through array count strict peaks",
+        "answer": "1",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "9, 12, 10, 13, 13, 11, 14"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Both neighbors are smaller.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "1"
+              },
+              {
+                "label": "left",
+                "value": "9"
+              },
+              {
+                "label": "value",
+                "value": "12"
+              },
+              {
+                "label": "right",
+                "value": "10"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Not a strict peak.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "2"
+              },
+              {
+                "label": "left",
+                "value": "12"
+              },
+              {
+                "label": "value",
+                "value": "10"
+              },
+              {
+                "label": "right",
+                "value": "13"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Not a strict peak.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "3"
+              },
+              {
+                "label": "left",
+                "value": "10"
+              },
+              {
+                "label": "value",
+                "value": "13"
+              },
+              {
+                "label": "right",
+                "value": "13"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Not a strict peak.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "4"
+              },
+              {
+                "label": "left",
+                "value": "13"
+              },
+              {
+                "label": "value",
+                "value": "13"
+              },
+              {
+                "label": "right",
+                "value": "11"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Not a strict peak.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "5"
+              },
+              {
+                "label": "left",
+                "value": "13"
+              },
+              {
+                "label": "value",
+                "value": "11"
+              },
+              {
+                "label": "right",
+                "value": "14"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Equal values and endpoints never qualify.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "1"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Scan interior positions."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-count-strict-peaks-011",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through array count strict peaks",
+        "answer": "2",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "10, 13, 11, 14, 13, 12, 15"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Both neighbors are smaller.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "1"
+              },
+              {
+                "label": "left",
+                "value": "10"
+              },
+              {
+                "label": "value",
+                "value": "13"
+              },
+              {
+                "label": "right",
+                "value": "11"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Not a strict peak.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "2"
+              },
+              {
+                "label": "left",
+                "value": "13"
+              },
+              {
+                "label": "value",
+                "value": "11"
+              },
+              {
+                "label": "right",
+                "value": "14"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Both neighbors are smaller.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "3"
+              },
+              {
+                "label": "left",
+                "value": "11"
+              },
+              {
+                "label": "value",
+                "value": "14"
+              },
+              {
+                "label": "right",
+                "value": "13"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Not a strict peak.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "4"
+              },
+              {
+                "label": "left",
+                "value": "14"
+              },
+              {
+                "label": "value",
+                "value": "13"
+              },
+              {
+                "label": "right",
+                "value": "12"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Not a strict peak.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "5"
+              },
+              {
+                "label": "left",
+                "value": "13"
+              },
+              {
+                "label": "value",
+                "value": "12"
+              },
+              {
+                "label": "right",
+                "value": "15"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Equal values and endpoints never qualify.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "2"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Scan interior positions."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-count-strict-peaks-012",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through array count strict peaks",
+        "answer": "2",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "11, 14, 12, 15, 13, 13, 16"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Both neighbors are smaller.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "1"
+              },
+              {
+                "label": "left",
+                "value": "11"
+              },
+              {
+                "label": "value",
+                "value": "14"
+              },
+              {
+                "label": "right",
+                "value": "12"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Not a strict peak.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "2"
+              },
+              {
+                "label": "left",
+                "value": "14"
+              },
+              {
+                "label": "value",
+                "value": "12"
+              },
+              {
+                "label": "right",
+                "value": "15"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Both neighbors are smaller.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "3"
+              },
+              {
+                "label": "left",
+                "value": "12"
+              },
+              {
+                "label": "value",
+                "value": "15"
+              },
+              {
+                "label": "right",
+                "value": "13"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Not a strict peak.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "4"
+              },
+              {
+                "label": "left",
+                "value": "15"
+              },
+              {
+                "label": "value",
+                "value": "13"
+              },
+              {
+                "label": "right",
+                "value": "13"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Not a strict peak.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "5"
+              },
+              {
+                "label": "left",
+                "value": "13"
+              },
+              {
+                "label": "value",
+                "value": "13"
+              },
+              {
+                "label": "right",
+                "value": "16"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Equal values and endpoints never qualify.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "2"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Scan interior positions."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-count-strict-peaks-013",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through array count strict peaks",
+        "answer": "1",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "12, 15, 13, 16, 16, 14, 17"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Both neighbors are smaller.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "1"
+              },
+              {
+                "label": "left",
+                "value": "12"
+              },
+              {
+                "label": "value",
+                "value": "15"
+              },
+              {
+                "label": "right",
+                "value": "13"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Not a strict peak.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "2"
+              },
+              {
+                "label": "left",
+                "value": "15"
+              },
+              {
+                "label": "value",
+                "value": "13"
+              },
+              {
+                "label": "right",
+                "value": "16"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Not a strict peak.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "3"
+              },
+              {
+                "label": "left",
+                "value": "13"
+              },
+              {
+                "label": "value",
+                "value": "16"
+              },
+              {
+                "label": "right",
+                "value": "16"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Not a strict peak.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "4"
+              },
+              {
+                "label": "left",
+                "value": "16"
+              },
+              {
+                "label": "value",
+                "value": "16"
+              },
+              {
+                "label": "right",
+                "value": "14"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Not a strict peak.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "5"
+              },
+              {
+                "label": "left",
+                "value": "16"
+              },
+              {
+                "label": "value",
+                "value": "14"
+              },
+              {
+                "label": "right",
+                "value": "17"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Equal values and endpoints never qualify.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "1"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Scan interior positions."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-count-strict-peaks-014",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through array count strict peaks",
+        "answer": "2",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "13, 16, 14, 17, 16, 15, 18"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Both neighbors are smaller.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "1"
+              },
+              {
+                "label": "left",
+                "value": "13"
+              },
+              {
+                "label": "value",
+                "value": "16"
+              },
+              {
+                "label": "right",
+                "value": "14"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Not a strict peak.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "2"
+              },
+              {
+                "label": "left",
+                "value": "16"
+              },
+              {
+                "label": "value",
+                "value": "14"
+              },
+              {
+                "label": "right",
+                "value": "17"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Both neighbors are smaller.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "3"
+              },
+              {
+                "label": "left",
+                "value": "14"
+              },
+              {
+                "label": "value",
+                "value": "17"
+              },
+              {
+                "label": "right",
+                "value": "16"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Not a strict peak.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "4"
+              },
+              {
+                "label": "left",
+                "value": "17"
+              },
+              {
+                "label": "value",
+                "value": "16"
+              },
+              {
+                "label": "right",
+                "value": "15"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Not a strict peak.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "5"
+              },
+              {
+                "label": "left",
+                "value": "16"
+              },
+              {
+                "label": "value",
+                "value": "15"
+              },
+              {
+                "label": "right",
+                "value": "18"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Equal values and endpoints never qualify.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "2"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Scan interior positions."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-count-strict-peaks-015",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through array count strict peaks",
+        "answer": "2",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "14, 17, 15, 18, 16, 16, 19"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Both neighbors are smaller.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "1"
+              },
+              {
+                "label": "left",
+                "value": "14"
+              },
+              {
+                "label": "value",
+                "value": "17"
+              },
+              {
+                "label": "right",
+                "value": "15"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Not a strict peak.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "2"
+              },
+              {
+                "label": "left",
+                "value": "17"
+              },
+              {
+                "label": "value",
+                "value": "15"
+              },
+              {
+                "label": "right",
+                "value": "18"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Both neighbors are smaller.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "3"
+              },
+              {
+                "label": "left",
+                "value": "15"
+              },
+              {
+                "label": "value",
+                "value": "18"
+              },
+              {
+                "label": "right",
+                "value": "16"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Not a strict peak.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "4"
+              },
+              {
+                "label": "left",
+                "value": "18"
+              },
+              {
+                "label": "value",
+                "value": "16"
+              },
+              {
+                "label": "right",
+                "value": "16"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Not a strict peak.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "5"
+              },
+              {
+                "label": "left",
+                "value": "16"
+              },
+              {
+                "label": "value",
+                "value": "16"
+              },
+              {
+                "label": "right",
+                "value": "19"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Equal values and endpoints never qualify.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "2"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Scan interior positions."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-count-strict-peaks-016",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through array count strict peaks",
+        "answer": "1",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "15, 18, 16, 19, 19, 17, 20"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Both neighbors are smaller.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "1"
+              },
+              {
+                "label": "left",
+                "value": "15"
+              },
+              {
+                "label": "value",
+                "value": "18"
+              },
+              {
+                "label": "right",
+                "value": "16"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Not a strict peak.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "2"
+              },
+              {
+                "label": "left",
+                "value": "18"
+              },
+              {
+                "label": "value",
+                "value": "16"
+              },
+              {
+                "label": "right",
+                "value": "19"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Not a strict peak.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "3"
+              },
+              {
+                "label": "left",
+                "value": "16"
+              },
+              {
+                "label": "value",
+                "value": "19"
+              },
+              {
+                "label": "right",
+                "value": "19"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Not a strict peak.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "4"
+              },
+              {
+                "label": "left",
+                "value": "19"
+              },
+              {
+                "label": "value",
+                "value": "19"
+              },
+              {
+                "label": "right",
+                "value": "17"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Not a strict peak.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "5"
+              },
+              {
+                "label": "left",
+                "value": "19"
+              },
+              {
+                "label": "value",
+                "value": "17"
+              },
+              {
+                "label": "right",
+                "value": "20"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Equal values and endpoints never qualify.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "1"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Scan interior positions."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-count-strict-peaks-017",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through array count strict peaks",
+        "answer": "2",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "16, 19, 17, 20, 19, 18, 21"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Both neighbors are smaller.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "1"
+              },
+              {
+                "label": "left",
+                "value": "16"
+              },
+              {
+                "label": "value",
+                "value": "19"
+              },
+              {
+                "label": "right",
+                "value": "17"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Not a strict peak.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "2"
+              },
+              {
+                "label": "left",
+                "value": "19"
+              },
+              {
+                "label": "value",
+                "value": "17"
+              },
+              {
+                "label": "right",
+                "value": "20"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Both neighbors are smaller.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "3"
+              },
+              {
+                "label": "left",
+                "value": "17"
+              },
+              {
+                "label": "value",
+                "value": "20"
+              },
+              {
+                "label": "right",
+                "value": "19"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Not a strict peak.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "4"
+              },
+              {
+                "label": "left",
+                "value": "20"
+              },
+              {
+                "label": "value",
+                "value": "19"
+              },
+              {
+                "label": "right",
+                "value": "18"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Not a strict peak.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "5"
+              },
+              {
+                "label": "left",
+                "value": "19"
+              },
+              {
+                "label": "value",
+                "value": "18"
+              },
+              {
+                "label": "right",
+                "value": "21"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Equal values and endpoints never qualify.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "2"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Scan interior positions."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-count-strict-peaks-018",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through array count strict peaks",
+        "answer": "2",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "17, 20, 18, 21, 19, 19, 22"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Both neighbors are smaller.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "1"
+              },
+              {
+                "label": "left",
+                "value": "17"
+              },
+              {
+                "label": "value",
+                "value": "20"
+              },
+              {
+                "label": "right",
+                "value": "18"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Not a strict peak.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "2"
+              },
+              {
+                "label": "left",
+                "value": "20"
+              },
+              {
+                "label": "value",
+                "value": "18"
+              },
+              {
+                "label": "right",
+                "value": "21"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Both neighbors are smaller.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "3"
+              },
+              {
+                "label": "left",
+                "value": "18"
+              },
+              {
+                "label": "value",
+                "value": "21"
+              },
+              {
+                "label": "right",
+                "value": "19"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Not a strict peak.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "4"
+              },
+              {
+                "label": "left",
+                "value": "21"
+              },
+              {
+                "label": "value",
+                "value": "19"
+              },
+              {
+                "label": "right",
+                "value": "19"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Not a strict peak.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "5"
+              },
+              {
+                "label": "left",
+                "value": "19"
+              },
+              {
+                "label": "value",
+                "value": "19"
+              },
+              {
+                "label": "right",
+                "value": "22"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Equal values and endpoints never qualify.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "2"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Scan interior positions."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-count-strict-peaks-019",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through array count strict peaks",
+        "answer": "1",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "18, 21, 19, 22, 22, 20, 23"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Both neighbors are smaller.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "1"
+              },
+              {
+                "label": "left",
+                "value": "18"
+              },
+              {
+                "label": "value",
+                "value": "21"
+              },
+              {
+                "label": "right",
+                "value": "19"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Not a strict peak.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "2"
+              },
+              {
+                "label": "left",
+                "value": "21"
+              },
+              {
+                "label": "value",
+                "value": "19"
+              },
+              {
+                "label": "right",
+                "value": "22"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Not a strict peak.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "3"
+              },
+              {
+                "label": "left",
+                "value": "19"
+              },
+              {
+                "label": "value",
+                "value": "22"
+              },
+              {
+                "label": "right",
+                "value": "22"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Not a strict peak.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "4"
+              },
+              {
+                "label": "left",
+                "value": "22"
+              },
+              {
+                "label": "value",
+                "value": "22"
+              },
+              {
+                "label": "right",
+                "value": "20"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Not a strict peak.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "5"
+              },
+              {
+                "label": "left",
+                "value": "22"
+              },
+              {
+                "label": "value",
+                "value": "20"
+              },
+              {
+                "label": "right",
+                "value": "23"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Equal values and endpoints never qualify.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "1"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Scan interior positions."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-count-strict-peaks-020",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through array count strict peaks",
+        "answer": "2",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "19, 22, 20, 23, 22, 21, 24"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Both neighbors are smaller.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "1"
+              },
+              {
+                "label": "left",
+                "value": "19"
+              },
+              {
+                "label": "value",
+                "value": "22"
+              },
+              {
+                "label": "right",
+                "value": "20"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Not a strict peak.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "2"
+              },
+              {
+                "label": "left",
+                "value": "22"
+              },
+              {
+                "label": "value",
+                "value": "20"
+              },
+              {
+                "label": "right",
+                "value": "23"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Both neighbors are smaller.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "3"
+              },
+              {
+                "label": "left",
+                "value": "20"
+              },
+              {
+                "label": "value",
+                "value": "23"
+              },
+              {
+                "label": "right",
+                "value": "22"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Not a strict peak.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "4"
+              },
+              {
+                "label": "left",
+                "value": "23"
+              },
+              {
+                "label": "value",
+                "value": "22"
+              },
+              {
+                "label": "right",
+                "value": "21"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Not a strict peak.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "5"
+              },
+              {
+                "label": "left",
+                "value": "22"
+              },
+              {
+                "label": "value",
+                "value": "21"
+              },
+              {
+                "label": "right",
+                "value": "24"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Equal values and endpoints never qualify.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "2"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Scan interior positions."
+        }
+      }
+    }
+  ]
+}

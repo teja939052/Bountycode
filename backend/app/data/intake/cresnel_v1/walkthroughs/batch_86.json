@@ -1,0 +1,1289 @@
+{
+  "schema": 1,
+  "source_blob": "e5ed1a14eed27e523fdf1a46b1290376faf76e0f",
+  "source_batch": 86,
+  "family": "parametric:java-overload-widening",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "items": [
+    {
+      "id": "bc-g20-param-java-overload-widening-001",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through java overload widening",
+        "answer": "22",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Argument",
+                "value": "2L"
+              },
+              {
+                "label": "Type",
+                "value": "long"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "The L suffix makes the argument a long.",
+            "cells": [
+              {
+                "label": "argument",
+                "value": "2L"
+              },
+              {
+                "label": "type",
+                "value": "long"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Choose the exact long overload over widening to double.",
+            "cells": [
+              {
+                "label": "selected",
+                "value": "f(long)"
+              },
+              {
+                "label": "returned",
+                "value": "22"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: Overload resolution uses compile-time argument types; narrowing is not an implicit method invocation conversion.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "22"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-java-overload-widening-002",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through java overload widening",
+        "answer": "23",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Argument",
+                "value": "3L"
+              },
+              {
+                "label": "Type",
+                "value": "long"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "The L suffix makes the argument a long.",
+            "cells": [
+              {
+                "label": "argument",
+                "value": "3L"
+              },
+              {
+                "label": "type",
+                "value": "long"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Choose the exact long overload over widening to double.",
+            "cells": [
+              {
+                "label": "selected",
+                "value": "f(long)"
+              },
+              {
+                "label": "returned",
+                "value": "23"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: Overload resolution uses compile-time argument types; narrowing is not an implicit method invocation conversion.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "23"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-java-overload-widening-003",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through java overload widening",
+        "answer": "24",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Argument",
+                "value": "4L"
+              },
+              {
+                "label": "Type",
+                "value": "long"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "The L suffix makes the argument a long.",
+            "cells": [
+              {
+                "label": "argument",
+                "value": "4L"
+              },
+              {
+                "label": "type",
+                "value": "long"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Choose the exact long overload over widening to double.",
+            "cells": [
+              {
+                "label": "selected",
+                "value": "f(long)"
+              },
+              {
+                "label": "returned",
+                "value": "24"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: Overload resolution uses compile-time argument types; narrowing is not an implicit method invocation conversion.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "24"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-java-overload-widening-004",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through java overload widening",
+        "answer": "25",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Argument",
+                "value": "5L"
+              },
+              {
+                "label": "Type",
+                "value": "long"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "The L suffix makes the argument a long.",
+            "cells": [
+              {
+                "label": "argument",
+                "value": "5L"
+              },
+              {
+                "label": "type",
+                "value": "long"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Choose the exact long overload over widening to double.",
+            "cells": [
+              {
+                "label": "selected",
+                "value": "f(long)"
+              },
+              {
+                "label": "returned",
+                "value": "25"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: Overload resolution uses compile-time argument types; narrowing is not an implicit method invocation conversion.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "25"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-java-overload-widening-005",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through java overload widening",
+        "answer": "26",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Argument",
+                "value": "6L"
+              },
+              {
+                "label": "Type",
+                "value": "long"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "The L suffix makes the argument a long.",
+            "cells": [
+              {
+                "label": "argument",
+                "value": "6L"
+              },
+              {
+                "label": "type",
+                "value": "long"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Choose the exact long overload over widening to double.",
+            "cells": [
+              {
+                "label": "selected",
+                "value": "f(long)"
+              },
+              {
+                "label": "returned",
+                "value": "26"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: Overload resolution uses compile-time argument types; narrowing is not an implicit method invocation conversion.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "26"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-java-overload-widening-006",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through java overload widening",
+        "answer": "27",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Argument",
+                "value": "7L"
+              },
+              {
+                "label": "Type",
+                "value": "long"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "The L suffix makes the argument a long.",
+            "cells": [
+              {
+                "label": "argument",
+                "value": "7L"
+              },
+              {
+                "label": "type",
+                "value": "long"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Choose the exact long overload over widening to double.",
+            "cells": [
+              {
+                "label": "selected",
+                "value": "f(long)"
+              },
+              {
+                "label": "returned",
+                "value": "27"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: Overload resolution uses compile-time argument types; narrowing is not an implicit method invocation conversion.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "27"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-java-overload-widening-007",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through java overload widening",
+        "answer": "28",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Argument",
+                "value": "8L"
+              },
+              {
+                "label": "Type",
+                "value": "long"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "The L suffix makes the argument a long.",
+            "cells": [
+              {
+                "label": "argument",
+                "value": "8L"
+              },
+              {
+                "label": "type",
+                "value": "long"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Choose the exact long overload over widening to double.",
+            "cells": [
+              {
+                "label": "selected",
+                "value": "f(long)"
+              },
+              {
+                "label": "returned",
+                "value": "28"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: Overload resolution uses compile-time argument types; narrowing is not an implicit method invocation conversion.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "28"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-java-overload-widening-008",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through java overload widening",
+        "answer": "29",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Argument",
+                "value": "9L"
+              },
+              {
+                "label": "Type",
+                "value": "long"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "The L suffix makes the argument a long.",
+            "cells": [
+              {
+                "label": "argument",
+                "value": "9L"
+              },
+              {
+                "label": "type",
+                "value": "long"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Choose the exact long overload over widening to double.",
+            "cells": [
+              {
+                "label": "selected",
+                "value": "f(long)"
+              },
+              {
+                "label": "returned",
+                "value": "29"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: Overload resolution uses compile-time argument types; narrowing is not an implicit method invocation conversion.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "29"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-java-overload-widening-009",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through java overload widening",
+        "answer": "30",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Argument",
+                "value": "10L"
+              },
+              {
+                "label": "Type",
+                "value": "long"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "The L suffix makes the argument a long.",
+            "cells": [
+              {
+                "label": "argument",
+                "value": "10L"
+              },
+              {
+                "label": "type",
+                "value": "long"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Choose the exact long overload over widening to double.",
+            "cells": [
+              {
+                "label": "selected",
+                "value": "f(long)"
+              },
+              {
+                "label": "returned",
+                "value": "30"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: Overload resolution uses compile-time argument types; narrowing is not an implicit method invocation conversion.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "30"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-java-overload-widening-010",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through java overload widening",
+        "answer": "31",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Argument",
+                "value": "11L"
+              },
+              {
+                "label": "Type",
+                "value": "long"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "The L suffix makes the argument a long.",
+            "cells": [
+              {
+                "label": "argument",
+                "value": "11L"
+              },
+              {
+                "label": "type",
+                "value": "long"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Choose the exact long overload over widening to double.",
+            "cells": [
+              {
+                "label": "selected",
+                "value": "f(long)"
+              },
+              {
+                "label": "returned",
+                "value": "31"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: Overload resolution uses compile-time argument types; narrowing is not an implicit method invocation conversion.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "31"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-java-overload-widening-011",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through java overload widening",
+        "answer": "32",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Argument",
+                "value": "12L"
+              },
+              {
+                "label": "Type",
+                "value": "long"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "The L suffix makes the argument a long.",
+            "cells": [
+              {
+                "label": "argument",
+                "value": "12L"
+              },
+              {
+                "label": "type",
+                "value": "long"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Choose the exact long overload over widening to double.",
+            "cells": [
+              {
+                "label": "selected",
+                "value": "f(long)"
+              },
+              {
+                "label": "returned",
+                "value": "32"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: Overload resolution uses compile-time argument types; narrowing is not an implicit method invocation conversion.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "32"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-java-overload-widening-012",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through java overload widening",
+        "answer": "33",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Argument",
+                "value": "13L"
+              },
+              {
+                "label": "Type",
+                "value": "long"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "The L suffix makes the argument a long.",
+            "cells": [
+              {
+                "label": "argument",
+                "value": "13L"
+              },
+              {
+                "label": "type",
+                "value": "long"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Choose the exact long overload over widening to double.",
+            "cells": [
+              {
+                "label": "selected",
+                "value": "f(long)"
+              },
+              {
+                "label": "returned",
+                "value": "33"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: Overload resolution uses compile-time argument types; narrowing is not an implicit method invocation conversion.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "33"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-java-overload-widening-013",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through java overload widening",
+        "answer": "34",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Argument",
+                "value": "14L"
+              },
+              {
+                "label": "Type",
+                "value": "long"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "The L suffix makes the argument a long.",
+            "cells": [
+              {
+                "label": "argument",
+                "value": "14L"
+              },
+              {
+                "label": "type",
+                "value": "long"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Choose the exact long overload over widening to double.",
+            "cells": [
+              {
+                "label": "selected",
+                "value": "f(long)"
+              },
+              {
+                "label": "returned",
+                "value": "34"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: Overload resolution uses compile-time argument types; narrowing is not an implicit method invocation conversion.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "34"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-java-overload-widening-014",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through java overload widening",
+        "answer": "35",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Argument",
+                "value": "15L"
+              },
+              {
+                "label": "Type",
+                "value": "long"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "The L suffix makes the argument a long.",
+            "cells": [
+              {
+                "label": "argument",
+                "value": "15L"
+              },
+              {
+                "label": "type",
+                "value": "long"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Choose the exact long overload over widening to double.",
+            "cells": [
+              {
+                "label": "selected",
+                "value": "f(long)"
+              },
+              {
+                "label": "returned",
+                "value": "35"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: Overload resolution uses compile-time argument types; narrowing is not an implicit method invocation conversion.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "35"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-java-overload-widening-015",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through java overload widening",
+        "answer": "36",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Argument",
+                "value": "16L"
+              },
+              {
+                "label": "Type",
+                "value": "long"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "The L suffix makes the argument a long.",
+            "cells": [
+              {
+                "label": "argument",
+                "value": "16L"
+              },
+              {
+                "label": "type",
+                "value": "long"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Choose the exact long overload over widening to double.",
+            "cells": [
+              {
+                "label": "selected",
+                "value": "f(long)"
+              },
+              {
+                "label": "returned",
+                "value": "36"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: Overload resolution uses compile-time argument types; narrowing is not an implicit method invocation conversion.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "36"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-java-overload-widening-016",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through java overload widening",
+        "answer": "37",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Argument",
+                "value": "17L"
+              },
+              {
+                "label": "Type",
+                "value": "long"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "The L suffix makes the argument a long.",
+            "cells": [
+              {
+                "label": "argument",
+                "value": "17L"
+              },
+              {
+                "label": "type",
+                "value": "long"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Choose the exact long overload over widening to double.",
+            "cells": [
+              {
+                "label": "selected",
+                "value": "f(long)"
+              },
+              {
+                "label": "returned",
+                "value": "37"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: Overload resolution uses compile-time argument types; narrowing is not an implicit method invocation conversion.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "37"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-java-overload-widening-017",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through java overload widening",
+        "answer": "38",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Argument",
+                "value": "18L"
+              },
+              {
+                "label": "Type",
+                "value": "long"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "The L suffix makes the argument a long.",
+            "cells": [
+              {
+                "label": "argument",
+                "value": "18L"
+              },
+              {
+                "label": "type",
+                "value": "long"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Choose the exact long overload over widening to double.",
+            "cells": [
+              {
+                "label": "selected",
+                "value": "f(long)"
+              },
+              {
+                "label": "returned",
+                "value": "38"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: Overload resolution uses compile-time argument types; narrowing is not an implicit method invocation conversion.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "38"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-java-overload-widening-018",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through java overload widening",
+        "answer": "39",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Argument",
+                "value": "19L"
+              },
+              {
+                "label": "Type",
+                "value": "long"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "The L suffix makes the argument a long.",
+            "cells": [
+              {
+                "label": "argument",
+                "value": "19L"
+              },
+              {
+                "label": "type",
+                "value": "long"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Choose the exact long overload over widening to double.",
+            "cells": [
+              {
+                "label": "selected",
+                "value": "f(long)"
+              },
+              {
+                "label": "returned",
+                "value": "39"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: Overload resolution uses compile-time argument types; narrowing is not an implicit method invocation conversion.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "39"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-java-overload-widening-019",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through java overload widening",
+        "answer": "40",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Argument",
+                "value": "20L"
+              },
+              {
+                "label": "Type",
+                "value": "long"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "The L suffix makes the argument a long.",
+            "cells": [
+              {
+                "label": "argument",
+                "value": "20L"
+              },
+              {
+                "label": "type",
+                "value": "long"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Choose the exact long overload over widening to double.",
+            "cells": [
+              {
+                "label": "selected",
+                "value": "f(long)"
+              },
+              {
+                "label": "returned",
+                "value": "40"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: Overload resolution uses compile-time argument types; narrowing is not an implicit method invocation conversion.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "40"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-java-overload-widening-020",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through java overload widening",
+        "answer": "41",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Argument",
+                "value": "21L"
+              },
+              {
+                "label": "Type",
+                "value": "long"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "The L suffix makes the argument a long.",
+            "cells": [
+              {
+                "label": "argument",
+                "value": "21L"
+              },
+              {
+                "label": "type",
+                "value": "long"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Choose the exact long overload over widening to double.",
+            "cells": [
+              {
+                "label": "selected",
+                "value": "f(long)"
+              },
+              {
+                "label": "returned",
+                "value": "41"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: Overload resolution uses compile-time argument types; narrowing is not an implicit method invocation conversion.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "41"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    }
+  ]
+}

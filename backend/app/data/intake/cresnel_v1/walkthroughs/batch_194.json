@@ -1,0 +1,1169 @@
+{
+  "schema": 1,
+  "source_blob": "244620fa84df4188f7e003baa43b9593952d23cd",
+  "source_batch": 194,
+  "family": "parametric:c-array-write-index",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "items": [
+    {
+      "id": "bc-g20-param-c-array-write-index-001",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Trace a bounded C array update",
+        "answer": "6",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the initial state",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "[2, 4, 8, 11]"
+              },
+              {
+                "label": "Destination",
+                "value": "0"
+              },
+              {
+                "label": "Source",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Read the original two valid array elements before the assignment.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "[2, 4, 8, 11]"
+              },
+              {
+                "label": "Destination",
+                "value": "0"
+              },
+              {
+                "label": "Source",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The old values are 2 and 4. Their sum 6 replaces only a[0].",
+            "cells": [
+              {
+                "label": "Updated element",
+                "value": "6"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-c-array-write-index-002",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Trace a bounded C array update",
+        "answer": "14",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the initial state",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "[3, 5, 9, 12]"
+              },
+              {
+                "label": "Destination",
+                "value": "1"
+              },
+              {
+                "label": "Source",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Read the original two valid array elements before the assignment.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "[3, 5, 9, 12]"
+              },
+              {
+                "label": "Destination",
+                "value": "1"
+              },
+              {
+                "label": "Source",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The old values are 5 and 9. Their sum 14 replaces only a[1].",
+            "cells": [
+              {
+                "label": "Updated element",
+                "value": "14"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-c-array-write-index-003",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Trace a bounded C array update",
+        "answer": "23",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the initial state",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "[4, 6, 10, 13]"
+              },
+              {
+                "label": "Destination",
+                "value": "2"
+              },
+              {
+                "label": "Source",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Read the original two valid array elements before the assignment.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "[4, 6, 10, 13]"
+              },
+              {
+                "label": "Destination",
+                "value": "2"
+              },
+              {
+                "label": "Source",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The old values are 10 and 13. Their sum 23 replaces only a[2].",
+            "cells": [
+              {
+                "label": "Updated element",
+                "value": "23"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-c-array-write-index-004",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Trace a bounded C array update",
+        "answer": "19",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the initial state",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "[5, 7, 11, 14]"
+              },
+              {
+                "label": "Destination",
+                "value": "3"
+              },
+              {
+                "label": "Source",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Read the original two valid array elements before the assignment.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "[5, 7, 11, 14]"
+              },
+              {
+                "label": "Destination",
+                "value": "3"
+              },
+              {
+                "label": "Source",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The old values are 14 and 5. Their sum 19 replaces only a[3].",
+            "cells": [
+              {
+                "label": "Updated element",
+                "value": "19"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-c-array-write-index-005",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Trace a bounded C array update",
+        "answer": "14",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the initial state",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "[6, 8, 12, 15]"
+              },
+              {
+                "label": "Destination",
+                "value": "0"
+              },
+              {
+                "label": "Source",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Read the original two valid array elements before the assignment.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "[6, 8, 12, 15]"
+              },
+              {
+                "label": "Destination",
+                "value": "0"
+              },
+              {
+                "label": "Source",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The old values are 6 and 8. Their sum 14 replaces only a[0].",
+            "cells": [
+              {
+                "label": "Updated element",
+                "value": "14"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-c-array-write-index-006",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Trace a bounded C array update",
+        "answer": "22",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the initial state",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "[7, 9, 13, 16]"
+              },
+              {
+                "label": "Destination",
+                "value": "1"
+              },
+              {
+                "label": "Source",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Read the original two valid array elements before the assignment.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "[7, 9, 13, 16]"
+              },
+              {
+                "label": "Destination",
+                "value": "1"
+              },
+              {
+                "label": "Source",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The old values are 9 and 13. Their sum 22 replaces only a[1].",
+            "cells": [
+              {
+                "label": "Updated element",
+                "value": "22"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-c-array-write-index-007",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Trace a bounded C array update",
+        "answer": "31",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the initial state",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "[8, 10, 14, 17]"
+              },
+              {
+                "label": "Destination",
+                "value": "2"
+              },
+              {
+                "label": "Source",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Read the original two valid array elements before the assignment.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "[8, 10, 14, 17]"
+              },
+              {
+                "label": "Destination",
+                "value": "2"
+              },
+              {
+                "label": "Source",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The old values are 14 and 17. Their sum 31 replaces only a[2].",
+            "cells": [
+              {
+                "label": "Updated element",
+                "value": "31"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-c-array-write-index-008",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Trace a bounded C array update",
+        "answer": "27",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the initial state",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "[9, 11, 15, 18]"
+              },
+              {
+                "label": "Destination",
+                "value": "3"
+              },
+              {
+                "label": "Source",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Read the original two valid array elements before the assignment.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "[9, 11, 15, 18]"
+              },
+              {
+                "label": "Destination",
+                "value": "3"
+              },
+              {
+                "label": "Source",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The old values are 18 and 9. Their sum 27 replaces only a[3].",
+            "cells": [
+              {
+                "label": "Updated element",
+                "value": "27"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-c-array-write-index-009",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Trace a bounded C array update",
+        "answer": "22",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the initial state",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "[10, 12, 16, 19]"
+              },
+              {
+                "label": "Destination",
+                "value": "0"
+              },
+              {
+                "label": "Source",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Read the original two valid array elements before the assignment.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "[10, 12, 16, 19]"
+              },
+              {
+                "label": "Destination",
+                "value": "0"
+              },
+              {
+                "label": "Source",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The old values are 10 and 12. Their sum 22 replaces only a[0].",
+            "cells": [
+              {
+                "label": "Updated element",
+                "value": "22"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-c-array-write-index-010",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Trace a bounded C array update",
+        "answer": "30",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the initial state",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "[11, 13, 17, 20]"
+              },
+              {
+                "label": "Destination",
+                "value": "1"
+              },
+              {
+                "label": "Source",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Read the original two valid array elements before the assignment.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "[11, 13, 17, 20]"
+              },
+              {
+                "label": "Destination",
+                "value": "1"
+              },
+              {
+                "label": "Source",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The old values are 13 and 17. Their sum 30 replaces only a[1].",
+            "cells": [
+              {
+                "label": "Updated element",
+                "value": "30"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-c-array-write-index-011",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Trace a bounded C array update",
+        "answer": "39",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the initial state",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "[12, 14, 18, 21]"
+              },
+              {
+                "label": "Destination",
+                "value": "2"
+              },
+              {
+                "label": "Source",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Read the original two valid array elements before the assignment.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "[12, 14, 18, 21]"
+              },
+              {
+                "label": "Destination",
+                "value": "2"
+              },
+              {
+                "label": "Source",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The old values are 18 and 21. Their sum 39 replaces only a[2].",
+            "cells": [
+              {
+                "label": "Updated element",
+                "value": "39"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-c-array-write-index-012",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Trace a bounded C array update",
+        "answer": "35",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the initial state",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "[13, 15, 19, 22]"
+              },
+              {
+                "label": "Destination",
+                "value": "3"
+              },
+              {
+                "label": "Source",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Read the original two valid array elements before the assignment.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "[13, 15, 19, 22]"
+              },
+              {
+                "label": "Destination",
+                "value": "3"
+              },
+              {
+                "label": "Source",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The old values are 22 and 13. Their sum 35 replaces only a[3].",
+            "cells": [
+              {
+                "label": "Updated element",
+                "value": "35"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-c-array-write-index-013",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Trace a bounded C array update",
+        "answer": "30",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the initial state",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "[14, 16, 20, 23]"
+              },
+              {
+                "label": "Destination",
+                "value": "0"
+              },
+              {
+                "label": "Source",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Read the original two valid array elements before the assignment.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "[14, 16, 20, 23]"
+              },
+              {
+                "label": "Destination",
+                "value": "0"
+              },
+              {
+                "label": "Source",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The old values are 14 and 16. Their sum 30 replaces only a[0].",
+            "cells": [
+              {
+                "label": "Updated element",
+                "value": "30"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-c-array-write-index-014",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Trace a bounded C array update",
+        "answer": "38",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the initial state",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "[15, 17, 21, 24]"
+              },
+              {
+                "label": "Destination",
+                "value": "1"
+              },
+              {
+                "label": "Source",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Read the original two valid array elements before the assignment.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "[15, 17, 21, 24]"
+              },
+              {
+                "label": "Destination",
+                "value": "1"
+              },
+              {
+                "label": "Source",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The old values are 17 and 21. Their sum 38 replaces only a[1].",
+            "cells": [
+              {
+                "label": "Updated element",
+                "value": "38"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-c-array-write-index-015",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Trace a bounded C array update",
+        "answer": "47",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the initial state",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "[16, 18, 22, 25]"
+              },
+              {
+                "label": "Destination",
+                "value": "2"
+              },
+              {
+                "label": "Source",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Read the original two valid array elements before the assignment.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "[16, 18, 22, 25]"
+              },
+              {
+                "label": "Destination",
+                "value": "2"
+              },
+              {
+                "label": "Source",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The old values are 22 and 25. Their sum 47 replaces only a[2].",
+            "cells": [
+              {
+                "label": "Updated element",
+                "value": "47"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-c-array-write-index-016",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Trace a bounded C array update",
+        "answer": "43",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the initial state",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "[17, 19, 23, 26]"
+              },
+              {
+                "label": "Destination",
+                "value": "3"
+              },
+              {
+                "label": "Source",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Read the original two valid array elements before the assignment.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "[17, 19, 23, 26]"
+              },
+              {
+                "label": "Destination",
+                "value": "3"
+              },
+              {
+                "label": "Source",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The old values are 26 and 17. Their sum 43 replaces only a[3].",
+            "cells": [
+              {
+                "label": "Updated element",
+                "value": "43"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-c-array-write-index-017",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Trace a bounded C array update",
+        "answer": "38",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the initial state",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "[18, 20, 24, 27]"
+              },
+              {
+                "label": "Destination",
+                "value": "0"
+              },
+              {
+                "label": "Source",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Read the original two valid array elements before the assignment.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "[18, 20, 24, 27]"
+              },
+              {
+                "label": "Destination",
+                "value": "0"
+              },
+              {
+                "label": "Source",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The old values are 18 and 20. Their sum 38 replaces only a[0].",
+            "cells": [
+              {
+                "label": "Updated element",
+                "value": "38"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-c-array-write-index-018",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Trace a bounded C array update",
+        "answer": "46",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the initial state",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "[19, 21, 25, 28]"
+              },
+              {
+                "label": "Destination",
+                "value": "1"
+              },
+              {
+                "label": "Source",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Read the original two valid array elements before the assignment.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "[19, 21, 25, 28]"
+              },
+              {
+                "label": "Destination",
+                "value": "1"
+              },
+              {
+                "label": "Source",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The old values are 21 and 25. Their sum 46 replaces only a[1].",
+            "cells": [
+              {
+                "label": "Updated element",
+                "value": "46"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-c-array-write-index-019",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Trace a bounded C array update",
+        "answer": "55",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the initial state",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "[20, 22, 26, 29]"
+              },
+              {
+                "label": "Destination",
+                "value": "2"
+              },
+              {
+                "label": "Source",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Read the original two valid array elements before the assignment.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "[20, 22, 26, 29]"
+              },
+              {
+                "label": "Destination",
+                "value": "2"
+              },
+              {
+                "label": "Source",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The old values are 26 and 29. Their sum 55 replaces only a[2].",
+            "cells": [
+              {
+                "label": "Updated element",
+                "value": "55"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-c-array-write-index-020",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Trace a bounded C array update",
+        "answer": "51",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the initial state",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "[21, 23, 27, 30]"
+              },
+              {
+                "label": "Destination",
+                "value": "3"
+              },
+              {
+                "label": "Source",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Read the original two valid array elements before the assignment.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "[21, 23, 27, 30]"
+              },
+              {
+                "label": "Destination",
+                "value": "3"
+              },
+              {
+                "label": "Source",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The old values are 30 and 21. Their sum 51 replaces only a[3].",
+            "cells": [
+              {
+                "label": "Updated element",
+                "value": "51"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    }
+  ]
+}

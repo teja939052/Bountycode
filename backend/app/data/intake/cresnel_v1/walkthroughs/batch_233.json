@@ -1,0 +1,1749 @@
+{
+  "schema": 1,
+  "source_blob": "c47974e4a92e46e11d5957144640aa867eebe969",
+  "source_batch": 233,
+  "family": "parametric:python-local-global-scope",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "items": [
+    {
+      "id": "bc-param-python-local-global-scope-001",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Python local variable and return",
+        "answer": "11 39",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given state",
+            "cells": [
+              {
+                "label": "Global x",
+                "value": "11"
+              },
+              {
+                "label": "Local addition",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Separate the function's local x from the module-level x.",
+            "cells": [
+              {
+                "label": "Global x",
+                "value": "11"
+              },
+              {
+                "label": "Local addition",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The function binds local x=13, returns 39, and never assigns the global x. The output is 11 39.",
+            "cells": [
+              {
+                "label": "Global x",
+                "value": "11"
+              },
+              {
+                "label": "Local x",
+                "value": "13"
+              },
+              {
+                "label": "Returned y",
+                "value": "39"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-param-python-local-global-scope-002",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Python local variable and return",
+        "answer": "12 60",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given state",
+            "cells": [
+              {
+                "label": "Global x",
+                "value": "12"
+              },
+              {
+                "label": "Local addition",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Separate the function's local x from the module-level x.",
+            "cells": [
+              {
+                "label": "Global x",
+                "value": "12"
+              },
+              {
+                "label": "Local addition",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The function binds local x=15, returns 60, and never assigns the global x. The output is 12 60.",
+            "cells": [
+              {
+                "label": "Global x",
+                "value": "12"
+              },
+              {
+                "label": "Local x",
+                "value": "15"
+              },
+              {
+                "label": "Returned y",
+                "value": "60"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-param-python-local-global-scope-003",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Python local variable and return",
+        "answer": "13 85",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given state",
+            "cells": [
+              {
+                "label": "Global x",
+                "value": "13"
+              },
+              {
+                "label": "Local addition",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Separate the function's local x from the module-level x.",
+            "cells": [
+              {
+                "label": "Global x",
+                "value": "13"
+              },
+              {
+                "label": "Local addition",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The function binds local x=17, returns 85, and never assigns the global x. The output is 13 85.",
+            "cells": [
+              {
+                "label": "Global x",
+                "value": "13"
+              },
+              {
+                "label": "Local x",
+                "value": "17"
+              },
+              {
+                "label": "Returned y",
+                "value": "85"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-param-python-local-global-scope-004",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Python local variable and return",
+        "answer": "14 114",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given state",
+            "cells": [
+              {
+                "label": "Global x",
+                "value": "14"
+              },
+              {
+                "label": "Local addition",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Separate the function's local x from the module-level x.",
+            "cells": [
+              {
+                "label": "Global x",
+                "value": "14"
+              },
+              {
+                "label": "Local addition",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The function binds local x=19, returns 114, and never assigns the global x. The output is 14 114.",
+            "cells": [
+              {
+                "label": "Global x",
+                "value": "14"
+              },
+              {
+                "label": "Local x",
+                "value": "19"
+              },
+              {
+                "label": "Returned y",
+                "value": "114"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-param-python-local-global-scope-005",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Python local variable and return",
+        "answer": "15 63",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given state",
+            "cells": [
+              {
+                "label": "Global x",
+                "value": "15"
+              },
+              {
+                "label": "Local addition",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Separate the function's local x from the module-level x.",
+            "cells": [
+              {
+                "label": "Global x",
+                "value": "15"
+              },
+              {
+                "label": "Local addition",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The function binds local x=21, returns 63, and never assigns the global x. The output is 15 63.",
+            "cells": [
+              {
+                "label": "Global x",
+                "value": "15"
+              },
+              {
+                "label": "Local x",
+                "value": "21"
+              },
+              {
+                "label": "Returned y",
+                "value": "63"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-param-python-local-global-scope-006",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Python local variable and return",
+        "answer": "16 72",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given state",
+            "cells": [
+              {
+                "label": "Global x",
+                "value": "16"
+              },
+              {
+                "label": "Local addition",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Separate the function's local x from the module-level x.",
+            "cells": [
+              {
+                "label": "Global x",
+                "value": "16"
+              },
+              {
+                "label": "Local addition",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The function binds local x=18, returns 72, and never assigns the global x. The output is 16 72.",
+            "cells": [
+              {
+                "label": "Global x",
+                "value": "16"
+              },
+              {
+                "label": "Local x",
+                "value": "18"
+              },
+              {
+                "label": "Returned y",
+                "value": "72"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-param-python-local-global-scope-007",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Python local variable and return",
+        "answer": "17 100",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given state",
+            "cells": [
+              {
+                "label": "Global x",
+                "value": "17"
+              },
+              {
+                "label": "Local addition",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Separate the function's local x from the module-level x.",
+            "cells": [
+              {
+                "label": "Global x",
+                "value": "17"
+              },
+              {
+                "label": "Local addition",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The function binds local x=20, returns 100, and never assigns the global x. The output is 17 100.",
+            "cells": [
+              {
+                "label": "Global x",
+                "value": "17"
+              },
+              {
+                "label": "Local x",
+                "value": "20"
+              },
+              {
+                "label": "Returned y",
+                "value": "100"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-param-python-local-global-scope-008",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Python local variable and return",
+        "answer": "18 132",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given state",
+            "cells": [
+              {
+                "label": "Global x",
+                "value": "18"
+              },
+              {
+                "label": "Local addition",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Separate the function's local x from the module-level x.",
+            "cells": [
+              {
+                "label": "Global x",
+                "value": "18"
+              },
+              {
+                "label": "Local addition",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The function binds local x=22, returns 132, and never assigns the global x. The output is 18 132.",
+            "cells": [
+              {
+                "label": "Global x",
+                "value": "18"
+              },
+              {
+                "label": "Local x",
+                "value": "22"
+              },
+              {
+                "label": "Returned y",
+                "value": "132"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-param-python-local-global-scope-009",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Python local variable and return",
+        "answer": "19 72",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given state",
+            "cells": [
+              {
+                "label": "Global x",
+                "value": "19"
+              },
+              {
+                "label": "Local addition",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Separate the function's local x from the module-level x.",
+            "cells": [
+              {
+                "label": "Global x",
+                "value": "19"
+              },
+              {
+                "label": "Local addition",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The function binds local x=24, returns 72, and never assigns the global x. The output is 19 72.",
+            "cells": [
+              {
+                "label": "Global x",
+                "value": "19"
+              },
+              {
+                "label": "Local x",
+                "value": "24"
+              },
+              {
+                "label": "Returned y",
+                "value": "72"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-param-python-local-global-scope-010",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Python local variable and return",
+        "answer": "20 104",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given state",
+            "cells": [
+              {
+                "label": "Global x",
+                "value": "20"
+              },
+              {
+                "label": "Local addition",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Separate the function's local x from the module-level x.",
+            "cells": [
+              {
+                "label": "Global x",
+                "value": "20"
+              },
+              {
+                "label": "Local addition",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The function binds local x=26, returns 104, and never assigns the global x. The output is 20 104.",
+            "cells": [
+              {
+                "label": "Global x",
+                "value": "20"
+              },
+              {
+                "label": "Local x",
+                "value": "26"
+              },
+              {
+                "label": "Returned y",
+                "value": "104"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-param-python-local-global-scope-011",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Python local variable and return",
+        "answer": "21 115",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given state",
+            "cells": [
+              {
+                "label": "Global x",
+                "value": "21"
+              },
+              {
+                "label": "Local addition",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Separate the function's local x from the module-level x.",
+            "cells": [
+              {
+                "label": "Global x",
+                "value": "21"
+              },
+              {
+                "label": "Local addition",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The function binds local x=23, returns 115, and never assigns the global x. The output is 21 115.",
+            "cells": [
+              {
+                "label": "Global x",
+                "value": "21"
+              },
+              {
+                "label": "Local x",
+                "value": "23"
+              },
+              {
+                "label": "Returned y",
+                "value": "115"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-param-python-local-global-scope-012",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Python local variable and return",
+        "answer": "22 150",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given state",
+            "cells": [
+              {
+                "label": "Global x",
+                "value": "22"
+              },
+              {
+                "label": "Local addition",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Separate the function's local x from the module-level x.",
+            "cells": [
+              {
+                "label": "Global x",
+                "value": "22"
+              },
+              {
+                "label": "Local addition",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The function binds local x=25, returns 150, and never assigns the global x. The output is 22 150.",
+            "cells": [
+              {
+                "label": "Global x",
+                "value": "22"
+              },
+              {
+                "label": "Local x",
+                "value": "25"
+              },
+              {
+                "label": "Returned y",
+                "value": "150"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-param-python-local-global-scope-013",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Python local variable and return",
+        "answer": "23 81",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given state",
+            "cells": [
+              {
+                "label": "Global x",
+                "value": "23"
+              },
+              {
+                "label": "Local addition",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Separate the function's local x from the module-level x.",
+            "cells": [
+              {
+                "label": "Global x",
+                "value": "23"
+              },
+              {
+                "label": "Local addition",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The function binds local x=27, returns 81, and never assigns the global x. The output is 23 81.",
+            "cells": [
+              {
+                "label": "Global x",
+                "value": "23"
+              },
+              {
+                "label": "Local x",
+                "value": "27"
+              },
+              {
+                "label": "Returned y",
+                "value": "81"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-param-python-local-global-scope-014",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Python local variable and return",
+        "answer": "24 116",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given state",
+            "cells": [
+              {
+                "label": "Global x",
+                "value": "24"
+              },
+              {
+                "label": "Local addition",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Separate the function's local x from the module-level x.",
+            "cells": [
+              {
+                "label": "Global x",
+                "value": "24"
+              },
+              {
+                "label": "Local addition",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The function binds local x=29, returns 116, and never assigns the global x. The output is 24 116.",
+            "cells": [
+              {
+                "label": "Global x",
+                "value": "24"
+              },
+              {
+                "label": "Local x",
+                "value": "29"
+              },
+              {
+                "label": "Returned y",
+                "value": "116"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-param-python-local-global-scope-015",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Python local variable and return",
+        "answer": "25 155",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given state",
+            "cells": [
+              {
+                "label": "Global x",
+                "value": "25"
+              },
+              {
+                "label": "Local addition",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Separate the function's local x from the module-level x.",
+            "cells": [
+              {
+                "label": "Global x",
+                "value": "25"
+              },
+              {
+                "label": "Local addition",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The function binds local x=31, returns 155, and never assigns the global x. The output is 25 155.",
+            "cells": [
+              {
+                "label": "Global x",
+                "value": "25"
+              },
+              {
+                "label": "Local x",
+                "value": "31"
+              },
+              {
+                "label": "Returned y",
+                "value": "155"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-param-python-local-global-scope-016",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Python local variable and return",
+        "answer": "26 168",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given state",
+            "cells": [
+              {
+                "label": "Global x",
+                "value": "26"
+              },
+              {
+                "label": "Local addition",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Separate the function's local x from the module-level x.",
+            "cells": [
+              {
+                "label": "Global x",
+                "value": "26"
+              },
+              {
+                "label": "Local addition",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The function binds local x=28, returns 168, and never assigns the global x. The output is 26 168.",
+            "cells": [
+              {
+                "label": "Global x",
+                "value": "26"
+              },
+              {
+                "label": "Local x",
+                "value": "28"
+              },
+              {
+                "label": "Returned y",
+                "value": "168"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-param-python-local-global-scope-017",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Python local variable and return",
+        "answer": "27 90",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given state",
+            "cells": [
+              {
+                "label": "Global x",
+                "value": "27"
+              },
+              {
+                "label": "Local addition",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Separate the function's local x from the module-level x.",
+            "cells": [
+              {
+                "label": "Global x",
+                "value": "27"
+              },
+              {
+                "label": "Local addition",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The function binds local x=30, returns 90, and never assigns the global x. The output is 27 90.",
+            "cells": [
+              {
+                "label": "Global x",
+                "value": "27"
+              },
+              {
+                "label": "Local x",
+                "value": "30"
+              },
+              {
+                "label": "Returned y",
+                "value": "90"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-param-python-local-global-scope-018",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Python local variable and return",
+        "answer": "28 128",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given state",
+            "cells": [
+              {
+                "label": "Global x",
+                "value": "28"
+              },
+              {
+                "label": "Local addition",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Separate the function's local x from the module-level x.",
+            "cells": [
+              {
+                "label": "Global x",
+                "value": "28"
+              },
+              {
+                "label": "Local addition",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The function binds local x=32, returns 128, and never assigns the global x. The output is 28 128.",
+            "cells": [
+              {
+                "label": "Global x",
+                "value": "28"
+              },
+              {
+                "label": "Local x",
+                "value": "32"
+              },
+              {
+                "label": "Returned y",
+                "value": "128"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-param-python-local-global-scope-019",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Python local variable and return",
+        "answer": "29 170",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given state",
+            "cells": [
+              {
+                "label": "Global x",
+                "value": "29"
+              },
+              {
+                "label": "Local addition",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Separate the function's local x from the module-level x.",
+            "cells": [
+              {
+                "label": "Global x",
+                "value": "29"
+              },
+              {
+                "label": "Local addition",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The function binds local x=34, returns 170, and never assigns the global x. The output is 29 170.",
+            "cells": [
+              {
+                "label": "Global x",
+                "value": "29"
+              },
+              {
+                "label": "Local x",
+                "value": "34"
+              },
+              {
+                "label": "Returned y",
+                "value": "170"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-param-python-local-global-scope-020",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Python local variable and return",
+        "answer": "30 216",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given state",
+            "cells": [
+              {
+                "label": "Global x",
+                "value": "30"
+              },
+              {
+                "label": "Local addition",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Separate the function's local x from the module-level x.",
+            "cells": [
+              {
+                "label": "Global x",
+                "value": "30"
+              },
+              {
+                "label": "Local addition",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The function binds local x=36, returns 216, and never assigns the global x. The output is 30 216.",
+            "cells": [
+              {
+                "label": "Global x",
+                "value": "30"
+              },
+              {
+                "label": "Local x",
+                "value": "36"
+              },
+              {
+                "label": "Returned y",
+                "value": "216"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-param-python-local-global-scope-021",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Python local variable and return",
+        "answer": "31 99",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given state",
+            "cells": [
+              {
+                "label": "Global x",
+                "value": "31"
+              },
+              {
+                "label": "Local addition",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Separate the function's local x from the module-level x.",
+            "cells": [
+              {
+                "label": "Global x",
+                "value": "31"
+              },
+              {
+                "label": "Local addition",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The function binds local x=33, returns 99, and never assigns the global x. The output is 31 99.",
+            "cells": [
+              {
+                "label": "Global x",
+                "value": "31"
+              },
+              {
+                "label": "Local x",
+                "value": "33"
+              },
+              {
+                "label": "Returned y",
+                "value": "99"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-param-python-local-global-scope-022",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Python local variable and return",
+        "answer": "32 140",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given state",
+            "cells": [
+              {
+                "label": "Global x",
+                "value": "32"
+              },
+              {
+                "label": "Local addition",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Separate the function's local x from the module-level x.",
+            "cells": [
+              {
+                "label": "Global x",
+                "value": "32"
+              },
+              {
+                "label": "Local addition",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The function binds local x=35, returns 140, and never assigns the global x. The output is 32 140.",
+            "cells": [
+              {
+                "label": "Global x",
+                "value": "32"
+              },
+              {
+                "label": "Local x",
+                "value": "35"
+              },
+              {
+                "label": "Returned y",
+                "value": "140"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-param-python-local-global-scope-023",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Python local variable and return",
+        "answer": "33 185",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given state",
+            "cells": [
+              {
+                "label": "Global x",
+                "value": "33"
+              },
+              {
+                "label": "Local addition",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Separate the function's local x from the module-level x.",
+            "cells": [
+              {
+                "label": "Global x",
+                "value": "33"
+              },
+              {
+                "label": "Local addition",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The function binds local x=37, returns 185, and never assigns the global x. The output is 33 185.",
+            "cells": [
+              {
+                "label": "Global x",
+                "value": "33"
+              },
+              {
+                "label": "Local x",
+                "value": "37"
+              },
+              {
+                "label": "Returned y",
+                "value": "185"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-param-python-local-global-scope-024",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Python local variable and return",
+        "answer": "34 234",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given state",
+            "cells": [
+              {
+                "label": "Global x",
+                "value": "34"
+              },
+              {
+                "label": "Local addition",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Separate the function's local x from the module-level x.",
+            "cells": [
+              {
+                "label": "Global x",
+                "value": "34"
+              },
+              {
+                "label": "Local addition",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The function binds local x=39, returns 234, and never assigns the global x. The output is 34 234.",
+            "cells": [
+              {
+                "label": "Global x",
+                "value": "34"
+              },
+              {
+                "label": "Local x",
+                "value": "39"
+              },
+              {
+                "label": "Returned y",
+                "value": "234"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-param-python-local-global-scope-025",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Python local variable and return",
+        "answer": "35 123",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given state",
+            "cells": [
+              {
+                "label": "Global x",
+                "value": "35"
+              },
+              {
+                "label": "Local addition",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Separate the function's local x from the module-level x.",
+            "cells": [
+              {
+                "label": "Global x",
+                "value": "35"
+              },
+              {
+                "label": "Local addition",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The function binds local x=41, returns 123, and never assigns the global x. The output is 35 123.",
+            "cells": [
+              {
+                "label": "Global x",
+                "value": "35"
+              },
+              {
+                "label": "Local x",
+                "value": "41"
+              },
+              {
+                "label": "Returned y",
+                "value": "123"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-param-python-local-global-scope-026",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Python local variable and return",
+        "answer": "36 152",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given state",
+            "cells": [
+              {
+                "label": "Global x",
+                "value": "36"
+              },
+              {
+                "label": "Local addition",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Separate the function's local x from the module-level x.",
+            "cells": [
+              {
+                "label": "Global x",
+                "value": "36"
+              },
+              {
+                "label": "Local addition",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The function binds local x=38, returns 152, and never assigns the global x. The output is 36 152.",
+            "cells": [
+              {
+                "label": "Global x",
+                "value": "36"
+              },
+              {
+                "label": "Local x",
+                "value": "38"
+              },
+              {
+                "label": "Returned y",
+                "value": "152"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-param-python-local-global-scope-027",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Python local variable and return",
+        "answer": "37 200",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given state",
+            "cells": [
+              {
+                "label": "Global x",
+                "value": "37"
+              },
+              {
+                "label": "Local addition",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Separate the function's local x from the module-level x.",
+            "cells": [
+              {
+                "label": "Global x",
+                "value": "37"
+              },
+              {
+                "label": "Local addition",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The function binds local x=40, returns 200, and never assigns the global x. The output is 37 200.",
+            "cells": [
+              {
+                "label": "Global x",
+                "value": "37"
+              },
+              {
+                "label": "Local x",
+                "value": "40"
+              },
+              {
+                "label": "Returned y",
+                "value": "200"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-param-python-local-global-scope-028",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Python local variable and return",
+        "answer": "38 252",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given state",
+            "cells": [
+              {
+                "label": "Global x",
+                "value": "38"
+              },
+              {
+                "label": "Local addition",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Separate the function's local x from the module-level x.",
+            "cells": [
+              {
+                "label": "Global x",
+                "value": "38"
+              },
+              {
+                "label": "Local addition",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The function binds local x=42, returns 252, and never assigns the global x. The output is 38 252.",
+            "cells": [
+              {
+                "label": "Global x",
+                "value": "38"
+              },
+              {
+                "label": "Local x",
+                "value": "42"
+              },
+              {
+                "label": "Returned y",
+                "value": "252"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-param-python-local-global-scope-029",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Python local variable and return",
+        "answer": "39 132",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given state",
+            "cells": [
+              {
+                "label": "Global x",
+                "value": "39"
+              },
+              {
+                "label": "Local addition",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Separate the function's local x from the module-level x.",
+            "cells": [
+              {
+                "label": "Global x",
+                "value": "39"
+              },
+              {
+                "label": "Local addition",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The function binds local x=44, returns 132, and never assigns the global x. The output is 39 132.",
+            "cells": [
+              {
+                "label": "Global x",
+                "value": "39"
+              },
+              {
+                "label": "Local x",
+                "value": "44"
+              },
+              {
+                "label": "Returned y",
+                "value": "132"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-param-python-local-global-scope-030",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Python local variable and return",
+        "answer": "40 184",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given state",
+            "cells": [
+              {
+                "label": "Global x",
+                "value": "40"
+              },
+              {
+                "label": "Local addition",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Separate the function's local x from the module-level x.",
+            "cells": [
+              {
+                "label": "Global x",
+                "value": "40"
+              },
+              {
+                "label": "Local addition",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The function binds local x=46, returns 184, and never assigns the global x. The output is 40 184.",
+            "cells": [
+              {
+                "label": "Global x",
+                "value": "40"
+              },
+              {
+                "label": "Local x",
+                "value": "46"
+              },
+              {
+                "label": "Returned y",
+                "value": "184"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    }
+  ]
+}

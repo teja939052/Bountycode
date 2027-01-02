@@ -1,0 +1,3609 @@
+{
+  "schema": 1,
+  "source_blob": "d2eaece39c39953dcbb4a1a43bd2464be7226619",
+  "source_batch": 102,
+  "family": "parametric:hash-complement-pair-count",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "items": [
+    {
+      "id": "bc-g20-param-hash-complement-pair-count-001",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through hash complement pair count",
+        "answer": "1",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "2, 3, 2, 4, 3"
+              },
+              {
+                "label": "Target",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Look up only earlier complements before inserting this value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "0"
+              },
+              {
+                "label": "value",
+                "value": "2"
+              },
+              {
+                "label": "complement",
+                "value": "2"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              },
+              {
+                "label": "frequencies",
+                "value": "2:1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Look up only earlier complements before inserting this value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "1"
+              },
+              {
+                "label": "value",
+                "value": "3"
+              },
+              {
+                "label": "complement",
+                "value": "1"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              },
+              {
+                "label": "frequencies",
+                "value": "2:1, 3:1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Look up only earlier complements before inserting this value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "2"
+              },
+              {
+                "label": "value",
+                "value": "2"
+              },
+              {
+                "label": "complement",
+                "value": "2"
+              },
+              {
+                "label": "added",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              },
+              {
+                "label": "frequencies",
+                "value": "2:2, 3:1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Look up only earlier complements before inserting this value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "4"
+              },
+              {
+                "label": "complement",
+                "value": "0"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              },
+              {
+                "label": "frequencies",
+                "value": "2:2, 3:1, 4:1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Look up only earlier complements before inserting this value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "4"
+              },
+              {
+                "label": "value",
+                "value": "3"
+              },
+              {
+                "label": "complement",
+                "value": "1"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              },
+              {
+                "label": "frequencies",
+                "value": "2:2, 3:2, 4:1"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n) expected",
+          "space": "O(n)",
+          "assumptions": "Each index pair is counted once using expected constant-time hash-map operations."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-hash-complement-pair-count-002",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through hash complement pair count",
+        "answer": "4",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "3, 4, 3, 5, 4"
+              },
+              {
+                "label": "Target",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Look up only earlier complements before inserting this value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "0"
+              },
+              {
+                "label": "value",
+                "value": "3"
+              },
+              {
+                "label": "complement",
+                "value": "4"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              },
+              {
+                "label": "frequencies",
+                "value": "3:1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Look up only earlier complements before inserting this value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "1"
+              },
+              {
+                "label": "value",
+                "value": "4"
+              },
+              {
+                "label": "complement",
+                "value": "3"
+              },
+              {
+                "label": "added",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              },
+              {
+                "label": "frequencies",
+                "value": "3:1, 4:1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Look up only earlier complements before inserting this value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "2"
+              },
+              {
+                "label": "value",
+                "value": "3"
+              },
+              {
+                "label": "complement",
+                "value": "4"
+              },
+              {
+                "label": "added",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              },
+              {
+                "label": "frequencies",
+                "value": "3:2, 4:1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Look up only earlier complements before inserting this value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "5"
+              },
+              {
+                "label": "complement",
+                "value": "2"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              },
+              {
+                "label": "frequencies",
+                "value": "3:2, 4:1, 5:1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Look up only earlier complements before inserting this value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "4"
+              },
+              {
+                "label": "value",
+                "value": "4"
+              },
+              {
+                "label": "complement",
+                "value": "3"
+              },
+              {
+                "label": "added",
+                "value": "2"
+              },
+              {
+                "label": "count",
+                "value": "4"
+              },
+              {
+                "label": "frequencies",
+                "value": "3:2, 4:2, 5:1"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n) expected",
+          "space": "O(n)",
+          "assumptions": "Each index pair is counted once using expected constant-time hash-map operations."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-hash-complement-pair-count-003",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through hash complement pair count",
+        "answer": "3",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "4, 5, 4, 6, 5"
+              },
+              {
+                "label": "Target",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Look up only earlier complements before inserting this value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "0"
+              },
+              {
+                "label": "value",
+                "value": "4"
+              },
+              {
+                "label": "complement",
+                "value": "6"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              },
+              {
+                "label": "frequencies",
+                "value": "4:1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Look up only earlier complements before inserting this value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "1"
+              },
+              {
+                "label": "value",
+                "value": "5"
+              },
+              {
+                "label": "complement",
+                "value": "5"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              },
+              {
+                "label": "frequencies",
+                "value": "4:1, 5:1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Look up only earlier complements before inserting this value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "2"
+              },
+              {
+                "label": "value",
+                "value": "4"
+              },
+              {
+                "label": "complement",
+                "value": "6"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              },
+              {
+                "label": "frequencies",
+                "value": "4:2, 5:1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Look up only earlier complements before inserting this value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "6"
+              },
+              {
+                "label": "complement",
+                "value": "4"
+              },
+              {
+                "label": "added",
+                "value": "2"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              },
+              {
+                "label": "frequencies",
+                "value": "4:2, 5:1, 6:1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Look up only earlier complements before inserting this value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "4"
+              },
+              {
+                "label": "value",
+                "value": "5"
+              },
+              {
+                "label": "complement",
+                "value": "5"
+              },
+              {
+                "label": "added",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              },
+              {
+                "label": "frequencies",
+                "value": "4:2, 5:2, 6:1"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n) expected",
+          "space": "O(n)",
+          "assumptions": "Each index pair is counted once using expected constant-time hash-map operations."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-hash-complement-pair-count-004",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through hash complement pair count",
+        "answer": "2",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "5, 6, 5, 7, 6"
+              },
+              {
+                "label": "Target",
+                "value": "13"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Look up only earlier complements before inserting this value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "0"
+              },
+              {
+                "label": "value",
+                "value": "5"
+              },
+              {
+                "label": "complement",
+                "value": "8"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              },
+              {
+                "label": "frequencies",
+                "value": "5:1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Look up only earlier complements before inserting this value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "1"
+              },
+              {
+                "label": "value",
+                "value": "6"
+              },
+              {
+                "label": "complement",
+                "value": "7"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              },
+              {
+                "label": "frequencies",
+                "value": "5:1, 6:1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Look up only earlier complements before inserting this value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "2"
+              },
+              {
+                "label": "value",
+                "value": "5"
+              },
+              {
+                "label": "complement",
+                "value": "8"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              },
+              {
+                "label": "frequencies",
+                "value": "5:2, 6:1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Look up only earlier complements before inserting this value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "7"
+              },
+              {
+                "label": "complement",
+                "value": "6"
+              },
+              {
+                "label": "added",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              },
+              {
+                "label": "frequencies",
+                "value": "5:2, 6:1, 7:1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Look up only earlier complements before inserting this value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "4"
+              },
+              {
+                "label": "value",
+                "value": "6"
+              },
+              {
+                "label": "complement",
+                "value": "7"
+              },
+              {
+                "label": "added",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              },
+              {
+                "label": "frequencies",
+                "value": "5:2, 6:2, 7:1"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n) expected",
+          "space": "O(n)",
+          "assumptions": "Each index pair is counted once using expected constant-time hash-map operations."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-hash-complement-pair-count-005",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through hash complement pair count",
+        "answer": "0",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "6, 7, 6, 8, 7"
+              },
+              {
+                "label": "Target",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Look up only earlier complements before inserting this value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "0"
+              },
+              {
+                "label": "value",
+                "value": "6"
+              },
+              {
+                "label": "complement",
+                "value": "10"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              },
+              {
+                "label": "frequencies",
+                "value": "6:1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Look up only earlier complements before inserting this value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "1"
+              },
+              {
+                "label": "value",
+                "value": "7"
+              },
+              {
+                "label": "complement",
+                "value": "9"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              },
+              {
+                "label": "frequencies",
+                "value": "6:1, 7:1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Look up only earlier complements before inserting this value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "2"
+              },
+              {
+                "label": "value",
+                "value": "6"
+              },
+              {
+                "label": "complement",
+                "value": "10"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              },
+              {
+                "label": "frequencies",
+                "value": "6:2, 7:1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Look up only earlier complements before inserting this value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "8"
+              },
+              {
+                "label": "complement",
+                "value": "8"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              },
+              {
+                "label": "frequencies",
+                "value": "6:2, 7:1, 8:1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Look up only earlier complements before inserting this value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "4"
+              },
+              {
+                "label": "value",
+                "value": "7"
+              },
+              {
+                "label": "complement",
+                "value": "9"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              },
+              {
+                "label": "frequencies",
+                "value": "6:2, 7:2, 8:1"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n) expected",
+          "space": "O(n)",
+          "assumptions": "Each index pair is counted once using expected constant-time hash-map operations."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-hash-complement-pair-count-006",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through hash complement pair count",
+        "answer": "1",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "7, 8, 7, 9, 8"
+              },
+              {
+                "label": "Target",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Look up only earlier complements before inserting this value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "0"
+              },
+              {
+                "label": "value",
+                "value": "7"
+              },
+              {
+                "label": "complement",
+                "value": "7"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              },
+              {
+                "label": "frequencies",
+                "value": "7:1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Look up only earlier complements before inserting this value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "1"
+              },
+              {
+                "label": "value",
+                "value": "8"
+              },
+              {
+                "label": "complement",
+                "value": "6"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              },
+              {
+                "label": "frequencies",
+                "value": "7:1, 8:1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Look up only earlier complements before inserting this value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "2"
+              },
+              {
+                "label": "value",
+                "value": "7"
+              },
+              {
+                "label": "complement",
+                "value": "7"
+              },
+              {
+                "label": "added",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              },
+              {
+                "label": "frequencies",
+                "value": "7:2, 8:1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Look up only earlier complements before inserting this value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "9"
+              },
+              {
+                "label": "complement",
+                "value": "5"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              },
+              {
+                "label": "frequencies",
+                "value": "7:2, 8:1, 9:1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Look up only earlier complements before inserting this value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "4"
+              },
+              {
+                "label": "value",
+                "value": "8"
+              },
+              {
+                "label": "complement",
+                "value": "6"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              },
+              {
+                "label": "frequencies",
+                "value": "7:2, 8:2, 9:1"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n) expected",
+          "space": "O(n)",
+          "assumptions": "Each index pair is counted once using expected constant-time hash-map operations."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-hash-complement-pair-count-007",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through hash complement pair count",
+        "answer": "4",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "8, 9, 8, 10, 9"
+              },
+              {
+                "label": "Target",
+                "value": "17"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Look up only earlier complements before inserting this value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "0"
+              },
+              {
+                "label": "value",
+                "value": "8"
+              },
+              {
+                "label": "complement",
+                "value": "9"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              },
+              {
+                "label": "frequencies",
+                "value": "8:1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Look up only earlier complements before inserting this value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "1"
+              },
+              {
+                "label": "value",
+                "value": "9"
+              },
+              {
+                "label": "complement",
+                "value": "8"
+              },
+              {
+                "label": "added",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              },
+              {
+                "label": "frequencies",
+                "value": "8:1, 9:1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Look up only earlier complements before inserting this value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "2"
+              },
+              {
+                "label": "value",
+                "value": "8"
+              },
+              {
+                "label": "complement",
+                "value": "9"
+              },
+              {
+                "label": "added",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              },
+              {
+                "label": "frequencies",
+                "value": "8:2, 9:1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Look up only earlier complements before inserting this value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "10"
+              },
+              {
+                "label": "complement",
+                "value": "7"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              },
+              {
+                "label": "frequencies",
+                "value": "8:2, 9:1, 10:1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Look up only earlier complements before inserting this value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "4"
+              },
+              {
+                "label": "value",
+                "value": "9"
+              },
+              {
+                "label": "complement",
+                "value": "8"
+              },
+              {
+                "label": "added",
+                "value": "2"
+              },
+              {
+                "label": "count",
+                "value": "4"
+              },
+              {
+                "label": "frequencies",
+                "value": "8:2, 9:2, 10:1"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n) expected",
+          "space": "O(n)",
+          "assumptions": "Each index pair is counted once using expected constant-time hash-map operations."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-hash-complement-pair-count-008",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through hash complement pair count",
+        "answer": "3",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "9, 10, 9, 11, 10"
+              },
+              {
+                "label": "Target",
+                "value": "20"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Look up only earlier complements before inserting this value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "0"
+              },
+              {
+                "label": "value",
+                "value": "9"
+              },
+              {
+                "label": "complement",
+                "value": "11"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              },
+              {
+                "label": "frequencies",
+                "value": "9:1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Look up only earlier complements before inserting this value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "1"
+              },
+              {
+                "label": "value",
+                "value": "10"
+              },
+              {
+                "label": "complement",
+                "value": "10"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              },
+              {
+                "label": "frequencies",
+                "value": "9:1, 10:1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Look up only earlier complements before inserting this value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "2"
+              },
+              {
+                "label": "value",
+                "value": "9"
+              },
+              {
+                "label": "complement",
+                "value": "11"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              },
+              {
+                "label": "frequencies",
+                "value": "9:2, 10:1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Look up only earlier complements before inserting this value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "11"
+              },
+              {
+                "label": "complement",
+                "value": "9"
+              },
+              {
+                "label": "added",
+                "value": "2"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              },
+              {
+                "label": "frequencies",
+                "value": "9:2, 10:1, 11:1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Look up only earlier complements before inserting this value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "4"
+              },
+              {
+                "label": "value",
+                "value": "10"
+              },
+              {
+                "label": "complement",
+                "value": "10"
+              },
+              {
+                "label": "added",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              },
+              {
+                "label": "frequencies",
+                "value": "9:2, 10:2, 11:1"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n) expected",
+          "space": "O(n)",
+          "assumptions": "Each index pair is counted once using expected constant-time hash-map operations."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-hash-complement-pair-count-009",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through hash complement pair count",
+        "answer": "2",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "10, 11, 10, 12, 11"
+              },
+              {
+                "label": "Target",
+                "value": "23"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Look up only earlier complements before inserting this value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "0"
+              },
+              {
+                "label": "value",
+                "value": "10"
+              },
+              {
+                "label": "complement",
+                "value": "13"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              },
+              {
+                "label": "frequencies",
+                "value": "10:1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Look up only earlier complements before inserting this value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "1"
+              },
+              {
+                "label": "value",
+                "value": "11"
+              },
+              {
+                "label": "complement",
+                "value": "12"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              },
+              {
+                "label": "frequencies",
+                "value": "10:1, 11:1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Look up only earlier complements before inserting this value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "2"
+              },
+              {
+                "label": "value",
+                "value": "10"
+              },
+              {
+                "label": "complement",
+                "value": "13"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              },
+              {
+                "label": "frequencies",
+                "value": "10:2, 11:1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Look up only earlier complements before inserting this value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "12"
+              },
+              {
+                "label": "complement",
+                "value": "11"
+              },
+              {
+                "label": "added",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              },
+              {
+                "label": "frequencies",
+                "value": "10:2, 11:1, 12:1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Look up only earlier complements before inserting this value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "4"
+              },
+              {
+                "label": "value",
+                "value": "11"
+              },
+              {
+                "label": "complement",
+                "value": "12"
+              },
+              {
+                "label": "added",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              },
+              {
+                "label": "frequencies",
+                "value": "10:2, 11:2, 12:1"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n) expected",
+          "space": "O(n)",
+          "assumptions": "Each index pair is counted once using expected constant-time hash-map operations."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-hash-complement-pair-count-010",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through hash complement pair count",
+        "answer": "0",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "11, 12, 11, 13, 12"
+              },
+              {
+                "label": "Target",
+                "value": "26"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Look up only earlier complements before inserting this value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "0"
+              },
+              {
+                "label": "value",
+                "value": "11"
+              },
+              {
+                "label": "complement",
+                "value": "15"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              },
+              {
+                "label": "frequencies",
+                "value": "11:1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Look up only earlier complements before inserting this value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "1"
+              },
+              {
+                "label": "value",
+                "value": "12"
+              },
+              {
+                "label": "complement",
+                "value": "14"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              },
+              {
+                "label": "frequencies",
+                "value": "11:1, 12:1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Look up only earlier complements before inserting this value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "2"
+              },
+              {
+                "label": "value",
+                "value": "11"
+              },
+              {
+                "label": "complement",
+                "value": "15"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              },
+              {
+                "label": "frequencies",
+                "value": "11:2, 12:1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Look up only earlier complements before inserting this value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "13"
+              },
+              {
+                "label": "complement",
+                "value": "13"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              },
+              {
+                "label": "frequencies",
+                "value": "11:2, 12:1, 13:1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Look up only earlier complements before inserting this value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "4"
+              },
+              {
+                "label": "value",
+                "value": "12"
+              },
+              {
+                "label": "complement",
+                "value": "14"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              },
+              {
+                "label": "frequencies",
+                "value": "11:2, 12:2, 13:1"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n) expected",
+          "space": "O(n)",
+          "assumptions": "Each index pair is counted once using expected constant-time hash-map operations."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-hash-complement-pair-count-011",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through hash complement pair count",
+        "answer": "1",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "12, 13, 12, 14, 13"
+              },
+              {
+                "label": "Target",
+                "value": "24"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Look up only earlier complements before inserting this value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "0"
+              },
+              {
+                "label": "value",
+                "value": "12"
+              },
+              {
+                "label": "complement",
+                "value": "12"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              },
+              {
+                "label": "frequencies",
+                "value": "12:1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Look up only earlier complements before inserting this value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "1"
+              },
+              {
+                "label": "value",
+                "value": "13"
+              },
+              {
+                "label": "complement",
+                "value": "11"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              },
+              {
+                "label": "frequencies",
+                "value": "12:1, 13:1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Look up only earlier complements before inserting this value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "2"
+              },
+              {
+                "label": "value",
+                "value": "12"
+              },
+              {
+                "label": "complement",
+                "value": "12"
+              },
+              {
+                "label": "added",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              },
+              {
+                "label": "frequencies",
+                "value": "12:2, 13:1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Look up only earlier complements before inserting this value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "14"
+              },
+              {
+                "label": "complement",
+                "value": "10"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              },
+              {
+                "label": "frequencies",
+                "value": "12:2, 13:1, 14:1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Look up only earlier complements before inserting this value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "4"
+              },
+              {
+                "label": "value",
+                "value": "13"
+              },
+              {
+                "label": "complement",
+                "value": "11"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              },
+              {
+                "label": "frequencies",
+                "value": "12:2, 13:2, 14:1"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n) expected",
+          "space": "O(n)",
+          "assumptions": "Each index pair is counted once using expected constant-time hash-map operations."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-hash-complement-pair-count-012",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through hash complement pair count",
+        "answer": "4",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "13, 14, 13, 15, 14"
+              },
+              {
+                "label": "Target",
+                "value": "27"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Look up only earlier complements before inserting this value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "0"
+              },
+              {
+                "label": "value",
+                "value": "13"
+              },
+              {
+                "label": "complement",
+                "value": "14"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              },
+              {
+                "label": "frequencies",
+                "value": "13:1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Look up only earlier complements before inserting this value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "1"
+              },
+              {
+                "label": "value",
+                "value": "14"
+              },
+              {
+                "label": "complement",
+                "value": "13"
+              },
+              {
+                "label": "added",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              },
+              {
+                "label": "frequencies",
+                "value": "13:1, 14:1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Look up only earlier complements before inserting this value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "2"
+              },
+              {
+                "label": "value",
+                "value": "13"
+              },
+              {
+                "label": "complement",
+                "value": "14"
+              },
+              {
+                "label": "added",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              },
+              {
+                "label": "frequencies",
+                "value": "13:2, 14:1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Look up only earlier complements before inserting this value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "15"
+              },
+              {
+                "label": "complement",
+                "value": "12"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              },
+              {
+                "label": "frequencies",
+                "value": "13:2, 14:1, 15:1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Look up only earlier complements before inserting this value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "4"
+              },
+              {
+                "label": "value",
+                "value": "14"
+              },
+              {
+                "label": "complement",
+                "value": "13"
+              },
+              {
+                "label": "added",
+                "value": "2"
+              },
+              {
+                "label": "count",
+                "value": "4"
+              },
+              {
+                "label": "frequencies",
+                "value": "13:2, 14:2, 15:1"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n) expected",
+          "space": "O(n)",
+          "assumptions": "Each index pair is counted once using expected constant-time hash-map operations."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-hash-complement-pair-count-013",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through hash complement pair count",
+        "answer": "3",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "14, 15, 14, 16, 15"
+              },
+              {
+                "label": "Target",
+                "value": "30"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Look up only earlier complements before inserting this value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "0"
+              },
+              {
+                "label": "value",
+                "value": "14"
+              },
+              {
+                "label": "complement",
+                "value": "16"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              },
+              {
+                "label": "frequencies",
+                "value": "14:1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Look up only earlier complements before inserting this value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "1"
+              },
+              {
+                "label": "value",
+                "value": "15"
+              },
+              {
+                "label": "complement",
+                "value": "15"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              },
+              {
+                "label": "frequencies",
+                "value": "14:1, 15:1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Look up only earlier complements before inserting this value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "2"
+              },
+              {
+                "label": "value",
+                "value": "14"
+              },
+              {
+                "label": "complement",
+                "value": "16"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              },
+              {
+                "label": "frequencies",
+                "value": "14:2, 15:1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Look up only earlier complements before inserting this value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "16"
+              },
+              {
+                "label": "complement",
+                "value": "14"
+              },
+              {
+                "label": "added",
+                "value": "2"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              },
+              {
+                "label": "frequencies",
+                "value": "14:2, 15:1, 16:1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Look up only earlier complements before inserting this value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "4"
+              },
+              {
+                "label": "value",
+                "value": "15"
+              },
+              {
+                "label": "complement",
+                "value": "15"
+              },
+              {
+                "label": "added",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              },
+              {
+                "label": "frequencies",
+                "value": "14:2, 15:2, 16:1"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n) expected",
+          "space": "O(n)",
+          "assumptions": "Each index pair is counted once using expected constant-time hash-map operations."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-hash-complement-pair-count-014",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through hash complement pair count",
+        "answer": "2",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "15, 16, 15, 17, 16"
+              },
+              {
+                "label": "Target",
+                "value": "33"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Look up only earlier complements before inserting this value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "0"
+              },
+              {
+                "label": "value",
+                "value": "15"
+              },
+              {
+                "label": "complement",
+                "value": "18"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              },
+              {
+                "label": "frequencies",
+                "value": "15:1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Look up only earlier complements before inserting this value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "1"
+              },
+              {
+                "label": "value",
+                "value": "16"
+              },
+              {
+                "label": "complement",
+                "value": "17"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              },
+              {
+                "label": "frequencies",
+                "value": "15:1, 16:1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Look up only earlier complements before inserting this value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "2"
+              },
+              {
+                "label": "value",
+                "value": "15"
+              },
+              {
+                "label": "complement",
+                "value": "18"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              },
+              {
+                "label": "frequencies",
+                "value": "15:2, 16:1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Look up only earlier complements before inserting this value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "17"
+              },
+              {
+                "label": "complement",
+                "value": "16"
+              },
+              {
+                "label": "added",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              },
+              {
+                "label": "frequencies",
+                "value": "15:2, 16:1, 17:1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Look up only earlier complements before inserting this value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "4"
+              },
+              {
+                "label": "value",
+                "value": "16"
+              },
+              {
+                "label": "complement",
+                "value": "17"
+              },
+              {
+                "label": "added",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              },
+              {
+                "label": "frequencies",
+                "value": "15:2, 16:2, 17:1"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n) expected",
+          "space": "O(n)",
+          "assumptions": "Each index pair is counted once using expected constant-time hash-map operations."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-hash-complement-pair-count-015",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through hash complement pair count",
+        "answer": "0",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "16, 17, 16, 18, 17"
+              },
+              {
+                "label": "Target",
+                "value": "36"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Look up only earlier complements before inserting this value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "0"
+              },
+              {
+                "label": "value",
+                "value": "16"
+              },
+              {
+                "label": "complement",
+                "value": "20"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              },
+              {
+                "label": "frequencies",
+                "value": "16:1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Look up only earlier complements before inserting this value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "1"
+              },
+              {
+                "label": "value",
+                "value": "17"
+              },
+              {
+                "label": "complement",
+                "value": "19"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              },
+              {
+                "label": "frequencies",
+                "value": "16:1, 17:1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Look up only earlier complements before inserting this value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "2"
+              },
+              {
+                "label": "value",
+                "value": "16"
+              },
+              {
+                "label": "complement",
+                "value": "20"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              },
+              {
+                "label": "frequencies",
+                "value": "16:2, 17:1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Look up only earlier complements before inserting this value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "18"
+              },
+              {
+                "label": "complement",
+                "value": "18"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              },
+              {
+                "label": "frequencies",
+                "value": "16:2, 17:1, 18:1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Look up only earlier complements before inserting this value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "4"
+              },
+              {
+                "label": "value",
+                "value": "17"
+              },
+              {
+                "label": "complement",
+                "value": "19"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              },
+              {
+                "label": "frequencies",
+                "value": "16:2, 17:2, 18:1"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n) expected",
+          "space": "O(n)",
+          "assumptions": "Each index pair is counted once using expected constant-time hash-map operations."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-hash-complement-pair-count-016",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through hash complement pair count",
+        "answer": "1",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "17, 18, 17, 19, 18"
+              },
+              {
+                "label": "Target",
+                "value": "34"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Look up only earlier complements before inserting this value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "0"
+              },
+              {
+                "label": "value",
+                "value": "17"
+              },
+              {
+                "label": "complement",
+                "value": "17"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              },
+              {
+                "label": "frequencies",
+                "value": "17:1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Look up only earlier complements before inserting this value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "1"
+              },
+              {
+                "label": "value",
+                "value": "18"
+              },
+              {
+                "label": "complement",
+                "value": "16"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              },
+              {
+                "label": "frequencies",
+                "value": "17:1, 18:1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Look up only earlier complements before inserting this value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "2"
+              },
+              {
+                "label": "value",
+                "value": "17"
+              },
+              {
+                "label": "complement",
+                "value": "17"
+              },
+              {
+                "label": "added",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              },
+              {
+                "label": "frequencies",
+                "value": "17:2, 18:1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Look up only earlier complements before inserting this value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "19"
+              },
+              {
+                "label": "complement",
+                "value": "15"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              },
+              {
+                "label": "frequencies",
+                "value": "17:2, 18:1, 19:1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Look up only earlier complements before inserting this value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "4"
+              },
+              {
+                "label": "value",
+                "value": "18"
+              },
+              {
+                "label": "complement",
+                "value": "16"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              },
+              {
+                "label": "frequencies",
+                "value": "17:2, 18:2, 19:1"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n) expected",
+          "space": "O(n)",
+          "assumptions": "Each index pair is counted once using expected constant-time hash-map operations."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-hash-complement-pair-count-017",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through hash complement pair count",
+        "answer": "4",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "18, 19, 18, 20, 19"
+              },
+              {
+                "label": "Target",
+                "value": "37"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Look up only earlier complements before inserting this value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "0"
+              },
+              {
+                "label": "value",
+                "value": "18"
+              },
+              {
+                "label": "complement",
+                "value": "19"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              },
+              {
+                "label": "frequencies",
+                "value": "18:1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Look up only earlier complements before inserting this value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "1"
+              },
+              {
+                "label": "value",
+                "value": "19"
+              },
+              {
+                "label": "complement",
+                "value": "18"
+              },
+              {
+                "label": "added",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              },
+              {
+                "label": "frequencies",
+                "value": "18:1, 19:1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Look up only earlier complements before inserting this value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "2"
+              },
+              {
+                "label": "value",
+                "value": "18"
+              },
+              {
+                "label": "complement",
+                "value": "19"
+              },
+              {
+                "label": "added",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              },
+              {
+                "label": "frequencies",
+                "value": "18:2, 19:1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Look up only earlier complements before inserting this value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "20"
+              },
+              {
+                "label": "complement",
+                "value": "17"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              },
+              {
+                "label": "frequencies",
+                "value": "18:2, 19:1, 20:1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Look up only earlier complements before inserting this value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "4"
+              },
+              {
+                "label": "value",
+                "value": "19"
+              },
+              {
+                "label": "complement",
+                "value": "18"
+              },
+              {
+                "label": "added",
+                "value": "2"
+              },
+              {
+                "label": "count",
+                "value": "4"
+              },
+              {
+                "label": "frequencies",
+                "value": "18:2, 19:2, 20:1"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n) expected",
+          "space": "O(n)",
+          "assumptions": "Each index pair is counted once using expected constant-time hash-map operations."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-hash-complement-pair-count-018",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through hash complement pair count",
+        "answer": "3",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "19, 20, 19, 21, 20"
+              },
+              {
+                "label": "Target",
+                "value": "40"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Look up only earlier complements before inserting this value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "0"
+              },
+              {
+                "label": "value",
+                "value": "19"
+              },
+              {
+                "label": "complement",
+                "value": "21"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              },
+              {
+                "label": "frequencies",
+                "value": "19:1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Look up only earlier complements before inserting this value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "1"
+              },
+              {
+                "label": "value",
+                "value": "20"
+              },
+              {
+                "label": "complement",
+                "value": "20"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              },
+              {
+                "label": "frequencies",
+                "value": "19:1, 20:1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Look up only earlier complements before inserting this value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "2"
+              },
+              {
+                "label": "value",
+                "value": "19"
+              },
+              {
+                "label": "complement",
+                "value": "21"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              },
+              {
+                "label": "frequencies",
+                "value": "19:2, 20:1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Look up only earlier complements before inserting this value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "21"
+              },
+              {
+                "label": "complement",
+                "value": "19"
+              },
+              {
+                "label": "added",
+                "value": "2"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              },
+              {
+                "label": "frequencies",
+                "value": "19:2, 20:1, 21:1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Look up only earlier complements before inserting this value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "4"
+              },
+              {
+                "label": "value",
+                "value": "20"
+              },
+              {
+                "label": "complement",
+                "value": "20"
+              },
+              {
+                "label": "added",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              },
+              {
+                "label": "frequencies",
+                "value": "19:2, 20:2, 21:1"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n) expected",
+          "space": "O(n)",
+          "assumptions": "Each index pair is counted once using expected constant-time hash-map operations."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-hash-complement-pair-count-019",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through hash complement pair count",
+        "answer": "2",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "20, 21, 20, 22, 21"
+              },
+              {
+                "label": "Target",
+                "value": "43"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Look up only earlier complements before inserting this value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "0"
+              },
+              {
+                "label": "value",
+                "value": "20"
+              },
+              {
+                "label": "complement",
+                "value": "23"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              },
+              {
+                "label": "frequencies",
+                "value": "20:1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Look up only earlier complements before inserting this value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "1"
+              },
+              {
+                "label": "value",
+                "value": "21"
+              },
+              {
+                "label": "complement",
+                "value": "22"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              },
+              {
+                "label": "frequencies",
+                "value": "20:1, 21:1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Look up only earlier complements before inserting this value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "2"
+              },
+              {
+                "label": "value",
+                "value": "20"
+              },
+              {
+                "label": "complement",
+                "value": "23"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              },
+              {
+                "label": "frequencies",
+                "value": "20:2, 21:1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Look up only earlier complements before inserting this value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "22"
+              },
+              {
+                "label": "complement",
+                "value": "21"
+              },
+              {
+                "label": "added",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              },
+              {
+                "label": "frequencies",
+                "value": "20:2, 21:1, 22:1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Look up only earlier complements before inserting this value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "4"
+              },
+              {
+                "label": "value",
+                "value": "21"
+              },
+              {
+                "label": "complement",
+                "value": "22"
+              },
+              {
+                "label": "added",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              },
+              {
+                "label": "frequencies",
+                "value": "20:2, 21:2, 22:1"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n) expected",
+          "space": "O(n)",
+          "assumptions": "Each index pair is counted once using expected constant-time hash-map operations."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-hash-complement-pair-count-020",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through hash complement pair count",
+        "answer": "0",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "21, 22, 21, 23, 22"
+              },
+              {
+                "label": "Target",
+                "value": "46"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Look up only earlier complements before inserting this value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "0"
+              },
+              {
+                "label": "value",
+                "value": "21"
+              },
+              {
+                "label": "complement",
+                "value": "25"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              },
+              {
+                "label": "frequencies",
+                "value": "21:1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Look up only earlier complements before inserting this value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "1"
+              },
+              {
+                "label": "value",
+                "value": "22"
+              },
+              {
+                "label": "complement",
+                "value": "24"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              },
+              {
+                "label": "frequencies",
+                "value": "21:1, 22:1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Look up only earlier complements before inserting this value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "2"
+              },
+              {
+                "label": "value",
+                "value": "21"
+              },
+              {
+                "label": "complement",
+                "value": "25"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              },
+              {
+                "label": "frequencies",
+                "value": "21:2, 22:1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Look up only earlier complements before inserting this value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "23"
+              },
+              {
+                "label": "complement",
+                "value": "23"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              },
+              {
+                "label": "frequencies",
+                "value": "21:2, 22:1, 23:1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Look up only earlier complements before inserting this value.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "4"
+              },
+              {
+                "label": "value",
+                "value": "22"
+              },
+              {
+                "label": "complement",
+                "value": "24"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              },
+              {
+                "label": "frequencies",
+                "value": "21:2, 22:2, 23:1"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n) expected",
+          "space": "O(n)",
+          "assumptions": "Each index pair is counted once using expected constant-time hash-map operations."
+        }
+      }
+    }
+  ]
+}

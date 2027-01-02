@@ -1,0 +1,5949 @@
+{
+  "schema": 1,
+  "source_blob": "5870aa1c7bc3f81280ff903bf5286efabd8bcb23",
+  "source_batch": 35,
+  "family": "parametric:dp-stairs",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "items": [
+    {
+      "id": "bc-g20-param-dp-stairs-001",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through dp stairs",
+        "answer": "3",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Steps",
+                "value": "3"
+              },
+              {
+                "label": "Base counts",
+                "value": "1, 1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Base: one empty path and one way to climb one step.",
+            "cells": [
+              {
+                "label": "ways(0)",
+                "value": "1"
+              },
+              {
+                "label": "ways(1)",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "2"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "1"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "1"
+              },
+              {
+                "label": "ways(i)",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "3"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "1"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "2"
+              },
+              {
+                "label": "ways(i)",
+                "value": "3"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1) optimized",
+          "assumptions": "Only the previous two counts are necessary; this model keeps all counts for clarity."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-dp-stairs-002",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through dp stairs",
+        "answer": "5",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Steps",
+                "value": "4"
+              },
+              {
+                "label": "Base counts",
+                "value": "1, 1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Base: one empty path and one way to climb one step.",
+            "cells": [
+              {
+                "label": "ways(0)",
+                "value": "1"
+              },
+              {
+                "label": "ways(1)",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "2"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "1"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "1"
+              },
+              {
+                "label": "ways(i)",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "3"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "1"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "2"
+              },
+              {
+                "label": "ways(i)",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "4"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "2"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "3"
+              },
+              {
+                "label": "ways(i)",
+                "value": "5"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1) optimized",
+          "assumptions": "Only the previous two counts are necessary; this model keeps all counts for clarity."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-dp-stairs-003",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through dp stairs",
+        "answer": "8",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Steps",
+                "value": "5"
+              },
+              {
+                "label": "Base counts",
+                "value": "1, 1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Base: one empty path and one way to climb one step.",
+            "cells": [
+              {
+                "label": "ways(0)",
+                "value": "1"
+              },
+              {
+                "label": "ways(1)",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "2"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "1"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "1"
+              },
+              {
+                "label": "ways(i)",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "3"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "1"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "2"
+              },
+              {
+                "label": "ways(i)",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "4"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "2"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "3"
+              },
+              {
+                "label": "ways(i)",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "5"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "3"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "5"
+              },
+              {
+                "label": "ways(i)",
+                "value": "8"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1) optimized",
+          "assumptions": "Only the previous two counts are necessary; this model keeps all counts for clarity."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-dp-stairs-004",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through dp stairs",
+        "answer": "13",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Steps",
+                "value": "6"
+              },
+              {
+                "label": "Base counts",
+                "value": "1, 1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Base: one empty path and one way to climb one step.",
+            "cells": [
+              {
+                "label": "ways(0)",
+                "value": "1"
+              },
+              {
+                "label": "ways(1)",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "2"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "1"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "1"
+              },
+              {
+                "label": "ways(i)",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "3"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "1"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "2"
+              },
+              {
+                "label": "ways(i)",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "4"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "2"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "3"
+              },
+              {
+                "label": "ways(i)",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "5"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "3"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "5"
+              },
+              {
+                "label": "ways(i)",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "6"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "5"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "8"
+              },
+              {
+                "label": "ways(i)",
+                "value": "13"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1) optimized",
+          "assumptions": "Only the previous two counts are necessary; this model keeps all counts for clarity."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-dp-stairs-005",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through dp stairs",
+        "answer": "21",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Steps",
+                "value": "7"
+              },
+              {
+                "label": "Base counts",
+                "value": "1, 1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Base: one empty path and one way to climb one step.",
+            "cells": [
+              {
+                "label": "ways(0)",
+                "value": "1"
+              },
+              {
+                "label": "ways(1)",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "2"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "1"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "1"
+              },
+              {
+                "label": "ways(i)",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "3"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "1"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "2"
+              },
+              {
+                "label": "ways(i)",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "4"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "2"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "3"
+              },
+              {
+                "label": "ways(i)",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "5"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "3"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "5"
+              },
+              {
+                "label": "ways(i)",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "6"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "5"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "8"
+              },
+              {
+                "label": "ways(i)",
+                "value": "13"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "7"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "8"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "13"
+              },
+              {
+                "label": "ways(i)",
+                "value": "21"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1) optimized",
+          "assumptions": "Only the previous two counts are necessary; this model keeps all counts for clarity."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-dp-stairs-006",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through dp stairs",
+        "answer": "34",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Steps",
+                "value": "8"
+              },
+              {
+                "label": "Base counts",
+                "value": "1, 1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Base: one empty path and one way to climb one step.",
+            "cells": [
+              {
+                "label": "ways(0)",
+                "value": "1"
+              },
+              {
+                "label": "ways(1)",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "2"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "1"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "1"
+              },
+              {
+                "label": "ways(i)",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "3"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "1"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "2"
+              },
+              {
+                "label": "ways(i)",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "4"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "2"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "3"
+              },
+              {
+                "label": "ways(i)",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "5"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "3"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "5"
+              },
+              {
+                "label": "ways(i)",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "6"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "5"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "8"
+              },
+              {
+                "label": "ways(i)",
+                "value": "13"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "7"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "8"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "13"
+              },
+              {
+                "label": "ways(i)",
+                "value": "21"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "8"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "13"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "21"
+              },
+              {
+                "label": "ways(i)",
+                "value": "34"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1) optimized",
+          "assumptions": "Only the previous two counts are necessary; this model keeps all counts for clarity."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-dp-stairs-007",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through dp stairs",
+        "answer": "55",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Steps",
+                "value": "9"
+              },
+              {
+                "label": "Base counts",
+                "value": "1, 1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Base: one empty path and one way to climb one step.",
+            "cells": [
+              {
+                "label": "ways(0)",
+                "value": "1"
+              },
+              {
+                "label": "ways(1)",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "2"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "1"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "1"
+              },
+              {
+                "label": "ways(i)",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "3"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "1"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "2"
+              },
+              {
+                "label": "ways(i)",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "4"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "2"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "3"
+              },
+              {
+                "label": "ways(i)",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "5"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "3"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "5"
+              },
+              {
+                "label": "ways(i)",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "6"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "5"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "8"
+              },
+              {
+                "label": "ways(i)",
+                "value": "13"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "7"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "8"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "13"
+              },
+              {
+                "label": "ways(i)",
+                "value": "21"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "8"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "13"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "21"
+              },
+              {
+                "label": "ways(i)",
+                "value": "34"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "9"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "21"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "34"
+              },
+              {
+                "label": "ways(i)",
+                "value": "55"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1) optimized",
+          "assumptions": "Only the previous two counts are necessary; this model keeps all counts for clarity."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-dp-stairs-008",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through dp stairs",
+        "answer": "89",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Steps",
+                "value": "10"
+              },
+              {
+                "label": "Base counts",
+                "value": "1, 1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Base: one empty path and one way to climb one step.",
+            "cells": [
+              {
+                "label": "ways(0)",
+                "value": "1"
+              },
+              {
+                "label": "ways(1)",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "2"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "1"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "1"
+              },
+              {
+                "label": "ways(i)",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "3"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "1"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "2"
+              },
+              {
+                "label": "ways(i)",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "4"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "2"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "3"
+              },
+              {
+                "label": "ways(i)",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "5"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "3"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "5"
+              },
+              {
+                "label": "ways(i)",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "6"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "5"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "8"
+              },
+              {
+                "label": "ways(i)",
+                "value": "13"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "7"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "8"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "13"
+              },
+              {
+                "label": "ways(i)",
+                "value": "21"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "8"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "13"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "21"
+              },
+              {
+                "label": "ways(i)",
+                "value": "34"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "9"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "21"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "34"
+              },
+              {
+                "label": "ways(i)",
+                "value": "55"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "10"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "34"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "55"
+              },
+              {
+                "label": "ways(i)",
+                "value": "89"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1) optimized",
+          "assumptions": "Only the previous two counts are necessary; this model keeps all counts for clarity."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-dp-stairs-009",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through dp stairs",
+        "answer": "144",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Steps",
+                "value": "11"
+              },
+              {
+                "label": "Base counts",
+                "value": "1, 1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Base: one empty path and one way to climb one step.",
+            "cells": [
+              {
+                "label": "ways(0)",
+                "value": "1"
+              },
+              {
+                "label": "ways(1)",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "2"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "1"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "1"
+              },
+              {
+                "label": "ways(i)",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "3"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "1"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "2"
+              },
+              {
+                "label": "ways(i)",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "4"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "2"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "3"
+              },
+              {
+                "label": "ways(i)",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "5"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "3"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "5"
+              },
+              {
+                "label": "ways(i)",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "6"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "5"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "8"
+              },
+              {
+                "label": "ways(i)",
+                "value": "13"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "7"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "8"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "13"
+              },
+              {
+                "label": "ways(i)",
+                "value": "21"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "8"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "13"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "21"
+              },
+              {
+                "label": "ways(i)",
+                "value": "34"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "9"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "21"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "34"
+              },
+              {
+                "label": "ways(i)",
+                "value": "55"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "10"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "34"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "55"
+              },
+              {
+                "label": "ways(i)",
+                "value": "89"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "11"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "55"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "89"
+              },
+              {
+                "label": "ways(i)",
+                "value": "144"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1) optimized",
+          "assumptions": "Only the previous two counts are necessary; this model keeps all counts for clarity."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-dp-stairs-010",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through dp stairs",
+        "answer": "233",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Steps",
+                "value": "12"
+              },
+              {
+                "label": "Base counts",
+                "value": "1, 1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Base: one empty path and one way to climb one step.",
+            "cells": [
+              {
+                "label": "ways(0)",
+                "value": "1"
+              },
+              {
+                "label": "ways(1)",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "2"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "1"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "1"
+              },
+              {
+                "label": "ways(i)",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "3"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "1"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "2"
+              },
+              {
+                "label": "ways(i)",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "4"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "2"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "3"
+              },
+              {
+                "label": "ways(i)",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "5"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "3"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "5"
+              },
+              {
+                "label": "ways(i)",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "6"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "5"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "8"
+              },
+              {
+                "label": "ways(i)",
+                "value": "13"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "7"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "8"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "13"
+              },
+              {
+                "label": "ways(i)",
+                "value": "21"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "8"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "13"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "21"
+              },
+              {
+                "label": "ways(i)",
+                "value": "34"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "9"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "21"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "34"
+              },
+              {
+                "label": "ways(i)",
+                "value": "55"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "10"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "34"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "55"
+              },
+              {
+                "label": "ways(i)",
+                "value": "89"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "11"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "55"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "89"
+              },
+              {
+                "label": "ways(i)",
+                "value": "144"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "12"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "89"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "144"
+              },
+              {
+                "label": "ways(i)",
+                "value": "233"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1) optimized",
+          "assumptions": "Only the previous two counts are necessary; this model keeps all counts for clarity."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-dp-stairs-011",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through dp stairs",
+        "answer": "377",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Steps",
+                "value": "13"
+              },
+              {
+                "label": "Base counts",
+                "value": "1, 1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Base: one empty path and one way to climb one step.",
+            "cells": [
+              {
+                "label": "ways(0)",
+                "value": "1"
+              },
+              {
+                "label": "ways(1)",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "2"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "1"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "1"
+              },
+              {
+                "label": "ways(i)",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "3"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "1"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "2"
+              },
+              {
+                "label": "ways(i)",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "4"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "2"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "3"
+              },
+              {
+                "label": "ways(i)",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "5"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "3"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "5"
+              },
+              {
+                "label": "ways(i)",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "6"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "5"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "8"
+              },
+              {
+                "label": "ways(i)",
+                "value": "13"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "7"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "8"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "13"
+              },
+              {
+                "label": "ways(i)",
+                "value": "21"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "8"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "13"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "21"
+              },
+              {
+                "label": "ways(i)",
+                "value": "34"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "9"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "21"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "34"
+              },
+              {
+                "label": "ways(i)",
+                "value": "55"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "10"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "34"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "55"
+              },
+              {
+                "label": "ways(i)",
+                "value": "89"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "11"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "55"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "89"
+              },
+              {
+                "label": "ways(i)",
+                "value": "144"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "12"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "89"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "144"
+              },
+              {
+                "label": "ways(i)",
+                "value": "233"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "13"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "144"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "233"
+              },
+              {
+                "label": "ways(i)",
+                "value": "377"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1) optimized",
+          "assumptions": "Only the previous two counts are necessary; this model keeps all counts for clarity."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-dp-stairs-012",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through dp stairs",
+        "answer": "610",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Steps",
+                "value": "14"
+              },
+              {
+                "label": "Base counts",
+                "value": "1, 1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Base: one empty path and one way to climb one step.",
+            "cells": [
+              {
+                "label": "ways(0)",
+                "value": "1"
+              },
+              {
+                "label": "ways(1)",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "2"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "1"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "1"
+              },
+              {
+                "label": "ways(i)",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "3"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "1"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "2"
+              },
+              {
+                "label": "ways(i)",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "4"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "2"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "3"
+              },
+              {
+                "label": "ways(i)",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "5"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "3"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "5"
+              },
+              {
+                "label": "ways(i)",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "6"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "5"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "8"
+              },
+              {
+                "label": "ways(i)",
+                "value": "13"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "7"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "8"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "13"
+              },
+              {
+                "label": "ways(i)",
+                "value": "21"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "8"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "13"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "21"
+              },
+              {
+                "label": "ways(i)",
+                "value": "34"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "9"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "21"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "34"
+              },
+              {
+                "label": "ways(i)",
+                "value": "55"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "10"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "34"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "55"
+              },
+              {
+                "label": "ways(i)",
+                "value": "89"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "11"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "55"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "89"
+              },
+              {
+                "label": "ways(i)",
+                "value": "144"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "12"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "89"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "144"
+              },
+              {
+                "label": "ways(i)",
+                "value": "233"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "13"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "144"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "233"
+              },
+              {
+                "label": "ways(i)",
+                "value": "377"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "14"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "233"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "377"
+              },
+              {
+                "label": "ways(i)",
+                "value": "610"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1) optimized",
+          "assumptions": "Only the previous two counts are necessary; this model keeps all counts for clarity."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-dp-stairs-013",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through dp stairs",
+        "answer": "987",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Steps",
+                "value": "15"
+              },
+              {
+                "label": "Base counts",
+                "value": "1, 1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Base: one empty path and one way to climb one step.",
+            "cells": [
+              {
+                "label": "ways(0)",
+                "value": "1"
+              },
+              {
+                "label": "ways(1)",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "2"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "1"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "1"
+              },
+              {
+                "label": "ways(i)",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "3"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "1"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "2"
+              },
+              {
+                "label": "ways(i)",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "4"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "2"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "3"
+              },
+              {
+                "label": "ways(i)",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "5"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "3"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "5"
+              },
+              {
+                "label": "ways(i)",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "6"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "5"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "8"
+              },
+              {
+                "label": "ways(i)",
+                "value": "13"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "7"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "8"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "13"
+              },
+              {
+                "label": "ways(i)",
+                "value": "21"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "8"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "13"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "21"
+              },
+              {
+                "label": "ways(i)",
+                "value": "34"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "9"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "21"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "34"
+              },
+              {
+                "label": "ways(i)",
+                "value": "55"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "10"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "34"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "55"
+              },
+              {
+                "label": "ways(i)",
+                "value": "89"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "11"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "55"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "89"
+              },
+              {
+                "label": "ways(i)",
+                "value": "144"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "12"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "89"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "144"
+              },
+              {
+                "label": "ways(i)",
+                "value": "233"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "13"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "144"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "233"
+              },
+              {
+                "label": "ways(i)",
+                "value": "377"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "14"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "233"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "377"
+              },
+              {
+                "label": "ways(i)",
+                "value": "610"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "15"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "377"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "610"
+              },
+              {
+                "label": "ways(i)",
+                "value": "987"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1) optimized",
+          "assumptions": "Only the previous two counts are necessary; this model keeps all counts for clarity."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-dp-stairs-014",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through dp stairs",
+        "answer": "1597",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Steps",
+                "value": "16"
+              },
+              {
+                "label": "Base counts",
+                "value": "1, 1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Base: one empty path and one way to climb one step.",
+            "cells": [
+              {
+                "label": "ways(0)",
+                "value": "1"
+              },
+              {
+                "label": "ways(1)",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "2"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "1"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "1"
+              },
+              {
+                "label": "ways(i)",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "3"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "1"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "2"
+              },
+              {
+                "label": "ways(i)",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "4"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "2"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "3"
+              },
+              {
+                "label": "ways(i)",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "5"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "3"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "5"
+              },
+              {
+                "label": "ways(i)",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "6"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "5"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "8"
+              },
+              {
+                "label": "ways(i)",
+                "value": "13"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "7"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "8"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "13"
+              },
+              {
+                "label": "ways(i)",
+                "value": "21"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "8"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "13"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "21"
+              },
+              {
+                "label": "ways(i)",
+                "value": "34"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "9"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "21"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "34"
+              },
+              {
+                "label": "ways(i)",
+                "value": "55"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "10"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "34"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "55"
+              },
+              {
+                "label": "ways(i)",
+                "value": "89"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "11"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "55"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "89"
+              },
+              {
+                "label": "ways(i)",
+                "value": "144"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "12"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "89"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "144"
+              },
+              {
+                "label": "ways(i)",
+                "value": "233"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "13"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "144"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "233"
+              },
+              {
+                "label": "ways(i)",
+                "value": "377"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "14"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "233"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "377"
+              },
+              {
+                "label": "ways(i)",
+                "value": "610"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "15"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "377"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "610"
+              },
+              {
+                "label": "ways(i)",
+                "value": "987"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "16"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "610"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "987"
+              },
+              {
+                "label": "ways(i)",
+                "value": "1597"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1) optimized",
+          "assumptions": "Only the previous two counts are necessary; this model keeps all counts for clarity."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-dp-stairs-015",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through dp stairs",
+        "answer": "2584",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Steps",
+                "value": "17"
+              },
+              {
+                "label": "Base counts",
+                "value": "1, 1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Base: one empty path and one way to climb one step.",
+            "cells": [
+              {
+                "label": "ways(0)",
+                "value": "1"
+              },
+              {
+                "label": "ways(1)",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "2"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "1"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "1"
+              },
+              {
+                "label": "ways(i)",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "3"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "1"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "2"
+              },
+              {
+                "label": "ways(i)",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "4"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "2"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "3"
+              },
+              {
+                "label": "ways(i)",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "5"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "3"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "5"
+              },
+              {
+                "label": "ways(i)",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "6"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "5"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "8"
+              },
+              {
+                "label": "ways(i)",
+                "value": "13"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "7"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "8"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "13"
+              },
+              {
+                "label": "ways(i)",
+                "value": "21"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "8"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "13"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "21"
+              },
+              {
+                "label": "ways(i)",
+                "value": "34"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "9"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "21"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "34"
+              },
+              {
+                "label": "ways(i)",
+                "value": "55"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "10"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "34"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "55"
+              },
+              {
+                "label": "ways(i)",
+                "value": "89"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "11"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "55"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "89"
+              },
+              {
+                "label": "ways(i)",
+                "value": "144"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "12"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "89"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "144"
+              },
+              {
+                "label": "ways(i)",
+                "value": "233"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "13"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "144"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "233"
+              },
+              {
+                "label": "ways(i)",
+                "value": "377"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "14"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "233"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "377"
+              },
+              {
+                "label": "ways(i)",
+                "value": "610"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "15"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "377"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "610"
+              },
+              {
+                "label": "ways(i)",
+                "value": "987"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "16"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "610"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "987"
+              },
+              {
+                "label": "ways(i)",
+                "value": "1597"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "17"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "987"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "1597"
+              },
+              {
+                "label": "ways(i)",
+                "value": "2584"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1) optimized",
+          "assumptions": "Only the previous two counts are necessary; this model keeps all counts for clarity."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-dp-stairs-016",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through dp stairs",
+        "answer": "4181",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Steps",
+                "value": "18"
+              },
+              {
+                "label": "Base counts",
+                "value": "1, 1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Base: one empty path and one way to climb one step.",
+            "cells": [
+              {
+                "label": "ways(0)",
+                "value": "1"
+              },
+              {
+                "label": "ways(1)",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "2"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "1"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "1"
+              },
+              {
+                "label": "ways(i)",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "3"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "1"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "2"
+              },
+              {
+                "label": "ways(i)",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "4"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "2"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "3"
+              },
+              {
+                "label": "ways(i)",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "5"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "3"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "5"
+              },
+              {
+                "label": "ways(i)",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "6"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "5"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "8"
+              },
+              {
+                "label": "ways(i)",
+                "value": "13"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "7"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "8"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "13"
+              },
+              {
+                "label": "ways(i)",
+                "value": "21"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "8"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "13"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "21"
+              },
+              {
+                "label": "ways(i)",
+                "value": "34"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "9"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "21"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "34"
+              },
+              {
+                "label": "ways(i)",
+                "value": "55"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "10"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "34"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "55"
+              },
+              {
+                "label": "ways(i)",
+                "value": "89"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "11"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "55"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "89"
+              },
+              {
+                "label": "ways(i)",
+                "value": "144"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "12"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "89"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "144"
+              },
+              {
+                "label": "ways(i)",
+                "value": "233"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "13"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "144"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "233"
+              },
+              {
+                "label": "ways(i)",
+                "value": "377"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "14"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "233"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "377"
+              },
+              {
+                "label": "ways(i)",
+                "value": "610"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "15"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "377"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "610"
+              },
+              {
+                "label": "ways(i)",
+                "value": "987"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "16"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "610"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "987"
+              },
+              {
+                "label": "ways(i)",
+                "value": "1597"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "17"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "987"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "1597"
+              },
+              {
+                "label": "ways(i)",
+                "value": "2584"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "18"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "1597"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "2584"
+              },
+              {
+                "label": "ways(i)",
+                "value": "4181"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1) optimized",
+          "assumptions": "Only the previous two counts are necessary; this model keeps all counts for clarity."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-dp-stairs-017",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through dp stairs",
+        "answer": "6765",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Steps",
+                "value": "19"
+              },
+              {
+                "label": "Base counts",
+                "value": "1, 1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Base: one empty path and one way to climb one step.",
+            "cells": [
+              {
+                "label": "ways(0)",
+                "value": "1"
+              },
+              {
+                "label": "ways(1)",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "2"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "1"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "1"
+              },
+              {
+                "label": "ways(i)",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "3"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "1"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "2"
+              },
+              {
+                "label": "ways(i)",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "4"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "2"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "3"
+              },
+              {
+                "label": "ways(i)",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "5"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "3"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "5"
+              },
+              {
+                "label": "ways(i)",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "6"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "5"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "8"
+              },
+              {
+                "label": "ways(i)",
+                "value": "13"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "7"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "8"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "13"
+              },
+              {
+                "label": "ways(i)",
+                "value": "21"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "8"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "13"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "21"
+              },
+              {
+                "label": "ways(i)",
+                "value": "34"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "9"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "21"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "34"
+              },
+              {
+                "label": "ways(i)",
+                "value": "55"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "10"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "34"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "55"
+              },
+              {
+                "label": "ways(i)",
+                "value": "89"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "11"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "55"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "89"
+              },
+              {
+                "label": "ways(i)",
+                "value": "144"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "12"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "89"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "144"
+              },
+              {
+                "label": "ways(i)",
+                "value": "233"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "13"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "144"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "233"
+              },
+              {
+                "label": "ways(i)",
+                "value": "377"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "14"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "233"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "377"
+              },
+              {
+                "label": "ways(i)",
+                "value": "610"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "15"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "377"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "610"
+              },
+              {
+                "label": "ways(i)",
+                "value": "987"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "16"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "610"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "987"
+              },
+              {
+                "label": "ways(i)",
+                "value": "1597"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "17"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "987"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "1597"
+              },
+              {
+                "label": "ways(i)",
+                "value": "2584"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "18"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "1597"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "2584"
+              },
+              {
+                "label": "ways(i)",
+                "value": "4181"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "19"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "2584"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "4181"
+              },
+              {
+                "label": "ways(i)",
+                "value": "6765"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1) optimized",
+          "assumptions": "Only the previous two counts are necessary; this model keeps all counts for clarity."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-dp-stairs-018",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through dp stairs",
+        "answer": "10946",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Steps",
+                "value": "20"
+              },
+              {
+                "label": "Base counts",
+                "value": "1, 1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Base: one empty path and one way to climb one step.",
+            "cells": [
+              {
+                "label": "ways(0)",
+                "value": "1"
+              },
+              {
+                "label": "ways(1)",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "2"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "1"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "1"
+              },
+              {
+                "label": "ways(i)",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "3"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "1"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "2"
+              },
+              {
+                "label": "ways(i)",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "4"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "2"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "3"
+              },
+              {
+                "label": "ways(i)",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "5"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "3"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "5"
+              },
+              {
+                "label": "ways(i)",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "6"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "5"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "8"
+              },
+              {
+                "label": "ways(i)",
+                "value": "13"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "7"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "8"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "13"
+              },
+              {
+                "label": "ways(i)",
+                "value": "21"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "8"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "13"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "21"
+              },
+              {
+                "label": "ways(i)",
+                "value": "34"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "9"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "21"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "34"
+              },
+              {
+                "label": "ways(i)",
+                "value": "55"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "10"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "34"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "55"
+              },
+              {
+                "label": "ways(i)",
+                "value": "89"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "11"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "55"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "89"
+              },
+              {
+                "label": "ways(i)",
+                "value": "144"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "12"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "89"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "144"
+              },
+              {
+                "label": "ways(i)",
+                "value": "233"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "13"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "144"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "233"
+              },
+              {
+                "label": "ways(i)",
+                "value": "377"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "14"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "233"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "377"
+              },
+              {
+                "label": "ways(i)",
+                "value": "610"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "15"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "377"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "610"
+              },
+              {
+                "label": "ways(i)",
+                "value": "987"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "16"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "610"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "987"
+              },
+              {
+                "label": "ways(i)",
+                "value": "1597"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "17"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "987"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "1597"
+              },
+              {
+                "label": "ways(i)",
+                "value": "2584"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "18"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "1597"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "2584"
+              },
+              {
+                "label": "ways(i)",
+                "value": "4181"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "19"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "2584"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "4181"
+              },
+              {
+                "label": "ways(i)",
+                "value": "6765"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "20"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "4181"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "6765"
+              },
+              {
+                "label": "ways(i)",
+                "value": "10946"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1) optimized",
+          "assumptions": "Only the previous two counts are necessary; this model keeps all counts for clarity."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-dp-stairs-019",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through dp stairs",
+        "answer": "17711",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Steps",
+                "value": "21"
+              },
+              {
+                "label": "Base counts",
+                "value": "1, 1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Base: one empty path and one way to climb one step.",
+            "cells": [
+              {
+                "label": "ways(0)",
+                "value": "1"
+              },
+              {
+                "label": "ways(1)",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "2"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "1"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "1"
+              },
+              {
+                "label": "ways(i)",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "3"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "1"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "2"
+              },
+              {
+                "label": "ways(i)",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "4"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "2"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "3"
+              },
+              {
+                "label": "ways(i)",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "5"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "3"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "5"
+              },
+              {
+                "label": "ways(i)",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "6"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "5"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "8"
+              },
+              {
+                "label": "ways(i)",
+                "value": "13"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "7"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "8"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "13"
+              },
+              {
+                "label": "ways(i)",
+                "value": "21"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "8"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "13"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "21"
+              },
+              {
+                "label": "ways(i)",
+                "value": "34"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "9"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "21"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "34"
+              },
+              {
+                "label": "ways(i)",
+                "value": "55"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "10"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "34"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "55"
+              },
+              {
+                "label": "ways(i)",
+                "value": "89"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "11"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "55"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "89"
+              },
+              {
+                "label": "ways(i)",
+                "value": "144"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "12"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "89"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "144"
+              },
+              {
+                "label": "ways(i)",
+                "value": "233"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "13"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "144"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "233"
+              },
+              {
+                "label": "ways(i)",
+                "value": "377"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "14"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "233"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "377"
+              },
+              {
+                "label": "ways(i)",
+                "value": "610"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "15"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "377"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "610"
+              },
+              {
+                "label": "ways(i)",
+                "value": "987"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "16"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "610"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "987"
+              },
+              {
+                "label": "ways(i)",
+                "value": "1597"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "17"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "987"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "1597"
+              },
+              {
+                "label": "ways(i)",
+                "value": "2584"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "18"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "1597"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "2584"
+              },
+              {
+                "label": "ways(i)",
+                "value": "4181"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "19"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "2584"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "4181"
+              },
+              {
+                "label": "ways(i)",
+                "value": "6765"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "20"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "4181"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "6765"
+              },
+              {
+                "label": "ways(i)",
+                "value": "10946"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "21"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "6765"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "10946"
+              },
+              {
+                "label": "ways(i)",
+                "value": "17711"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1) optimized",
+          "assumptions": "Only the previous two counts are necessary; this model keeps all counts for clarity."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-dp-stairs-020",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through dp stairs",
+        "answer": "28657",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Steps",
+                "value": "22"
+              },
+              {
+                "label": "Base counts",
+                "value": "1, 1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Base: one empty path and one way to climb one step.",
+            "cells": [
+              {
+                "label": "ways(0)",
+                "value": "1"
+              },
+              {
+                "label": "ways(1)",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "2"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "1"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "1"
+              },
+              {
+                "label": "ways(i)",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "3"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "1"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "2"
+              },
+              {
+                "label": "ways(i)",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "4"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "2"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "3"
+              },
+              {
+                "label": "ways(i)",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "5"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "3"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "5"
+              },
+              {
+                "label": "ways(i)",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "6"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "5"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "8"
+              },
+              {
+                "label": "ways(i)",
+                "value": "13"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "7"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "8"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "13"
+              },
+              {
+                "label": "ways(i)",
+                "value": "21"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "8"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "13"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "21"
+              },
+              {
+                "label": "ways(i)",
+                "value": "34"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "9"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "21"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "34"
+              },
+              {
+                "label": "ways(i)",
+                "value": "55"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "10"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "34"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "55"
+              },
+              {
+                "label": "ways(i)",
+                "value": "89"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "11"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "55"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "89"
+              },
+              {
+                "label": "ways(i)",
+                "value": "144"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "12"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "89"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "144"
+              },
+              {
+                "label": "ways(i)",
+                "value": "233"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "13"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "144"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "233"
+              },
+              {
+                "label": "ways(i)",
+                "value": "377"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "14"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "233"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "377"
+              },
+              {
+                "label": "ways(i)",
+                "value": "610"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "15"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "377"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "610"
+              },
+              {
+                "label": "ways(i)",
+                "value": "987"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "16"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "610"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "987"
+              },
+              {
+                "label": "ways(i)",
+                "value": "1597"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "17"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "987"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "1597"
+              },
+              {
+                "label": "ways(i)",
+                "value": "2584"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "18"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "1597"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "2584"
+              },
+              {
+                "label": "ways(i)",
+                "value": "4181"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "19"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "2584"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "4181"
+              },
+              {
+                "label": "ways(i)",
+                "value": "6765"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "20"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "4181"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "6765"
+              },
+              {
+                "label": "ways(i)",
+                "value": "10946"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "21"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "6765"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "10946"
+              },
+              {
+                "label": "ways(i)",
+                "value": "17711"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrive from one or two steps below.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "22"
+              },
+              {
+                "label": "ways(i-2)",
+                "value": "10946"
+              },
+              {
+                "label": "ways(i-1)",
+                "value": "17711"
+              },
+              {
+                "label": "ways(i)",
+                "value": "28657"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1) optimized",
+          "assumptions": "Only the previous two counts are necessary; this model keeps all counts for clarity."
+        }
+      }
+    }
+  ]
+}

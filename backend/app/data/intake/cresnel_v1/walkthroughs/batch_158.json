@@ -1,0 +1,2969 @@
+{
+  "schema": 1,
+  "source_blob": "fecac21c00c387ba349b8c11c817a6abbd10203b",
+  "source_batch": 158,
+  "family": "parametric:heap-kth-largest-distinct",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "items": [
+    {
+      "id": "bc-g20-param-heap-kth-largest-distinct-001",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through heap kth largest distinct",
+        "answer": "9",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "1, 8, 3, 9, 2, 5"
+              },
+              {
+                "label": "Rank",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep only the k largest values seen.",
+            "cells": [
+              {
+                "label": "v",
+                "value": "1"
+              },
+              {
+                "label": "k",
+                "value": "1"
+              },
+              {
+                "label": "retained",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep only the k largest values seen.",
+            "cells": [
+              {
+                "label": "v",
+                "value": "8"
+              },
+              {
+                "label": "k",
+                "value": "1"
+              },
+              {
+                "label": "retained",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep only the k largest values seen.",
+            "cells": [
+              {
+                "label": "v",
+                "value": "3"
+              },
+              {
+                "label": "k",
+                "value": "1"
+              },
+              {
+                "label": "retained",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep only the k largest values seen.",
+            "cells": [
+              {
+                "label": "v",
+                "value": "9"
+              },
+              {
+                "label": "k",
+                "value": "1"
+              },
+              {
+                "label": "retained",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep only the k largest values seen.",
+            "cells": [
+              {
+                "label": "v",
+                "value": "2"
+              },
+              {
+                "label": "k",
+                "value": "1"
+              },
+              {
+                "label": "retained",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep only the k largest values seen.",
+            "cells": [
+              {
+                "label": "v",
+                "value": "5"
+              },
+              {
+                "label": "k",
+                "value": "1"
+              },
+              {
+                "label": "retained",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Rank one means the largest, not the smallest.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "9"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n log k) with min-heap",
+          "space": "O(k)",
+          "assumptions": "Display sorts the retained values; actual heap uses logarithmic updates."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-heap-kth-largest-distinct-002",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through heap kth largest distinct",
+        "answer": "9",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "2, 9, 4, 10, 3, 6"
+              },
+              {
+                "label": "Rank",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep only the k largest values seen.",
+            "cells": [
+              {
+                "label": "v",
+                "value": "2"
+              },
+              {
+                "label": "k",
+                "value": "2"
+              },
+              {
+                "label": "retained",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep only the k largest values seen.",
+            "cells": [
+              {
+                "label": "v",
+                "value": "9"
+              },
+              {
+                "label": "k",
+                "value": "2"
+              },
+              {
+                "label": "retained",
+                "value": "9, 2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep only the k largest values seen.",
+            "cells": [
+              {
+                "label": "v",
+                "value": "4"
+              },
+              {
+                "label": "k",
+                "value": "2"
+              },
+              {
+                "label": "retained",
+                "value": "9, 4"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep only the k largest values seen.",
+            "cells": [
+              {
+                "label": "v",
+                "value": "10"
+              },
+              {
+                "label": "k",
+                "value": "2"
+              },
+              {
+                "label": "retained",
+                "value": "10, 9"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep only the k largest values seen.",
+            "cells": [
+              {
+                "label": "v",
+                "value": "3"
+              },
+              {
+                "label": "k",
+                "value": "2"
+              },
+              {
+                "label": "retained",
+                "value": "10, 9"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep only the k largest values seen.",
+            "cells": [
+              {
+                "label": "v",
+                "value": "6"
+              },
+              {
+                "label": "k",
+                "value": "2"
+              },
+              {
+                "label": "retained",
+                "value": "10, 9"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Rank one means the largest, not the smallest.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "9"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n log k) with min-heap",
+          "space": "O(k)",
+          "assumptions": "Display sorts the retained values; actual heap uses logarithmic updates."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-heap-kth-largest-distinct-003",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through heap kth largest distinct",
+        "answer": "7",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "3, 10, 5, 11, 4, 7"
+              },
+              {
+                "label": "Rank",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep only the k largest values seen.",
+            "cells": [
+              {
+                "label": "v",
+                "value": "3"
+              },
+              {
+                "label": "k",
+                "value": "3"
+              },
+              {
+                "label": "retained",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep only the k largest values seen.",
+            "cells": [
+              {
+                "label": "v",
+                "value": "10"
+              },
+              {
+                "label": "k",
+                "value": "3"
+              },
+              {
+                "label": "retained",
+                "value": "10, 3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep only the k largest values seen.",
+            "cells": [
+              {
+                "label": "v",
+                "value": "5"
+              },
+              {
+                "label": "k",
+                "value": "3"
+              },
+              {
+                "label": "retained",
+                "value": "10, 5, 3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep only the k largest values seen.",
+            "cells": [
+              {
+                "label": "v",
+                "value": "11"
+              },
+              {
+                "label": "k",
+                "value": "3"
+              },
+              {
+                "label": "retained",
+                "value": "11, 10, 5"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep only the k largest values seen.",
+            "cells": [
+              {
+                "label": "v",
+                "value": "4"
+              },
+              {
+                "label": "k",
+                "value": "3"
+              },
+              {
+                "label": "retained",
+                "value": "11, 10, 5"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep only the k largest values seen.",
+            "cells": [
+              {
+                "label": "v",
+                "value": "7"
+              },
+              {
+                "label": "k",
+                "value": "3"
+              },
+              {
+                "label": "retained",
+                "value": "11, 10, 7"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Rank one means the largest, not the smallest.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "7"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n log k) with min-heap",
+          "space": "O(k)",
+          "assumptions": "Display sorts the retained values; actual heap uses logarithmic updates."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-heap-kth-largest-distinct-004",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through heap kth largest distinct",
+        "answer": "6",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "4, 11, 6, 12, 5, 8"
+              },
+              {
+                "label": "Rank",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep only the k largest values seen.",
+            "cells": [
+              {
+                "label": "v",
+                "value": "4"
+              },
+              {
+                "label": "k",
+                "value": "4"
+              },
+              {
+                "label": "retained",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep only the k largest values seen.",
+            "cells": [
+              {
+                "label": "v",
+                "value": "11"
+              },
+              {
+                "label": "k",
+                "value": "4"
+              },
+              {
+                "label": "retained",
+                "value": "11, 4"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep only the k largest values seen.",
+            "cells": [
+              {
+                "label": "v",
+                "value": "6"
+              },
+              {
+                "label": "k",
+                "value": "4"
+              },
+              {
+                "label": "retained",
+                "value": "11, 6, 4"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep only the k largest values seen.",
+            "cells": [
+              {
+                "label": "v",
+                "value": "12"
+              },
+              {
+                "label": "k",
+                "value": "4"
+              },
+              {
+                "label": "retained",
+                "value": "12, 11, 6, 4"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep only the k largest values seen.",
+            "cells": [
+              {
+                "label": "v",
+                "value": "5"
+              },
+              {
+                "label": "k",
+                "value": "4"
+              },
+              {
+                "label": "retained",
+                "value": "12, 11, 6, 5"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep only the k largest values seen.",
+            "cells": [
+              {
+                "label": "v",
+                "value": "8"
+              },
+              {
+                "label": "k",
+                "value": "4"
+              },
+              {
+                "label": "retained",
+                "value": "12, 11, 8, 6"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Rank one means the largest, not the smallest.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "6"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n log k) with min-heap",
+          "space": "O(k)",
+          "assumptions": "Display sorts the retained values; actual heap uses logarithmic updates."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-heap-kth-largest-distinct-005",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through heap kth largest distinct",
+        "answer": "13",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "5, 12, 7, 13, 6, 9"
+              },
+              {
+                "label": "Rank",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep only the k largest values seen.",
+            "cells": [
+              {
+                "label": "v",
+                "value": "5"
+              },
+              {
+                "label": "k",
+                "value": "1"
+              },
+              {
+                "label": "retained",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep only the k largest values seen.",
+            "cells": [
+              {
+                "label": "v",
+                "value": "12"
+              },
+              {
+                "label": "k",
+                "value": "1"
+              },
+              {
+                "label": "retained",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep only the k largest values seen.",
+            "cells": [
+              {
+                "label": "v",
+                "value": "7"
+              },
+              {
+                "label": "k",
+                "value": "1"
+              },
+              {
+                "label": "retained",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep only the k largest values seen.",
+            "cells": [
+              {
+                "label": "v",
+                "value": "13"
+              },
+              {
+                "label": "k",
+                "value": "1"
+              },
+              {
+                "label": "retained",
+                "value": "13"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep only the k largest values seen.",
+            "cells": [
+              {
+                "label": "v",
+                "value": "6"
+              },
+              {
+                "label": "k",
+                "value": "1"
+              },
+              {
+                "label": "retained",
+                "value": "13"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep only the k largest values seen.",
+            "cells": [
+              {
+                "label": "v",
+                "value": "9"
+              },
+              {
+                "label": "k",
+                "value": "1"
+              },
+              {
+                "label": "retained",
+                "value": "13"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Rank one means the largest, not the smallest.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "13"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n log k) with min-heap",
+          "space": "O(k)",
+          "assumptions": "Display sorts the retained values; actual heap uses logarithmic updates."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-heap-kth-largest-distinct-006",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through heap kth largest distinct",
+        "answer": "13",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "6, 13, 8, 14, 7, 10"
+              },
+              {
+                "label": "Rank",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep only the k largest values seen.",
+            "cells": [
+              {
+                "label": "v",
+                "value": "6"
+              },
+              {
+                "label": "k",
+                "value": "2"
+              },
+              {
+                "label": "retained",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep only the k largest values seen.",
+            "cells": [
+              {
+                "label": "v",
+                "value": "13"
+              },
+              {
+                "label": "k",
+                "value": "2"
+              },
+              {
+                "label": "retained",
+                "value": "13, 6"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep only the k largest values seen.",
+            "cells": [
+              {
+                "label": "v",
+                "value": "8"
+              },
+              {
+                "label": "k",
+                "value": "2"
+              },
+              {
+                "label": "retained",
+                "value": "13, 8"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep only the k largest values seen.",
+            "cells": [
+              {
+                "label": "v",
+                "value": "14"
+              },
+              {
+                "label": "k",
+                "value": "2"
+              },
+              {
+                "label": "retained",
+                "value": "14, 13"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep only the k largest values seen.",
+            "cells": [
+              {
+                "label": "v",
+                "value": "7"
+              },
+              {
+                "label": "k",
+                "value": "2"
+              },
+              {
+                "label": "retained",
+                "value": "14, 13"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep only the k largest values seen.",
+            "cells": [
+              {
+                "label": "v",
+                "value": "10"
+              },
+              {
+                "label": "k",
+                "value": "2"
+              },
+              {
+                "label": "retained",
+                "value": "14, 13"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Rank one means the largest, not the smallest.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "13"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n log k) with min-heap",
+          "space": "O(k)",
+          "assumptions": "Display sorts the retained values; actual heap uses logarithmic updates."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-heap-kth-largest-distinct-007",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through heap kth largest distinct",
+        "answer": "11",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "7, 14, 9, 15, 8, 11"
+              },
+              {
+                "label": "Rank",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep only the k largest values seen.",
+            "cells": [
+              {
+                "label": "v",
+                "value": "7"
+              },
+              {
+                "label": "k",
+                "value": "3"
+              },
+              {
+                "label": "retained",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep only the k largest values seen.",
+            "cells": [
+              {
+                "label": "v",
+                "value": "14"
+              },
+              {
+                "label": "k",
+                "value": "3"
+              },
+              {
+                "label": "retained",
+                "value": "14, 7"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep only the k largest values seen.",
+            "cells": [
+              {
+                "label": "v",
+                "value": "9"
+              },
+              {
+                "label": "k",
+                "value": "3"
+              },
+              {
+                "label": "retained",
+                "value": "14, 9, 7"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep only the k largest values seen.",
+            "cells": [
+              {
+                "label": "v",
+                "value": "15"
+              },
+              {
+                "label": "k",
+                "value": "3"
+              },
+              {
+                "label": "retained",
+                "value": "15, 14, 9"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep only the k largest values seen.",
+            "cells": [
+              {
+                "label": "v",
+                "value": "8"
+              },
+              {
+                "label": "k",
+                "value": "3"
+              },
+              {
+                "label": "retained",
+                "value": "15, 14, 9"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep only the k largest values seen.",
+            "cells": [
+              {
+                "label": "v",
+                "value": "11"
+              },
+              {
+                "label": "k",
+                "value": "3"
+              },
+              {
+                "label": "retained",
+                "value": "15, 14, 11"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Rank one means the largest, not the smallest.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "11"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n log k) with min-heap",
+          "space": "O(k)",
+          "assumptions": "Display sorts the retained values; actual heap uses logarithmic updates."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-heap-kth-largest-distinct-008",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through heap kth largest distinct",
+        "answer": "10",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "8, 15, 10, 16, 9, 12"
+              },
+              {
+                "label": "Rank",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep only the k largest values seen.",
+            "cells": [
+              {
+                "label": "v",
+                "value": "8"
+              },
+              {
+                "label": "k",
+                "value": "4"
+              },
+              {
+                "label": "retained",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep only the k largest values seen.",
+            "cells": [
+              {
+                "label": "v",
+                "value": "15"
+              },
+              {
+                "label": "k",
+                "value": "4"
+              },
+              {
+                "label": "retained",
+                "value": "15, 8"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep only the k largest values seen.",
+            "cells": [
+              {
+                "label": "v",
+                "value": "10"
+              },
+              {
+                "label": "k",
+                "value": "4"
+              },
+              {
+                "label": "retained",
+                "value": "15, 10, 8"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep only the k largest values seen.",
+            "cells": [
+              {
+                "label": "v",
+                "value": "16"
+              },
+              {
+                "label": "k",
+                "value": "4"
+              },
+              {
+                "label": "retained",
+                "value": "16, 15, 10, 8"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep only the k largest values seen.",
+            "cells": [
+              {
+                "label": "v",
+                "value": "9"
+              },
+              {
+                "label": "k",
+                "value": "4"
+              },
+              {
+                "label": "retained",
+                "value": "16, 15, 10, 9"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep only the k largest values seen.",
+            "cells": [
+              {
+                "label": "v",
+                "value": "12"
+              },
+              {
+                "label": "k",
+                "value": "4"
+              },
+              {
+                "label": "retained",
+                "value": "16, 15, 12, 10"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Rank one means the largest, not the smallest.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "10"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n log k) with min-heap",
+          "space": "O(k)",
+          "assumptions": "Display sorts the retained values; actual heap uses logarithmic updates."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-heap-kth-largest-distinct-009",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through heap kth largest distinct",
+        "answer": "17",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "9, 16, 11, 17, 10, 13"
+              },
+              {
+                "label": "Rank",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep only the k largest values seen.",
+            "cells": [
+              {
+                "label": "v",
+                "value": "9"
+              },
+              {
+                "label": "k",
+                "value": "1"
+              },
+              {
+                "label": "retained",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep only the k largest values seen.",
+            "cells": [
+              {
+                "label": "v",
+                "value": "16"
+              },
+              {
+                "label": "k",
+                "value": "1"
+              },
+              {
+                "label": "retained",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep only the k largest values seen.",
+            "cells": [
+              {
+                "label": "v",
+                "value": "11"
+              },
+              {
+                "label": "k",
+                "value": "1"
+              },
+              {
+                "label": "retained",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep only the k largest values seen.",
+            "cells": [
+              {
+                "label": "v",
+                "value": "17"
+              },
+              {
+                "label": "k",
+                "value": "1"
+              },
+              {
+                "label": "retained",
+                "value": "17"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep only the k largest values seen.",
+            "cells": [
+              {
+                "label": "v",
+                "value": "10"
+              },
+              {
+                "label": "k",
+                "value": "1"
+              },
+              {
+                "label": "retained",
+                "value": "17"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep only the k largest values seen.",
+            "cells": [
+              {
+                "label": "v",
+                "value": "13"
+              },
+              {
+                "label": "k",
+                "value": "1"
+              },
+              {
+                "label": "retained",
+                "value": "17"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Rank one means the largest, not the smallest.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "17"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n log k) with min-heap",
+          "space": "O(k)",
+          "assumptions": "Display sorts the retained values; actual heap uses logarithmic updates."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-heap-kth-largest-distinct-010",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through heap kth largest distinct",
+        "answer": "17",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "10, 17, 12, 18, 11, 14"
+              },
+              {
+                "label": "Rank",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep only the k largest values seen.",
+            "cells": [
+              {
+                "label": "v",
+                "value": "10"
+              },
+              {
+                "label": "k",
+                "value": "2"
+              },
+              {
+                "label": "retained",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep only the k largest values seen.",
+            "cells": [
+              {
+                "label": "v",
+                "value": "17"
+              },
+              {
+                "label": "k",
+                "value": "2"
+              },
+              {
+                "label": "retained",
+                "value": "17, 10"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep only the k largest values seen.",
+            "cells": [
+              {
+                "label": "v",
+                "value": "12"
+              },
+              {
+                "label": "k",
+                "value": "2"
+              },
+              {
+                "label": "retained",
+                "value": "17, 12"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep only the k largest values seen.",
+            "cells": [
+              {
+                "label": "v",
+                "value": "18"
+              },
+              {
+                "label": "k",
+                "value": "2"
+              },
+              {
+                "label": "retained",
+                "value": "18, 17"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep only the k largest values seen.",
+            "cells": [
+              {
+                "label": "v",
+                "value": "11"
+              },
+              {
+                "label": "k",
+                "value": "2"
+              },
+              {
+                "label": "retained",
+                "value": "18, 17"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep only the k largest values seen.",
+            "cells": [
+              {
+                "label": "v",
+                "value": "14"
+              },
+              {
+                "label": "k",
+                "value": "2"
+              },
+              {
+                "label": "retained",
+                "value": "18, 17"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Rank one means the largest, not the smallest.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "17"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n log k) with min-heap",
+          "space": "O(k)",
+          "assumptions": "Display sorts the retained values; actual heap uses logarithmic updates."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-heap-kth-largest-distinct-011",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through heap kth largest distinct",
+        "answer": "15",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "11, 18, 13, 19, 12, 15"
+              },
+              {
+                "label": "Rank",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep only the k largest values seen.",
+            "cells": [
+              {
+                "label": "v",
+                "value": "11"
+              },
+              {
+                "label": "k",
+                "value": "3"
+              },
+              {
+                "label": "retained",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep only the k largest values seen.",
+            "cells": [
+              {
+                "label": "v",
+                "value": "18"
+              },
+              {
+                "label": "k",
+                "value": "3"
+              },
+              {
+                "label": "retained",
+                "value": "18, 11"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep only the k largest values seen.",
+            "cells": [
+              {
+                "label": "v",
+                "value": "13"
+              },
+              {
+                "label": "k",
+                "value": "3"
+              },
+              {
+                "label": "retained",
+                "value": "18, 13, 11"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep only the k largest values seen.",
+            "cells": [
+              {
+                "label": "v",
+                "value": "19"
+              },
+              {
+                "label": "k",
+                "value": "3"
+              },
+              {
+                "label": "retained",
+                "value": "19, 18, 13"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep only the k largest values seen.",
+            "cells": [
+              {
+                "label": "v",
+                "value": "12"
+              },
+              {
+                "label": "k",
+                "value": "3"
+              },
+              {
+                "label": "retained",
+                "value": "19, 18, 13"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep only the k largest values seen.",
+            "cells": [
+              {
+                "label": "v",
+                "value": "15"
+              },
+              {
+                "label": "k",
+                "value": "3"
+              },
+              {
+                "label": "retained",
+                "value": "19, 18, 15"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Rank one means the largest, not the smallest.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "15"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n log k) with min-heap",
+          "space": "O(k)",
+          "assumptions": "Display sorts the retained values; actual heap uses logarithmic updates."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-heap-kth-largest-distinct-012",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through heap kth largest distinct",
+        "answer": "14",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "12, 19, 14, 20, 13, 16"
+              },
+              {
+                "label": "Rank",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep only the k largest values seen.",
+            "cells": [
+              {
+                "label": "v",
+                "value": "12"
+              },
+              {
+                "label": "k",
+                "value": "4"
+              },
+              {
+                "label": "retained",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep only the k largest values seen.",
+            "cells": [
+              {
+                "label": "v",
+                "value": "19"
+              },
+              {
+                "label": "k",
+                "value": "4"
+              },
+              {
+                "label": "retained",
+                "value": "19, 12"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep only the k largest values seen.",
+            "cells": [
+              {
+                "label": "v",
+                "value": "14"
+              },
+              {
+                "label": "k",
+                "value": "4"
+              },
+              {
+                "label": "retained",
+                "value": "19, 14, 12"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep only the k largest values seen.",
+            "cells": [
+              {
+                "label": "v",
+                "value": "20"
+              },
+              {
+                "label": "k",
+                "value": "4"
+              },
+              {
+                "label": "retained",
+                "value": "20, 19, 14, 12"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep only the k largest values seen.",
+            "cells": [
+              {
+                "label": "v",
+                "value": "13"
+              },
+              {
+                "label": "k",
+                "value": "4"
+              },
+              {
+                "label": "retained",
+                "value": "20, 19, 14, 13"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep only the k largest values seen.",
+            "cells": [
+              {
+                "label": "v",
+                "value": "16"
+              },
+              {
+                "label": "k",
+                "value": "4"
+              },
+              {
+                "label": "retained",
+                "value": "20, 19, 16, 14"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Rank one means the largest, not the smallest.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "14"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n log k) with min-heap",
+          "space": "O(k)",
+          "assumptions": "Display sorts the retained values; actual heap uses logarithmic updates."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-heap-kth-largest-distinct-013",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through heap kth largest distinct",
+        "answer": "21",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "13, 20, 15, 21, 14, 17"
+              },
+              {
+                "label": "Rank",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep only the k largest values seen.",
+            "cells": [
+              {
+                "label": "v",
+                "value": "13"
+              },
+              {
+                "label": "k",
+                "value": "1"
+              },
+              {
+                "label": "retained",
+                "value": "13"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep only the k largest values seen.",
+            "cells": [
+              {
+                "label": "v",
+                "value": "20"
+              },
+              {
+                "label": "k",
+                "value": "1"
+              },
+              {
+                "label": "retained",
+                "value": "20"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep only the k largest values seen.",
+            "cells": [
+              {
+                "label": "v",
+                "value": "15"
+              },
+              {
+                "label": "k",
+                "value": "1"
+              },
+              {
+                "label": "retained",
+                "value": "20"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep only the k largest values seen.",
+            "cells": [
+              {
+                "label": "v",
+                "value": "21"
+              },
+              {
+                "label": "k",
+                "value": "1"
+              },
+              {
+                "label": "retained",
+                "value": "21"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep only the k largest values seen.",
+            "cells": [
+              {
+                "label": "v",
+                "value": "14"
+              },
+              {
+                "label": "k",
+                "value": "1"
+              },
+              {
+                "label": "retained",
+                "value": "21"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep only the k largest values seen.",
+            "cells": [
+              {
+                "label": "v",
+                "value": "17"
+              },
+              {
+                "label": "k",
+                "value": "1"
+              },
+              {
+                "label": "retained",
+                "value": "21"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Rank one means the largest, not the smallest.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "21"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n log k) with min-heap",
+          "space": "O(k)",
+          "assumptions": "Display sorts the retained values; actual heap uses logarithmic updates."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-heap-kth-largest-distinct-014",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through heap kth largest distinct",
+        "answer": "21",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "14, 21, 16, 22, 15, 18"
+              },
+              {
+                "label": "Rank",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep only the k largest values seen.",
+            "cells": [
+              {
+                "label": "v",
+                "value": "14"
+              },
+              {
+                "label": "k",
+                "value": "2"
+              },
+              {
+                "label": "retained",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep only the k largest values seen.",
+            "cells": [
+              {
+                "label": "v",
+                "value": "21"
+              },
+              {
+                "label": "k",
+                "value": "2"
+              },
+              {
+                "label": "retained",
+                "value": "21, 14"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep only the k largest values seen.",
+            "cells": [
+              {
+                "label": "v",
+                "value": "16"
+              },
+              {
+                "label": "k",
+                "value": "2"
+              },
+              {
+                "label": "retained",
+                "value": "21, 16"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep only the k largest values seen.",
+            "cells": [
+              {
+                "label": "v",
+                "value": "22"
+              },
+              {
+                "label": "k",
+                "value": "2"
+              },
+              {
+                "label": "retained",
+                "value": "22, 21"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep only the k largest values seen.",
+            "cells": [
+              {
+                "label": "v",
+                "value": "15"
+              },
+              {
+                "label": "k",
+                "value": "2"
+              },
+              {
+                "label": "retained",
+                "value": "22, 21"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep only the k largest values seen.",
+            "cells": [
+              {
+                "label": "v",
+                "value": "18"
+              },
+              {
+                "label": "k",
+                "value": "2"
+              },
+              {
+                "label": "retained",
+                "value": "22, 21"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Rank one means the largest, not the smallest.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "21"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n log k) with min-heap",
+          "space": "O(k)",
+          "assumptions": "Display sorts the retained values; actual heap uses logarithmic updates."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-heap-kth-largest-distinct-015",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through heap kth largest distinct",
+        "answer": "19",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "15, 22, 17, 23, 16, 19"
+              },
+              {
+                "label": "Rank",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep only the k largest values seen.",
+            "cells": [
+              {
+                "label": "v",
+                "value": "15"
+              },
+              {
+                "label": "k",
+                "value": "3"
+              },
+              {
+                "label": "retained",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep only the k largest values seen.",
+            "cells": [
+              {
+                "label": "v",
+                "value": "22"
+              },
+              {
+                "label": "k",
+                "value": "3"
+              },
+              {
+                "label": "retained",
+                "value": "22, 15"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep only the k largest values seen.",
+            "cells": [
+              {
+                "label": "v",
+                "value": "17"
+              },
+              {
+                "label": "k",
+                "value": "3"
+              },
+              {
+                "label": "retained",
+                "value": "22, 17, 15"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep only the k largest values seen.",
+            "cells": [
+              {
+                "label": "v",
+                "value": "23"
+              },
+              {
+                "label": "k",
+                "value": "3"
+              },
+              {
+                "label": "retained",
+                "value": "23, 22, 17"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep only the k largest values seen.",
+            "cells": [
+              {
+                "label": "v",
+                "value": "16"
+              },
+              {
+                "label": "k",
+                "value": "3"
+              },
+              {
+                "label": "retained",
+                "value": "23, 22, 17"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep only the k largest values seen.",
+            "cells": [
+              {
+                "label": "v",
+                "value": "19"
+              },
+              {
+                "label": "k",
+                "value": "3"
+              },
+              {
+                "label": "retained",
+                "value": "23, 22, 19"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Rank one means the largest, not the smallest.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "19"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n log k) with min-heap",
+          "space": "O(k)",
+          "assumptions": "Display sorts the retained values; actual heap uses logarithmic updates."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-heap-kth-largest-distinct-016",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through heap kth largest distinct",
+        "answer": "18",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "16, 23, 18, 24, 17, 20"
+              },
+              {
+                "label": "Rank",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep only the k largest values seen.",
+            "cells": [
+              {
+                "label": "v",
+                "value": "16"
+              },
+              {
+                "label": "k",
+                "value": "4"
+              },
+              {
+                "label": "retained",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep only the k largest values seen.",
+            "cells": [
+              {
+                "label": "v",
+                "value": "23"
+              },
+              {
+                "label": "k",
+                "value": "4"
+              },
+              {
+                "label": "retained",
+                "value": "23, 16"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep only the k largest values seen.",
+            "cells": [
+              {
+                "label": "v",
+                "value": "18"
+              },
+              {
+                "label": "k",
+                "value": "4"
+              },
+              {
+                "label": "retained",
+                "value": "23, 18, 16"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep only the k largest values seen.",
+            "cells": [
+              {
+                "label": "v",
+                "value": "24"
+              },
+              {
+                "label": "k",
+                "value": "4"
+              },
+              {
+                "label": "retained",
+                "value": "24, 23, 18, 16"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep only the k largest values seen.",
+            "cells": [
+              {
+                "label": "v",
+                "value": "17"
+              },
+              {
+                "label": "k",
+                "value": "4"
+              },
+              {
+                "label": "retained",
+                "value": "24, 23, 18, 17"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep only the k largest values seen.",
+            "cells": [
+              {
+                "label": "v",
+                "value": "20"
+              },
+              {
+                "label": "k",
+                "value": "4"
+              },
+              {
+                "label": "retained",
+                "value": "24, 23, 20, 18"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Rank one means the largest, not the smallest.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "18"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n log k) with min-heap",
+          "space": "O(k)",
+          "assumptions": "Display sorts the retained values; actual heap uses logarithmic updates."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-heap-kth-largest-distinct-017",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through heap kth largest distinct",
+        "answer": "25",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "17, 24, 19, 25, 18, 21"
+              },
+              {
+                "label": "Rank",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep only the k largest values seen.",
+            "cells": [
+              {
+                "label": "v",
+                "value": "17"
+              },
+              {
+                "label": "k",
+                "value": "1"
+              },
+              {
+                "label": "retained",
+                "value": "17"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep only the k largest values seen.",
+            "cells": [
+              {
+                "label": "v",
+                "value": "24"
+              },
+              {
+                "label": "k",
+                "value": "1"
+              },
+              {
+                "label": "retained",
+                "value": "24"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep only the k largest values seen.",
+            "cells": [
+              {
+                "label": "v",
+                "value": "19"
+              },
+              {
+                "label": "k",
+                "value": "1"
+              },
+              {
+                "label": "retained",
+                "value": "24"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep only the k largest values seen.",
+            "cells": [
+              {
+                "label": "v",
+                "value": "25"
+              },
+              {
+                "label": "k",
+                "value": "1"
+              },
+              {
+                "label": "retained",
+                "value": "25"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep only the k largest values seen.",
+            "cells": [
+              {
+                "label": "v",
+                "value": "18"
+              },
+              {
+                "label": "k",
+                "value": "1"
+              },
+              {
+                "label": "retained",
+                "value": "25"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep only the k largest values seen.",
+            "cells": [
+              {
+                "label": "v",
+                "value": "21"
+              },
+              {
+                "label": "k",
+                "value": "1"
+              },
+              {
+                "label": "retained",
+                "value": "25"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Rank one means the largest, not the smallest.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "25"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n log k) with min-heap",
+          "space": "O(k)",
+          "assumptions": "Display sorts the retained values; actual heap uses logarithmic updates."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-heap-kth-largest-distinct-018",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through heap kth largest distinct",
+        "answer": "25",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "18, 25, 20, 26, 19, 22"
+              },
+              {
+                "label": "Rank",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep only the k largest values seen.",
+            "cells": [
+              {
+                "label": "v",
+                "value": "18"
+              },
+              {
+                "label": "k",
+                "value": "2"
+              },
+              {
+                "label": "retained",
+                "value": "18"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep only the k largest values seen.",
+            "cells": [
+              {
+                "label": "v",
+                "value": "25"
+              },
+              {
+                "label": "k",
+                "value": "2"
+              },
+              {
+                "label": "retained",
+                "value": "25, 18"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep only the k largest values seen.",
+            "cells": [
+              {
+                "label": "v",
+                "value": "20"
+              },
+              {
+                "label": "k",
+                "value": "2"
+              },
+              {
+                "label": "retained",
+                "value": "25, 20"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep only the k largest values seen.",
+            "cells": [
+              {
+                "label": "v",
+                "value": "26"
+              },
+              {
+                "label": "k",
+                "value": "2"
+              },
+              {
+                "label": "retained",
+                "value": "26, 25"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep only the k largest values seen.",
+            "cells": [
+              {
+                "label": "v",
+                "value": "19"
+              },
+              {
+                "label": "k",
+                "value": "2"
+              },
+              {
+                "label": "retained",
+                "value": "26, 25"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep only the k largest values seen.",
+            "cells": [
+              {
+                "label": "v",
+                "value": "22"
+              },
+              {
+                "label": "k",
+                "value": "2"
+              },
+              {
+                "label": "retained",
+                "value": "26, 25"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Rank one means the largest, not the smallest.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "25"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n log k) with min-heap",
+          "space": "O(k)",
+          "assumptions": "Display sorts the retained values; actual heap uses logarithmic updates."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-heap-kth-largest-distinct-019",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through heap kth largest distinct",
+        "answer": "23",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "19, 26, 21, 27, 20, 23"
+              },
+              {
+                "label": "Rank",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep only the k largest values seen.",
+            "cells": [
+              {
+                "label": "v",
+                "value": "19"
+              },
+              {
+                "label": "k",
+                "value": "3"
+              },
+              {
+                "label": "retained",
+                "value": "19"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep only the k largest values seen.",
+            "cells": [
+              {
+                "label": "v",
+                "value": "26"
+              },
+              {
+                "label": "k",
+                "value": "3"
+              },
+              {
+                "label": "retained",
+                "value": "26, 19"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep only the k largest values seen.",
+            "cells": [
+              {
+                "label": "v",
+                "value": "21"
+              },
+              {
+                "label": "k",
+                "value": "3"
+              },
+              {
+                "label": "retained",
+                "value": "26, 21, 19"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep only the k largest values seen.",
+            "cells": [
+              {
+                "label": "v",
+                "value": "27"
+              },
+              {
+                "label": "k",
+                "value": "3"
+              },
+              {
+                "label": "retained",
+                "value": "27, 26, 21"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep only the k largest values seen.",
+            "cells": [
+              {
+                "label": "v",
+                "value": "20"
+              },
+              {
+                "label": "k",
+                "value": "3"
+              },
+              {
+                "label": "retained",
+                "value": "27, 26, 21"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep only the k largest values seen.",
+            "cells": [
+              {
+                "label": "v",
+                "value": "23"
+              },
+              {
+                "label": "k",
+                "value": "3"
+              },
+              {
+                "label": "retained",
+                "value": "27, 26, 23"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Rank one means the largest, not the smallest.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "23"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n log k) with min-heap",
+          "space": "O(k)",
+          "assumptions": "Display sorts the retained values; actual heap uses logarithmic updates."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-heap-kth-largest-distinct-020",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through heap kth largest distinct",
+        "answer": "22",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "20, 27, 22, 28, 21, 24"
+              },
+              {
+                "label": "Rank",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep only the k largest values seen.",
+            "cells": [
+              {
+                "label": "v",
+                "value": "20"
+              },
+              {
+                "label": "k",
+                "value": "4"
+              },
+              {
+                "label": "retained",
+                "value": "20"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep only the k largest values seen.",
+            "cells": [
+              {
+                "label": "v",
+                "value": "27"
+              },
+              {
+                "label": "k",
+                "value": "4"
+              },
+              {
+                "label": "retained",
+                "value": "27, 20"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep only the k largest values seen.",
+            "cells": [
+              {
+                "label": "v",
+                "value": "22"
+              },
+              {
+                "label": "k",
+                "value": "4"
+              },
+              {
+                "label": "retained",
+                "value": "27, 22, 20"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep only the k largest values seen.",
+            "cells": [
+              {
+                "label": "v",
+                "value": "28"
+              },
+              {
+                "label": "k",
+                "value": "4"
+              },
+              {
+                "label": "retained",
+                "value": "28, 27, 22, 20"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep only the k largest values seen.",
+            "cells": [
+              {
+                "label": "v",
+                "value": "21"
+              },
+              {
+                "label": "k",
+                "value": "4"
+              },
+              {
+                "label": "retained",
+                "value": "28, 27, 22, 21"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep only the k largest values seen.",
+            "cells": [
+              {
+                "label": "v",
+                "value": "24"
+              },
+              {
+                "label": "k",
+                "value": "4"
+              },
+              {
+                "label": "retained",
+                "value": "28, 27, 24, 22"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Rank one means the largest, not the smallest.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "22"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n log k) with min-heap",
+          "space": "O(k)",
+          "assumptions": "Display sorts the retained values; actual heap uses logarithmic updates."
+        }
+      }
+    }
+  ]
+}

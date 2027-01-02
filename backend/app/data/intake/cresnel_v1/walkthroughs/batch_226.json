@@ -1,0 +1,2589 @@
+{
+  "schema": 1,
+  "source_blob": "8edab4b73eed061d76ef3258b2aafc6f068d4784",
+  "source_batch": 226,
+  "family": "parametric:dijkstra-three-route-relaxation",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "items": [
+    {
+      "id": "bc-g20-param-dijkstra-three-route-relaxation-001",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Compare nonnegative shortest paths",
+        "answer": "7",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "S→A",
+                "value": "9"
+              },
+              {
+                "label": "S→B",
+                "value": "2"
+              },
+              {
+                "label": "B→A",
+                "value": "1"
+              },
+              {
+                "label": "A→T",
+                "value": "4"
+              },
+              {
+                "label": "B→T",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Compare all three possible paths; a locally short edge may not give the shortest full path.",
+            "cells": [
+              {
+                "label": "S→A",
+                "value": "9"
+              },
+              {
+                "label": "S→B",
+                "value": "2"
+              },
+              {
+                "label": "B→A",
+                "value": "1"
+              },
+              {
+                "label": "A→T",
+                "value": "4"
+              },
+              {
+                "label": "B→T",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "S-A-T costs 13; S-B-T costs 12; S-B-A-T costs 7. Minimum = 7.",
+            "cells": [
+              {
+                "label": "S-A-T",
+                "value": "13"
+              },
+              {
+                "label": "S-B-T",
+                "value": "12"
+              },
+              {
+                "label": "S-B-A-T",
+                "value": "7"
+              },
+              {
+                "label": "Shortest",
+                "value": "7"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-dijkstra-three-route-relaxation-002",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Compare nonnegative shortest paths",
+        "answer": "10",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "S→A",
+                "value": "10"
+              },
+              {
+                "label": "S→B",
+                "value": "3"
+              },
+              {
+                "label": "B→A",
+                "value": "2"
+              },
+              {
+                "label": "A→T",
+                "value": "5"
+              },
+              {
+                "label": "B→T",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Compare all three possible paths; a locally short edge may not give the shortest full path.",
+            "cells": [
+              {
+                "label": "S→A",
+                "value": "10"
+              },
+              {
+                "label": "S→B",
+                "value": "3"
+              },
+              {
+                "label": "B→A",
+                "value": "2"
+              },
+              {
+                "label": "A→T",
+                "value": "5"
+              },
+              {
+                "label": "B→T",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "S-A-T costs 15; S-B-T costs 14; S-B-A-T costs 10. Minimum = 10.",
+            "cells": [
+              {
+                "label": "S-A-T",
+                "value": "15"
+              },
+              {
+                "label": "S-B-T",
+                "value": "14"
+              },
+              {
+                "label": "S-B-A-T",
+                "value": "10"
+              },
+              {
+                "label": "Shortest",
+                "value": "10"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-dijkstra-three-route-relaxation-003",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Compare nonnegative shortest paths",
+        "answer": "13",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "S→A",
+                "value": "11"
+              },
+              {
+                "label": "S→B",
+                "value": "4"
+              },
+              {
+                "label": "B→A",
+                "value": "3"
+              },
+              {
+                "label": "A→T",
+                "value": "6"
+              },
+              {
+                "label": "B→T",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Compare all three possible paths; a locally short edge may not give the shortest full path.",
+            "cells": [
+              {
+                "label": "S→A",
+                "value": "11"
+              },
+              {
+                "label": "S→B",
+                "value": "4"
+              },
+              {
+                "label": "B→A",
+                "value": "3"
+              },
+              {
+                "label": "A→T",
+                "value": "6"
+              },
+              {
+                "label": "B→T",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "S-A-T costs 17; S-B-T costs 16; S-B-A-T costs 13. Minimum = 13.",
+            "cells": [
+              {
+                "label": "S-A-T",
+                "value": "17"
+              },
+              {
+                "label": "S-B-T",
+                "value": "16"
+              },
+              {
+                "label": "S-B-A-T",
+                "value": "13"
+              },
+              {
+                "label": "Shortest",
+                "value": "13"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-dijkstra-three-route-relaxation-004",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Compare nonnegative shortest paths",
+        "answer": "13",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "S→A",
+                "value": "12"
+              },
+              {
+                "label": "S→B",
+                "value": "5"
+              },
+              {
+                "label": "B→A",
+                "value": "4"
+              },
+              {
+                "label": "A→T",
+                "value": "4"
+              },
+              {
+                "label": "B→T",
+                "value": "13"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Compare all three possible paths; a locally short edge may not give the shortest full path.",
+            "cells": [
+              {
+                "label": "S→A",
+                "value": "12"
+              },
+              {
+                "label": "S→B",
+                "value": "5"
+              },
+              {
+                "label": "B→A",
+                "value": "4"
+              },
+              {
+                "label": "A→T",
+                "value": "4"
+              },
+              {
+                "label": "B→T",
+                "value": "13"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "S-A-T costs 16; S-B-T costs 18; S-B-A-T costs 13. Minimum = 13.",
+            "cells": [
+              {
+                "label": "S-A-T",
+                "value": "16"
+              },
+              {
+                "label": "S-B-T",
+                "value": "18"
+              },
+              {
+                "label": "S-B-A-T",
+                "value": "13"
+              },
+              {
+                "label": "Shortest",
+                "value": "13"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-dijkstra-three-route-relaxation-005",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Compare nonnegative shortest paths",
+        "answer": "12",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "S→A",
+                "value": "13"
+              },
+              {
+                "label": "S→B",
+                "value": "6"
+              },
+              {
+                "label": "B→A",
+                "value": "1"
+              },
+              {
+                "label": "A→T",
+                "value": "5"
+              },
+              {
+                "label": "B→T",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Compare all three possible paths; a locally short edge may not give the shortest full path.",
+            "cells": [
+              {
+                "label": "S→A",
+                "value": "13"
+              },
+              {
+                "label": "S→B",
+                "value": "6"
+              },
+              {
+                "label": "B→A",
+                "value": "1"
+              },
+              {
+                "label": "A→T",
+                "value": "5"
+              },
+              {
+                "label": "B→T",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "S-A-T costs 18; S-B-T costs 20; S-B-A-T costs 12. Minimum = 12.",
+            "cells": [
+              {
+                "label": "S-A-T",
+                "value": "18"
+              },
+              {
+                "label": "S-B-T",
+                "value": "20"
+              },
+              {
+                "label": "S-B-A-T",
+                "value": "12"
+              },
+              {
+                "label": "Shortest",
+                "value": "12"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-dijkstra-three-route-relaxation-006",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Compare nonnegative shortest paths",
+        "answer": "10",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "S→A",
+                "value": "14"
+              },
+              {
+                "label": "S→B",
+                "value": "2"
+              },
+              {
+                "label": "B→A",
+                "value": "2"
+              },
+              {
+                "label": "A→T",
+                "value": "6"
+              },
+              {
+                "label": "B→T",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Compare all three possible paths; a locally short edge may not give the shortest full path.",
+            "cells": [
+              {
+                "label": "S→A",
+                "value": "14"
+              },
+              {
+                "label": "S→B",
+                "value": "2"
+              },
+              {
+                "label": "B→A",
+                "value": "2"
+              },
+              {
+                "label": "A→T",
+                "value": "6"
+              },
+              {
+                "label": "B→T",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "S-A-T costs 20; S-B-T costs 17; S-B-A-T costs 10. Minimum = 10.",
+            "cells": [
+              {
+                "label": "S-A-T",
+                "value": "20"
+              },
+              {
+                "label": "S-B-T",
+                "value": "17"
+              },
+              {
+                "label": "S-B-A-T",
+                "value": "10"
+              },
+              {
+                "label": "Shortest",
+                "value": "10"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-dijkstra-three-route-relaxation-007",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Compare nonnegative shortest paths",
+        "answer": "10",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "S→A",
+                "value": "15"
+              },
+              {
+                "label": "S→B",
+                "value": "3"
+              },
+              {
+                "label": "B→A",
+                "value": "3"
+              },
+              {
+                "label": "A→T",
+                "value": "4"
+              },
+              {
+                "label": "B→T",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Compare all three possible paths; a locally short edge may not give the shortest full path.",
+            "cells": [
+              {
+                "label": "S→A",
+                "value": "15"
+              },
+              {
+                "label": "S→B",
+                "value": "3"
+              },
+              {
+                "label": "B→A",
+                "value": "3"
+              },
+              {
+                "label": "A→T",
+                "value": "4"
+              },
+              {
+                "label": "B→T",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "S-A-T costs 19; S-B-T costs 19; S-B-A-T costs 10. Minimum = 10.",
+            "cells": [
+              {
+                "label": "S-A-T",
+                "value": "19"
+              },
+              {
+                "label": "S-B-T",
+                "value": "19"
+              },
+              {
+                "label": "S-B-A-T",
+                "value": "10"
+              },
+              {
+                "label": "Shortest",
+                "value": "10"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-dijkstra-three-route-relaxation-008",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Compare nonnegative shortest paths",
+        "answer": "13",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "S→A",
+                "value": "16"
+              },
+              {
+                "label": "S→B",
+                "value": "4"
+              },
+              {
+                "label": "B→A",
+                "value": "4"
+              },
+              {
+                "label": "A→T",
+                "value": "5"
+              },
+              {
+                "label": "B→T",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Compare all three possible paths; a locally short edge may not give the shortest full path.",
+            "cells": [
+              {
+                "label": "S→A",
+                "value": "16"
+              },
+              {
+                "label": "S→B",
+                "value": "4"
+              },
+              {
+                "label": "B→A",
+                "value": "4"
+              },
+              {
+                "label": "A→T",
+                "value": "5"
+              },
+              {
+                "label": "B→T",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "S-A-T costs 21; S-B-T costs 14; S-B-A-T costs 13. Minimum = 13.",
+            "cells": [
+              {
+                "label": "S-A-T",
+                "value": "21"
+              },
+              {
+                "label": "S-B-T",
+                "value": "14"
+              },
+              {
+                "label": "S-B-A-T",
+                "value": "13"
+              },
+              {
+                "label": "Shortest",
+                "value": "13"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-dijkstra-three-route-relaxation-009",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Compare nonnegative shortest paths",
+        "answer": "12",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "S→A",
+                "value": "17"
+              },
+              {
+                "label": "S→B",
+                "value": "5"
+              },
+              {
+                "label": "B→A",
+                "value": "1"
+              },
+              {
+                "label": "A→T",
+                "value": "6"
+              },
+              {
+                "label": "B→T",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Compare all three possible paths; a locally short edge may not give the shortest full path.",
+            "cells": [
+              {
+                "label": "S→A",
+                "value": "17"
+              },
+              {
+                "label": "S→B",
+                "value": "5"
+              },
+              {
+                "label": "B→A",
+                "value": "1"
+              },
+              {
+                "label": "A→T",
+                "value": "6"
+              },
+              {
+                "label": "B→T",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "S-A-T costs 23; S-B-T costs 16; S-B-A-T costs 12. Minimum = 12.",
+            "cells": [
+              {
+                "label": "S-A-T",
+                "value": "23"
+              },
+              {
+                "label": "S-B-T",
+                "value": "16"
+              },
+              {
+                "label": "S-B-A-T",
+                "value": "12"
+              },
+              {
+                "label": "Shortest",
+                "value": "12"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-dijkstra-three-route-relaxation-010",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Compare nonnegative shortest paths",
+        "answer": "12",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "S→A",
+                "value": "18"
+              },
+              {
+                "label": "S→B",
+                "value": "6"
+              },
+              {
+                "label": "B→A",
+                "value": "2"
+              },
+              {
+                "label": "A→T",
+                "value": "4"
+              },
+              {
+                "label": "B→T",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Compare all three possible paths; a locally short edge may not give the shortest full path.",
+            "cells": [
+              {
+                "label": "S→A",
+                "value": "18"
+              },
+              {
+                "label": "S→B",
+                "value": "6"
+              },
+              {
+                "label": "B→A",
+                "value": "2"
+              },
+              {
+                "label": "A→T",
+                "value": "4"
+              },
+              {
+                "label": "B→T",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "S-A-T costs 22; S-B-T costs 18; S-B-A-T costs 12. Minimum = 12.",
+            "cells": [
+              {
+                "label": "S-A-T",
+                "value": "22"
+              },
+              {
+                "label": "S-B-T",
+                "value": "18"
+              },
+              {
+                "label": "S-B-A-T",
+                "value": "12"
+              },
+              {
+                "label": "Shortest",
+                "value": "12"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-dijkstra-three-route-relaxation-011",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Compare nonnegative shortest paths",
+        "answer": "10",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "S→A",
+                "value": "19"
+              },
+              {
+                "label": "S→B",
+                "value": "2"
+              },
+              {
+                "label": "B→A",
+                "value": "3"
+              },
+              {
+                "label": "A→T",
+                "value": "5"
+              },
+              {
+                "label": "B→T",
+                "value": "13"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Compare all three possible paths; a locally short edge may not give the shortest full path.",
+            "cells": [
+              {
+                "label": "S→A",
+                "value": "19"
+              },
+              {
+                "label": "S→B",
+                "value": "2"
+              },
+              {
+                "label": "B→A",
+                "value": "3"
+              },
+              {
+                "label": "A→T",
+                "value": "5"
+              },
+              {
+                "label": "B→T",
+                "value": "13"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "S-A-T costs 24; S-B-T costs 15; S-B-A-T costs 10. Minimum = 10.",
+            "cells": [
+              {
+                "label": "S-A-T",
+                "value": "24"
+              },
+              {
+                "label": "S-B-T",
+                "value": "15"
+              },
+              {
+                "label": "S-B-A-T",
+                "value": "10"
+              },
+              {
+                "label": "Shortest",
+                "value": "10"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-dijkstra-three-route-relaxation-012",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Compare nonnegative shortest paths",
+        "answer": "13",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "S→A",
+                "value": "20"
+              },
+              {
+                "label": "S→B",
+                "value": "3"
+              },
+              {
+                "label": "B→A",
+                "value": "4"
+              },
+              {
+                "label": "A→T",
+                "value": "6"
+              },
+              {
+                "label": "B→T",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Compare all three possible paths; a locally short edge may not give the shortest full path.",
+            "cells": [
+              {
+                "label": "S→A",
+                "value": "20"
+              },
+              {
+                "label": "S→B",
+                "value": "3"
+              },
+              {
+                "label": "B→A",
+                "value": "4"
+              },
+              {
+                "label": "A→T",
+                "value": "6"
+              },
+              {
+                "label": "B→T",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "S-A-T costs 26; S-B-T costs 17; S-B-A-T costs 13. Minimum = 13.",
+            "cells": [
+              {
+                "label": "S-A-T",
+                "value": "26"
+              },
+              {
+                "label": "S-B-T",
+                "value": "17"
+              },
+              {
+                "label": "S-B-A-T",
+                "value": "13"
+              },
+              {
+                "label": "Shortest",
+                "value": "13"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-dijkstra-three-route-relaxation-013",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Compare nonnegative shortest paths",
+        "answer": "9",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "S→A",
+                "value": "21"
+              },
+              {
+                "label": "S→B",
+                "value": "4"
+              },
+              {
+                "label": "B→A",
+                "value": "1"
+              },
+              {
+                "label": "A→T",
+                "value": "4"
+              },
+              {
+                "label": "B→T",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Compare all three possible paths; a locally short edge may not give the shortest full path.",
+            "cells": [
+              {
+                "label": "S→A",
+                "value": "21"
+              },
+              {
+                "label": "S→B",
+                "value": "4"
+              },
+              {
+                "label": "B→A",
+                "value": "1"
+              },
+              {
+                "label": "A→T",
+                "value": "4"
+              },
+              {
+                "label": "B→T",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "S-A-T costs 25; S-B-T costs 19; S-B-A-T costs 9. Minimum = 9.",
+            "cells": [
+              {
+                "label": "S-A-T",
+                "value": "25"
+              },
+              {
+                "label": "S-B-T",
+                "value": "19"
+              },
+              {
+                "label": "S-B-A-T",
+                "value": "9"
+              },
+              {
+                "label": "Shortest",
+                "value": "9"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-dijkstra-three-route-relaxation-014",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Compare nonnegative shortest paths",
+        "answer": "12",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "S→A",
+                "value": "22"
+              },
+              {
+                "label": "S→B",
+                "value": "5"
+              },
+              {
+                "label": "B→A",
+                "value": "2"
+              },
+              {
+                "label": "A→T",
+                "value": "5"
+              },
+              {
+                "label": "B→T",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Compare all three possible paths; a locally short edge may not give the shortest full path.",
+            "cells": [
+              {
+                "label": "S→A",
+                "value": "22"
+              },
+              {
+                "label": "S→B",
+                "value": "5"
+              },
+              {
+                "label": "B→A",
+                "value": "2"
+              },
+              {
+                "label": "A→T",
+                "value": "5"
+              },
+              {
+                "label": "B→T",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "S-A-T costs 27; S-B-T costs 21; S-B-A-T costs 12. Minimum = 12.",
+            "cells": [
+              {
+                "label": "S-A-T",
+                "value": "27"
+              },
+              {
+                "label": "S-B-T",
+                "value": "21"
+              },
+              {
+                "label": "S-B-A-T",
+                "value": "12"
+              },
+              {
+                "label": "Shortest",
+                "value": "12"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-dijkstra-three-route-relaxation-015",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Compare nonnegative shortest paths",
+        "answer": "15",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "S→A",
+                "value": "23"
+              },
+              {
+                "label": "S→B",
+                "value": "6"
+              },
+              {
+                "label": "B→A",
+                "value": "3"
+              },
+              {
+                "label": "A→T",
+                "value": "6"
+              },
+              {
+                "label": "B→T",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Compare all three possible paths; a locally short edge may not give the shortest full path.",
+            "cells": [
+              {
+                "label": "S→A",
+                "value": "23"
+              },
+              {
+                "label": "S→B",
+                "value": "6"
+              },
+              {
+                "label": "B→A",
+                "value": "3"
+              },
+              {
+                "label": "A→T",
+                "value": "6"
+              },
+              {
+                "label": "B→T",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "S-A-T costs 29; S-B-T costs 16; S-B-A-T costs 15. Minimum = 15.",
+            "cells": [
+              {
+                "label": "S-A-T",
+                "value": "29"
+              },
+              {
+                "label": "S-B-T",
+                "value": "16"
+              },
+              {
+                "label": "S-B-A-T",
+                "value": "15"
+              },
+              {
+                "label": "Shortest",
+                "value": "15"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-dijkstra-three-route-relaxation-016",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Compare nonnegative shortest paths",
+        "answer": "10",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "S→A",
+                "value": "24"
+              },
+              {
+                "label": "S→B",
+                "value": "2"
+              },
+              {
+                "label": "B→A",
+                "value": "4"
+              },
+              {
+                "label": "A→T",
+                "value": "4"
+              },
+              {
+                "label": "B→T",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Compare all three possible paths; a locally short edge may not give the shortest full path.",
+            "cells": [
+              {
+                "label": "S→A",
+                "value": "24"
+              },
+              {
+                "label": "S→B",
+                "value": "2"
+              },
+              {
+                "label": "B→A",
+                "value": "4"
+              },
+              {
+                "label": "A→T",
+                "value": "4"
+              },
+              {
+                "label": "B→T",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "S-A-T costs 28; S-B-T costs 13; S-B-A-T costs 10. Minimum = 10.",
+            "cells": [
+              {
+                "label": "S-A-T",
+                "value": "28"
+              },
+              {
+                "label": "S-B-T",
+                "value": "13"
+              },
+              {
+                "label": "S-B-A-T",
+                "value": "10"
+              },
+              {
+                "label": "Shortest",
+                "value": "10"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-dijkstra-three-route-relaxation-017",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Compare nonnegative shortest paths",
+        "answer": "9",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "S→A",
+                "value": "25"
+              },
+              {
+                "label": "S→B",
+                "value": "3"
+              },
+              {
+                "label": "B→A",
+                "value": "1"
+              },
+              {
+                "label": "A→T",
+                "value": "5"
+              },
+              {
+                "label": "B→T",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Compare all three possible paths; a locally short edge may not give the shortest full path.",
+            "cells": [
+              {
+                "label": "S→A",
+                "value": "25"
+              },
+              {
+                "label": "S→B",
+                "value": "3"
+              },
+              {
+                "label": "B→A",
+                "value": "1"
+              },
+              {
+                "label": "A→T",
+                "value": "5"
+              },
+              {
+                "label": "B→T",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "S-A-T costs 30; S-B-T costs 15; S-B-A-T costs 9. Minimum = 9.",
+            "cells": [
+              {
+                "label": "S-A-T",
+                "value": "30"
+              },
+              {
+                "label": "S-B-T",
+                "value": "15"
+              },
+              {
+                "label": "S-B-A-T",
+                "value": "9"
+              },
+              {
+                "label": "Shortest",
+                "value": "9"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-dijkstra-three-route-relaxation-018",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Compare nonnegative shortest paths",
+        "answer": "12",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "S→A",
+                "value": "26"
+              },
+              {
+                "label": "S→B",
+                "value": "4"
+              },
+              {
+                "label": "B→A",
+                "value": "2"
+              },
+              {
+                "label": "A→T",
+                "value": "6"
+              },
+              {
+                "label": "B→T",
+                "value": "13"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Compare all three possible paths; a locally short edge may not give the shortest full path.",
+            "cells": [
+              {
+                "label": "S→A",
+                "value": "26"
+              },
+              {
+                "label": "S→B",
+                "value": "4"
+              },
+              {
+                "label": "B→A",
+                "value": "2"
+              },
+              {
+                "label": "A→T",
+                "value": "6"
+              },
+              {
+                "label": "B→T",
+                "value": "13"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "S-A-T costs 32; S-B-T costs 17; S-B-A-T costs 12. Minimum = 12.",
+            "cells": [
+              {
+                "label": "S-A-T",
+                "value": "32"
+              },
+              {
+                "label": "S-B-T",
+                "value": "17"
+              },
+              {
+                "label": "S-B-A-T",
+                "value": "12"
+              },
+              {
+                "label": "Shortest",
+                "value": "12"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-dijkstra-three-route-relaxation-019",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Compare nonnegative shortest paths",
+        "answer": "12",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "S→A",
+                "value": "27"
+              },
+              {
+                "label": "S→B",
+                "value": "5"
+              },
+              {
+                "label": "B→A",
+                "value": "3"
+              },
+              {
+                "label": "A→T",
+                "value": "4"
+              },
+              {
+                "label": "B→T",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Compare all three possible paths; a locally short edge may not give the shortest full path.",
+            "cells": [
+              {
+                "label": "S→A",
+                "value": "27"
+              },
+              {
+                "label": "S→B",
+                "value": "5"
+              },
+              {
+                "label": "B→A",
+                "value": "3"
+              },
+              {
+                "label": "A→T",
+                "value": "4"
+              },
+              {
+                "label": "B→T",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "S-A-T costs 31; S-B-T costs 19; S-B-A-T costs 12. Minimum = 12.",
+            "cells": [
+              {
+                "label": "S-A-T",
+                "value": "31"
+              },
+              {
+                "label": "S-B-T",
+                "value": "19"
+              },
+              {
+                "label": "S-B-A-T",
+                "value": "12"
+              },
+              {
+                "label": "Shortest",
+                "value": "12"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-dijkstra-three-route-relaxation-020",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Compare nonnegative shortest paths",
+        "answer": "15",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "S→A",
+                "value": "28"
+              },
+              {
+                "label": "S→B",
+                "value": "6"
+              },
+              {
+                "label": "B→A",
+                "value": "4"
+              },
+              {
+                "label": "A→T",
+                "value": "5"
+              },
+              {
+                "label": "B→T",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Compare all three possible paths; a locally short edge may not give the shortest full path.",
+            "cells": [
+              {
+                "label": "S→A",
+                "value": "28"
+              },
+              {
+                "label": "S→B",
+                "value": "6"
+              },
+              {
+                "label": "B→A",
+                "value": "4"
+              },
+              {
+                "label": "A→T",
+                "value": "5"
+              },
+              {
+                "label": "B→T",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "S-A-T costs 33; S-B-T costs 21; S-B-A-T costs 15. Minimum = 15.",
+            "cells": [
+              {
+                "label": "S-A-T",
+                "value": "33"
+              },
+              {
+                "label": "S-B-T",
+                "value": "21"
+              },
+              {
+                "label": "S-B-A-T",
+                "value": "15"
+              },
+              {
+                "label": "Shortest",
+                "value": "15"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-dijkstra-three-route-relaxation-021",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Compare nonnegative shortest paths",
+        "answer": "9",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "S→A",
+                "value": "29"
+              },
+              {
+                "label": "S→B",
+                "value": "2"
+              },
+              {
+                "label": "B→A",
+                "value": "1"
+              },
+              {
+                "label": "A→T",
+                "value": "6"
+              },
+              {
+                "label": "B→T",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Compare all three possible paths; a locally short edge may not give the shortest full path.",
+            "cells": [
+              {
+                "label": "S→A",
+                "value": "29"
+              },
+              {
+                "label": "S→B",
+                "value": "2"
+              },
+              {
+                "label": "B→A",
+                "value": "1"
+              },
+              {
+                "label": "A→T",
+                "value": "6"
+              },
+              {
+                "label": "B→T",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "S-A-T costs 35; S-B-T costs 18; S-B-A-T costs 9. Minimum = 9.",
+            "cells": [
+              {
+                "label": "S-A-T",
+                "value": "35"
+              },
+              {
+                "label": "S-B-T",
+                "value": "18"
+              },
+              {
+                "label": "S-B-A-T",
+                "value": "9"
+              },
+              {
+                "label": "Shortest",
+                "value": "9"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-dijkstra-three-route-relaxation-022",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Compare nonnegative shortest paths",
+        "answer": "9",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "S→A",
+                "value": "30"
+              },
+              {
+                "label": "S→B",
+                "value": "3"
+              },
+              {
+                "label": "B→A",
+                "value": "2"
+              },
+              {
+                "label": "A→T",
+                "value": "4"
+              },
+              {
+                "label": "B→T",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Compare all three possible paths; a locally short edge may not give the shortest full path.",
+            "cells": [
+              {
+                "label": "S→A",
+                "value": "30"
+              },
+              {
+                "label": "S→B",
+                "value": "3"
+              },
+              {
+                "label": "B→A",
+                "value": "2"
+              },
+              {
+                "label": "A→T",
+                "value": "4"
+              },
+              {
+                "label": "B→T",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "S-A-T costs 34; S-B-T costs 13; S-B-A-T costs 9. Minimum = 9.",
+            "cells": [
+              {
+                "label": "S-A-T",
+                "value": "34"
+              },
+              {
+                "label": "S-B-T",
+                "value": "13"
+              },
+              {
+                "label": "S-B-A-T",
+                "value": "9"
+              },
+              {
+                "label": "Shortest",
+                "value": "9"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-dijkstra-three-route-relaxation-023",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Compare nonnegative shortest paths",
+        "answer": "12",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "S→A",
+                "value": "31"
+              },
+              {
+                "label": "S→B",
+                "value": "4"
+              },
+              {
+                "label": "B→A",
+                "value": "3"
+              },
+              {
+                "label": "A→T",
+                "value": "5"
+              },
+              {
+                "label": "B→T",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Compare all three possible paths; a locally short edge may not give the shortest full path.",
+            "cells": [
+              {
+                "label": "S→A",
+                "value": "31"
+              },
+              {
+                "label": "S→B",
+                "value": "4"
+              },
+              {
+                "label": "B→A",
+                "value": "3"
+              },
+              {
+                "label": "A→T",
+                "value": "5"
+              },
+              {
+                "label": "B→T",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "S-A-T costs 36; S-B-T costs 15; S-B-A-T costs 12. Minimum = 12.",
+            "cells": [
+              {
+                "label": "S-A-T",
+                "value": "36"
+              },
+              {
+                "label": "S-B-T",
+                "value": "15"
+              },
+              {
+                "label": "S-B-A-T",
+                "value": "12"
+              },
+              {
+                "label": "Shortest",
+                "value": "12"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-dijkstra-three-route-relaxation-024",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Compare nonnegative shortest paths",
+        "answer": "15",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "S→A",
+                "value": "32"
+              },
+              {
+                "label": "S→B",
+                "value": "5"
+              },
+              {
+                "label": "B→A",
+                "value": "4"
+              },
+              {
+                "label": "A→T",
+                "value": "6"
+              },
+              {
+                "label": "B→T",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Compare all three possible paths; a locally short edge may not give the shortest full path.",
+            "cells": [
+              {
+                "label": "S→A",
+                "value": "32"
+              },
+              {
+                "label": "S→B",
+                "value": "5"
+              },
+              {
+                "label": "B→A",
+                "value": "4"
+              },
+              {
+                "label": "A→T",
+                "value": "6"
+              },
+              {
+                "label": "B→T",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "S-A-T costs 38; S-B-T costs 17; S-B-A-T costs 15. Minimum = 15.",
+            "cells": [
+              {
+                "label": "S-A-T",
+                "value": "38"
+              },
+              {
+                "label": "S-B-T",
+                "value": "17"
+              },
+              {
+                "label": "S-B-A-T",
+                "value": "15"
+              },
+              {
+                "label": "Shortest",
+                "value": "15"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-dijkstra-three-route-relaxation-025",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Compare nonnegative shortest paths",
+        "answer": "11",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "S→A",
+                "value": "33"
+              },
+              {
+                "label": "S→B",
+                "value": "6"
+              },
+              {
+                "label": "B→A",
+                "value": "1"
+              },
+              {
+                "label": "A→T",
+                "value": "4"
+              },
+              {
+                "label": "B→T",
+                "value": "13"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Compare all three possible paths; a locally short edge may not give the shortest full path.",
+            "cells": [
+              {
+                "label": "S→A",
+                "value": "33"
+              },
+              {
+                "label": "S→B",
+                "value": "6"
+              },
+              {
+                "label": "B→A",
+                "value": "1"
+              },
+              {
+                "label": "A→T",
+                "value": "4"
+              },
+              {
+                "label": "B→T",
+                "value": "13"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "S-A-T costs 37; S-B-T costs 19; S-B-A-T costs 11. Minimum = 11.",
+            "cells": [
+              {
+                "label": "S-A-T",
+                "value": "37"
+              },
+              {
+                "label": "S-B-T",
+                "value": "19"
+              },
+              {
+                "label": "S-B-A-T",
+                "value": "11"
+              },
+              {
+                "label": "Shortest",
+                "value": "11"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-dijkstra-three-route-relaxation-026",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Compare nonnegative shortest paths",
+        "answer": "9",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "S→A",
+                "value": "34"
+              },
+              {
+                "label": "S→B",
+                "value": "2"
+              },
+              {
+                "label": "B→A",
+                "value": "2"
+              },
+              {
+                "label": "A→T",
+                "value": "5"
+              },
+              {
+                "label": "B→T",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Compare all three possible paths; a locally short edge may not give the shortest full path.",
+            "cells": [
+              {
+                "label": "S→A",
+                "value": "34"
+              },
+              {
+                "label": "S→B",
+                "value": "2"
+              },
+              {
+                "label": "B→A",
+                "value": "2"
+              },
+              {
+                "label": "A→T",
+                "value": "5"
+              },
+              {
+                "label": "B→T",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "S-A-T costs 39; S-B-T costs 16; S-B-A-T costs 9. Minimum = 9.",
+            "cells": [
+              {
+                "label": "S-A-T",
+                "value": "39"
+              },
+              {
+                "label": "S-B-T",
+                "value": "16"
+              },
+              {
+                "label": "S-B-A-T",
+                "value": "9"
+              },
+              {
+                "label": "Shortest",
+                "value": "9"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-dijkstra-three-route-relaxation-027",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Compare nonnegative shortest paths",
+        "answer": "12",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "S→A",
+                "value": "35"
+              },
+              {
+                "label": "S→B",
+                "value": "3"
+              },
+              {
+                "label": "B→A",
+                "value": "3"
+              },
+              {
+                "label": "A→T",
+                "value": "6"
+              },
+              {
+                "label": "B→T",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Compare all three possible paths; a locally short edge may not give the shortest full path.",
+            "cells": [
+              {
+                "label": "S→A",
+                "value": "35"
+              },
+              {
+                "label": "S→B",
+                "value": "3"
+              },
+              {
+                "label": "B→A",
+                "value": "3"
+              },
+              {
+                "label": "A→T",
+                "value": "6"
+              },
+              {
+                "label": "B→T",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "S-A-T costs 41; S-B-T costs 18; S-B-A-T costs 12. Minimum = 12.",
+            "cells": [
+              {
+                "label": "S-A-T",
+                "value": "41"
+              },
+              {
+                "label": "S-B-T",
+                "value": "18"
+              },
+              {
+                "label": "S-B-A-T",
+                "value": "12"
+              },
+              {
+                "label": "Shortest",
+                "value": "12"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-dijkstra-three-route-relaxation-028",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Compare nonnegative shortest paths",
+        "answer": "12",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "S→A",
+                "value": "36"
+              },
+              {
+                "label": "S→B",
+                "value": "4"
+              },
+              {
+                "label": "B→A",
+                "value": "4"
+              },
+              {
+                "label": "A→T",
+                "value": "4"
+              },
+              {
+                "label": "B→T",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Compare all three possible paths; a locally short edge may not give the shortest full path.",
+            "cells": [
+              {
+                "label": "S→A",
+                "value": "36"
+              },
+              {
+                "label": "S→B",
+                "value": "4"
+              },
+              {
+                "label": "B→A",
+                "value": "4"
+              },
+              {
+                "label": "A→T",
+                "value": "4"
+              },
+              {
+                "label": "B→T",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "S-A-T costs 40; S-B-T costs 20; S-B-A-T costs 12. Minimum = 12.",
+            "cells": [
+              {
+                "label": "S-A-T",
+                "value": "40"
+              },
+              {
+                "label": "S-B-T",
+                "value": "20"
+              },
+              {
+                "label": "S-B-A-T",
+                "value": "12"
+              },
+              {
+                "label": "Shortest",
+                "value": "12"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-dijkstra-three-route-relaxation-029",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Compare nonnegative shortest paths",
+        "answer": "11",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "S→A",
+                "value": "37"
+              },
+              {
+                "label": "S→B",
+                "value": "5"
+              },
+              {
+                "label": "B→A",
+                "value": "1"
+              },
+              {
+                "label": "A→T",
+                "value": "5"
+              },
+              {
+                "label": "B→T",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Compare all three possible paths; a locally short edge may not give the shortest full path.",
+            "cells": [
+              {
+                "label": "S→A",
+                "value": "37"
+              },
+              {
+                "label": "S→B",
+                "value": "5"
+              },
+              {
+                "label": "B→A",
+                "value": "1"
+              },
+              {
+                "label": "A→T",
+                "value": "5"
+              },
+              {
+                "label": "B→T",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "S-A-T costs 42; S-B-T costs 15; S-B-A-T costs 11. Minimum = 11.",
+            "cells": [
+              {
+                "label": "S-A-T",
+                "value": "42"
+              },
+              {
+                "label": "S-B-T",
+                "value": "15"
+              },
+              {
+                "label": "S-B-A-T",
+                "value": "11"
+              },
+              {
+                "label": "Shortest",
+                "value": "11"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-dijkstra-three-route-relaxation-030",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Compare nonnegative shortest paths",
+        "answer": "14",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "S→A",
+                "value": "38"
+              },
+              {
+                "label": "S→B",
+                "value": "6"
+              },
+              {
+                "label": "B→A",
+                "value": "2"
+              },
+              {
+                "label": "A→T",
+                "value": "6"
+              },
+              {
+                "label": "B→T",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Compare all three possible paths; a locally short edge may not give the shortest full path.",
+            "cells": [
+              {
+                "label": "S→A",
+                "value": "38"
+              },
+              {
+                "label": "S→B",
+                "value": "6"
+              },
+              {
+                "label": "B→A",
+                "value": "2"
+              },
+              {
+                "label": "A→T",
+                "value": "6"
+              },
+              {
+                "label": "B→T",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "S-A-T costs 44; S-B-T costs 17; S-B-A-T costs 14. Minimum = 14.",
+            "cells": [
+              {
+                "label": "S-A-T",
+                "value": "44"
+              },
+              {
+                "label": "S-B-T",
+                "value": "17"
+              },
+              {
+                "label": "S-B-A-T",
+                "value": "14"
+              },
+              {
+                "label": "Shortest",
+                "value": "14"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    }
+  ]
+}

@@ -1,0 +1,2701 @@
+{
+  "schema": 1,
+  "source_blob": "90f618889f6f6cd642d3d427fa35a0a9ee9d1c51",
+  "source_batch": 122,
+  "family": "parametric:pseudo-while-halving",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "items": [
+    {
+      "id": "bc-g20-param-pseudo-while-halving-001",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo while halving",
+        "answer": "4",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Initial",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "The condition is true; halve using floor division.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "10"
+              },
+              {
+                "label": "after",
+                "value": "5"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "The condition is true; halve using floor division.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "5"
+              },
+              {
+                "label": "after",
+                "value": "2"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "The condition is true; halve using floor division.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "2"
+              },
+              {
+                "label": "after",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "The condition is true; halve using floor division.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "1"
+              },
+              {
+                "label": "after",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "x is zero; exit without another increment.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: If x starts at zero, the loop runs zero times.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "4"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(log n) for n≥1",
+          "space": "O(1)",
+          "assumptions": "Repeated integer halving of a positive input."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-while-halving-002",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo while halving",
+        "answer": "4",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Initial",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "The condition is true; halve using floor division.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "11"
+              },
+              {
+                "label": "after",
+                "value": "5"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "The condition is true; halve using floor division.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "5"
+              },
+              {
+                "label": "after",
+                "value": "2"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "The condition is true; halve using floor division.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "2"
+              },
+              {
+                "label": "after",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "The condition is true; halve using floor division.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "1"
+              },
+              {
+                "label": "after",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "x is zero; exit without another increment.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: If x starts at zero, the loop runs zero times.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "4"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(log n) for n≥1",
+          "space": "O(1)",
+          "assumptions": "Repeated integer halving of a positive input."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-while-halving-003",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo while halving",
+        "answer": "4",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Initial",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "The condition is true; halve using floor division.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "12"
+              },
+              {
+                "label": "after",
+                "value": "6"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "The condition is true; halve using floor division.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "6"
+              },
+              {
+                "label": "after",
+                "value": "3"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "The condition is true; halve using floor division.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "3"
+              },
+              {
+                "label": "after",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "The condition is true; halve using floor division.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "1"
+              },
+              {
+                "label": "after",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "x is zero; exit without another increment.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: If x starts at zero, the loop runs zero times.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "4"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(log n) for n≥1",
+          "space": "O(1)",
+          "assumptions": "Repeated integer halving of a positive input."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-while-halving-004",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo while halving",
+        "answer": "4",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Initial",
+                "value": "13"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "The condition is true; halve using floor division.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "13"
+              },
+              {
+                "label": "after",
+                "value": "6"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "The condition is true; halve using floor division.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "6"
+              },
+              {
+                "label": "after",
+                "value": "3"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "The condition is true; halve using floor division.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "3"
+              },
+              {
+                "label": "after",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "The condition is true; halve using floor division.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "1"
+              },
+              {
+                "label": "after",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "x is zero; exit without another increment.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: If x starts at zero, the loop runs zero times.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "4"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(log n) for n≥1",
+          "space": "O(1)",
+          "assumptions": "Repeated integer halving of a positive input."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-while-halving-005",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo while halving",
+        "answer": "4",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Initial",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "The condition is true; halve using floor division.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "14"
+              },
+              {
+                "label": "after",
+                "value": "7"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "The condition is true; halve using floor division.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "7"
+              },
+              {
+                "label": "after",
+                "value": "3"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "The condition is true; halve using floor division.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "3"
+              },
+              {
+                "label": "after",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "The condition is true; halve using floor division.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "1"
+              },
+              {
+                "label": "after",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "x is zero; exit without another increment.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: If x starts at zero, the loop runs zero times.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "4"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(log n) for n≥1",
+          "space": "O(1)",
+          "assumptions": "Repeated integer halving of a positive input."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-while-halving-006",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo while halving",
+        "answer": "4",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Initial",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "The condition is true; halve using floor division.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "15"
+              },
+              {
+                "label": "after",
+                "value": "7"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "The condition is true; halve using floor division.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "7"
+              },
+              {
+                "label": "after",
+                "value": "3"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "The condition is true; halve using floor division.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "3"
+              },
+              {
+                "label": "after",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "The condition is true; halve using floor division.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "1"
+              },
+              {
+                "label": "after",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "x is zero; exit without another increment.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: If x starts at zero, the loop runs zero times.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "4"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(log n) for n≥1",
+          "space": "O(1)",
+          "assumptions": "Repeated integer halving of a positive input."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-while-halving-007",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo while halving",
+        "answer": "5",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Initial",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "The condition is true; halve using floor division.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "16"
+              },
+              {
+                "label": "after",
+                "value": "8"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "The condition is true; halve using floor division.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "8"
+              },
+              {
+                "label": "after",
+                "value": "4"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "The condition is true; halve using floor division.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "4"
+              },
+              {
+                "label": "after",
+                "value": "2"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "The condition is true; halve using floor division.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "2"
+              },
+              {
+                "label": "after",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "The condition is true; halve using floor division.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "1"
+              },
+              {
+                "label": "after",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "x is zero; exit without another increment.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: If x starts at zero, the loop runs zero times.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "5"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(log n) for n≥1",
+          "space": "O(1)",
+          "assumptions": "Repeated integer halving of a positive input."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-while-halving-008",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo while halving",
+        "answer": "5",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Initial",
+                "value": "17"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "The condition is true; halve using floor division.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "17"
+              },
+              {
+                "label": "after",
+                "value": "8"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "The condition is true; halve using floor division.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "8"
+              },
+              {
+                "label": "after",
+                "value": "4"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "The condition is true; halve using floor division.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "4"
+              },
+              {
+                "label": "after",
+                "value": "2"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "The condition is true; halve using floor division.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "2"
+              },
+              {
+                "label": "after",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "The condition is true; halve using floor division.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "1"
+              },
+              {
+                "label": "after",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "x is zero; exit without another increment.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: If x starts at zero, the loop runs zero times.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "5"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(log n) for n≥1",
+          "space": "O(1)",
+          "assumptions": "Repeated integer halving of a positive input."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-while-halving-009",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo while halving",
+        "answer": "5",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Initial",
+                "value": "18"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "The condition is true; halve using floor division.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "18"
+              },
+              {
+                "label": "after",
+                "value": "9"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "The condition is true; halve using floor division.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "9"
+              },
+              {
+                "label": "after",
+                "value": "4"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "The condition is true; halve using floor division.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "4"
+              },
+              {
+                "label": "after",
+                "value": "2"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "The condition is true; halve using floor division.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "2"
+              },
+              {
+                "label": "after",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "The condition is true; halve using floor division.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "1"
+              },
+              {
+                "label": "after",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "x is zero; exit without another increment.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: If x starts at zero, the loop runs zero times.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "5"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(log n) for n≥1",
+          "space": "O(1)",
+          "assumptions": "Repeated integer halving of a positive input."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-while-halving-010",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo while halving",
+        "answer": "5",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Initial",
+                "value": "19"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "The condition is true; halve using floor division.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "19"
+              },
+              {
+                "label": "after",
+                "value": "9"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "The condition is true; halve using floor division.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "9"
+              },
+              {
+                "label": "after",
+                "value": "4"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "The condition is true; halve using floor division.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "4"
+              },
+              {
+                "label": "after",
+                "value": "2"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "The condition is true; halve using floor division.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "2"
+              },
+              {
+                "label": "after",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "The condition is true; halve using floor division.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "1"
+              },
+              {
+                "label": "after",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "x is zero; exit without another increment.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: If x starts at zero, the loop runs zero times.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "5"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(log n) for n≥1",
+          "space": "O(1)",
+          "assumptions": "Repeated integer halving of a positive input."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-while-halving-011",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo while halving",
+        "answer": "5",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Initial",
+                "value": "20"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "The condition is true; halve using floor division.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "20"
+              },
+              {
+                "label": "after",
+                "value": "10"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "The condition is true; halve using floor division.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "10"
+              },
+              {
+                "label": "after",
+                "value": "5"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "The condition is true; halve using floor division.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "5"
+              },
+              {
+                "label": "after",
+                "value": "2"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "The condition is true; halve using floor division.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "2"
+              },
+              {
+                "label": "after",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "The condition is true; halve using floor division.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "1"
+              },
+              {
+                "label": "after",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "x is zero; exit without another increment.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: If x starts at zero, the loop runs zero times.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "5"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(log n) for n≥1",
+          "space": "O(1)",
+          "assumptions": "Repeated integer halving of a positive input."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-while-halving-012",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo while halving",
+        "answer": "5",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Initial",
+                "value": "21"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "The condition is true; halve using floor division.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "21"
+              },
+              {
+                "label": "after",
+                "value": "10"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "The condition is true; halve using floor division.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "10"
+              },
+              {
+                "label": "after",
+                "value": "5"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "The condition is true; halve using floor division.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "5"
+              },
+              {
+                "label": "after",
+                "value": "2"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "The condition is true; halve using floor division.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "2"
+              },
+              {
+                "label": "after",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "The condition is true; halve using floor division.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "1"
+              },
+              {
+                "label": "after",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "x is zero; exit without another increment.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: If x starts at zero, the loop runs zero times.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "5"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(log n) for n≥1",
+          "space": "O(1)",
+          "assumptions": "Repeated integer halving of a positive input."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-while-halving-013",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo while halving",
+        "answer": "5",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Initial",
+                "value": "22"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "The condition is true; halve using floor division.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "22"
+              },
+              {
+                "label": "after",
+                "value": "11"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "The condition is true; halve using floor division.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "11"
+              },
+              {
+                "label": "after",
+                "value": "5"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "The condition is true; halve using floor division.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "5"
+              },
+              {
+                "label": "after",
+                "value": "2"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "The condition is true; halve using floor division.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "2"
+              },
+              {
+                "label": "after",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "The condition is true; halve using floor division.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "1"
+              },
+              {
+                "label": "after",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "x is zero; exit without another increment.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: If x starts at zero, the loop runs zero times.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "5"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(log n) for n≥1",
+          "space": "O(1)",
+          "assumptions": "Repeated integer halving of a positive input."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-while-halving-014",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo while halving",
+        "answer": "5",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Initial",
+                "value": "23"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "The condition is true; halve using floor division.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "23"
+              },
+              {
+                "label": "after",
+                "value": "11"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "The condition is true; halve using floor division.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "11"
+              },
+              {
+                "label": "after",
+                "value": "5"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "The condition is true; halve using floor division.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "5"
+              },
+              {
+                "label": "after",
+                "value": "2"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "The condition is true; halve using floor division.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "2"
+              },
+              {
+                "label": "after",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "The condition is true; halve using floor division.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "1"
+              },
+              {
+                "label": "after",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "x is zero; exit without another increment.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: If x starts at zero, the loop runs zero times.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "5"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(log n) for n≥1",
+          "space": "O(1)",
+          "assumptions": "Repeated integer halving of a positive input."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-while-halving-015",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo while halving",
+        "answer": "5",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Initial",
+                "value": "24"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "The condition is true; halve using floor division.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "24"
+              },
+              {
+                "label": "after",
+                "value": "12"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "The condition is true; halve using floor division.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "12"
+              },
+              {
+                "label": "after",
+                "value": "6"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "The condition is true; halve using floor division.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "6"
+              },
+              {
+                "label": "after",
+                "value": "3"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "The condition is true; halve using floor division.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "3"
+              },
+              {
+                "label": "after",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "The condition is true; halve using floor division.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "1"
+              },
+              {
+                "label": "after",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "x is zero; exit without another increment.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: If x starts at zero, the loop runs zero times.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "5"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(log n) for n≥1",
+          "space": "O(1)",
+          "assumptions": "Repeated integer halving of a positive input."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-while-halving-016",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo while halving",
+        "answer": "5",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Initial",
+                "value": "25"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "The condition is true; halve using floor division.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "25"
+              },
+              {
+                "label": "after",
+                "value": "12"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "The condition is true; halve using floor division.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "12"
+              },
+              {
+                "label": "after",
+                "value": "6"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "The condition is true; halve using floor division.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "6"
+              },
+              {
+                "label": "after",
+                "value": "3"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "The condition is true; halve using floor division.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "3"
+              },
+              {
+                "label": "after",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "The condition is true; halve using floor division.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "1"
+              },
+              {
+                "label": "after",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "x is zero; exit without another increment.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: If x starts at zero, the loop runs zero times.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "5"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(log n) for n≥1",
+          "space": "O(1)",
+          "assumptions": "Repeated integer halving of a positive input."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-while-halving-017",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo while halving",
+        "answer": "5",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Initial",
+                "value": "26"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "The condition is true; halve using floor division.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "26"
+              },
+              {
+                "label": "after",
+                "value": "13"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "The condition is true; halve using floor division.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "13"
+              },
+              {
+                "label": "after",
+                "value": "6"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "The condition is true; halve using floor division.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "6"
+              },
+              {
+                "label": "after",
+                "value": "3"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "The condition is true; halve using floor division.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "3"
+              },
+              {
+                "label": "after",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "The condition is true; halve using floor division.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "1"
+              },
+              {
+                "label": "after",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "x is zero; exit without another increment.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: If x starts at zero, the loop runs zero times.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "5"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(log n) for n≥1",
+          "space": "O(1)",
+          "assumptions": "Repeated integer halving of a positive input."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-while-halving-018",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo while halving",
+        "answer": "5",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Initial",
+                "value": "27"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "The condition is true; halve using floor division.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "27"
+              },
+              {
+                "label": "after",
+                "value": "13"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "The condition is true; halve using floor division.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "13"
+              },
+              {
+                "label": "after",
+                "value": "6"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "The condition is true; halve using floor division.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "6"
+              },
+              {
+                "label": "after",
+                "value": "3"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "The condition is true; halve using floor division.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "3"
+              },
+              {
+                "label": "after",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "The condition is true; halve using floor division.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "1"
+              },
+              {
+                "label": "after",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "x is zero; exit without another increment.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: If x starts at zero, the loop runs zero times.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "5"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(log n) for n≥1",
+          "space": "O(1)",
+          "assumptions": "Repeated integer halving of a positive input."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-while-halving-019",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo while halving",
+        "answer": "5",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Initial",
+                "value": "28"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "The condition is true; halve using floor division.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "28"
+              },
+              {
+                "label": "after",
+                "value": "14"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "The condition is true; halve using floor division.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "14"
+              },
+              {
+                "label": "after",
+                "value": "7"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "The condition is true; halve using floor division.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "7"
+              },
+              {
+                "label": "after",
+                "value": "3"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "The condition is true; halve using floor division.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "3"
+              },
+              {
+                "label": "after",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "The condition is true; halve using floor division.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "1"
+              },
+              {
+                "label": "after",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "x is zero; exit without another increment.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: If x starts at zero, the loop runs zero times.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "5"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(log n) for n≥1",
+          "space": "O(1)",
+          "assumptions": "Repeated integer halving of a positive input."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-while-halving-020",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo while halving",
+        "answer": "5",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Initial",
+                "value": "29"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "The condition is true; halve using floor division.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "29"
+              },
+              {
+                "label": "after",
+                "value": "14"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "The condition is true; halve using floor division.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "14"
+              },
+              {
+                "label": "after",
+                "value": "7"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "The condition is true; halve using floor division.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "7"
+              },
+              {
+                "label": "after",
+                "value": "3"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "The condition is true; halve using floor division.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "3"
+              },
+              {
+                "label": "after",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "The condition is true; halve using floor division.",
+            "cells": [
+              {
+                "label": "before",
+                "value": "1"
+              },
+              {
+                "label": "after",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "x is zero; exit without another increment.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: If x starts at zero, the loop runs zero times.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "5"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(log n) for n≥1",
+          "space": "O(1)",
+          "assumptions": "Repeated integer halving of a positive input."
+        }
+      }
+    }
+  ]
+}

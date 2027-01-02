@@ -1,0 +1,1629 @@
+{
+  "schema": 1,
+  "source_blob": "e5140fb4546f361c23492a0e92041e50c34dab4a",
+  "source_batch": 213,
+  "family": "parametric:fifo-page-fault-sequences",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "items": [
+    {
+      "id": "bc-g20-param-fifo-page-fault-sequences-001",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "FIFO page-fault tracing",
+        "answer": "5",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Frames",
+                "value": "2"
+              },
+              {
+                "label": "References",
+                "value": "1, 2, 1, 3, 1, 1, 4, 1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Evict the earliest loaded resident page on a full-cache miss.",
+            "cells": [
+              {
+                "label": "Frames",
+                "value": "2"
+              },
+              {
+                "label": "References",
+                "value": "1, 2, 1, 3, 1, 1, 4, 1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Trace (H=hit, F=fault; oldest first): 1:F [1]; 2:F [1,2]; 1:H [1,2]; 3:F [2,3]; 1:F [3,1]; 1:H [3,1]; 4:F [1,4]; 1:H [1,4]. Total faults 5.",
+            "cells": [
+              {
+                "label": "Trace",
+                "value": "1:F [1]; 2:F [1,2]; 1:H [1,2]; 3:F [2,3]; 1:F [3,1]; 1:H [3,1]; 4:F [1,4]; 1:H [1,4]"
+              },
+              {
+                "label": "Faults",
+                "value": "5"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-fifo-page-fault-sequences-002",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "FIFO page-fault tracing",
+        "answer": "4",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Frames",
+                "value": "3"
+              },
+              {
+                "label": "References",
+                "value": "1, 2, 2, 3, 1, 1, 4, 2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Evict the earliest loaded resident page on a full-cache miss.",
+            "cells": [
+              {
+                "label": "Frames",
+                "value": "3"
+              },
+              {
+                "label": "References",
+                "value": "1, 2, 2, 3, 1, 1, 4, 2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Trace (H=hit, F=fault; oldest first): 1:F [1]; 2:F [1,2]; 2:H [1,2]; 3:F [1,2,3]; 1:H [1,2,3]; 1:H [1,2,3]; 4:F [2,3,4]; 2:H [2,3,4]. Total faults 4.",
+            "cells": [
+              {
+                "label": "Trace",
+                "value": "1:F [1]; 2:F [1,2]; 2:H [1,2]; 3:F [1,2,3]; 1:H [1,2,3]; 1:H [1,2,3]; 4:F [2,3,4]; 2:H [2,3,4]"
+              },
+              {
+                "label": "Faults",
+                "value": "4"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-fifo-page-fault-sequences-003",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "FIFO page-fault tracing",
+        "answer": "6",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Frames",
+                "value": "2"
+              },
+              {
+                "label": "References",
+                "value": "1, 2, 3, 3, 1, 1, 4, 3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Evict the earliest loaded resident page on a full-cache miss.",
+            "cells": [
+              {
+                "label": "Frames",
+                "value": "2"
+              },
+              {
+                "label": "References",
+                "value": "1, 2, 3, 3, 1, 1, 4, 3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Trace (H=hit, F=fault; oldest first): 1:F [1]; 2:F [1,2]; 3:F [2,3]; 3:H [2,3]; 1:F [3,1]; 1:H [3,1]; 4:F [1,4]; 3:F [4,3]. Total faults 6.",
+            "cells": [
+              {
+                "label": "Trace",
+                "value": "1:F [1]; 2:F [1,2]; 3:F [2,3]; 3:H [2,3]; 1:F [3,1]; 1:H [3,1]; 4:F [1,4]; 3:F [4,3]"
+              },
+              {
+                "label": "Faults",
+                "value": "6"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-fifo-page-fault-sequences-004",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "FIFO page-fault tracing",
+        "answer": "4",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Frames",
+                "value": "3"
+              },
+              {
+                "label": "References",
+                "value": "1, 2, 1, 3, 2, 1, 4, 4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Evict the earliest loaded resident page on a full-cache miss.",
+            "cells": [
+              {
+                "label": "Frames",
+                "value": "3"
+              },
+              {
+                "label": "References",
+                "value": "1, 2, 1, 3, 2, 1, 4, 4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Trace (H=hit, F=fault; oldest first): 1:F [1]; 2:F [1,2]; 1:H [1,2]; 3:F [1,2,3]; 2:H [1,2,3]; 1:H [1,2,3]; 4:F [2,3,4]; 4:H [2,3,4]. Total faults 4.",
+            "cells": [
+              {
+                "label": "Trace",
+                "value": "1:F [1]; 2:F [1,2]; 1:H [1,2]; 3:F [1,2,3]; 2:H [1,2,3]; 1:H [1,2,3]; 4:F [2,3,4]; 4:H [2,3,4]"
+              },
+              {
+                "label": "Faults",
+                "value": "4"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-fifo-page-fault-sequences-005",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "FIFO page-fault tracing",
+        "answer": "5",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Frames",
+                "value": "2"
+              },
+              {
+                "label": "References",
+                "value": "1, 2, 2, 3, 2, 1, 4, 1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Evict the earliest loaded resident page on a full-cache miss.",
+            "cells": [
+              {
+                "label": "Frames",
+                "value": "2"
+              },
+              {
+                "label": "References",
+                "value": "1, 2, 2, 3, 2, 1, 4, 1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Trace (H=hit, F=fault; oldest first): 1:F [1]; 2:F [1,2]; 2:H [1,2]; 3:F [2,3]; 2:H [2,3]; 1:F [3,1]; 4:F [1,4]; 1:H [1,4]. Total faults 5.",
+            "cells": [
+              {
+                "label": "Trace",
+                "value": "1:F [1]; 2:F [1,2]; 2:H [1,2]; 3:F [2,3]; 2:H [2,3]; 1:F [3,1]; 4:F [1,4]; 1:H [1,4]"
+              },
+              {
+                "label": "Faults",
+                "value": "5"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-fifo-page-fault-sequences-006",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "FIFO page-fault tracing",
+        "answer": "4",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Frames",
+                "value": "3"
+              },
+              {
+                "label": "References",
+                "value": "1, 2, 3, 3, 2, 1, 4, 2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Evict the earliest loaded resident page on a full-cache miss.",
+            "cells": [
+              {
+                "label": "Frames",
+                "value": "3"
+              },
+              {
+                "label": "References",
+                "value": "1, 2, 3, 3, 2, 1, 4, 2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Trace (H=hit, F=fault; oldest first): 1:F [1]; 2:F [1,2]; 3:F [1,2,3]; 3:H [1,2,3]; 2:H [1,2,3]; 1:H [1,2,3]; 4:F [2,3,4]; 2:H [2,3,4]. Total faults 4.",
+            "cells": [
+              {
+                "label": "Trace",
+                "value": "1:F [1]; 2:F [1,2]; 3:F [1,2,3]; 3:H [1,2,3]; 2:H [1,2,3]; 1:H [1,2,3]; 4:F [2,3,4]; 2:H [2,3,4]"
+              },
+              {
+                "label": "Faults",
+                "value": "4"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-fifo-page-fault-sequences-007",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "FIFO page-fault tracing",
+        "answer": "6",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Frames",
+                "value": "2"
+              },
+              {
+                "label": "References",
+                "value": "1, 2, 1, 3, 3, 1, 4, 3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Evict the earliest loaded resident page on a full-cache miss.",
+            "cells": [
+              {
+                "label": "Frames",
+                "value": "2"
+              },
+              {
+                "label": "References",
+                "value": "1, 2, 1, 3, 3, 1, 4, 3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Trace (H=hit, F=fault; oldest first): 1:F [1]; 2:F [1,2]; 1:H [1,2]; 3:F [2,3]; 3:H [2,3]; 1:F [3,1]; 4:F [1,4]; 3:F [4,3]. Total faults 6.",
+            "cells": [
+              {
+                "label": "Trace",
+                "value": "1:F [1]; 2:F [1,2]; 1:H [1,2]; 3:F [2,3]; 3:H [2,3]; 1:F [3,1]; 4:F [1,4]; 3:F [4,3]"
+              },
+              {
+                "label": "Faults",
+                "value": "6"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-fifo-page-fault-sequences-008",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "FIFO page-fault tracing",
+        "answer": "4",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Frames",
+                "value": "3"
+              },
+              {
+                "label": "References",
+                "value": "1, 2, 2, 3, 3, 1, 4, 4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Evict the earliest loaded resident page on a full-cache miss.",
+            "cells": [
+              {
+                "label": "Frames",
+                "value": "3"
+              },
+              {
+                "label": "References",
+                "value": "1, 2, 2, 3, 3, 1, 4, 4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Trace (H=hit, F=fault; oldest first): 1:F [1]; 2:F [1,2]; 2:H [1,2]; 3:F [1,2,3]; 3:H [1,2,3]; 1:H [1,2,3]; 4:F [2,3,4]; 4:H [2,3,4]. Total faults 4.",
+            "cells": [
+              {
+                "label": "Trace",
+                "value": "1:F [1]; 2:F [1,2]; 2:H [1,2]; 3:F [1,2,3]; 3:H [1,2,3]; 1:H [1,2,3]; 4:F [2,3,4]; 4:H [2,3,4]"
+              },
+              {
+                "label": "Faults",
+                "value": "4"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-fifo-page-fault-sequences-009",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "FIFO page-fault tracing",
+        "answer": "5",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Frames",
+                "value": "2"
+              },
+              {
+                "label": "References",
+                "value": "1, 2, 3, 3, 3, 1, 4, 1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Evict the earliest loaded resident page on a full-cache miss.",
+            "cells": [
+              {
+                "label": "Frames",
+                "value": "2"
+              },
+              {
+                "label": "References",
+                "value": "1, 2, 3, 3, 3, 1, 4, 1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Trace (H=hit, F=fault; oldest first): 1:F [1]; 2:F [1,2]; 3:F [2,3]; 3:H [2,3]; 3:H [2,3]; 1:F [3,1]; 4:F [1,4]; 1:H [1,4]. Total faults 5.",
+            "cells": [
+              {
+                "label": "Trace",
+                "value": "1:F [1]; 2:F [1,2]; 3:F [2,3]; 3:H [2,3]; 3:H [2,3]; 1:F [3,1]; 4:F [1,4]; 1:H [1,4]"
+              },
+              {
+                "label": "Faults",
+                "value": "5"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-fifo-page-fault-sequences-010",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "FIFO page-fault tracing",
+        "answer": "6",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Frames",
+                "value": "3"
+              },
+              {
+                "label": "References",
+                "value": "1, 2, 1, 3, 4, 1, 4, 2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Evict the earliest loaded resident page on a full-cache miss.",
+            "cells": [
+              {
+                "label": "Frames",
+                "value": "3"
+              },
+              {
+                "label": "References",
+                "value": "1, 2, 1, 3, 4, 1, 4, 2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Trace (H=hit, F=fault; oldest first): 1:F [1]; 2:F [1,2]; 1:H [1,2]; 3:F [1,2,3]; 4:F [2,3,4]; 1:F [3,4,1]; 4:H [3,4,1]; 2:F [4,1,2]. Total faults 6.",
+            "cells": [
+              {
+                "label": "Trace",
+                "value": "1:F [1]; 2:F [1,2]; 1:H [1,2]; 3:F [1,2,3]; 4:F [2,3,4]; 1:F [3,4,1]; 4:H [3,4,1]; 2:F [4,1,2]"
+              },
+              {
+                "label": "Faults",
+                "value": "6"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-fifo-page-fault-sequences-011",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "FIFO page-fault tracing",
+        "answer": "6",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Frames",
+                "value": "2"
+              },
+              {
+                "label": "References",
+                "value": "1, 2, 2, 3, 4, 1, 4, 3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Evict the earliest loaded resident page on a full-cache miss.",
+            "cells": [
+              {
+                "label": "Frames",
+                "value": "2"
+              },
+              {
+                "label": "References",
+                "value": "1, 2, 2, 3, 4, 1, 4, 3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Trace (H=hit, F=fault; oldest first): 1:F [1]; 2:F [1,2]; 2:H [1,2]; 3:F [2,3]; 4:F [3,4]; 1:F [4,1]; 4:H [4,1]; 3:F [1,3]. Total faults 6.",
+            "cells": [
+              {
+                "label": "Trace",
+                "value": "1:F [1]; 2:F [1,2]; 2:H [1,2]; 3:F [2,3]; 4:F [3,4]; 1:F [4,1]; 4:H [4,1]; 3:F [1,3]"
+              },
+              {
+                "label": "Faults",
+                "value": "6"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-fifo-page-fault-sequences-012",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "FIFO page-fault tracing",
+        "answer": "5",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Frames",
+                "value": "3"
+              },
+              {
+                "label": "References",
+                "value": "1, 2, 3, 3, 4, 1, 4, 4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Evict the earliest loaded resident page on a full-cache miss.",
+            "cells": [
+              {
+                "label": "Frames",
+                "value": "3"
+              },
+              {
+                "label": "References",
+                "value": "1, 2, 3, 3, 4, 1, 4, 4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Trace (H=hit, F=fault; oldest first): 1:F [1]; 2:F [1,2]; 3:F [1,2,3]; 3:H [1,2,3]; 4:F [2,3,4]; 1:F [3,4,1]; 4:H [3,4,1]; 4:H [3,4,1]. Total faults 5.",
+            "cells": [
+              {
+                "label": "Trace",
+                "value": "1:F [1]; 2:F [1,2]; 3:F [1,2,3]; 3:H [1,2,3]; 4:F [2,3,4]; 1:F [3,4,1]; 4:H [3,4,1]; 4:H [3,4,1]"
+              },
+              {
+                "label": "Faults",
+                "value": "5"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-fifo-page-fault-sequences-013",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "FIFO page-fault tracing",
+        "answer": "7",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Frames",
+                "value": "2"
+              },
+              {
+                "label": "References",
+                "value": "1, 2, 1, 3, 1, 2, 4, 1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Evict the earliest loaded resident page on a full-cache miss.",
+            "cells": [
+              {
+                "label": "Frames",
+                "value": "2"
+              },
+              {
+                "label": "References",
+                "value": "1, 2, 1, 3, 1, 2, 4, 1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Trace (H=hit, F=fault; oldest first): 1:F [1]; 2:F [1,2]; 1:H [1,2]; 3:F [2,3]; 1:F [3,1]; 2:F [1,2]; 4:F [2,4]; 1:F [4,1]. Total faults 7.",
+            "cells": [
+              {
+                "label": "Trace",
+                "value": "1:F [1]; 2:F [1,2]; 1:H [1,2]; 3:F [2,3]; 1:F [3,1]; 2:F [1,2]; 4:F [2,4]; 1:F [4,1]"
+              },
+              {
+                "label": "Faults",
+                "value": "7"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-fifo-page-fault-sequences-014",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "FIFO page-fault tracing",
+        "answer": "4",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Frames",
+                "value": "3"
+              },
+              {
+                "label": "References",
+                "value": "1, 2, 2, 3, 1, 2, 4, 2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Evict the earliest loaded resident page on a full-cache miss.",
+            "cells": [
+              {
+                "label": "Frames",
+                "value": "3"
+              },
+              {
+                "label": "References",
+                "value": "1, 2, 2, 3, 1, 2, 4, 2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Trace (H=hit, F=fault; oldest first): 1:F [1]; 2:F [1,2]; 2:H [1,2]; 3:F [1,2,3]; 1:H [1,2,3]; 2:H [1,2,3]; 4:F [2,3,4]; 2:H [2,3,4]. Total faults 4.",
+            "cells": [
+              {
+                "label": "Trace",
+                "value": "1:F [1]; 2:F [1,2]; 2:H [1,2]; 3:F [1,2,3]; 1:H [1,2,3]; 2:H [1,2,3]; 4:F [2,3,4]; 2:H [2,3,4]"
+              },
+              {
+                "label": "Faults",
+                "value": "4"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-fifo-page-fault-sequences-015",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "FIFO page-fault tracing",
+        "answer": "7",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Frames",
+                "value": "2"
+              },
+              {
+                "label": "References",
+                "value": "1, 2, 3, 3, 1, 2, 4, 3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Evict the earliest loaded resident page on a full-cache miss.",
+            "cells": [
+              {
+                "label": "Frames",
+                "value": "2"
+              },
+              {
+                "label": "References",
+                "value": "1, 2, 3, 3, 1, 2, 4, 3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Trace (H=hit, F=fault; oldest first): 1:F [1]; 2:F [1,2]; 3:F [2,3]; 3:H [2,3]; 1:F [3,1]; 2:F [1,2]; 4:F [2,4]; 3:F [4,3]. Total faults 7.",
+            "cells": [
+              {
+                "label": "Trace",
+                "value": "1:F [1]; 2:F [1,2]; 3:F [2,3]; 3:H [2,3]; 1:F [3,1]; 2:F [1,2]; 4:F [2,4]; 3:F [4,3]"
+              },
+              {
+                "label": "Faults",
+                "value": "7"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-fifo-page-fault-sequences-016",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "FIFO page-fault tracing",
+        "answer": "4",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Frames",
+                "value": "3"
+              },
+              {
+                "label": "References",
+                "value": "1, 2, 1, 3, 2, 2, 4, 4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Evict the earliest loaded resident page on a full-cache miss.",
+            "cells": [
+              {
+                "label": "Frames",
+                "value": "3"
+              },
+              {
+                "label": "References",
+                "value": "1, 2, 1, 3, 2, 2, 4, 4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Trace (H=hit, F=fault; oldest first): 1:F [1]; 2:F [1,2]; 1:H [1,2]; 3:F [1,2,3]; 2:H [1,2,3]; 2:H [1,2,3]; 4:F [2,3,4]; 4:H [2,3,4]. Total faults 4.",
+            "cells": [
+              {
+                "label": "Trace",
+                "value": "1:F [1]; 2:F [1,2]; 1:H [1,2]; 3:F [1,2,3]; 2:H [1,2,3]; 2:H [1,2,3]; 4:F [2,3,4]; 4:H [2,3,4]"
+              },
+              {
+                "label": "Faults",
+                "value": "4"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-fifo-page-fault-sequences-017",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "FIFO page-fault tracing",
+        "answer": "5",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Frames",
+                "value": "2"
+              },
+              {
+                "label": "References",
+                "value": "1, 2, 2, 3, 2, 2, 4, 1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Evict the earliest loaded resident page on a full-cache miss.",
+            "cells": [
+              {
+                "label": "Frames",
+                "value": "2"
+              },
+              {
+                "label": "References",
+                "value": "1, 2, 2, 3, 2, 2, 4, 1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Trace (H=hit, F=fault; oldest first): 1:F [1]; 2:F [1,2]; 2:H [1,2]; 3:F [2,3]; 2:H [2,3]; 2:H [2,3]; 4:F [3,4]; 1:F [4,1]. Total faults 5.",
+            "cells": [
+              {
+                "label": "Trace",
+                "value": "1:F [1]; 2:F [1,2]; 2:H [1,2]; 3:F [2,3]; 2:H [2,3]; 2:H [2,3]; 4:F [3,4]; 1:F [4,1]"
+              },
+              {
+                "label": "Faults",
+                "value": "5"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-fifo-page-fault-sequences-018",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "FIFO page-fault tracing",
+        "answer": "4",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Frames",
+                "value": "3"
+              },
+              {
+                "label": "References",
+                "value": "1, 2, 3, 3, 2, 2, 4, 2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Evict the earliest loaded resident page on a full-cache miss.",
+            "cells": [
+              {
+                "label": "Frames",
+                "value": "3"
+              },
+              {
+                "label": "References",
+                "value": "1, 2, 3, 3, 2, 2, 4, 2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Trace (H=hit, F=fault; oldest first): 1:F [1]; 2:F [1,2]; 3:F [1,2,3]; 3:H [1,2,3]; 2:H [1,2,3]; 2:H [1,2,3]; 4:F [2,3,4]; 2:H [2,3,4]. Total faults 4.",
+            "cells": [
+              {
+                "label": "Trace",
+                "value": "1:F [1]; 2:F [1,2]; 3:F [1,2,3]; 3:H [1,2,3]; 2:H [1,2,3]; 2:H [1,2,3]; 4:F [2,3,4]; 2:H [2,3,4]"
+              },
+              {
+                "label": "Faults",
+                "value": "4"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-fifo-page-fault-sequences-019",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "FIFO page-fault tracing",
+        "answer": "4",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Frames",
+                "value": "2"
+              },
+              {
+                "label": "References",
+                "value": "1, 2, 1, 3, 3, 2, 4, 3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Evict the earliest loaded resident page on a full-cache miss.",
+            "cells": [
+              {
+                "label": "Frames",
+                "value": "2"
+              },
+              {
+                "label": "References",
+                "value": "1, 2, 1, 3, 3, 2, 4, 3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Trace (H=hit, F=fault; oldest first): 1:F [1]; 2:F [1,2]; 1:H [1,2]; 3:F [2,3]; 3:H [2,3]; 2:H [2,3]; 4:F [3,4]; 3:H [3,4]. Total faults 4.",
+            "cells": [
+              {
+                "label": "Trace",
+                "value": "1:F [1]; 2:F [1,2]; 1:H [1,2]; 3:F [2,3]; 3:H [2,3]; 2:H [2,3]; 4:F [3,4]; 3:H [3,4]"
+              },
+              {
+                "label": "Faults",
+                "value": "4"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-fifo-page-fault-sequences-020",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "FIFO page-fault tracing",
+        "answer": "4",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Frames",
+                "value": "3"
+              },
+              {
+                "label": "References",
+                "value": "1, 2, 2, 3, 3, 2, 4, 4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Evict the earliest loaded resident page on a full-cache miss.",
+            "cells": [
+              {
+                "label": "Frames",
+                "value": "3"
+              },
+              {
+                "label": "References",
+                "value": "1, 2, 2, 3, 3, 2, 4, 4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Trace (H=hit, F=fault; oldest first): 1:F [1]; 2:F [1,2]; 2:H [1,2]; 3:F [1,2,3]; 3:H [1,2,3]; 2:H [1,2,3]; 4:F [2,3,4]; 4:H [2,3,4]. Total faults 4.",
+            "cells": [
+              {
+                "label": "Trace",
+                "value": "1:F [1]; 2:F [1,2]; 2:H [1,2]; 3:F [1,2,3]; 3:H [1,2,3]; 2:H [1,2,3]; 4:F [2,3,4]; 4:H [2,3,4]"
+              },
+              {
+                "label": "Faults",
+                "value": "4"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-fifo-page-fault-sequences-021",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "FIFO page-fault tracing",
+        "answer": "5",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Frames",
+                "value": "2"
+              },
+              {
+                "label": "References",
+                "value": "1, 2, 3, 3, 3, 2, 4, 1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Evict the earliest loaded resident page on a full-cache miss.",
+            "cells": [
+              {
+                "label": "Frames",
+                "value": "2"
+              },
+              {
+                "label": "References",
+                "value": "1, 2, 3, 3, 3, 2, 4, 1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Trace (H=hit, F=fault; oldest first): 1:F [1]; 2:F [1,2]; 3:F [2,3]; 3:H [2,3]; 3:H [2,3]; 2:H [2,3]; 4:F [3,4]; 1:F [4,1]. Total faults 5.",
+            "cells": [
+              {
+                "label": "Trace",
+                "value": "1:F [1]; 2:F [1,2]; 3:F [2,3]; 3:H [2,3]; 3:H [2,3]; 2:H [2,3]; 4:F [3,4]; 1:F [4,1]"
+              },
+              {
+                "label": "Faults",
+                "value": "5"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-fifo-page-fault-sequences-022",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "FIFO page-fault tracing",
+        "answer": "4",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Frames",
+                "value": "3"
+              },
+              {
+                "label": "References",
+                "value": "1, 2, 1, 3, 4, 2, 4, 2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Evict the earliest loaded resident page on a full-cache miss.",
+            "cells": [
+              {
+                "label": "Frames",
+                "value": "3"
+              },
+              {
+                "label": "References",
+                "value": "1, 2, 1, 3, 4, 2, 4, 2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Trace (H=hit, F=fault; oldest first): 1:F [1]; 2:F [1,2]; 1:H [1,2]; 3:F [1,2,3]; 4:F [2,3,4]; 2:H [2,3,4]; 4:H [2,3,4]; 2:H [2,3,4]. Total faults 4.",
+            "cells": [
+              {
+                "label": "Trace",
+                "value": "1:F [1]; 2:F [1,2]; 1:H [1,2]; 3:F [1,2,3]; 4:F [2,3,4]; 2:H [2,3,4]; 4:H [2,3,4]; 2:H [2,3,4]"
+              },
+              {
+                "label": "Faults",
+                "value": "4"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-fifo-page-fault-sequences-023",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "FIFO page-fault tracing",
+        "answer": "6",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Frames",
+                "value": "2"
+              },
+              {
+                "label": "References",
+                "value": "1, 2, 2, 3, 4, 2, 4, 3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Evict the earliest loaded resident page on a full-cache miss.",
+            "cells": [
+              {
+                "label": "Frames",
+                "value": "2"
+              },
+              {
+                "label": "References",
+                "value": "1, 2, 2, 3, 4, 2, 4, 3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Trace (H=hit, F=fault; oldest first): 1:F [1]; 2:F [1,2]; 2:H [1,2]; 3:F [2,3]; 4:F [3,4]; 2:F [4,2]; 4:H [4,2]; 3:F [2,3]. Total faults 6.",
+            "cells": [
+              {
+                "label": "Trace",
+                "value": "1:F [1]; 2:F [1,2]; 2:H [1,2]; 3:F [2,3]; 4:F [3,4]; 2:F [4,2]; 4:H [4,2]; 3:F [2,3]"
+              },
+              {
+                "label": "Faults",
+                "value": "6"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-fifo-page-fault-sequences-024",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "FIFO page-fault tracing",
+        "answer": "4",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Frames",
+                "value": "3"
+              },
+              {
+                "label": "References",
+                "value": "1, 2, 3, 3, 4, 2, 4, 4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Evict the earliest loaded resident page on a full-cache miss.",
+            "cells": [
+              {
+                "label": "Frames",
+                "value": "3"
+              },
+              {
+                "label": "References",
+                "value": "1, 2, 3, 3, 4, 2, 4, 4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Trace (H=hit, F=fault; oldest first): 1:F [1]; 2:F [1,2]; 3:F [1,2,3]; 3:H [1,2,3]; 4:F [2,3,4]; 2:H [2,3,4]; 4:H [2,3,4]; 4:H [2,3,4]. Total faults 4.",
+            "cells": [
+              {
+                "label": "Trace",
+                "value": "1:F [1]; 2:F [1,2]; 3:F [1,2,3]; 3:H [1,2,3]; 4:F [2,3,4]; 2:H [2,3,4]; 4:H [2,3,4]; 4:H [2,3,4]"
+              },
+              {
+                "label": "Faults",
+                "value": "4"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-fifo-page-fault-sequences-025",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "FIFO page-fault tracing",
+        "answer": "5",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Frames",
+                "value": "2"
+              },
+              {
+                "label": "References",
+                "value": "1, 2, 1, 3, 1, 3, 4, 1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Evict the earliest loaded resident page on a full-cache miss.",
+            "cells": [
+              {
+                "label": "Frames",
+                "value": "2"
+              },
+              {
+                "label": "References",
+                "value": "1, 2, 1, 3, 1, 3, 4, 1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Trace (H=hit, F=fault; oldest first): 1:F [1]; 2:F [1,2]; 1:H [1,2]; 3:F [2,3]; 1:F [3,1]; 3:H [3,1]; 4:F [1,4]; 1:H [1,4]. Total faults 5.",
+            "cells": [
+              {
+                "label": "Trace",
+                "value": "1:F [1]; 2:F [1,2]; 1:H [1,2]; 3:F [2,3]; 1:F [3,1]; 3:H [3,1]; 4:F [1,4]; 1:H [1,4]"
+              },
+              {
+                "label": "Faults",
+                "value": "5"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-fifo-page-fault-sequences-026",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "FIFO page-fault tracing",
+        "answer": "4",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Frames",
+                "value": "3"
+              },
+              {
+                "label": "References",
+                "value": "1, 2, 2, 3, 1, 3, 4, 2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Evict the earliest loaded resident page on a full-cache miss.",
+            "cells": [
+              {
+                "label": "Frames",
+                "value": "3"
+              },
+              {
+                "label": "References",
+                "value": "1, 2, 2, 3, 1, 3, 4, 2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Trace (H=hit, F=fault; oldest first): 1:F [1]; 2:F [1,2]; 2:H [1,2]; 3:F [1,2,3]; 1:H [1,2,3]; 3:H [1,2,3]; 4:F [2,3,4]; 2:H [2,3,4]. Total faults 4.",
+            "cells": [
+              {
+                "label": "Trace",
+                "value": "1:F [1]; 2:F [1,2]; 2:H [1,2]; 3:F [1,2,3]; 1:H [1,2,3]; 3:H [1,2,3]; 4:F [2,3,4]; 2:H [2,3,4]"
+              },
+              {
+                "label": "Faults",
+                "value": "4"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-fifo-page-fault-sequences-027",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "FIFO page-fault tracing",
+        "answer": "6",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Frames",
+                "value": "2"
+              },
+              {
+                "label": "References",
+                "value": "1, 2, 3, 3, 1, 3, 4, 3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Evict the earliest loaded resident page on a full-cache miss.",
+            "cells": [
+              {
+                "label": "Frames",
+                "value": "2"
+              },
+              {
+                "label": "References",
+                "value": "1, 2, 3, 3, 1, 3, 4, 3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Trace (H=hit, F=fault; oldest first): 1:F [1]; 2:F [1,2]; 3:F [2,3]; 3:H [2,3]; 1:F [3,1]; 3:H [3,1]; 4:F [1,4]; 3:F [4,3]. Total faults 6.",
+            "cells": [
+              {
+                "label": "Trace",
+                "value": "1:F [1]; 2:F [1,2]; 3:F [2,3]; 3:H [2,3]; 1:F [3,1]; 3:H [3,1]; 4:F [1,4]; 3:F [4,3]"
+              },
+              {
+                "label": "Faults",
+                "value": "6"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-fifo-page-fault-sequences-028",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "FIFO page-fault tracing",
+        "answer": "4",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Frames",
+                "value": "3"
+              },
+              {
+                "label": "References",
+                "value": "1, 2, 1, 3, 2, 3, 4, 4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Evict the earliest loaded resident page on a full-cache miss.",
+            "cells": [
+              {
+                "label": "Frames",
+                "value": "3"
+              },
+              {
+                "label": "References",
+                "value": "1, 2, 1, 3, 2, 3, 4, 4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Trace (H=hit, F=fault; oldest first): 1:F [1]; 2:F [1,2]; 1:H [1,2]; 3:F [1,2,3]; 2:H [1,2,3]; 3:H [1,2,3]; 4:F [2,3,4]; 4:H [2,3,4]. Total faults 4.",
+            "cells": [
+              {
+                "label": "Trace",
+                "value": "1:F [1]; 2:F [1,2]; 1:H [1,2]; 3:F [1,2,3]; 2:H [1,2,3]; 3:H [1,2,3]; 4:F [2,3,4]; 4:H [2,3,4]"
+              },
+              {
+                "label": "Faults",
+                "value": "4"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-fifo-page-fault-sequences-029",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "FIFO page-fault tracing",
+        "answer": "5",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Frames",
+                "value": "2"
+              },
+              {
+                "label": "References",
+                "value": "1, 2, 2, 3, 2, 3, 4, 1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Evict the earliest loaded resident page on a full-cache miss.",
+            "cells": [
+              {
+                "label": "Frames",
+                "value": "2"
+              },
+              {
+                "label": "References",
+                "value": "1, 2, 2, 3, 2, 3, 4, 1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Trace (H=hit, F=fault; oldest first): 1:F [1]; 2:F [1,2]; 2:H [1,2]; 3:F [2,3]; 2:H [2,3]; 3:H [2,3]; 4:F [3,4]; 1:F [4,1]. Total faults 5.",
+            "cells": [
+              {
+                "label": "Trace",
+                "value": "1:F [1]; 2:F [1,2]; 2:H [1,2]; 3:F [2,3]; 2:H [2,3]; 3:H [2,3]; 4:F [3,4]; 1:F [4,1]"
+              },
+              {
+                "label": "Faults",
+                "value": "5"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-fifo-page-fault-sequences-030",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "FIFO page-fault tracing",
+        "answer": "4",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Frames",
+                "value": "3"
+              },
+              {
+                "label": "References",
+                "value": "1, 2, 3, 3, 2, 3, 4, 2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Evict the earliest loaded resident page on a full-cache miss.",
+            "cells": [
+              {
+                "label": "Frames",
+                "value": "3"
+              },
+              {
+                "label": "References",
+                "value": "1, 2, 3, 3, 2, 3, 4, 2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Trace (H=hit, F=fault; oldest first): 1:F [1]; 2:F [1,2]; 3:F [1,2,3]; 3:H [1,2,3]; 2:H [1,2,3]; 3:H [1,2,3]; 4:F [2,3,4]; 2:H [2,3,4]. Total faults 4.",
+            "cells": [
+              {
+                "label": "Trace",
+                "value": "1:F [1]; 2:F [1,2]; 3:F [1,2,3]; 3:H [1,2,3]; 2:H [1,2,3]; 3:H [1,2,3]; 4:F [2,3,4]; 2:H [2,3,4]"
+              },
+              {
+                "label": "Faults",
+                "value": "4"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    }
+  ]
+}

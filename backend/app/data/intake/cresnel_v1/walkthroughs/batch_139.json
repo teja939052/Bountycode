@@ -1,0 +1,1929 @@
+{
+  "schema": 1,
+  "source_blob": "c464861abc521416709476bc40fb1d31086d741c",
+  "source_batch": 139,
+  "family": "parametric:array-range-update-point",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "items": [
+    {
+      "id": "bc-g20-param-array-range-update-point-001",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through array range update point",
+        "answer": "2",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "0, 1, 2, 3, 4, 5"
+              },
+              {
+                "label": "Updates",
+                "value": "0:3:2; 2:5:4"
+              },
+              {
+                "label": "Index",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "This inclusive range covers the index.",
+            "cells": [
+              {
+                "label": "l",
+                "value": "0"
+              },
+              {
+                "label": "r",
+                "value": "3"
+              },
+              {
+                "label": "delta",
+                "value": "2"
+              },
+              {
+                "label": "index",
+                "value": "0"
+              },
+              {
+                "label": "value",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "The range misses the index.",
+            "cells": [
+              {
+                "label": "l",
+                "value": "2"
+              },
+              {
+                "label": "r",
+                "value": "5"
+              },
+              {
+                "label": "delta",
+                "value": "4"
+              },
+              {
+                "label": "index",
+                "value": "0"
+              },
+              {
+                "label": "value",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Both endpoints are included; overlapping updates accumulate.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "2"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(u)",
+          "space": "O(1)",
+          "assumptions": "u updates; only one point queried."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-range-update-point-002",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through array range update point",
+        "answer": "5",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "1, 2, 3, 4, 5, 6"
+              },
+              {
+                "label": "Updates",
+                "value": "0:3:3; 2:5:4"
+              },
+              {
+                "label": "Index",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "This inclusive range covers the index.",
+            "cells": [
+              {
+                "label": "l",
+                "value": "0"
+              },
+              {
+                "label": "r",
+                "value": "3"
+              },
+              {
+                "label": "delta",
+                "value": "3"
+              },
+              {
+                "label": "index",
+                "value": "1"
+              },
+              {
+                "label": "value",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "The range misses the index.",
+            "cells": [
+              {
+                "label": "l",
+                "value": "2"
+              },
+              {
+                "label": "r",
+                "value": "5"
+              },
+              {
+                "label": "delta",
+                "value": "4"
+              },
+              {
+                "label": "index",
+                "value": "1"
+              },
+              {
+                "label": "value",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Both endpoints are included; overlapping updates accumulate.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "5"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(u)",
+          "space": "O(1)",
+          "assumptions": "u updates; only one point queried."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-range-update-point-003",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through array range update point",
+        "answer": "12",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "2, 3, 4, 5, 6, 7"
+              },
+              {
+                "label": "Updates",
+                "value": "0:3:4; 2:5:4"
+              },
+              {
+                "label": "Index",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "This inclusive range covers the index.",
+            "cells": [
+              {
+                "label": "l",
+                "value": "0"
+              },
+              {
+                "label": "r",
+                "value": "3"
+              },
+              {
+                "label": "delta",
+                "value": "4"
+              },
+              {
+                "label": "index",
+                "value": "2"
+              },
+              {
+                "label": "value",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "This inclusive range covers the index.",
+            "cells": [
+              {
+                "label": "l",
+                "value": "2"
+              },
+              {
+                "label": "r",
+                "value": "5"
+              },
+              {
+                "label": "delta",
+                "value": "4"
+              },
+              {
+                "label": "index",
+                "value": "2"
+              },
+              {
+                "label": "value",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Both endpoints are included; overlapping updates accumulate.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "12"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(u)",
+          "space": "O(1)",
+          "assumptions": "u updates; only one point queried."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-range-update-point-004",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through array range update point",
+        "answer": "12",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "3, 4, 5, 6, 7, 8"
+              },
+              {
+                "label": "Updates",
+                "value": "0:3:2; 2:5:4"
+              },
+              {
+                "label": "Index",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "This inclusive range covers the index.",
+            "cells": [
+              {
+                "label": "l",
+                "value": "0"
+              },
+              {
+                "label": "r",
+                "value": "3"
+              },
+              {
+                "label": "delta",
+                "value": "2"
+              },
+              {
+                "label": "index",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "This inclusive range covers the index.",
+            "cells": [
+              {
+                "label": "l",
+                "value": "2"
+              },
+              {
+                "label": "r",
+                "value": "5"
+              },
+              {
+                "label": "delta",
+                "value": "4"
+              },
+              {
+                "label": "index",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Both endpoints are included; overlapping updates accumulate.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "12"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(u)",
+          "space": "O(1)",
+          "assumptions": "u updates; only one point queried."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-range-update-point-005",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through array range update point",
+        "answer": "12",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "4, 5, 6, 7, 8, 9"
+              },
+              {
+                "label": "Updates",
+                "value": "0:3:3; 2:5:4"
+              },
+              {
+                "label": "Index",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "The range misses the index.",
+            "cells": [
+              {
+                "label": "l",
+                "value": "0"
+              },
+              {
+                "label": "r",
+                "value": "3"
+              },
+              {
+                "label": "delta",
+                "value": "3"
+              },
+              {
+                "label": "index",
+                "value": "4"
+              },
+              {
+                "label": "value",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "This inclusive range covers the index.",
+            "cells": [
+              {
+                "label": "l",
+                "value": "2"
+              },
+              {
+                "label": "r",
+                "value": "5"
+              },
+              {
+                "label": "delta",
+                "value": "4"
+              },
+              {
+                "label": "index",
+                "value": "4"
+              },
+              {
+                "label": "value",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Both endpoints are included; overlapping updates accumulate.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "12"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(u)",
+          "space": "O(1)",
+          "assumptions": "u updates; only one point queried."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-range-update-point-006",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through array range update point",
+        "answer": "14",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "5, 6, 7, 8, 9, 10"
+              },
+              {
+                "label": "Updates",
+                "value": "0:3:4; 2:5:4"
+              },
+              {
+                "label": "Index",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "The range misses the index.",
+            "cells": [
+              {
+                "label": "l",
+                "value": "0"
+              },
+              {
+                "label": "r",
+                "value": "3"
+              },
+              {
+                "label": "delta",
+                "value": "4"
+              },
+              {
+                "label": "index",
+                "value": "5"
+              },
+              {
+                "label": "value",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "This inclusive range covers the index.",
+            "cells": [
+              {
+                "label": "l",
+                "value": "2"
+              },
+              {
+                "label": "r",
+                "value": "5"
+              },
+              {
+                "label": "delta",
+                "value": "4"
+              },
+              {
+                "label": "index",
+                "value": "5"
+              },
+              {
+                "label": "value",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Both endpoints are included; overlapping updates accumulate.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "14"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(u)",
+          "space": "O(1)",
+          "assumptions": "u updates; only one point queried."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-range-update-point-007",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through array range update point",
+        "answer": "8",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "6, 7, 8, 9, 10, 11"
+              },
+              {
+                "label": "Updates",
+                "value": "0:3:2; 2:5:4"
+              },
+              {
+                "label": "Index",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "This inclusive range covers the index.",
+            "cells": [
+              {
+                "label": "l",
+                "value": "0"
+              },
+              {
+                "label": "r",
+                "value": "3"
+              },
+              {
+                "label": "delta",
+                "value": "2"
+              },
+              {
+                "label": "index",
+                "value": "0"
+              },
+              {
+                "label": "value",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "The range misses the index.",
+            "cells": [
+              {
+                "label": "l",
+                "value": "2"
+              },
+              {
+                "label": "r",
+                "value": "5"
+              },
+              {
+                "label": "delta",
+                "value": "4"
+              },
+              {
+                "label": "index",
+                "value": "0"
+              },
+              {
+                "label": "value",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Both endpoints are included; overlapping updates accumulate.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "8"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(u)",
+          "space": "O(1)",
+          "assumptions": "u updates; only one point queried."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-range-update-point-008",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through array range update point",
+        "answer": "11",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "7, 8, 9, 10, 11, 12"
+              },
+              {
+                "label": "Updates",
+                "value": "0:3:3; 2:5:4"
+              },
+              {
+                "label": "Index",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "This inclusive range covers the index.",
+            "cells": [
+              {
+                "label": "l",
+                "value": "0"
+              },
+              {
+                "label": "r",
+                "value": "3"
+              },
+              {
+                "label": "delta",
+                "value": "3"
+              },
+              {
+                "label": "index",
+                "value": "1"
+              },
+              {
+                "label": "value",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "The range misses the index.",
+            "cells": [
+              {
+                "label": "l",
+                "value": "2"
+              },
+              {
+                "label": "r",
+                "value": "5"
+              },
+              {
+                "label": "delta",
+                "value": "4"
+              },
+              {
+                "label": "index",
+                "value": "1"
+              },
+              {
+                "label": "value",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Both endpoints are included; overlapping updates accumulate.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "11"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(u)",
+          "space": "O(1)",
+          "assumptions": "u updates; only one point queried."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-range-update-point-009",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through array range update point",
+        "answer": "18",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "8, 9, 10, 11, 12, 13"
+              },
+              {
+                "label": "Updates",
+                "value": "0:3:4; 2:5:4"
+              },
+              {
+                "label": "Index",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "This inclusive range covers the index.",
+            "cells": [
+              {
+                "label": "l",
+                "value": "0"
+              },
+              {
+                "label": "r",
+                "value": "3"
+              },
+              {
+                "label": "delta",
+                "value": "4"
+              },
+              {
+                "label": "index",
+                "value": "2"
+              },
+              {
+                "label": "value",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "This inclusive range covers the index.",
+            "cells": [
+              {
+                "label": "l",
+                "value": "2"
+              },
+              {
+                "label": "r",
+                "value": "5"
+              },
+              {
+                "label": "delta",
+                "value": "4"
+              },
+              {
+                "label": "index",
+                "value": "2"
+              },
+              {
+                "label": "value",
+                "value": "18"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Both endpoints are included; overlapping updates accumulate.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "18"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(u)",
+          "space": "O(1)",
+          "assumptions": "u updates; only one point queried."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-range-update-point-010",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through array range update point",
+        "answer": "18",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "9, 10, 11, 12, 13, 14"
+              },
+              {
+                "label": "Updates",
+                "value": "0:3:2; 2:5:4"
+              },
+              {
+                "label": "Index",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "This inclusive range covers the index.",
+            "cells": [
+              {
+                "label": "l",
+                "value": "0"
+              },
+              {
+                "label": "r",
+                "value": "3"
+              },
+              {
+                "label": "delta",
+                "value": "2"
+              },
+              {
+                "label": "index",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "This inclusive range covers the index.",
+            "cells": [
+              {
+                "label": "l",
+                "value": "2"
+              },
+              {
+                "label": "r",
+                "value": "5"
+              },
+              {
+                "label": "delta",
+                "value": "4"
+              },
+              {
+                "label": "index",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "18"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Both endpoints are included; overlapping updates accumulate.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "18"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(u)",
+          "space": "O(1)",
+          "assumptions": "u updates; only one point queried."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-range-update-point-011",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through array range update point",
+        "answer": "18",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "10, 11, 12, 13, 14, 15"
+              },
+              {
+                "label": "Updates",
+                "value": "0:3:3; 2:5:4"
+              },
+              {
+                "label": "Index",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "The range misses the index.",
+            "cells": [
+              {
+                "label": "l",
+                "value": "0"
+              },
+              {
+                "label": "r",
+                "value": "3"
+              },
+              {
+                "label": "delta",
+                "value": "3"
+              },
+              {
+                "label": "index",
+                "value": "4"
+              },
+              {
+                "label": "value",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "This inclusive range covers the index.",
+            "cells": [
+              {
+                "label": "l",
+                "value": "2"
+              },
+              {
+                "label": "r",
+                "value": "5"
+              },
+              {
+                "label": "delta",
+                "value": "4"
+              },
+              {
+                "label": "index",
+                "value": "4"
+              },
+              {
+                "label": "value",
+                "value": "18"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Both endpoints are included; overlapping updates accumulate.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "18"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(u)",
+          "space": "O(1)",
+          "assumptions": "u updates; only one point queried."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-range-update-point-012",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through array range update point",
+        "answer": "20",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "11, 12, 13, 14, 15, 16"
+              },
+              {
+                "label": "Updates",
+                "value": "0:3:4; 2:5:4"
+              },
+              {
+                "label": "Index",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "The range misses the index.",
+            "cells": [
+              {
+                "label": "l",
+                "value": "0"
+              },
+              {
+                "label": "r",
+                "value": "3"
+              },
+              {
+                "label": "delta",
+                "value": "4"
+              },
+              {
+                "label": "index",
+                "value": "5"
+              },
+              {
+                "label": "value",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "This inclusive range covers the index.",
+            "cells": [
+              {
+                "label": "l",
+                "value": "2"
+              },
+              {
+                "label": "r",
+                "value": "5"
+              },
+              {
+                "label": "delta",
+                "value": "4"
+              },
+              {
+                "label": "index",
+                "value": "5"
+              },
+              {
+                "label": "value",
+                "value": "20"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Both endpoints are included; overlapping updates accumulate.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "20"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(u)",
+          "space": "O(1)",
+          "assumptions": "u updates; only one point queried."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-range-update-point-013",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through array range update point",
+        "answer": "14",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "12, 13, 14, 15, 16, 17"
+              },
+              {
+                "label": "Updates",
+                "value": "0:3:2; 2:5:4"
+              },
+              {
+                "label": "Index",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "This inclusive range covers the index.",
+            "cells": [
+              {
+                "label": "l",
+                "value": "0"
+              },
+              {
+                "label": "r",
+                "value": "3"
+              },
+              {
+                "label": "delta",
+                "value": "2"
+              },
+              {
+                "label": "index",
+                "value": "0"
+              },
+              {
+                "label": "value",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "The range misses the index.",
+            "cells": [
+              {
+                "label": "l",
+                "value": "2"
+              },
+              {
+                "label": "r",
+                "value": "5"
+              },
+              {
+                "label": "delta",
+                "value": "4"
+              },
+              {
+                "label": "index",
+                "value": "0"
+              },
+              {
+                "label": "value",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Both endpoints are included; overlapping updates accumulate.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "14"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(u)",
+          "space": "O(1)",
+          "assumptions": "u updates; only one point queried."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-range-update-point-014",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through array range update point",
+        "answer": "17",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "13, 14, 15, 16, 17, 18"
+              },
+              {
+                "label": "Updates",
+                "value": "0:3:3; 2:5:4"
+              },
+              {
+                "label": "Index",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "This inclusive range covers the index.",
+            "cells": [
+              {
+                "label": "l",
+                "value": "0"
+              },
+              {
+                "label": "r",
+                "value": "3"
+              },
+              {
+                "label": "delta",
+                "value": "3"
+              },
+              {
+                "label": "index",
+                "value": "1"
+              },
+              {
+                "label": "value",
+                "value": "17"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "The range misses the index.",
+            "cells": [
+              {
+                "label": "l",
+                "value": "2"
+              },
+              {
+                "label": "r",
+                "value": "5"
+              },
+              {
+                "label": "delta",
+                "value": "4"
+              },
+              {
+                "label": "index",
+                "value": "1"
+              },
+              {
+                "label": "value",
+                "value": "17"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Both endpoints are included; overlapping updates accumulate.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "17"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(u)",
+          "space": "O(1)",
+          "assumptions": "u updates; only one point queried."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-range-update-point-015",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through array range update point",
+        "answer": "24",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "14, 15, 16, 17, 18, 19"
+              },
+              {
+                "label": "Updates",
+                "value": "0:3:4; 2:5:4"
+              },
+              {
+                "label": "Index",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "This inclusive range covers the index.",
+            "cells": [
+              {
+                "label": "l",
+                "value": "0"
+              },
+              {
+                "label": "r",
+                "value": "3"
+              },
+              {
+                "label": "delta",
+                "value": "4"
+              },
+              {
+                "label": "index",
+                "value": "2"
+              },
+              {
+                "label": "value",
+                "value": "20"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "This inclusive range covers the index.",
+            "cells": [
+              {
+                "label": "l",
+                "value": "2"
+              },
+              {
+                "label": "r",
+                "value": "5"
+              },
+              {
+                "label": "delta",
+                "value": "4"
+              },
+              {
+                "label": "index",
+                "value": "2"
+              },
+              {
+                "label": "value",
+                "value": "24"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Both endpoints are included; overlapping updates accumulate.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "24"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(u)",
+          "space": "O(1)",
+          "assumptions": "u updates; only one point queried."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-range-update-point-016",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through array range update point",
+        "answer": "24",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "15, 16, 17, 18, 19, 20"
+              },
+              {
+                "label": "Updates",
+                "value": "0:3:2; 2:5:4"
+              },
+              {
+                "label": "Index",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "This inclusive range covers the index.",
+            "cells": [
+              {
+                "label": "l",
+                "value": "0"
+              },
+              {
+                "label": "r",
+                "value": "3"
+              },
+              {
+                "label": "delta",
+                "value": "2"
+              },
+              {
+                "label": "index",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "20"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "This inclusive range covers the index.",
+            "cells": [
+              {
+                "label": "l",
+                "value": "2"
+              },
+              {
+                "label": "r",
+                "value": "5"
+              },
+              {
+                "label": "delta",
+                "value": "4"
+              },
+              {
+                "label": "index",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "24"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Both endpoints are included; overlapping updates accumulate.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "24"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(u)",
+          "space": "O(1)",
+          "assumptions": "u updates; only one point queried."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-range-update-point-017",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through array range update point",
+        "answer": "24",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "16, 17, 18, 19, 20, 21"
+              },
+              {
+                "label": "Updates",
+                "value": "0:3:3; 2:5:4"
+              },
+              {
+                "label": "Index",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "The range misses the index.",
+            "cells": [
+              {
+                "label": "l",
+                "value": "0"
+              },
+              {
+                "label": "r",
+                "value": "3"
+              },
+              {
+                "label": "delta",
+                "value": "3"
+              },
+              {
+                "label": "index",
+                "value": "4"
+              },
+              {
+                "label": "value",
+                "value": "20"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "This inclusive range covers the index.",
+            "cells": [
+              {
+                "label": "l",
+                "value": "2"
+              },
+              {
+                "label": "r",
+                "value": "5"
+              },
+              {
+                "label": "delta",
+                "value": "4"
+              },
+              {
+                "label": "index",
+                "value": "4"
+              },
+              {
+                "label": "value",
+                "value": "24"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Both endpoints are included; overlapping updates accumulate.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "24"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(u)",
+          "space": "O(1)",
+          "assumptions": "u updates; only one point queried."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-range-update-point-018",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through array range update point",
+        "answer": "26",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "17, 18, 19, 20, 21, 22"
+              },
+              {
+                "label": "Updates",
+                "value": "0:3:4; 2:5:4"
+              },
+              {
+                "label": "Index",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "The range misses the index.",
+            "cells": [
+              {
+                "label": "l",
+                "value": "0"
+              },
+              {
+                "label": "r",
+                "value": "3"
+              },
+              {
+                "label": "delta",
+                "value": "4"
+              },
+              {
+                "label": "index",
+                "value": "5"
+              },
+              {
+                "label": "value",
+                "value": "22"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "This inclusive range covers the index.",
+            "cells": [
+              {
+                "label": "l",
+                "value": "2"
+              },
+              {
+                "label": "r",
+                "value": "5"
+              },
+              {
+                "label": "delta",
+                "value": "4"
+              },
+              {
+                "label": "index",
+                "value": "5"
+              },
+              {
+                "label": "value",
+                "value": "26"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Both endpoints are included; overlapping updates accumulate.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "26"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(u)",
+          "space": "O(1)",
+          "assumptions": "u updates; only one point queried."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-range-update-point-019",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through array range update point",
+        "answer": "20",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "18, 19, 20, 21, 22, 23"
+              },
+              {
+                "label": "Updates",
+                "value": "0:3:2; 2:5:4"
+              },
+              {
+                "label": "Index",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "This inclusive range covers the index.",
+            "cells": [
+              {
+                "label": "l",
+                "value": "0"
+              },
+              {
+                "label": "r",
+                "value": "3"
+              },
+              {
+                "label": "delta",
+                "value": "2"
+              },
+              {
+                "label": "index",
+                "value": "0"
+              },
+              {
+                "label": "value",
+                "value": "20"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "The range misses the index.",
+            "cells": [
+              {
+                "label": "l",
+                "value": "2"
+              },
+              {
+                "label": "r",
+                "value": "5"
+              },
+              {
+                "label": "delta",
+                "value": "4"
+              },
+              {
+                "label": "index",
+                "value": "0"
+              },
+              {
+                "label": "value",
+                "value": "20"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Both endpoints are included; overlapping updates accumulate.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "20"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(u)",
+          "space": "O(1)",
+          "assumptions": "u updates; only one point queried."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-range-update-point-020",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through array range update point",
+        "answer": "23",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "19, 20, 21, 22, 23, 24"
+              },
+              {
+                "label": "Updates",
+                "value": "0:3:3; 2:5:4"
+              },
+              {
+                "label": "Index",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "This inclusive range covers the index.",
+            "cells": [
+              {
+                "label": "l",
+                "value": "0"
+              },
+              {
+                "label": "r",
+                "value": "3"
+              },
+              {
+                "label": "delta",
+                "value": "3"
+              },
+              {
+                "label": "index",
+                "value": "1"
+              },
+              {
+                "label": "value",
+                "value": "23"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "The range misses the index.",
+            "cells": [
+              {
+                "label": "l",
+                "value": "2"
+              },
+              {
+                "label": "r",
+                "value": "5"
+              },
+              {
+                "label": "delta",
+                "value": "4"
+              },
+              {
+                "label": "index",
+                "value": "1"
+              },
+              {
+                "label": "value",
+                "value": "23"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Both endpoints are included; overlapping updates accumulate.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "23"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(u)",
+          "space": "O(1)",
+          "assumptions": "u updates; only one point queried."
+        }
+      }
+    }
+  ]
+}

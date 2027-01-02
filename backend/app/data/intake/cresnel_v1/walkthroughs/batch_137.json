@@ -1,0 +1,3329 @@
+{
+  "schema": 1,
+  "source_blob": "a76878383c24c3dfdda95327c15db0e0b8282092",
+  "source_batch": 137,
+  "family": "parametric:array-equilibrium-count",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "items": [
+    {
+      "id": "bc-g20-param-array-equilibrium-count-001",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through array equilibrium count",
+        "answer": "1",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "1, 2, 3, 2, 1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "The sides differ.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "0"
+              },
+              {
+                "label": "v",
+                "value": "1"
+              },
+              {
+                "label": "left",
+                "value": "0"
+              },
+              {
+                "label": "right",
+                "value": "8"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "The sides differ.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "1"
+              },
+              {
+                "label": "v",
+                "value": "2"
+              },
+              {
+                "label": "left",
+                "value": "1"
+              },
+              {
+                "label": "right",
+                "value": "6"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Equal sides: count this index.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "2"
+              },
+              {
+                "label": "v",
+                "value": "3"
+              },
+              {
+                "label": "left",
+                "value": "3"
+              },
+              {
+                "label": "right",
+                "value": "3"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "The sides differ.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "3"
+              },
+              {
+                "label": "v",
+                "value": "2"
+              },
+              {
+                "label": "left",
+                "value": "6"
+              },
+              {
+                "label": "right",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "The sides differ.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "4"
+              },
+              {
+                "label": "v",
+                "value": "1"
+              },
+              {
+                "label": "left",
+                "value": "8"
+              },
+              {
+                "label": "right",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Exclude the current element from both sums.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "1"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Two passes, excluding input."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-equilibrium-count-002",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through array equilibrium count",
+        "answer": "0",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "2, 2, 3, 2, 3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "The sides differ.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "0"
+              },
+              {
+                "label": "v",
+                "value": "2"
+              },
+              {
+                "label": "left",
+                "value": "0"
+              },
+              {
+                "label": "right",
+                "value": "10"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "The sides differ.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "1"
+              },
+              {
+                "label": "v",
+                "value": "2"
+              },
+              {
+                "label": "left",
+                "value": "2"
+              },
+              {
+                "label": "right",
+                "value": "8"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "The sides differ.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "2"
+              },
+              {
+                "label": "v",
+                "value": "3"
+              },
+              {
+                "label": "left",
+                "value": "4"
+              },
+              {
+                "label": "right",
+                "value": "5"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "The sides differ.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "3"
+              },
+              {
+                "label": "v",
+                "value": "2"
+              },
+              {
+                "label": "left",
+                "value": "7"
+              },
+              {
+                "label": "right",
+                "value": "3"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "The sides differ.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "4"
+              },
+              {
+                "label": "v",
+                "value": "3"
+              },
+              {
+                "label": "left",
+                "value": "9"
+              },
+              {
+                "label": "right",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Exclude the current element from both sums.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "0"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Two passes, excluding input."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-equilibrium-count-003",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through array equilibrium count",
+        "answer": "0",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "3, 2, 3, 2, 5"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "The sides differ.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "0"
+              },
+              {
+                "label": "v",
+                "value": "3"
+              },
+              {
+                "label": "left",
+                "value": "0"
+              },
+              {
+                "label": "right",
+                "value": "12"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "The sides differ.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "1"
+              },
+              {
+                "label": "v",
+                "value": "2"
+              },
+              {
+                "label": "left",
+                "value": "3"
+              },
+              {
+                "label": "right",
+                "value": "10"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "The sides differ.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "2"
+              },
+              {
+                "label": "v",
+                "value": "3"
+              },
+              {
+                "label": "left",
+                "value": "5"
+              },
+              {
+                "label": "right",
+                "value": "7"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "The sides differ.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "3"
+              },
+              {
+                "label": "v",
+                "value": "2"
+              },
+              {
+                "label": "left",
+                "value": "8"
+              },
+              {
+                "label": "right",
+                "value": "5"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "The sides differ.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "4"
+              },
+              {
+                "label": "v",
+                "value": "5"
+              },
+              {
+                "label": "left",
+                "value": "10"
+              },
+              {
+                "label": "right",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Exclude the current element from both sums.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "0"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Two passes, excluding input."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-equilibrium-count-004",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through array equilibrium count",
+        "answer": "1",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "4, 2, 3, 2, 4"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "The sides differ.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "0"
+              },
+              {
+                "label": "v",
+                "value": "4"
+              },
+              {
+                "label": "left",
+                "value": "0"
+              },
+              {
+                "label": "right",
+                "value": "11"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "The sides differ.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "1"
+              },
+              {
+                "label": "v",
+                "value": "2"
+              },
+              {
+                "label": "left",
+                "value": "4"
+              },
+              {
+                "label": "right",
+                "value": "9"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Equal sides: count this index.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "2"
+              },
+              {
+                "label": "v",
+                "value": "3"
+              },
+              {
+                "label": "left",
+                "value": "6"
+              },
+              {
+                "label": "right",
+                "value": "6"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "The sides differ.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "3"
+              },
+              {
+                "label": "v",
+                "value": "2"
+              },
+              {
+                "label": "left",
+                "value": "9"
+              },
+              {
+                "label": "right",
+                "value": "4"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "The sides differ.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "4"
+              },
+              {
+                "label": "v",
+                "value": "4"
+              },
+              {
+                "label": "left",
+                "value": "11"
+              },
+              {
+                "label": "right",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Exclude the current element from both sums.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "1"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Two passes, excluding input."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-equilibrium-count-005",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through array equilibrium count",
+        "answer": "0",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "5, 2, 3, 2, 6"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "The sides differ.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "0"
+              },
+              {
+                "label": "v",
+                "value": "5"
+              },
+              {
+                "label": "left",
+                "value": "0"
+              },
+              {
+                "label": "right",
+                "value": "13"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "The sides differ.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "1"
+              },
+              {
+                "label": "v",
+                "value": "2"
+              },
+              {
+                "label": "left",
+                "value": "5"
+              },
+              {
+                "label": "right",
+                "value": "11"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "The sides differ.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "2"
+              },
+              {
+                "label": "v",
+                "value": "3"
+              },
+              {
+                "label": "left",
+                "value": "7"
+              },
+              {
+                "label": "right",
+                "value": "8"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "The sides differ.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "3"
+              },
+              {
+                "label": "v",
+                "value": "2"
+              },
+              {
+                "label": "left",
+                "value": "10"
+              },
+              {
+                "label": "right",
+                "value": "6"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "The sides differ.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "4"
+              },
+              {
+                "label": "v",
+                "value": "6"
+              },
+              {
+                "label": "left",
+                "value": "12"
+              },
+              {
+                "label": "right",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Exclude the current element from both sums.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "0"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Two passes, excluding input."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-equilibrium-count-006",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through array equilibrium count",
+        "answer": "0",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "6, 2, 3, 2, 8"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "The sides differ.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "0"
+              },
+              {
+                "label": "v",
+                "value": "6"
+              },
+              {
+                "label": "left",
+                "value": "0"
+              },
+              {
+                "label": "right",
+                "value": "15"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "The sides differ.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "1"
+              },
+              {
+                "label": "v",
+                "value": "2"
+              },
+              {
+                "label": "left",
+                "value": "6"
+              },
+              {
+                "label": "right",
+                "value": "13"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "The sides differ.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "2"
+              },
+              {
+                "label": "v",
+                "value": "3"
+              },
+              {
+                "label": "left",
+                "value": "8"
+              },
+              {
+                "label": "right",
+                "value": "10"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "The sides differ.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "3"
+              },
+              {
+                "label": "v",
+                "value": "2"
+              },
+              {
+                "label": "left",
+                "value": "11"
+              },
+              {
+                "label": "right",
+                "value": "8"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "The sides differ.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "4"
+              },
+              {
+                "label": "v",
+                "value": "8"
+              },
+              {
+                "label": "left",
+                "value": "13"
+              },
+              {
+                "label": "right",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Exclude the current element from both sums.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "0"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Two passes, excluding input."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-equilibrium-count-007",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through array equilibrium count",
+        "answer": "1",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "7, 2, 3, 2, 7"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "The sides differ.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "0"
+              },
+              {
+                "label": "v",
+                "value": "7"
+              },
+              {
+                "label": "left",
+                "value": "0"
+              },
+              {
+                "label": "right",
+                "value": "14"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "The sides differ.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "1"
+              },
+              {
+                "label": "v",
+                "value": "2"
+              },
+              {
+                "label": "left",
+                "value": "7"
+              },
+              {
+                "label": "right",
+                "value": "12"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Equal sides: count this index.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "2"
+              },
+              {
+                "label": "v",
+                "value": "3"
+              },
+              {
+                "label": "left",
+                "value": "9"
+              },
+              {
+                "label": "right",
+                "value": "9"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "The sides differ.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "3"
+              },
+              {
+                "label": "v",
+                "value": "2"
+              },
+              {
+                "label": "left",
+                "value": "12"
+              },
+              {
+                "label": "right",
+                "value": "7"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "The sides differ.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "4"
+              },
+              {
+                "label": "v",
+                "value": "7"
+              },
+              {
+                "label": "left",
+                "value": "14"
+              },
+              {
+                "label": "right",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Exclude the current element from both sums.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "1"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Two passes, excluding input."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-equilibrium-count-008",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through array equilibrium count",
+        "answer": "0",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "8, 2, 3, 2, 9"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "The sides differ.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "0"
+              },
+              {
+                "label": "v",
+                "value": "8"
+              },
+              {
+                "label": "left",
+                "value": "0"
+              },
+              {
+                "label": "right",
+                "value": "16"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "The sides differ.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "1"
+              },
+              {
+                "label": "v",
+                "value": "2"
+              },
+              {
+                "label": "left",
+                "value": "8"
+              },
+              {
+                "label": "right",
+                "value": "14"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "The sides differ.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "2"
+              },
+              {
+                "label": "v",
+                "value": "3"
+              },
+              {
+                "label": "left",
+                "value": "10"
+              },
+              {
+                "label": "right",
+                "value": "11"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "The sides differ.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "3"
+              },
+              {
+                "label": "v",
+                "value": "2"
+              },
+              {
+                "label": "left",
+                "value": "13"
+              },
+              {
+                "label": "right",
+                "value": "9"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "The sides differ.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "4"
+              },
+              {
+                "label": "v",
+                "value": "9"
+              },
+              {
+                "label": "left",
+                "value": "15"
+              },
+              {
+                "label": "right",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Exclude the current element from both sums.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "0"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Two passes, excluding input."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-equilibrium-count-009",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through array equilibrium count",
+        "answer": "0",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "9, 2, 3, 2, 11"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "The sides differ.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "0"
+              },
+              {
+                "label": "v",
+                "value": "9"
+              },
+              {
+                "label": "left",
+                "value": "0"
+              },
+              {
+                "label": "right",
+                "value": "18"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "The sides differ.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "1"
+              },
+              {
+                "label": "v",
+                "value": "2"
+              },
+              {
+                "label": "left",
+                "value": "9"
+              },
+              {
+                "label": "right",
+                "value": "16"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "The sides differ.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "2"
+              },
+              {
+                "label": "v",
+                "value": "3"
+              },
+              {
+                "label": "left",
+                "value": "11"
+              },
+              {
+                "label": "right",
+                "value": "13"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "The sides differ.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "3"
+              },
+              {
+                "label": "v",
+                "value": "2"
+              },
+              {
+                "label": "left",
+                "value": "14"
+              },
+              {
+                "label": "right",
+                "value": "11"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "The sides differ.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "4"
+              },
+              {
+                "label": "v",
+                "value": "11"
+              },
+              {
+                "label": "left",
+                "value": "16"
+              },
+              {
+                "label": "right",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Exclude the current element from both sums.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "0"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Two passes, excluding input."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-equilibrium-count-010",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through array equilibrium count",
+        "answer": "1",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "10, 2, 3, 2, 10"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "The sides differ.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "0"
+              },
+              {
+                "label": "v",
+                "value": "10"
+              },
+              {
+                "label": "left",
+                "value": "0"
+              },
+              {
+                "label": "right",
+                "value": "17"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "The sides differ.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "1"
+              },
+              {
+                "label": "v",
+                "value": "2"
+              },
+              {
+                "label": "left",
+                "value": "10"
+              },
+              {
+                "label": "right",
+                "value": "15"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Equal sides: count this index.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "2"
+              },
+              {
+                "label": "v",
+                "value": "3"
+              },
+              {
+                "label": "left",
+                "value": "12"
+              },
+              {
+                "label": "right",
+                "value": "12"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "The sides differ.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "3"
+              },
+              {
+                "label": "v",
+                "value": "2"
+              },
+              {
+                "label": "left",
+                "value": "15"
+              },
+              {
+                "label": "right",
+                "value": "10"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "The sides differ.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "4"
+              },
+              {
+                "label": "v",
+                "value": "10"
+              },
+              {
+                "label": "left",
+                "value": "17"
+              },
+              {
+                "label": "right",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Exclude the current element from both sums.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "1"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Two passes, excluding input."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-equilibrium-count-011",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through array equilibrium count",
+        "answer": "0",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "11, 2, 3, 2, 12"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "The sides differ.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "0"
+              },
+              {
+                "label": "v",
+                "value": "11"
+              },
+              {
+                "label": "left",
+                "value": "0"
+              },
+              {
+                "label": "right",
+                "value": "19"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "The sides differ.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "1"
+              },
+              {
+                "label": "v",
+                "value": "2"
+              },
+              {
+                "label": "left",
+                "value": "11"
+              },
+              {
+                "label": "right",
+                "value": "17"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "The sides differ.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "2"
+              },
+              {
+                "label": "v",
+                "value": "3"
+              },
+              {
+                "label": "left",
+                "value": "13"
+              },
+              {
+                "label": "right",
+                "value": "14"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "The sides differ.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "3"
+              },
+              {
+                "label": "v",
+                "value": "2"
+              },
+              {
+                "label": "left",
+                "value": "16"
+              },
+              {
+                "label": "right",
+                "value": "12"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "The sides differ.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "4"
+              },
+              {
+                "label": "v",
+                "value": "12"
+              },
+              {
+                "label": "left",
+                "value": "18"
+              },
+              {
+                "label": "right",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Exclude the current element from both sums.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "0"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Two passes, excluding input."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-equilibrium-count-012",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through array equilibrium count",
+        "answer": "0",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "12, 2, 3, 2, 14"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "The sides differ.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "0"
+              },
+              {
+                "label": "v",
+                "value": "12"
+              },
+              {
+                "label": "left",
+                "value": "0"
+              },
+              {
+                "label": "right",
+                "value": "21"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "The sides differ.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "1"
+              },
+              {
+                "label": "v",
+                "value": "2"
+              },
+              {
+                "label": "left",
+                "value": "12"
+              },
+              {
+                "label": "right",
+                "value": "19"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "The sides differ.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "2"
+              },
+              {
+                "label": "v",
+                "value": "3"
+              },
+              {
+                "label": "left",
+                "value": "14"
+              },
+              {
+                "label": "right",
+                "value": "16"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "The sides differ.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "3"
+              },
+              {
+                "label": "v",
+                "value": "2"
+              },
+              {
+                "label": "left",
+                "value": "17"
+              },
+              {
+                "label": "right",
+                "value": "14"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "The sides differ.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "4"
+              },
+              {
+                "label": "v",
+                "value": "14"
+              },
+              {
+                "label": "left",
+                "value": "19"
+              },
+              {
+                "label": "right",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Exclude the current element from both sums.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "0"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Two passes, excluding input."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-equilibrium-count-013",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through array equilibrium count",
+        "answer": "1",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "13, 2, 3, 2, 13"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "The sides differ.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "0"
+              },
+              {
+                "label": "v",
+                "value": "13"
+              },
+              {
+                "label": "left",
+                "value": "0"
+              },
+              {
+                "label": "right",
+                "value": "20"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "The sides differ.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "1"
+              },
+              {
+                "label": "v",
+                "value": "2"
+              },
+              {
+                "label": "left",
+                "value": "13"
+              },
+              {
+                "label": "right",
+                "value": "18"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Equal sides: count this index.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "2"
+              },
+              {
+                "label": "v",
+                "value": "3"
+              },
+              {
+                "label": "left",
+                "value": "15"
+              },
+              {
+                "label": "right",
+                "value": "15"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "The sides differ.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "3"
+              },
+              {
+                "label": "v",
+                "value": "2"
+              },
+              {
+                "label": "left",
+                "value": "18"
+              },
+              {
+                "label": "right",
+                "value": "13"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "The sides differ.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "4"
+              },
+              {
+                "label": "v",
+                "value": "13"
+              },
+              {
+                "label": "left",
+                "value": "20"
+              },
+              {
+                "label": "right",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Exclude the current element from both sums.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "1"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Two passes, excluding input."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-equilibrium-count-014",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through array equilibrium count",
+        "answer": "0",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "14, 2, 3, 2, 15"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "The sides differ.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "0"
+              },
+              {
+                "label": "v",
+                "value": "14"
+              },
+              {
+                "label": "left",
+                "value": "0"
+              },
+              {
+                "label": "right",
+                "value": "22"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "The sides differ.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "1"
+              },
+              {
+                "label": "v",
+                "value": "2"
+              },
+              {
+                "label": "left",
+                "value": "14"
+              },
+              {
+                "label": "right",
+                "value": "20"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "The sides differ.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "2"
+              },
+              {
+                "label": "v",
+                "value": "3"
+              },
+              {
+                "label": "left",
+                "value": "16"
+              },
+              {
+                "label": "right",
+                "value": "17"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "The sides differ.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "3"
+              },
+              {
+                "label": "v",
+                "value": "2"
+              },
+              {
+                "label": "left",
+                "value": "19"
+              },
+              {
+                "label": "right",
+                "value": "15"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "The sides differ.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "4"
+              },
+              {
+                "label": "v",
+                "value": "15"
+              },
+              {
+                "label": "left",
+                "value": "21"
+              },
+              {
+                "label": "right",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Exclude the current element from both sums.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "0"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Two passes, excluding input."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-equilibrium-count-015",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through array equilibrium count",
+        "answer": "0",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "15, 2, 3, 2, 17"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "The sides differ.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "0"
+              },
+              {
+                "label": "v",
+                "value": "15"
+              },
+              {
+                "label": "left",
+                "value": "0"
+              },
+              {
+                "label": "right",
+                "value": "24"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "The sides differ.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "1"
+              },
+              {
+                "label": "v",
+                "value": "2"
+              },
+              {
+                "label": "left",
+                "value": "15"
+              },
+              {
+                "label": "right",
+                "value": "22"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "The sides differ.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "2"
+              },
+              {
+                "label": "v",
+                "value": "3"
+              },
+              {
+                "label": "left",
+                "value": "17"
+              },
+              {
+                "label": "right",
+                "value": "19"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "The sides differ.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "3"
+              },
+              {
+                "label": "v",
+                "value": "2"
+              },
+              {
+                "label": "left",
+                "value": "20"
+              },
+              {
+                "label": "right",
+                "value": "17"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "The sides differ.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "4"
+              },
+              {
+                "label": "v",
+                "value": "17"
+              },
+              {
+                "label": "left",
+                "value": "22"
+              },
+              {
+                "label": "right",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Exclude the current element from both sums.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "0"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Two passes, excluding input."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-equilibrium-count-016",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through array equilibrium count",
+        "answer": "1",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "16, 2, 3, 2, 16"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "The sides differ.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "0"
+              },
+              {
+                "label": "v",
+                "value": "16"
+              },
+              {
+                "label": "left",
+                "value": "0"
+              },
+              {
+                "label": "right",
+                "value": "23"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "The sides differ.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "1"
+              },
+              {
+                "label": "v",
+                "value": "2"
+              },
+              {
+                "label": "left",
+                "value": "16"
+              },
+              {
+                "label": "right",
+                "value": "21"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Equal sides: count this index.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "2"
+              },
+              {
+                "label": "v",
+                "value": "3"
+              },
+              {
+                "label": "left",
+                "value": "18"
+              },
+              {
+                "label": "right",
+                "value": "18"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "The sides differ.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "3"
+              },
+              {
+                "label": "v",
+                "value": "2"
+              },
+              {
+                "label": "left",
+                "value": "21"
+              },
+              {
+                "label": "right",
+                "value": "16"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "The sides differ.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "4"
+              },
+              {
+                "label": "v",
+                "value": "16"
+              },
+              {
+                "label": "left",
+                "value": "23"
+              },
+              {
+                "label": "right",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Exclude the current element from both sums.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "1"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Two passes, excluding input."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-equilibrium-count-017",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through array equilibrium count",
+        "answer": "0",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "17, 2, 3, 2, 18"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "The sides differ.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "0"
+              },
+              {
+                "label": "v",
+                "value": "17"
+              },
+              {
+                "label": "left",
+                "value": "0"
+              },
+              {
+                "label": "right",
+                "value": "25"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "The sides differ.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "1"
+              },
+              {
+                "label": "v",
+                "value": "2"
+              },
+              {
+                "label": "left",
+                "value": "17"
+              },
+              {
+                "label": "right",
+                "value": "23"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "The sides differ.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "2"
+              },
+              {
+                "label": "v",
+                "value": "3"
+              },
+              {
+                "label": "left",
+                "value": "19"
+              },
+              {
+                "label": "right",
+                "value": "20"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "The sides differ.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "3"
+              },
+              {
+                "label": "v",
+                "value": "2"
+              },
+              {
+                "label": "left",
+                "value": "22"
+              },
+              {
+                "label": "right",
+                "value": "18"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "The sides differ.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "4"
+              },
+              {
+                "label": "v",
+                "value": "18"
+              },
+              {
+                "label": "left",
+                "value": "24"
+              },
+              {
+                "label": "right",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Exclude the current element from both sums.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "0"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Two passes, excluding input."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-equilibrium-count-018",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through array equilibrium count",
+        "answer": "0",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "18, 2, 3, 2, 20"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "The sides differ.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "0"
+              },
+              {
+                "label": "v",
+                "value": "18"
+              },
+              {
+                "label": "left",
+                "value": "0"
+              },
+              {
+                "label": "right",
+                "value": "27"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "The sides differ.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "1"
+              },
+              {
+                "label": "v",
+                "value": "2"
+              },
+              {
+                "label": "left",
+                "value": "18"
+              },
+              {
+                "label": "right",
+                "value": "25"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "The sides differ.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "2"
+              },
+              {
+                "label": "v",
+                "value": "3"
+              },
+              {
+                "label": "left",
+                "value": "20"
+              },
+              {
+                "label": "right",
+                "value": "22"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "The sides differ.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "3"
+              },
+              {
+                "label": "v",
+                "value": "2"
+              },
+              {
+                "label": "left",
+                "value": "23"
+              },
+              {
+                "label": "right",
+                "value": "20"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "The sides differ.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "4"
+              },
+              {
+                "label": "v",
+                "value": "20"
+              },
+              {
+                "label": "left",
+                "value": "25"
+              },
+              {
+                "label": "right",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Exclude the current element from both sums.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "0"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Two passes, excluding input."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-equilibrium-count-019",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through array equilibrium count",
+        "answer": "1",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "19, 2, 3, 2, 19"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "The sides differ.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "0"
+              },
+              {
+                "label": "v",
+                "value": "19"
+              },
+              {
+                "label": "left",
+                "value": "0"
+              },
+              {
+                "label": "right",
+                "value": "26"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "The sides differ.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "1"
+              },
+              {
+                "label": "v",
+                "value": "2"
+              },
+              {
+                "label": "left",
+                "value": "19"
+              },
+              {
+                "label": "right",
+                "value": "24"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Equal sides: count this index.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "2"
+              },
+              {
+                "label": "v",
+                "value": "3"
+              },
+              {
+                "label": "left",
+                "value": "21"
+              },
+              {
+                "label": "right",
+                "value": "21"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "The sides differ.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "3"
+              },
+              {
+                "label": "v",
+                "value": "2"
+              },
+              {
+                "label": "left",
+                "value": "24"
+              },
+              {
+                "label": "right",
+                "value": "19"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "The sides differ.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "4"
+              },
+              {
+                "label": "v",
+                "value": "19"
+              },
+              {
+                "label": "left",
+                "value": "26"
+              },
+              {
+                "label": "right",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Exclude the current element from both sums.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "1"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Two passes, excluding input."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-equilibrium-count-020",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through array equilibrium count",
+        "answer": "0",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "20, 2, 3, 2, 21"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "The sides differ.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "0"
+              },
+              {
+                "label": "v",
+                "value": "20"
+              },
+              {
+                "label": "left",
+                "value": "0"
+              },
+              {
+                "label": "right",
+                "value": "28"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "The sides differ.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "1"
+              },
+              {
+                "label": "v",
+                "value": "2"
+              },
+              {
+                "label": "left",
+                "value": "20"
+              },
+              {
+                "label": "right",
+                "value": "26"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "The sides differ.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "2"
+              },
+              {
+                "label": "v",
+                "value": "3"
+              },
+              {
+                "label": "left",
+                "value": "22"
+              },
+              {
+                "label": "right",
+                "value": "23"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "The sides differ.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "3"
+              },
+              {
+                "label": "v",
+                "value": "2"
+              },
+              {
+                "label": "left",
+                "value": "25"
+              },
+              {
+                "label": "right",
+                "value": "21"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "The sides differ.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "4"
+              },
+              {
+                "label": "v",
+                "value": "21"
+              },
+              {
+                "label": "left",
+                "value": "27"
+              },
+              {
+                "label": "right",
+                "value": "0"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Exclude the current element from both sums.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "0"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Two passes, excluding input."
+        }
+      }
+    }
+  ]
+}

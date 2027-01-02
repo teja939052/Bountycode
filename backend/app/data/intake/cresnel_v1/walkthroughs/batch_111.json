@@ -1,0 +1,2969 @@
+{
+  "schema": 1,
+  "source_blob": "ce5cc7da61af70a44025d3cd9769ad813a5e24b2",
+  "source_batch": 111,
+  "family": "parametric:bst-range-count",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "items": [
+    {
+      "id": "bc-g20-param-bst-range-count-001",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through bst range count",
+        "answer": "2",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Keys",
+                "value": "4, 2, 6, 1, 3, 5, 7"
+              },
+              {
+                "label": "Low",
+                "value": "2"
+              },
+              {
+                "label": "High",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Test this node; use BST ordering to skip irrelevant branches.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "4"
+              },
+              {
+                "label": "inside",
+                "value": "false"
+              },
+              {
+                "label": "left",
+                "value": "visit"
+              },
+              {
+                "label": "right",
+                "value": "prune"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Test this node; use BST ordering to skip irrelevant branches.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "2"
+              },
+              {
+                "label": "inside",
+                "value": "true"
+              },
+              {
+                "label": "left",
+                "value": "prune"
+              },
+              {
+                "label": "right",
+                "value": "visit"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Test this node; use BST ordering to skip irrelevant branches.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "3"
+              },
+              {
+                "label": "inside",
+                "value": "true"
+              },
+              {
+                "label": "left",
+                "value": "visit"
+              },
+              {
+                "label": "right",
+                "value": "prune"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Both range endpoints are included; a skewed tree can have linear height.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "2"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n) worst case traversal",
+          "space": "O(h)",
+          "assumptions": "Existing BST of distinct keys; build cost excluded."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-bst-range-count-002",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through bst range count",
+        "answer": "3",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Keys",
+                "value": "5, 3, 7, 2, 4, 6, 8"
+              },
+              {
+                "label": "Low",
+                "value": "3"
+              },
+              {
+                "label": "High",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Test this node; use BST ordering to skip irrelevant branches.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "5"
+              },
+              {
+                "label": "inside",
+                "value": "true"
+              },
+              {
+                "label": "left",
+                "value": "visit"
+              },
+              {
+                "label": "right",
+                "value": "prune"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Test this node; use BST ordering to skip irrelevant branches.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "3"
+              },
+              {
+                "label": "inside",
+                "value": "true"
+              },
+              {
+                "label": "left",
+                "value": "prune"
+              },
+              {
+                "label": "right",
+                "value": "visit"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Test this node; use BST ordering to skip irrelevant branches.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "4"
+              },
+              {
+                "label": "inside",
+                "value": "true"
+              },
+              {
+                "label": "left",
+                "value": "visit"
+              },
+              {
+                "label": "right",
+                "value": "visit"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Both range endpoints are included; a skewed tree can have linear height.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "3"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n) worst case traversal",
+          "space": "O(h)",
+          "assumptions": "Existing BST of distinct keys; build cost excluded."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-bst-range-count-003",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through bst range count",
+        "answer": "4",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Keys",
+                "value": "6, 4, 8, 3, 5, 7, 9"
+              },
+              {
+                "label": "Low",
+                "value": "4"
+              },
+              {
+                "label": "High",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Test this node; use BST ordering to skip irrelevant branches.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "6"
+              },
+              {
+                "label": "inside",
+                "value": "true"
+              },
+              {
+                "label": "left",
+                "value": "visit"
+              },
+              {
+                "label": "right",
+                "value": "visit"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Test this node; use BST ordering to skip irrelevant branches.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "4"
+              },
+              {
+                "label": "inside",
+                "value": "true"
+              },
+              {
+                "label": "left",
+                "value": "prune"
+              },
+              {
+                "label": "right",
+                "value": "visit"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Test this node; use BST ordering to skip irrelevant branches.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "5"
+              },
+              {
+                "label": "inside",
+                "value": "true"
+              },
+              {
+                "label": "left",
+                "value": "visit"
+              },
+              {
+                "label": "right",
+                "value": "visit"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Test this node; use BST ordering to skip irrelevant branches.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "8"
+              },
+              {
+                "label": "inside",
+                "value": "false"
+              },
+              {
+                "label": "left",
+                "value": "visit"
+              },
+              {
+                "label": "right",
+                "value": "prune"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Test this node; use BST ordering to skip irrelevant branches.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "7"
+              },
+              {
+                "label": "inside",
+                "value": "true"
+              },
+              {
+                "label": "left",
+                "value": "visit"
+              },
+              {
+                "label": "right",
+                "value": "prune"
+              },
+              {
+                "label": "count",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Both range endpoints are included; a skewed tree can have linear height.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "4"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n) worst case traversal",
+          "space": "O(h)",
+          "assumptions": "Existing BST of distinct keys; build cost excluded."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-bst-range-count-004",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through bst range count",
+        "answer": "5",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Keys",
+                "value": "7, 5, 9, 4, 6, 8, 10"
+              },
+              {
+                "label": "Low",
+                "value": "5"
+              },
+              {
+                "label": "High",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Test this node; use BST ordering to skip irrelevant branches.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "7"
+              },
+              {
+                "label": "inside",
+                "value": "true"
+              },
+              {
+                "label": "left",
+                "value": "visit"
+              },
+              {
+                "label": "right",
+                "value": "visit"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Test this node; use BST ordering to skip irrelevant branches.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "5"
+              },
+              {
+                "label": "inside",
+                "value": "true"
+              },
+              {
+                "label": "left",
+                "value": "prune"
+              },
+              {
+                "label": "right",
+                "value": "visit"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Test this node; use BST ordering to skip irrelevant branches.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "6"
+              },
+              {
+                "label": "inside",
+                "value": "true"
+              },
+              {
+                "label": "left",
+                "value": "visit"
+              },
+              {
+                "label": "right",
+                "value": "visit"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Test this node; use BST ordering to skip irrelevant branches.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "9"
+              },
+              {
+                "label": "inside",
+                "value": "true"
+              },
+              {
+                "label": "left",
+                "value": "visit"
+              },
+              {
+                "label": "right",
+                "value": "prune"
+              },
+              {
+                "label": "count",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Test this node; use BST ordering to skip irrelevant branches.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "8"
+              },
+              {
+                "label": "inside",
+                "value": "true"
+              },
+              {
+                "label": "left",
+                "value": "visit"
+              },
+              {
+                "label": "right",
+                "value": "visit"
+              },
+              {
+                "label": "count",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Both range endpoints are included; a skewed tree can have linear height.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "5"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n) worst case traversal",
+          "space": "O(h)",
+          "assumptions": "Existing BST of distinct keys; build cost excluded."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-bst-range-count-005",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through bst range count",
+        "answer": "2",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Keys",
+                "value": "8, 6, 10, 5, 7, 9, 11"
+              },
+              {
+                "label": "Low",
+                "value": "6"
+              },
+              {
+                "label": "High",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Test this node; use BST ordering to skip irrelevant branches.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "8"
+              },
+              {
+                "label": "inside",
+                "value": "false"
+              },
+              {
+                "label": "left",
+                "value": "visit"
+              },
+              {
+                "label": "right",
+                "value": "prune"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Test this node; use BST ordering to skip irrelevant branches.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "6"
+              },
+              {
+                "label": "inside",
+                "value": "true"
+              },
+              {
+                "label": "left",
+                "value": "prune"
+              },
+              {
+                "label": "right",
+                "value": "visit"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Test this node; use BST ordering to skip irrelevant branches.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "7"
+              },
+              {
+                "label": "inside",
+                "value": "true"
+              },
+              {
+                "label": "left",
+                "value": "visit"
+              },
+              {
+                "label": "right",
+                "value": "prune"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Both range endpoints are included; a skewed tree can have linear height.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "2"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n) worst case traversal",
+          "space": "O(h)",
+          "assumptions": "Existing BST of distinct keys; build cost excluded."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-bst-range-count-006",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through bst range count",
+        "answer": "3",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Keys",
+                "value": "9, 7, 11, 6, 8, 10, 12"
+              },
+              {
+                "label": "Low",
+                "value": "7"
+              },
+              {
+                "label": "High",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Test this node; use BST ordering to skip irrelevant branches.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "9"
+              },
+              {
+                "label": "inside",
+                "value": "true"
+              },
+              {
+                "label": "left",
+                "value": "visit"
+              },
+              {
+                "label": "right",
+                "value": "prune"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Test this node; use BST ordering to skip irrelevant branches.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "7"
+              },
+              {
+                "label": "inside",
+                "value": "true"
+              },
+              {
+                "label": "left",
+                "value": "prune"
+              },
+              {
+                "label": "right",
+                "value": "visit"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Test this node; use BST ordering to skip irrelevant branches.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "8"
+              },
+              {
+                "label": "inside",
+                "value": "true"
+              },
+              {
+                "label": "left",
+                "value": "visit"
+              },
+              {
+                "label": "right",
+                "value": "visit"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Both range endpoints are included; a skewed tree can have linear height.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "3"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n) worst case traversal",
+          "space": "O(h)",
+          "assumptions": "Existing BST of distinct keys; build cost excluded."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-bst-range-count-007",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through bst range count",
+        "answer": "4",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Keys",
+                "value": "10, 8, 12, 7, 9, 11, 13"
+              },
+              {
+                "label": "Low",
+                "value": "8"
+              },
+              {
+                "label": "High",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Test this node; use BST ordering to skip irrelevant branches.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "10"
+              },
+              {
+                "label": "inside",
+                "value": "true"
+              },
+              {
+                "label": "left",
+                "value": "visit"
+              },
+              {
+                "label": "right",
+                "value": "visit"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Test this node; use BST ordering to skip irrelevant branches.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "8"
+              },
+              {
+                "label": "inside",
+                "value": "true"
+              },
+              {
+                "label": "left",
+                "value": "prune"
+              },
+              {
+                "label": "right",
+                "value": "visit"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Test this node; use BST ordering to skip irrelevant branches.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "9"
+              },
+              {
+                "label": "inside",
+                "value": "true"
+              },
+              {
+                "label": "left",
+                "value": "visit"
+              },
+              {
+                "label": "right",
+                "value": "visit"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Test this node; use BST ordering to skip irrelevant branches.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "12"
+              },
+              {
+                "label": "inside",
+                "value": "false"
+              },
+              {
+                "label": "left",
+                "value": "visit"
+              },
+              {
+                "label": "right",
+                "value": "prune"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Test this node; use BST ordering to skip irrelevant branches.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "11"
+              },
+              {
+                "label": "inside",
+                "value": "true"
+              },
+              {
+                "label": "left",
+                "value": "visit"
+              },
+              {
+                "label": "right",
+                "value": "prune"
+              },
+              {
+                "label": "count",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Both range endpoints are included; a skewed tree can have linear height.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "4"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n) worst case traversal",
+          "space": "O(h)",
+          "assumptions": "Existing BST of distinct keys; build cost excluded."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-bst-range-count-008",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through bst range count",
+        "answer": "5",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Keys",
+                "value": "11, 9, 13, 8, 10, 12, 14"
+              },
+              {
+                "label": "Low",
+                "value": "9"
+              },
+              {
+                "label": "High",
+                "value": "13"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Test this node; use BST ordering to skip irrelevant branches.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "11"
+              },
+              {
+                "label": "inside",
+                "value": "true"
+              },
+              {
+                "label": "left",
+                "value": "visit"
+              },
+              {
+                "label": "right",
+                "value": "visit"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Test this node; use BST ordering to skip irrelevant branches.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "9"
+              },
+              {
+                "label": "inside",
+                "value": "true"
+              },
+              {
+                "label": "left",
+                "value": "prune"
+              },
+              {
+                "label": "right",
+                "value": "visit"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Test this node; use BST ordering to skip irrelevant branches.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "10"
+              },
+              {
+                "label": "inside",
+                "value": "true"
+              },
+              {
+                "label": "left",
+                "value": "visit"
+              },
+              {
+                "label": "right",
+                "value": "visit"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Test this node; use BST ordering to skip irrelevant branches.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "13"
+              },
+              {
+                "label": "inside",
+                "value": "true"
+              },
+              {
+                "label": "left",
+                "value": "visit"
+              },
+              {
+                "label": "right",
+                "value": "prune"
+              },
+              {
+                "label": "count",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Test this node; use BST ordering to skip irrelevant branches.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "12"
+              },
+              {
+                "label": "inside",
+                "value": "true"
+              },
+              {
+                "label": "left",
+                "value": "visit"
+              },
+              {
+                "label": "right",
+                "value": "visit"
+              },
+              {
+                "label": "count",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Both range endpoints are included; a skewed tree can have linear height.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "5"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n) worst case traversal",
+          "space": "O(h)",
+          "assumptions": "Existing BST of distinct keys; build cost excluded."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-bst-range-count-009",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through bst range count",
+        "answer": "2",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Keys",
+                "value": "12, 10, 14, 9, 11, 13, 15"
+              },
+              {
+                "label": "Low",
+                "value": "10"
+              },
+              {
+                "label": "High",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Test this node; use BST ordering to skip irrelevant branches.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "12"
+              },
+              {
+                "label": "inside",
+                "value": "false"
+              },
+              {
+                "label": "left",
+                "value": "visit"
+              },
+              {
+                "label": "right",
+                "value": "prune"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Test this node; use BST ordering to skip irrelevant branches.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "10"
+              },
+              {
+                "label": "inside",
+                "value": "true"
+              },
+              {
+                "label": "left",
+                "value": "prune"
+              },
+              {
+                "label": "right",
+                "value": "visit"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Test this node; use BST ordering to skip irrelevant branches.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "11"
+              },
+              {
+                "label": "inside",
+                "value": "true"
+              },
+              {
+                "label": "left",
+                "value": "visit"
+              },
+              {
+                "label": "right",
+                "value": "prune"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Both range endpoints are included; a skewed tree can have linear height.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "2"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n) worst case traversal",
+          "space": "O(h)",
+          "assumptions": "Existing BST of distinct keys; build cost excluded."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-bst-range-count-010",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through bst range count",
+        "answer": "3",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Keys",
+                "value": "13, 11, 15, 10, 12, 14, 16"
+              },
+              {
+                "label": "Low",
+                "value": "11"
+              },
+              {
+                "label": "High",
+                "value": "13"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Test this node; use BST ordering to skip irrelevant branches.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "13"
+              },
+              {
+                "label": "inside",
+                "value": "true"
+              },
+              {
+                "label": "left",
+                "value": "visit"
+              },
+              {
+                "label": "right",
+                "value": "prune"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Test this node; use BST ordering to skip irrelevant branches.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "11"
+              },
+              {
+                "label": "inside",
+                "value": "true"
+              },
+              {
+                "label": "left",
+                "value": "prune"
+              },
+              {
+                "label": "right",
+                "value": "visit"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Test this node; use BST ordering to skip irrelevant branches.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "12"
+              },
+              {
+                "label": "inside",
+                "value": "true"
+              },
+              {
+                "label": "left",
+                "value": "visit"
+              },
+              {
+                "label": "right",
+                "value": "visit"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Both range endpoints are included; a skewed tree can have linear height.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "3"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n) worst case traversal",
+          "space": "O(h)",
+          "assumptions": "Existing BST of distinct keys; build cost excluded."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-bst-range-count-011",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through bst range count",
+        "answer": "4",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Keys",
+                "value": "14, 12, 16, 11, 13, 15, 17"
+              },
+              {
+                "label": "Low",
+                "value": "12"
+              },
+              {
+                "label": "High",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Test this node; use BST ordering to skip irrelevant branches.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "14"
+              },
+              {
+                "label": "inside",
+                "value": "true"
+              },
+              {
+                "label": "left",
+                "value": "visit"
+              },
+              {
+                "label": "right",
+                "value": "visit"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Test this node; use BST ordering to skip irrelevant branches.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "12"
+              },
+              {
+                "label": "inside",
+                "value": "true"
+              },
+              {
+                "label": "left",
+                "value": "prune"
+              },
+              {
+                "label": "right",
+                "value": "visit"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Test this node; use BST ordering to skip irrelevant branches.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "13"
+              },
+              {
+                "label": "inside",
+                "value": "true"
+              },
+              {
+                "label": "left",
+                "value": "visit"
+              },
+              {
+                "label": "right",
+                "value": "visit"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Test this node; use BST ordering to skip irrelevant branches.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "16"
+              },
+              {
+                "label": "inside",
+                "value": "false"
+              },
+              {
+                "label": "left",
+                "value": "visit"
+              },
+              {
+                "label": "right",
+                "value": "prune"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Test this node; use BST ordering to skip irrelevant branches.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "15"
+              },
+              {
+                "label": "inside",
+                "value": "true"
+              },
+              {
+                "label": "left",
+                "value": "visit"
+              },
+              {
+                "label": "right",
+                "value": "prune"
+              },
+              {
+                "label": "count",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Both range endpoints are included; a skewed tree can have linear height.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "4"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n) worst case traversal",
+          "space": "O(h)",
+          "assumptions": "Existing BST of distinct keys; build cost excluded."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-bst-range-count-012",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through bst range count",
+        "answer": "5",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Keys",
+                "value": "15, 13, 17, 12, 14, 16, 18"
+              },
+              {
+                "label": "Low",
+                "value": "13"
+              },
+              {
+                "label": "High",
+                "value": "17"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Test this node; use BST ordering to skip irrelevant branches.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "15"
+              },
+              {
+                "label": "inside",
+                "value": "true"
+              },
+              {
+                "label": "left",
+                "value": "visit"
+              },
+              {
+                "label": "right",
+                "value": "visit"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Test this node; use BST ordering to skip irrelevant branches.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "13"
+              },
+              {
+                "label": "inside",
+                "value": "true"
+              },
+              {
+                "label": "left",
+                "value": "prune"
+              },
+              {
+                "label": "right",
+                "value": "visit"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Test this node; use BST ordering to skip irrelevant branches.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "14"
+              },
+              {
+                "label": "inside",
+                "value": "true"
+              },
+              {
+                "label": "left",
+                "value": "visit"
+              },
+              {
+                "label": "right",
+                "value": "visit"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Test this node; use BST ordering to skip irrelevant branches.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "17"
+              },
+              {
+                "label": "inside",
+                "value": "true"
+              },
+              {
+                "label": "left",
+                "value": "visit"
+              },
+              {
+                "label": "right",
+                "value": "prune"
+              },
+              {
+                "label": "count",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Test this node; use BST ordering to skip irrelevant branches.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "16"
+              },
+              {
+                "label": "inside",
+                "value": "true"
+              },
+              {
+                "label": "left",
+                "value": "visit"
+              },
+              {
+                "label": "right",
+                "value": "visit"
+              },
+              {
+                "label": "count",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Both range endpoints are included; a skewed tree can have linear height.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "5"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n) worst case traversal",
+          "space": "O(h)",
+          "assumptions": "Existing BST of distinct keys; build cost excluded."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-bst-range-count-013",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through bst range count",
+        "answer": "2",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Keys",
+                "value": "16, 14, 18, 13, 15, 17, 19"
+              },
+              {
+                "label": "Low",
+                "value": "14"
+              },
+              {
+                "label": "High",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Test this node; use BST ordering to skip irrelevant branches.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "16"
+              },
+              {
+                "label": "inside",
+                "value": "false"
+              },
+              {
+                "label": "left",
+                "value": "visit"
+              },
+              {
+                "label": "right",
+                "value": "prune"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Test this node; use BST ordering to skip irrelevant branches.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "14"
+              },
+              {
+                "label": "inside",
+                "value": "true"
+              },
+              {
+                "label": "left",
+                "value": "prune"
+              },
+              {
+                "label": "right",
+                "value": "visit"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Test this node; use BST ordering to skip irrelevant branches.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "15"
+              },
+              {
+                "label": "inside",
+                "value": "true"
+              },
+              {
+                "label": "left",
+                "value": "visit"
+              },
+              {
+                "label": "right",
+                "value": "prune"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Both range endpoints are included; a skewed tree can have linear height.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "2"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n) worst case traversal",
+          "space": "O(h)",
+          "assumptions": "Existing BST of distinct keys; build cost excluded."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-bst-range-count-014",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through bst range count",
+        "answer": "3",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Keys",
+                "value": "17, 15, 19, 14, 16, 18, 20"
+              },
+              {
+                "label": "Low",
+                "value": "15"
+              },
+              {
+                "label": "High",
+                "value": "17"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Test this node; use BST ordering to skip irrelevant branches.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "17"
+              },
+              {
+                "label": "inside",
+                "value": "true"
+              },
+              {
+                "label": "left",
+                "value": "visit"
+              },
+              {
+                "label": "right",
+                "value": "prune"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Test this node; use BST ordering to skip irrelevant branches.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "15"
+              },
+              {
+                "label": "inside",
+                "value": "true"
+              },
+              {
+                "label": "left",
+                "value": "prune"
+              },
+              {
+                "label": "right",
+                "value": "visit"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Test this node; use BST ordering to skip irrelevant branches.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "16"
+              },
+              {
+                "label": "inside",
+                "value": "true"
+              },
+              {
+                "label": "left",
+                "value": "visit"
+              },
+              {
+                "label": "right",
+                "value": "visit"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Both range endpoints are included; a skewed tree can have linear height.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "3"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n) worst case traversal",
+          "space": "O(h)",
+          "assumptions": "Existing BST of distinct keys; build cost excluded."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-bst-range-count-015",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through bst range count",
+        "answer": "4",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Keys",
+                "value": "18, 16, 20, 15, 17, 19, 21"
+              },
+              {
+                "label": "Low",
+                "value": "16"
+              },
+              {
+                "label": "High",
+                "value": "19"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Test this node; use BST ordering to skip irrelevant branches.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "18"
+              },
+              {
+                "label": "inside",
+                "value": "true"
+              },
+              {
+                "label": "left",
+                "value": "visit"
+              },
+              {
+                "label": "right",
+                "value": "visit"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Test this node; use BST ordering to skip irrelevant branches.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "16"
+              },
+              {
+                "label": "inside",
+                "value": "true"
+              },
+              {
+                "label": "left",
+                "value": "prune"
+              },
+              {
+                "label": "right",
+                "value": "visit"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Test this node; use BST ordering to skip irrelevant branches.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "17"
+              },
+              {
+                "label": "inside",
+                "value": "true"
+              },
+              {
+                "label": "left",
+                "value": "visit"
+              },
+              {
+                "label": "right",
+                "value": "visit"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Test this node; use BST ordering to skip irrelevant branches.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "20"
+              },
+              {
+                "label": "inside",
+                "value": "false"
+              },
+              {
+                "label": "left",
+                "value": "visit"
+              },
+              {
+                "label": "right",
+                "value": "prune"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Test this node; use BST ordering to skip irrelevant branches.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "19"
+              },
+              {
+                "label": "inside",
+                "value": "true"
+              },
+              {
+                "label": "left",
+                "value": "visit"
+              },
+              {
+                "label": "right",
+                "value": "prune"
+              },
+              {
+                "label": "count",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Both range endpoints are included; a skewed tree can have linear height.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "4"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n) worst case traversal",
+          "space": "O(h)",
+          "assumptions": "Existing BST of distinct keys; build cost excluded."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-bst-range-count-016",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through bst range count",
+        "answer": "5",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Keys",
+                "value": "19, 17, 21, 16, 18, 20, 22"
+              },
+              {
+                "label": "Low",
+                "value": "17"
+              },
+              {
+                "label": "High",
+                "value": "21"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Test this node; use BST ordering to skip irrelevant branches.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "19"
+              },
+              {
+                "label": "inside",
+                "value": "true"
+              },
+              {
+                "label": "left",
+                "value": "visit"
+              },
+              {
+                "label": "right",
+                "value": "visit"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Test this node; use BST ordering to skip irrelevant branches.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "17"
+              },
+              {
+                "label": "inside",
+                "value": "true"
+              },
+              {
+                "label": "left",
+                "value": "prune"
+              },
+              {
+                "label": "right",
+                "value": "visit"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Test this node; use BST ordering to skip irrelevant branches.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "18"
+              },
+              {
+                "label": "inside",
+                "value": "true"
+              },
+              {
+                "label": "left",
+                "value": "visit"
+              },
+              {
+                "label": "right",
+                "value": "visit"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Test this node; use BST ordering to skip irrelevant branches.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "21"
+              },
+              {
+                "label": "inside",
+                "value": "true"
+              },
+              {
+                "label": "left",
+                "value": "visit"
+              },
+              {
+                "label": "right",
+                "value": "prune"
+              },
+              {
+                "label": "count",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Test this node; use BST ordering to skip irrelevant branches.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "20"
+              },
+              {
+                "label": "inside",
+                "value": "true"
+              },
+              {
+                "label": "left",
+                "value": "visit"
+              },
+              {
+                "label": "right",
+                "value": "visit"
+              },
+              {
+                "label": "count",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Both range endpoints are included; a skewed tree can have linear height.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "5"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n) worst case traversal",
+          "space": "O(h)",
+          "assumptions": "Existing BST of distinct keys; build cost excluded."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-bst-range-count-017",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through bst range count",
+        "answer": "2",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Keys",
+                "value": "20, 18, 22, 17, 19, 21, 23"
+              },
+              {
+                "label": "Low",
+                "value": "18"
+              },
+              {
+                "label": "High",
+                "value": "19"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Test this node; use BST ordering to skip irrelevant branches.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "20"
+              },
+              {
+                "label": "inside",
+                "value": "false"
+              },
+              {
+                "label": "left",
+                "value": "visit"
+              },
+              {
+                "label": "right",
+                "value": "prune"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Test this node; use BST ordering to skip irrelevant branches.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "18"
+              },
+              {
+                "label": "inside",
+                "value": "true"
+              },
+              {
+                "label": "left",
+                "value": "prune"
+              },
+              {
+                "label": "right",
+                "value": "visit"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Test this node; use BST ordering to skip irrelevant branches.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "19"
+              },
+              {
+                "label": "inside",
+                "value": "true"
+              },
+              {
+                "label": "left",
+                "value": "visit"
+              },
+              {
+                "label": "right",
+                "value": "prune"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Both range endpoints are included; a skewed tree can have linear height.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "2"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n) worst case traversal",
+          "space": "O(h)",
+          "assumptions": "Existing BST of distinct keys; build cost excluded."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-bst-range-count-018",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through bst range count",
+        "answer": "3",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Keys",
+                "value": "21, 19, 23, 18, 20, 22, 24"
+              },
+              {
+                "label": "Low",
+                "value": "19"
+              },
+              {
+                "label": "High",
+                "value": "21"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Test this node; use BST ordering to skip irrelevant branches.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "21"
+              },
+              {
+                "label": "inside",
+                "value": "true"
+              },
+              {
+                "label": "left",
+                "value": "visit"
+              },
+              {
+                "label": "right",
+                "value": "prune"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Test this node; use BST ordering to skip irrelevant branches.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "19"
+              },
+              {
+                "label": "inside",
+                "value": "true"
+              },
+              {
+                "label": "left",
+                "value": "prune"
+              },
+              {
+                "label": "right",
+                "value": "visit"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Test this node; use BST ordering to skip irrelevant branches.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "20"
+              },
+              {
+                "label": "inside",
+                "value": "true"
+              },
+              {
+                "label": "left",
+                "value": "visit"
+              },
+              {
+                "label": "right",
+                "value": "visit"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Both range endpoints are included; a skewed tree can have linear height.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "3"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n) worst case traversal",
+          "space": "O(h)",
+          "assumptions": "Existing BST of distinct keys; build cost excluded."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-bst-range-count-019",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through bst range count",
+        "answer": "4",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Keys",
+                "value": "22, 20, 24, 19, 21, 23, 25"
+              },
+              {
+                "label": "Low",
+                "value": "20"
+              },
+              {
+                "label": "High",
+                "value": "23"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Test this node; use BST ordering to skip irrelevant branches.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "22"
+              },
+              {
+                "label": "inside",
+                "value": "true"
+              },
+              {
+                "label": "left",
+                "value": "visit"
+              },
+              {
+                "label": "right",
+                "value": "visit"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Test this node; use BST ordering to skip irrelevant branches.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "20"
+              },
+              {
+                "label": "inside",
+                "value": "true"
+              },
+              {
+                "label": "left",
+                "value": "prune"
+              },
+              {
+                "label": "right",
+                "value": "visit"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Test this node; use BST ordering to skip irrelevant branches.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "21"
+              },
+              {
+                "label": "inside",
+                "value": "true"
+              },
+              {
+                "label": "left",
+                "value": "visit"
+              },
+              {
+                "label": "right",
+                "value": "visit"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Test this node; use BST ordering to skip irrelevant branches.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "24"
+              },
+              {
+                "label": "inside",
+                "value": "false"
+              },
+              {
+                "label": "left",
+                "value": "visit"
+              },
+              {
+                "label": "right",
+                "value": "prune"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Test this node; use BST ordering to skip irrelevant branches.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "23"
+              },
+              {
+                "label": "inside",
+                "value": "true"
+              },
+              {
+                "label": "left",
+                "value": "visit"
+              },
+              {
+                "label": "right",
+                "value": "prune"
+              },
+              {
+                "label": "count",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Both range endpoints are included; a skewed tree can have linear height.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "4"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n) worst case traversal",
+          "space": "O(h)",
+          "assumptions": "Existing BST of distinct keys; build cost excluded."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-bst-range-count-020",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through bst range count",
+        "answer": "5",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Keys",
+                "value": "23, 21, 25, 20, 22, 24, 26"
+              },
+              {
+                "label": "Low",
+                "value": "21"
+              },
+              {
+                "label": "High",
+                "value": "25"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Test this node; use BST ordering to skip irrelevant branches.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "23"
+              },
+              {
+                "label": "inside",
+                "value": "true"
+              },
+              {
+                "label": "left",
+                "value": "visit"
+              },
+              {
+                "label": "right",
+                "value": "visit"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Test this node; use BST ordering to skip irrelevant branches.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "21"
+              },
+              {
+                "label": "inside",
+                "value": "true"
+              },
+              {
+                "label": "left",
+                "value": "prune"
+              },
+              {
+                "label": "right",
+                "value": "visit"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Test this node; use BST ordering to skip irrelevant branches.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "22"
+              },
+              {
+                "label": "inside",
+                "value": "true"
+              },
+              {
+                "label": "left",
+                "value": "visit"
+              },
+              {
+                "label": "right",
+                "value": "visit"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Test this node; use BST ordering to skip irrelevant branches.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "25"
+              },
+              {
+                "label": "inside",
+                "value": "true"
+              },
+              {
+                "label": "left",
+                "value": "visit"
+              },
+              {
+                "label": "right",
+                "value": "prune"
+              },
+              {
+                "label": "count",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Test this node; use BST ordering to skip irrelevant branches.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "24"
+              },
+              {
+                "label": "inside",
+                "value": "true"
+              },
+              {
+                "label": "left",
+                "value": "visit"
+              },
+              {
+                "label": "right",
+                "value": "visit"
+              },
+              {
+                "label": "count",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Both range endpoints are included; a skewed tree can have linear height.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "5"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n) worst case traversal",
+          "space": "O(h)",
+          "assumptions": "Existing BST of distinct keys; build cost excluded."
+        }
+      }
+    }
+  ]
+}

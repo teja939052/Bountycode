@@ -1,0 +1,2169 @@
+{
+  "schema": 1,
+  "source_blob": "e888d21670912b8036d61453ef46ecce16595c60",
+  "source_batch": 76,
+  "family": "parametric:replica-request-capacity",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "items": [
+    {
+      "id": "bc-g20-param-replica-request-capacity-001",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through replica request capacity",
+        "answer": "100",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Replicas",
+                "value": "2"
+              },
+              {
+                "label": "Each requests/s",
+                "value": "50"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add the sustainable capacity of one identical replica under ideal balancing.",
+            "cells": [
+              {
+                "label": "replicas",
+                "value": "1"
+              },
+              {
+                "label": "perReplica",
+                "value": "50"
+              },
+              {
+                "label": "total",
+                "value": "50"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add the sustainable capacity of one identical replica under ideal balancing.",
+            "cells": [
+              {
+                "label": "replicas",
+                "value": "2"
+              },
+              {
+                "label": "perReplica",
+                "value": "50"
+              },
+              {
+                "label": "total",
+                "value": "100"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Real throughput may be capped by a shared database, network, load balancer or uneven traffic.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "100"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-replica-request-capacity-002",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through replica request capacity",
+        "answer": "180",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Replicas",
+                "value": "3"
+              },
+              {
+                "label": "Each requests/s",
+                "value": "60"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add the sustainable capacity of one identical replica under ideal balancing.",
+            "cells": [
+              {
+                "label": "replicas",
+                "value": "1"
+              },
+              {
+                "label": "perReplica",
+                "value": "60"
+              },
+              {
+                "label": "total",
+                "value": "60"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add the sustainable capacity of one identical replica under ideal balancing.",
+            "cells": [
+              {
+                "label": "replicas",
+                "value": "2"
+              },
+              {
+                "label": "perReplica",
+                "value": "60"
+              },
+              {
+                "label": "total",
+                "value": "120"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add the sustainable capacity of one identical replica under ideal balancing.",
+            "cells": [
+              {
+                "label": "replicas",
+                "value": "3"
+              },
+              {
+                "label": "perReplica",
+                "value": "60"
+              },
+              {
+                "label": "total",
+                "value": "180"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Real throughput may be capped by a shared database, network, load balancer or uneven traffic.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "180"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-replica-request-capacity-003",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through replica request capacity",
+        "answer": "280",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Replicas",
+                "value": "4"
+              },
+              {
+                "label": "Each requests/s",
+                "value": "70"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add the sustainable capacity of one identical replica under ideal balancing.",
+            "cells": [
+              {
+                "label": "replicas",
+                "value": "1"
+              },
+              {
+                "label": "perReplica",
+                "value": "70"
+              },
+              {
+                "label": "total",
+                "value": "70"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add the sustainable capacity of one identical replica under ideal balancing.",
+            "cells": [
+              {
+                "label": "replicas",
+                "value": "2"
+              },
+              {
+                "label": "perReplica",
+                "value": "70"
+              },
+              {
+                "label": "total",
+                "value": "140"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add the sustainable capacity of one identical replica under ideal balancing.",
+            "cells": [
+              {
+                "label": "replicas",
+                "value": "3"
+              },
+              {
+                "label": "perReplica",
+                "value": "70"
+              },
+              {
+                "label": "total",
+                "value": "210"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add the sustainable capacity of one identical replica under ideal balancing.",
+            "cells": [
+              {
+                "label": "replicas",
+                "value": "4"
+              },
+              {
+                "label": "perReplica",
+                "value": "70"
+              },
+              {
+                "label": "total",
+                "value": "280"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Real throughput may be capped by a shared database, network, load balancer or uneven traffic.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "280"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-replica-request-capacity-004",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through replica request capacity",
+        "answer": "400",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Replicas",
+                "value": "5"
+              },
+              {
+                "label": "Each requests/s",
+                "value": "80"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add the sustainable capacity of one identical replica under ideal balancing.",
+            "cells": [
+              {
+                "label": "replicas",
+                "value": "1"
+              },
+              {
+                "label": "perReplica",
+                "value": "80"
+              },
+              {
+                "label": "total",
+                "value": "80"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add the sustainable capacity of one identical replica under ideal balancing.",
+            "cells": [
+              {
+                "label": "replicas",
+                "value": "2"
+              },
+              {
+                "label": "perReplica",
+                "value": "80"
+              },
+              {
+                "label": "total",
+                "value": "160"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add the sustainable capacity of one identical replica under ideal balancing.",
+            "cells": [
+              {
+                "label": "replicas",
+                "value": "3"
+              },
+              {
+                "label": "perReplica",
+                "value": "80"
+              },
+              {
+                "label": "total",
+                "value": "240"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add the sustainable capacity of one identical replica under ideal balancing.",
+            "cells": [
+              {
+                "label": "replicas",
+                "value": "4"
+              },
+              {
+                "label": "perReplica",
+                "value": "80"
+              },
+              {
+                "label": "total",
+                "value": "320"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add the sustainable capacity of one identical replica under ideal balancing.",
+            "cells": [
+              {
+                "label": "replicas",
+                "value": "5"
+              },
+              {
+                "label": "perReplica",
+                "value": "80"
+              },
+              {
+                "label": "total",
+                "value": "400"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Real throughput may be capped by a shared database, network, load balancer or uneven traffic.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "400"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-replica-request-capacity-005",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through replica request capacity",
+        "answer": "540",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Replicas",
+                "value": "6"
+              },
+              {
+                "label": "Each requests/s",
+                "value": "90"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add the sustainable capacity of one identical replica under ideal balancing.",
+            "cells": [
+              {
+                "label": "replicas",
+                "value": "1"
+              },
+              {
+                "label": "perReplica",
+                "value": "90"
+              },
+              {
+                "label": "total",
+                "value": "90"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add the sustainable capacity of one identical replica under ideal balancing.",
+            "cells": [
+              {
+                "label": "replicas",
+                "value": "2"
+              },
+              {
+                "label": "perReplica",
+                "value": "90"
+              },
+              {
+                "label": "total",
+                "value": "180"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add the sustainable capacity of one identical replica under ideal balancing.",
+            "cells": [
+              {
+                "label": "replicas",
+                "value": "3"
+              },
+              {
+                "label": "perReplica",
+                "value": "90"
+              },
+              {
+                "label": "total",
+                "value": "270"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add the sustainable capacity of one identical replica under ideal balancing.",
+            "cells": [
+              {
+                "label": "replicas",
+                "value": "4"
+              },
+              {
+                "label": "perReplica",
+                "value": "90"
+              },
+              {
+                "label": "total",
+                "value": "360"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add the sustainable capacity of one identical replica under ideal balancing.",
+            "cells": [
+              {
+                "label": "replicas",
+                "value": "5"
+              },
+              {
+                "label": "perReplica",
+                "value": "90"
+              },
+              {
+                "label": "total",
+                "value": "450"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add the sustainable capacity of one identical replica under ideal balancing.",
+            "cells": [
+              {
+                "label": "replicas",
+                "value": "6"
+              },
+              {
+                "label": "perReplica",
+                "value": "90"
+              },
+              {
+                "label": "total",
+                "value": "540"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Real throughput may be capped by a shared database, network, load balancer or uneven traffic.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "540"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-replica-request-capacity-006",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through replica request capacity",
+        "answer": "200",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Replicas",
+                "value": "2"
+              },
+              {
+                "label": "Each requests/s",
+                "value": "100"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add the sustainable capacity of one identical replica under ideal balancing.",
+            "cells": [
+              {
+                "label": "replicas",
+                "value": "1"
+              },
+              {
+                "label": "perReplica",
+                "value": "100"
+              },
+              {
+                "label": "total",
+                "value": "100"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add the sustainable capacity of one identical replica under ideal balancing.",
+            "cells": [
+              {
+                "label": "replicas",
+                "value": "2"
+              },
+              {
+                "label": "perReplica",
+                "value": "100"
+              },
+              {
+                "label": "total",
+                "value": "200"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Real throughput may be capped by a shared database, network, load balancer or uneven traffic.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "200"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-replica-request-capacity-007",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through replica request capacity",
+        "answer": "330",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Replicas",
+                "value": "3"
+              },
+              {
+                "label": "Each requests/s",
+                "value": "110"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add the sustainable capacity of one identical replica under ideal balancing.",
+            "cells": [
+              {
+                "label": "replicas",
+                "value": "1"
+              },
+              {
+                "label": "perReplica",
+                "value": "110"
+              },
+              {
+                "label": "total",
+                "value": "110"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add the sustainable capacity of one identical replica under ideal balancing.",
+            "cells": [
+              {
+                "label": "replicas",
+                "value": "2"
+              },
+              {
+                "label": "perReplica",
+                "value": "110"
+              },
+              {
+                "label": "total",
+                "value": "220"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add the sustainable capacity of one identical replica under ideal balancing.",
+            "cells": [
+              {
+                "label": "replicas",
+                "value": "3"
+              },
+              {
+                "label": "perReplica",
+                "value": "110"
+              },
+              {
+                "label": "total",
+                "value": "330"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Real throughput may be capped by a shared database, network, load balancer or uneven traffic.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "330"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-replica-request-capacity-008",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through replica request capacity",
+        "answer": "480",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Replicas",
+                "value": "4"
+              },
+              {
+                "label": "Each requests/s",
+                "value": "120"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add the sustainable capacity of one identical replica under ideal balancing.",
+            "cells": [
+              {
+                "label": "replicas",
+                "value": "1"
+              },
+              {
+                "label": "perReplica",
+                "value": "120"
+              },
+              {
+                "label": "total",
+                "value": "120"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add the sustainable capacity of one identical replica under ideal balancing.",
+            "cells": [
+              {
+                "label": "replicas",
+                "value": "2"
+              },
+              {
+                "label": "perReplica",
+                "value": "120"
+              },
+              {
+                "label": "total",
+                "value": "240"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add the sustainable capacity of one identical replica under ideal balancing.",
+            "cells": [
+              {
+                "label": "replicas",
+                "value": "3"
+              },
+              {
+                "label": "perReplica",
+                "value": "120"
+              },
+              {
+                "label": "total",
+                "value": "360"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add the sustainable capacity of one identical replica under ideal balancing.",
+            "cells": [
+              {
+                "label": "replicas",
+                "value": "4"
+              },
+              {
+                "label": "perReplica",
+                "value": "120"
+              },
+              {
+                "label": "total",
+                "value": "480"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Real throughput may be capped by a shared database, network, load balancer or uneven traffic.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "480"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-replica-request-capacity-009",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through replica request capacity",
+        "answer": "650",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Replicas",
+                "value": "5"
+              },
+              {
+                "label": "Each requests/s",
+                "value": "130"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add the sustainable capacity of one identical replica under ideal balancing.",
+            "cells": [
+              {
+                "label": "replicas",
+                "value": "1"
+              },
+              {
+                "label": "perReplica",
+                "value": "130"
+              },
+              {
+                "label": "total",
+                "value": "130"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add the sustainable capacity of one identical replica under ideal balancing.",
+            "cells": [
+              {
+                "label": "replicas",
+                "value": "2"
+              },
+              {
+                "label": "perReplica",
+                "value": "130"
+              },
+              {
+                "label": "total",
+                "value": "260"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add the sustainable capacity of one identical replica under ideal balancing.",
+            "cells": [
+              {
+                "label": "replicas",
+                "value": "3"
+              },
+              {
+                "label": "perReplica",
+                "value": "130"
+              },
+              {
+                "label": "total",
+                "value": "390"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add the sustainable capacity of one identical replica under ideal balancing.",
+            "cells": [
+              {
+                "label": "replicas",
+                "value": "4"
+              },
+              {
+                "label": "perReplica",
+                "value": "130"
+              },
+              {
+                "label": "total",
+                "value": "520"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add the sustainable capacity of one identical replica under ideal balancing.",
+            "cells": [
+              {
+                "label": "replicas",
+                "value": "5"
+              },
+              {
+                "label": "perReplica",
+                "value": "130"
+              },
+              {
+                "label": "total",
+                "value": "650"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Real throughput may be capped by a shared database, network, load balancer or uneven traffic.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "650"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-replica-request-capacity-010",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through replica request capacity",
+        "answer": "840",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Replicas",
+                "value": "6"
+              },
+              {
+                "label": "Each requests/s",
+                "value": "140"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add the sustainable capacity of one identical replica under ideal balancing.",
+            "cells": [
+              {
+                "label": "replicas",
+                "value": "1"
+              },
+              {
+                "label": "perReplica",
+                "value": "140"
+              },
+              {
+                "label": "total",
+                "value": "140"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add the sustainable capacity of one identical replica under ideal balancing.",
+            "cells": [
+              {
+                "label": "replicas",
+                "value": "2"
+              },
+              {
+                "label": "perReplica",
+                "value": "140"
+              },
+              {
+                "label": "total",
+                "value": "280"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add the sustainable capacity of one identical replica under ideal balancing.",
+            "cells": [
+              {
+                "label": "replicas",
+                "value": "3"
+              },
+              {
+                "label": "perReplica",
+                "value": "140"
+              },
+              {
+                "label": "total",
+                "value": "420"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add the sustainable capacity of one identical replica under ideal balancing.",
+            "cells": [
+              {
+                "label": "replicas",
+                "value": "4"
+              },
+              {
+                "label": "perReplica",
+                "value": "140"
+              },
+              {
+                "label": "total",
+                "value": "560"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add the sustainable capacity of one identical replica under ideal balancing.",
+            "cells": [
+              {
+                "label": "replicas",
+                "value": "5"
+              },
+              {
+                "label": "perReplica",
+                "value": "140"
+              },
+              {
+                "label": "total",
+                "value": "700"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add the sustainable capacity of one identical replica under ideal balancing.",
+            "cells": [
+              {
+                "label": "replicas",
+                "value": "6"
+              },
+              {
+                "label": "perReplica",
+                "value": "140"
+              },
+              {
+                "label": "total",
+                "value": "840"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Real throughput may be capped by a shared database, network, load balancer or uneven traffic.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "840"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-replica-request-capacity-011",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through replica request capacity",
+        "answer": "300",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Replicas",
+                "value": "2"
+              },
+              {
+                "label": "Each requests/s",
+                "value": "150"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add the sustainable capacity of one identical replica under ideal balancing.",
+            "cells": [
+              {
+                "label": "replicas",
+                "value": "1"
+              },
+              {
+                "label": "perReplica",
+                "value": "150"
+              },
+              {
+                "label": "total",
+                "value": "150"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add the sustainable capacity of one identical replica under ideal balancing.",
+            "cells": [
+              {
+                "label": "replicas",
+                "value": "2"
+              },
+              {
+                "label": "perReplica",
+                "value": "150"
+              },
+              {
+                "label": "total",
+                "value": "300"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Real throughput may be capped by a shared database, network, load balancer or uneven traffic.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "300"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-replica-request-capacity-012",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through replica request capacity",
+        "answer": "480",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Replicas",
+                "value": "3"
+              },
+              {
+                "label": "Each requests/s",
+                "value": "160"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add the sustainable capacity of one identical replica under ideal balancing.",
+            "cells": [
+              {
+                "label": "replicas",
+                "value": "1"
+              },
+              {
+                "label": "perReplica",
+                "value": "160"
+              },
+              {
+                "label": "total",
+                "value": "160"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add the sustainable capacity of one identical replica under ideal balancing.",
+            "cells": [
+              {
+                "label": "replicas",
+                "value": "2"
+              },
+              {
+                "label": "perReplica",
+                "value": "160"
+              },
+              {
+                "label": "total",
+                "value": "320"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add the sustainable capacity of one identical replica under ideal balancing.",
+            "cells": [
+              {
+                "label": "replicas",
+                "value": "3"
+              },
+              {
+                "label": "perReplica",
+                "value": "160"
+              },
+              {
+                "label": "total",
+                "value": "480"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Real throughput may be capped by a shared database, network, load balancer or uneven traffic.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "480"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-replica-request-capacity-013",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through replica request capacity",
+        "answer": "680",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Replicas",
+                "value": "4"
+              },
+              {
+                "label": "Each requests/s",
+                "value": "170"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add the sustainable capacity of one identical replica under ideal balancing.",
+            "cells": [
+              {
+                "label": "replicas",
+                "value": "1"
+              },
+              {
+                "label": "perReplica",
+                "value": "170"
+              },
+              {
+                "label": "total",
+                "value": "170"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add the sustainable capacity of one identical replica under ideal balancing.",
+            "cells": [
+              {
+                "label": "replicas",
+                "value": "2"
+              },
+              {
+                "label": "perReplica",
+                "value": "170"
+              },
+              {
+                "label": "total",
+                "value": "340"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add the sustainable capacity of one identical replica under ideal balancing.",
+            "cells": [
+              {
+                "label": "replicas",
+                "value": "3"
+              },
+              {
+                "label": "perReplica",
+                "value": "170"
+              },
+              {
+                "label": "total",
+                "value": "510"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add the sustainable capacity of one identical replica under ideal balancing.",
+            "cells": [
+              {
+                "label": "replicas",
+                "value": "4"
+              },
+              {
+                "label": "perReplica",
+                "value": "170"
+              },
+              {
+                "label": "total",
+                "value": "680"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Real throughput may be capped by a shared database, network, load balancer or uneven traffic.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "680"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-replica-request-capacity-014",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through replica request capacity",
+        "answer": "900",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Replicas",
+                "value": "5"
+              },
+              {
+                "label": "Each requests/s",
+                "value": "180"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add the sustainable capacity of one identical replica under ideal balancing.",
+            "cells": [
+              {
+                "label": "replicas",
+                "value": "1"
+              },
+              {
+                "label": "perReplica",
+                "value": "180"
+              },
+              {
+                "label": "total",
+                "value": "180"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add the sustainable capacity of one identical replica under ideal balancing.",
+            "cells": [
+              {
+                "label": "replicas",
+                "value": "2"
+              },
+              {
+                "label": "perReplica",
+                "value": "180"
+              },
+              {
+                "label": "total",
+                "value": "360"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add the sustainable capacity of one identical replica under ideal balancing.",
+            "cells": [
+              {
+                "label": "replicas",
+                "value": "3"
+              },
+              {
+                "label": "perReplica",
+                "value": "180"
+              },
+              {
+                "label": "total",
+                "value": "540"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add the sustainable capacity of one identical replica under ideal balancing.",
+            "cells": [
+              {
+                "label": "replicas",
+                "value": "4"
+              },
+              {
+                "label": "perReplica",
+                "value": "180"
+              },
+              {
+                "label": "total",
+                "value": "720"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add the sustainable capacity of one identical replica under ideal balancing.",
+            "cells": [
+              {
+                "label": "replicas",
+                "value": "5"
+              },
+              {
+                "label": "perReplica",
+                "value": "180"
+              },
+              {
+                "label": "total",
+                "value": "900"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Real throughput may be capped by a shared database, network, load balancer or uneven traffic.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "900"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-replica-request-capacity-015",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through replica request capacity",
+        "answer": "1140",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Replicas",
+                "value": "6"
+              },
+              {
+                "label": "Each requests/s",
+                "value": "190"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add the sustainable capacity of one identical replica under ideal balancing.",
+            "cells": [
+              {
+                "label": "replicas",
+                "value": "1"
+              },
+              {
+                "label": "perReplica",
+                "value": "190"
+              },
+              {
+                "label": "total",
+                "value": "190"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add the sustainable capacity of one identical replica under ideal balancing.",
+            "cells": [
+              {
+                "label": "replicas",
+                "value": "2"
+              },
+              {
+                "label": "perReplica",
+                "value": "190"
+              },
+              {
+                "label": "total",
+                "value": "380"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add the sustainable capacity of one identical replica under ideal balancing.",
+            "cells": [
+              {
+                "label": "replicas",
+                "value": "3"
+              },
+              {
+                "label": "perReplica",
+                "value": "190"
+              },
+              {
+                "label": "total",
+                "value": "570"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add the sustainable capacity of one identical replica under ideal balancing.",
+            "cells": [
+              {
+                "label": "replicas",
+                "value": "4"
+              },
+              {
+                "label": "perReplica",
+                "value": "190"
+              },
+              {
+                "label": "total",
+                "value": "760"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add the sustainable capacity of one identical replica under ideal balancing.",
+            "cells": [
+              {
+                "label": "replicas",
+                "value": "5"
+              },
+              {
+                "label": "perReplica",
+                "value": "190"
+              },
+              {
+                "label": "total",
+                "value": "950"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add the sustainable capacity of one identical replica under ideal balancing.",
+            "cells": [
+              {
+                "label": "replicas",
+                "value": "6"
+              },
+              {
+                "label": "perReplica",
+                "value": "190"
+              },
+              {
+                "label": "total",
+                "value": "1140"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Real throughput may be capped by a shared database, network, load balancer or uneven traffic.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "1140"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-replica-request-capacity-016",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through replica request capacity",
+        "answer": "400",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Replicas",
+                "value": "2"
+              },
+              {
+                "label": "Each requests/s",
+                "value": "200"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add the sustainable capacity of one identical replica under ideal balancing.",
+            "cells": [
+              {
+                "label": "replicas",
+                "value": "1"
+              },
+              {
+                "label": "perReplica",
+                "value": "200"
+              },
+              {
+                "label": "total",
+                "value": "200"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add the sustainable capacity of one identical replica under ideal balancing.",
+            "cells": [
+              {
+                "label": "replicas",
+                "value": "2"
+              },
+              {
+                "label": "perReplica",
+                "value": "200"
+              },
+              {
+                "label": "total",
+                "value": "400"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Real throughput may be capped by a shared database, network, load balancer or uneven traffic.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "400"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-replica-request-capacity-017",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through replica request capacity",
+        "answer": "630",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Replicas",
+                "value": "3"
+              },
+              {
+                "label": "Each requests/s",
+                "value": "210"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add the sustainable capacity of one identical replica under ideal balancing.",
+            "cells": [
+              {
+                "label": "replicas",
+                "value": "1"
+              },
+              {
+                "label": "perReplica",
+                "value": "210"
+              },
+              {
+                "label": "total",
+                "value": "210"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add the sustainable capacity of one identical replica under ideal balancing.",
+            "cells": [
+              {
+                "label": "replicas",
+                "value": "2"
+              },
+              {
+                "label": "perReplica",
+                "value": "210"
+              },
+              {
+                "label": "total",
+                "value": "420"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add the sustainable capacity of one identical replica under ideal balancing.",
+            "cells": [
+              {
+                "label": "replicas",
+                "value": "3"
+              },
+              {
+                "label": "perReplica",
+                "value": "210"
+              },
+              {
+                "label": "total",
+                "value": "630"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Real throughput may be capped by a shared database, network, load balancer or uneven traffic.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "630"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-replica-request-capacity-018",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through replica request capacity",
+        "answer": "880",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Replicas",
+                "value": "4"
+              },
+              {
+                "label": "Each requests/s",
+                "value": "220"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add the sustainable capacity of one identical replica under ideal balancing.",
+            "cells": [
+              {
+                "label": "replicas",
+                "value": "1"
+              },
+              {
+                "label": "perReplica",
+                "value": "220"
+              },
+              {
+                "label": "total",
+                "value": "220"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add the sustainable capacity of one identical replica under ideal balancing.",
+            "cells": [
+              {
+                "label": "replicas",
+                "value": "2"
+              },
+              {
+                "label": "perReplica",
+                "value": "220"
+              },
+              {
+                "label": "total",
+                "value": "440"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add the sustainable capacity of one identical replica under ideal balancing.",
+            "cells": [
+              {
+                "label": "replicas",
+                "value": "3"
+              },
+              {
+                "label": "perReplica",
+                "value": "220"
+              },
+              {
+                "label": "total",
+                "value": "660"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add the sustainable capacity of one identical replica under ideal balancing.",
+            "cells": [
+              {
+                "label": "replicas",
+                "value": "4"
+              },
+              {
+                "label": "perReplica",
+                "value": "220"
+              },
+              {
+                "label": "total",
+                "value": "880"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Real throughput may be capped by a shared database, network, load balancer or uneven traffic.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "880"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-replica-request-capacity-019",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through replica request capacity",
+        "answer": "1150",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Replicas",
+                "value": "5"
+              },
+              {
+                "label": "Each requests/s",
+                "value": "230"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add the sustainable capacity of one identical replica under ideal balancing.",
+            "cells": [
+              {
+                "label": "replicas",
+                "value": "1"
+              },
+              {
+                "label": "perReplica",
+                "value": "230"
+              },
+              {
+                "label": "total",
+                "value": "230"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add the sustainable capacity of one identical replica under ideal balancing.",
+            "cells": [
+              {
+                "label": "replicas",
+                "value": "2"
+              },
+              {
+                "label": "perReplica",
+                "value": "230"
+              },
+              {
+                "label": "total",
+                "value": "460"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add the sustainable capacity of one identical replica under ideal balancing.",
+            "cells": [
+              {
+                "label": "replicas",
+                "value": "3"
+              },
+              {
+                "label": "perReplica",
+                "value": "230"
+              },
+              {
+                "label": "total",
+                "value": "690"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add the sustainable capacity of one identical replica under ideal balancing.",
+            "cells": [
+              {
+                "label": "replicas",
+                "value": "4"
+              },
+              {
+                "label": "perReplica",
+                "value": "230"
+              },
+              {
+                "label": "total",
+                "value": "920"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add the sustainable capacity of one identical replica under ideal balancing.",
+            "cells": [
+              {
+                "label": "replicas",
+                "value": "5"
+              },
+              {
+                "label": "perReplica",
+                "value": "230"
+              },
+              {
+                "label": "total",
+                "value": "1150"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Real throughput may be capped by a shared database, network, load balancer or uneven traffic.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "1150"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-replica-request-capacity-020",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through replica request capacity",
+        "answer": "1440",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Replicas",
+                "value": "6"
+              },
+              {
+                "label": "Each requests/s",
+                "value": "240"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add the sustainable capacity of one identical replica under ideal balancing.",
+            "cells": [
+              {
+                "label": "replicas",
+                "value": "1"
+              },
+              {
+                "label": "perReplica",
+                "value": "240"
+              },
+              {
+                "label": "total",
+                "value": "240"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add the sustainable capacity of one identical replica under ideal balancing.",
+            "cells": [
+              {
+                "label": "replicas",
+                "value": "2"
+              },
+              {
+                "label": "perReplica",
+                "value": "240"
+              },
+              {
+                "label": "total",
+                "value": "480"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add the sustainable capacity of one identical replica under ideal balancing.",
+            "cells": [
+              {
+                "label": "replicas",
+                "value": "3"
+              },
+              {
+                "label": "perReplica",
+                "value": "240"
+              },
+              {
+                "label": "total",
+                "value": "720"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add the sustainable capacity of one identical replica under ideal balancing.",
+            "cells": [
+              {
+                "label": "replicas",
+                "value": "4"
+              },
+              {
+                "label": "perReplica",
+                "value": "240"
+              },
+              {
+                "label": "total",
+                "value": "960"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add the sustainable capacity of one identical replica under ideal balancing.",
+            "cells": [
+              {
+                "label": "replicas",
+                "value": "5"
+              },
+              {
+                "label": "perReplica",
+                "value": "240"
+              },
+              {
+                "label": "total",
+                "value": "1200"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Add the sustainable capacity of one identical replica under ideal balancing.",
+            "cells": [
+              {
+                "label": "replicas",
+                "value": "6"
+              },
+              {
+                "label": "perReplica",
+                "value": "240"
+              },
+              {
+                "label": "total",
+                "value": "1440"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Real throughput may be capped by a shared database, network, load balancer or uneven traffic.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "1440"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    }
+  ]
+}

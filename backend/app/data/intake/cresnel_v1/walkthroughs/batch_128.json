@@ -1,0 +1,4869 @@
+{
+  "schema": 1,
+  "source_blob": "544557bda87789fafc021bb1b3f03cb08cf30836",
+  "source_batch": 128,
+  "family": "parametric:pseudo-recursion-odd-sum",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "items": [
+    {
+      "id": "bc-g20-param-pseudo-recursion-odd-sum-001",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo recursion odd sum",
+        "answer": "4",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "n",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "1"
+              },
+              {
+                "label": "odd",
+                "value": "1"
+              },
+              {
+                "label": "returned",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "2"
+              },
+              {
+                "label": "odd",
+                "value": "3"
+              },
+              {
+                "label": "returned",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: F(0) returns zero without another recursive call.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "4"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(n)",
+          "assumptions": "Recursive calls; frames show the unwind."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-recursion-odd-sum-002",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo recursion odd sum",
+        "answer": "9",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "n",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "1"
+              },
+              {
+                "label": "odd",
+                "value": "1"
+              },
+              {
+                "label": "returned",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "2"
+              },
+              {
+                "label": "odd",
+                "value": "3"
+              },
+              {
+                "label": "returned",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "3"
+              },
+              {
+                "label": "odd",
+                "value": "5"
+              },
+              {
+                "label": "returned",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: F(0) returns zero without another recursive call.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "9"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(n)",
+          "assumptions": "Recursive calls; frames show the unwind."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-recursion-odd-sum-003",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo recursion odd sum",
+        "answer": "16",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "n",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "1"
+              },
+              {
+                "label": "odd",
+                "value": "1"
+              },
+              {
+                "label": "returned",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "2"
+              },
+              {
+                "label": "odd",
+                "value": "3"
+              },
+              {
+                "label": "returned",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "3"
+              },
+              {
+                "label": "odd",
+                "value": "5"
+              },
+              {
+                "label": "returned",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "4"
+              },
+              {
+                "label": "odd",
+                "value": "7"
+              },
+              {
+                "label": "returned",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: F(0) returns zero without another recursive call.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "16"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(n)",
+          "assumptions": "Recursive calls; frames show the unwind."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-recursion-odd-sum-004",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo recursion odd sum",
+        "answer": "25",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "n",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "1"
+              },
+              {
+                "label": "odd",
+                "value": "1"
+              },
+              {
+                "label": "returned",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "2"
+              },
+              {
+                "label": "odd",
+                "value": "3"
+              },
+              {
+                "label": "returned",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "3"
+              },
+              {
+                "label": "odd",
+                "value": "5"
+              },
+              {
+                "label": "returned",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "4"
+              },
+              {
+                "label": "odd",
+                "value": "7"
+              },
+              {
+                "label": "returned",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "5"
+              },
+              {
+                "label": "odd",
+                "value": "9"
+              },
+              {
+                "label": "returned",
+                "value": "25"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: F(0) returns zero without another recursive call.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "25"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(n)",
+          "assumptions": "Recursive calls; frames show the unwind."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-recursion-odd-sum-005",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo recursion odd sum",
+        "answer": "36",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "n",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "1"
+              },
+              {
+                "label": "odd",
+                "value": "1"
+              },
+              {
+                "label": "returned",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "2"
+              },
+              {
+                "label": "odd",
+                "value": "3"
+              },
+              {
+                "label": "returned",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "3"
+              },
+              {
+                "label": "odd",
+                "value": "5"
+              },
+              {
+                "label": "returned",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "4"
+              },
+              {
+                "label": "odd",
+                "value": "7"
+              },
+              {
+                "label": "returned",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "5"
+              },
+              {
+                "label": "odd",
+                "value": "9"
+              },
+              {
+                "label": "returned",
+                "value": "25"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "6"
+              },
+              {
+                "label": "odd",
+                "value": "11"
+              },
+              {
+                "label": "returned",
+                "value": "36"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: F(0) returns zero without another recursive call.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "36"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(n)",
+          "assumptions": "Recursive calls; frames show the unwind."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-recursion-odd-sum-006",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo recursion odd sum",
+        "answer": "49",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "n",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "1"
+              },
+              {
+                "label": "odd",
+                "value": "1"
+              },
+              {
+                "label": "returned",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "2"
+              },
+              {
+                "label": "odd",
+                "value": "3"
+              },
+              {
+                "label": "returned",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "3"
+              },
+              {
+                "label": "odd",
+                "value": "5"
+              },
+              {
+                "label": "returned",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "4"
+              },
+              {
+                "label": "odd",
+                "value": "7"
+              },
+              {
+                "label": "returned",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "5"
+              },
+              {
+                "label": "odd",
+                "value": "9"
+              },
+              {
+                "label": "returned",
+                "value": "25"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "6"
+              },
+              {
+                "label": "odd",
+                "value": "11"
+              },
+              {
+                "label": "returned",
+                "value": "36"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "7"
+              },
+              {
+                "label": "odd",
+                "value": "13"
+              },
+              {
+                "label": "returned",
+                "value": "49"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: F(0) returns zero without another recursive call.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "49"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(n)",
+          "assumptions": "Recursive calls; frames show the unwind."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-recursion-odd-sum-007",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo recursion odd sum",
+        "answer": "64",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "n",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "1"
+              },
+              {
+                "label": "odd",
+                "value": "1"
+              },
+              {
+                "label": "returned",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "2"
+              },
+              {
+                "label": "odd",
+                "value": "3"
+              },
+              {
+                "label": "returned",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "3"
+              },
+              {
+                "label": "odd",
+                "value": "5"
+              },
+              {
+                "label": "returned",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "4"
+              },
+              {
+                "label": "odd",
+                "value": "7"
+              },
+              {
+                "label": "returned",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "5"
+              },
+              {
+                "label": "odd",
+                "value": "9"
+              },
+              {
+                "label": "returned",
+                "value": "25"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "6"
+              },
+              {
+                "label": "odd",
+                "value": "11"
+              },
+              {
+                "label": "returned",
+                "value": "36"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "7"
+              },
+              {
+                "label": "odd",
+                "value": "13"
+              },
+              {
+                "label": "returned",
+                "value": "49"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "8"
+              },
+              {
+                "label": "odd",
+                "value": "15"
+              },
+              {
+                "label": "returned",
+                "value": "64"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: F(0) returns zero without another recursive call.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "64"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(n)",
+          "assumptions": "Recursive calls; frames show the unwind."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-recursion-odd-sum-008",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo recursion odd sum",
+        "answer": "81",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "n",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "1"
+              },
+              {
+                "label": "odd",
+                "value": "1"
+              },
+              {
+                "label": "returned",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "2"
+              },
+              {
+                "label": "odd",
+                "value": "3"
+              },
+              {
+                "label": "returned",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "3"
+              },
+              {
+                "label": "odd",
+                "value": "5"
+              },
+              {
+                "label": "returned",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "4"
+              },
+              {
+                "label": "odd",
+                "value": "7"
+              },
+              {
+                "label": "returned",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "5"
+              },
+              {
+                "label": "odd",
+                "value": "9"
+              },
+              {
+                "label": "returned",
+                "value": "25"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "6"
+              },
+              {
+                "label": "odd",
+                "value": "11"
+              },
+              {
+                "label": "returned",
+                "value": "36"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "7"
+              },
+              {
+                "label": "odd",
+                "value": "13"
+              },
+              {
+                "label": "returned",
+                "value": "49"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "8"
+              },
+              {
+                "label": "odd",
+                "value": "15"
+              },
+              {
+                "label": "returned",
+                "value": "64"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "9"
+              },
+              {
+                "label": "odd",
+                "value": "17"
+              },
+              {
+                "label": "returned",
+                "value": "81"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: F(0) returns zero without another recursive call.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "81"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(n)",
+          "assumptions": "Recursive calls; frames show the unwind."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-recursion-odd-sum-009",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo recursion odd sum",
+        "answer": "100",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "n",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "1"
+              },
+              {
+                "label": "odd",
+                "value": "1"
+              },
+              {
+                "label": "returned",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "2"
+              },
+              {
+                "label": "odd",
+                "value": "3"
+              },
+              {
+                "label": "returned",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "3"
+              },
+              {
+                "label": "odd",
+                "value": "5"
+              },
+              {
+                "label": "returned",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "4"
+              },
+              {
+                "label": "odd",
+                "value": "7"
+              },
+              {
+                "label": "returned",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "5"
+              },
+              {
+                "label": "odd",
+                "value": "9"
+              },
+              {
+                "label": "returned",
+                "value": "25"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "6"
+              },
+              {
+                "label": "odd",
+                "value": "11"
+              },
+              {
+                "label": "returned",
+                "value": "36"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "7"
+              },
+              {
+                "label": "odd",
+                "value": "13"
+              },
+              {
+                "label": "returned",
+                "value": "49"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "8"
+              },
+              {
+                "label": "odd",
+                "value": "15"
+              },
+              {
+                "label": "returned",
+                "value": "64"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "9"
+              },
+              {
+                "label": "odd",
+                "value": "17"
+              },
+              {
+                "label": "returned",
+                "value": "81"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "10"
+              },
+              {
+                "label": "odd",
+                "value": "19"
+              },
+              {
+                "label": "returned",
+                "value": "100"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: F(0) returns zero without another recursive call.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "100"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(n)",
+          "assumptions": "Recursive calls; frames show the unwind."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-recursion-odd-sum-010",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo recursion odd sum",
+        "answer": "121",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "n",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "1"
+              },
+              {
+                "label": "odd",
+                "value": "1"
+              },
+              {
+                "label": "returned",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "2"
+              },
+              {
+                "label": "odd",
+                "value": "3"
+              },
+              {
+                "label": "returned",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "3"
+              },
+              {
+                "label": "odd",
+                "value": "5"
+              },
+              {
+                "label": "returned",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "4"
+              },
+              {
+                "label": "odd",
+                "value": "7"
+              },
+              {
+                "label": "returned",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "5"
+              },
+              {
+                "label": "odd",
+                "value": "9"
+              },
+              {
+                "label": "returned",
+                "value": "25"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "6"
+              },
+              {
+                "label": "odd",
+                "value": "11"
+              },
+              {
+                "label": "returned",
+                "value": "36"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "7"
+              },
+              {
+                "label": "odd",
+                "value": "13"
+              },
+              {
+                "label": "returned",
+                "value": "49"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "8"
+              },
+              {
+                "label": "odd",
+                "value": "15"
+              },
+              {
+                "label": "returned",
+                "value": "64"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "9"
+              },
+              {
+                "label": "odd",
+                "value": "17"
+              },
+              {
+                "label": "returned",
+                "value": "81"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "10"
+              },
+              {
+                "label": "odd",
+                "value": "19"
+              },
+              {
+                "label": "returned",
+                "value": "100"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "11"
+              },
+              {
+                "label": "odd",
+                "value": "21"
+              },
+              {
+                "label": "returned",
+                "value": "121"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: F(0) returns zero without another recursive call.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "121"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(n)",
+          "assumptions": "Recursive calls; frames show the unwind."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-recursion-odd-sum-011",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo recursion odd sum",
+        "answer": "144",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "n",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "1"
+              },
+              {
+                "label": "odd",
+                "value": "1"
+              },
+              {
+                "label": "returned",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "2"
+              },
+              {
+                "label": "odd",
+                "value": "3"
+              },
+              {
+                "label": "returned",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "3"
+              },
+              {
+                "label": "odd",
+                "value": "5"
+              },
+              {
+                "label": "returned",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "4"
+              },
+              {
+                "label": "odd",
+                "value": "7"
+              },
+              {
+                "label": "returned",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "5"
+              },
+              {
+                "label": "odd",
+                "value": "9"
+              },
+              {
+                "label": "returned",
+                "value": "25"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "6"
+              },
+              {
+                "label": "odd",
+                "value": "11"
+              },
+              {
+                "label": "returned",
+                "value": "36"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "7"
+              },
+              {
+                "label": "odd",
+                "value": "13"
+              },
+              {
+                "label": "returned",
+                "value": "49"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "8"
+              },
+              {
+                "label": "odd",
+                "value": "15"
+              },
+              {
+                "label": "returned",
+                "value": "64"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "9"
+              },
+              {
+                "label": "odd",
+                "value": "17"
+              },
+              {
+                "label": "returned",
+                "value": "81"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "10"
+              },
+              {
+                "label": "odd",
+                "value": "19"
+              },
+              {
+                "label": "returned",
+                "value": "100"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "11"
+              },
+              {
+                "label": "odd",
+                "value": "21"
+              },
+              {
+                "label": "returned",
+                "value": "121"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "12"
+              },
+              {
+                "label": "odd",
+                "value": "23"
+              },
+              {
+                "label": "returned",
+                "value": "144"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: F(0) returns zero without another recursive call.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "144"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(n)",
+          "assumptions": "Recursive calls; frames show the unwind."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-recursion-odd-sum-012",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo recursion odd sum",
+        "answer": "169",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "n",
+                "value": "13"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "1"
+              },
+              {
+                "label": "odd",
+                "value": "1"
+              },
+              {
+                "label": "returned",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "2"
+              },
+              {
+                "label": "odd",
+                "value": "3"
+              },
+              {
+                "label": "returned",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "3"
+              },
+              {
+                "label": "odd",
+                "value": "5"
+              },
+              {
+                "label": "returned",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "4"
+              },
+              {
+                "label": "odd",
+                "value": "7"
+              },
+              {
+                "label": "returned",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "5"
+              },
+              {
+                "label": "odd",
+                "value": "9"
+              },
+              {
+                "label": "returned",
+                "value": "25"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "6"
+              },
+              {
+                "label": "odd",
+                "value": "11"
+              },
+              {
+                "label": "returned",
+                "value": "36"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "7"
+              },
+              {
+                "label": "odd",
+                "value": "13"
+              },
+              {
+                "label": "returned",
+                "value": "49"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "8"
+              },
+              {
+                "label": "odd",
+                "value": "15"
+              },
+              {
+                "label": "returned",
+                "value": "64"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "9"
+              },
+              {
+                "label": "odd",
+                "value": "17"
+              },
+              {
+                "label": "returned",
+                "value": "81"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "10"
+              },
+              {
+                "label": "odd",
+                "value": "19"
+              },
+              {
+                "label": "returned",
+                "value": "100"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "11"
+              },
+              {
+                "label": "odd",
+                "value": "21"
+              },
+              {
+                "label": "returned",
+                "value": "121"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "12"
+              },
+              {
+                "label": "odd",
+                "value": "23"
+              },
+              {
+                "label": "returned",
+                "value": "144"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "13"
+              },
+              {
+                "label": "odd",
+                "value": "25"
+              },
+              {
+                "label": "returned",
+                "value": "169"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: F(0) returns zero without another recursive call.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "169"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(n)",
+          "assumptions": "Recursive calls; frames show the unwind."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-recursion-odd-sum-013",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo recursion odd sum",
+        "answer": "196",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "n",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "1"
+              },
+              {
+                "label": "odd",
+                "value": "1"
+              },
+              {
+                "label": "returned",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "2"
+              },
+              {
+                "label": "odd",
+                "value": "3"
+              },
+              {
+                "label": "returned",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "3"
+              },
+              {
+                "label": "odd",
+                "value": "5"
+              },
+              {
+                "label": "returned",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "4"
+              },
+              {
+                "label": "odd",
+                "value": "7"
+              },
+              {
+                "label": "returned",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "5"
+              },
+              {
+                "label": "odd",
+                "value": "9"
+              },
+              {
+                "label": "returned",
+                "value": "25"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "6"
+              },
+              {
+                "label": "odd",
+                "value": "11"
+              },
+              {
+                "label": "returned",
+                "value": "36"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "7"
+              },
+              {
+                "label": "odd",
+                "value": "13"
+              },
+              {
+                "label": "returned",
+                "value": "49"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "8"
+              },
+              {
+                "label": "odd",
+                "value": "15"
+              },
+              {
+                "label": "returned",
+                "value": "64"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "9"
+              },
+              {
+                "label": "odd",
+                "value": "17"
+              },
+              {
+                "label": "returned",
+                "value": "81"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "10"
+              },
+              {
+                "label": "odd",
+                "value": "19"
+              },
+              {
+                "label": "returned",
+                "value": "100"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "11"
+              },
+              {
+                "label": "odd",
+                "value": "21"
+              },
+              {
+                "label": "returned",
+                "value": "121"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "12"
+              },
+              {
+                "label": "odd",
+                "value": "23"
+              },
+              {
+                "label": "returned",
+                "value": "144"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "13"
+              },
+              {
+                "label": "odd",
+                "value": "25"
+              },
+              {
+                "label": "returned",
+                "value": "169"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "14"
+              },
+              {
+                "label": "odd",
+                "value": "27"
+              },
+              {
+                "label": "returned",
+                "value": "196"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: F(0) returns zero without another recursive call.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "196"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(n)",
+          "assumptions": "Recursive calls; frames show the unwind."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-recursion-odd-sum-014",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo recursion odd sum",
+        "answer": "225",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "n",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "1"
+              },
+              {
+                "label": "odd",
+                "value": "1"
+              },
+              {
+                "label": "returned",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "2"
+              },
+              {
+                "label": "odd",
+                "value": "3"
+              },
+              {
+                "label": "returned",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "3"
+              },
+              {
+                "label": "odd",
+                "value": "5"
+              },
+              {
+                "label": "returned",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "4"
+              },
+              {
+                "label": "odd",
+                "value": "7"
+              },
+              {
+                "label": "returned",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "5"
+              },
+              {
+                "label": "odd",
+                "value": "9"
+              },
+              {
+                "label": "returned",
+                "value": "25"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "6"
+              },
+              {
+                "label": "odd",
+                "value": "11"
+              },
+              {
+                "label": "returned",
+                "value": "36"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "7"
+              },
+              {
+                "label": "odd",
+                "value": "13"
+              },
+              {
+                "label": "returned",
+                "value": "49"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "8"
+              },
+              {
+                "label": "odd",
+                "value": "15"
+              },
+              {
+                "label": "returned",
+                "value": "64"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "9"
+              },
+              {
+                "label": "odd",
+                "value": "17"
+              },
+              {
+                "label": "returned",
+                "value": "81"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "10"
+              },
+              {
+                "label": "odd",
+                "value": "19"
+              },
+              {
+                "label": "returned",
+                "value": "100"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "11"
+              },
+              {
+                "label": "odd",
+                "value": "21"
+              },
+              {
+                "label": "returned",
+                "value": "121"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "12"
+              },
+              {
+                "label": "odd",
+                "value": "23"
+              },
+              {
+                "label": "returned",
+                "value": "144"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "13"
+              },
+              {
+                "label": "odd",
+                "value": "25"
+              },
+              {
+                "label": "returned",
+                "value": "169"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "14"
+              },
+              {
+                "label": "odd",
+                "value": "27"
+              },
+              {
+                "label": "returned",
+                "value": "196"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "15"
+              },
+              {
+                "label": "odd",
+                "value": "29"
+              },
+              {
+                "label": "returned",
+                "value": "225"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: F(0) returns zero without another recursive call.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "225"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(n)",
+          "assumptions": "Recursive calls; frames show the unwind."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-recursion-odd-sum-015",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo recursion odd sum",
+        "answer": "256",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "n",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "1"
+              },
+              {
+                "label": "odd",
+                "value": "1"
+              },
+              {
+                "label": "returned",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "2"
+              },
+              {
+                "label": "odd",
+                "value": "3"
+              },
+              {
+                "label": "returned",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "3"
+              },
+              {
+                "label": "odd",
+                "value": "5"
+              },
+              {
+                "label": "returned",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "4"
+              },
+              {
+                "label": "odd",
+                "value": "7"
+              },
+              {
+                "label": "returned",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "5"
+              },
+              {
+                "label": "odd",
+                "value": "9"
+              },
+              {
+                "label": "returned",
+                "value": "25"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "6"
+              },
+              {
+                "label": "odd",
+                "value": "11"
+              },
+              {
+                "label": "returned",
+                "value": "36"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "7"
+              },
+              {
+                "label": "odd",
+                "value": "13"
+              },
+              {
+                "label": "returned",
+                "value": "49"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "8"
+              },
+              {
+                "label": "odd",
+                "value": "15"
+              },
+              {
+                "label": "returned",
+                "value": "64"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "9"
+              },
+              {
+                "label": "odd",
+                "value": "17"
+              },
+              {
+                "label": "returned",
+                "value": "81"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "10"
+              },
+              {
+                "label": "odd",
+                "value": "19"
+              },
+              {
+                "label": "returned",
+                "value": "100"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "11"
+              },
+              {
+                "label": "odd",
+                "value": "21"
+              },
+              {
+                "label": "returned",
+                "value": "121"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "12"
+              },
+              {
+                "label": "odd",
+                "value": "23"
+              },
+              {
+                "label": "returned",
+                "value": "144"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "13"
+              },
+              {
+                "label": "odd",
+                "value": "25"
+              },
+              {
+                "label": "returned",
+                "value": "169"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "14"
+              },
+              {
+                "label": "odd",
+                "value": "27"
+              },
+              {
+                "label": "returned",
+                "value": "196"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "15"
+              },
+              {
+                "label": "odd",
+                "value": "29"
+              },
+              {
+                "label": "returned",
+                "value": "225"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "16"
+              },
+              {
+                "label": "odd",
+                "value": "31"
+              },
+              {
+                "label": "returned",
+                "value": "256"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: F(0) returns zero without another recursive call.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "256"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(n)",
+          "assumptions": "Recursive calls; frames show the unwind."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-recursion-odd-sum-016",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo recursion odd sum",
+        "answer": "289",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "n",
+                "value": "17"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "1"
+              },
+              {
+                "label": "odd",
+                "value": "1"
+              },
+              {
+                "label": "returned",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "2"
+              },
+              {
+                "label": "odd",
+                "value": "3"
+              },
+              {
+                "label": "returned",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "3"
+              },
+              {
+                "label": "odd",
+                "value": "5"
+              },
+              {
+                "label": "returned",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "4"
+              },
+              {
+                "label": "odd",
+                "value": "7"
+              },
+              {
+                "label": "returned",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "5"
+              },
+              {
+                "label": "odd",
+                "value": "9"
+              },
+              {
+                "label": "returned",
+                "value": "25"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "6"
+              },
+              {
+                "label": "odd",
+                "value": "11"
+              },
+              {
+                "label": "returned",
+                "value": "36"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "7"
+              },
+              {
+                "label": "odd",
+                "value": "13"
+              },
+              {
+                "label": "returned",
+                "value": "49"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "8"
+              },
+              {
+                "label": "odd",
+                "value": "15"
+              },
+              {
+                "label": "returned",
+                "value": "64"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "9"
+              },
+              {
+                "label": "odd",
+                "value": "17"
+              },
+              {
+                "label": "returned",
+                "value": "81"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "10"
+              },
+              {
+                "label": "odd",
+                "value": "19"
+              },
+              {
+                "label": "returned",
+                "value": "100"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "11"
+              },
+              {
+                "label": "odd",
+                "value": "21"
+              },
+              {
+                "label": "returned",
+                "value": "121"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "12"
+              },
+              {
+                "label": "odd",
+                "value": "23"
+              },
+              {
+                "label": "returned",
+                "value": "144"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "13"
+              },
+              {
+                "label": "odd",
+                "value": "25"
+              },
+              {
+                "label": "returned",
+                "value": "169"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "14"
+              },
+              {
+                "label": "odd",
+                "value": "27"
+              },
+              {
+                "label": "returned",
+                "value": "196"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "15"
+              },
+              {
+                "label": "odd",
+                "value": "29"
+              },
+              {
+                "label": "returned",
+                "value": "225"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "16"
+              },
+              {
+                "label": "odd",
+                "value": "31"
+              },
+              {
+                "label": "returned",
+                "value": "256"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "17"
+              },
+              {
+                "label": "odd",
+                "value": "33"
+              },
+              {
+                "label": "returned",
+                "value": "289"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: F(0) returns zero without another recursive call.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "289"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(n)",
+          "assumptions": "Recursive calls; frames show the unwind."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-recursion-odd-sum-017",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo recursion odd sum",
+        "answer": "324",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "n",
+                "value": "18"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "1"
+              },
+              {
+                "label": "odd",
+                "value": "1"
+              },
+              {
+                "label": "returned",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "2"
+              },
+              {
+                "label": "odd",
+                "value": "3"
+              },
+              {
+                "label": "returned",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "3"
+              },
+              {
+                "label": "odd",
+                "value": "5"
+              },
+              {
+                "label": "returned",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "4"
+              },
+              {
+                "label": "odd",
+                "value": "7"
+              },
+              {
+                "label": "returned",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "5"
+              },
+              {
+                "label": "odd",
+                "value": "9"
+              },
+              {
+                "label": "returned",
+                "value": "25"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "6"
+              },
+              {
+                "label": "odd",
+                "value": "11"
+              },
+              {
+                "label": "returned",
+                "value": "36"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "7"
+              },
+              {
+                "label": "odd",
+                "value": "13"
+              },
+              {
+                "label": "returned",
+                "value": "49"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "8"
+              },
+              {
+                "label": "odd",
+                "value": "15"
+              },
+              {
+                "label": "returned",
+                "value": "64"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "9"
+              },
+              {
+                "label": "odd",
+                "value": "17"
+              },
+              {
+                "label": "returned",
+                "value": "81"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "10"
+              },
+              {
+                "label": "odd",
+                "value": "19"
+              },
+              {
+                "label": "returned",
+                "value": "100"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "11"
+              },
+              {
+                "label": "odd",
+                "value": "21"
+              },
+              {
+                "label": "returned",
+                "value": "121"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "12"
+              },
+              {
+                "label": "odd",
+                "value": "23"
+              },
+              {
+                "label": "returned",
+                "value": "144"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "13"
+              },
+              {
+                "label": "odd",
+                "value": "25"
+              },
+              {
+                "label": "returned",
+                "value": "169"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "14"
+              },
+              {
+                "label": "odd",
+                "value": "27"
+              },
+              {
+                "label": "returned",
+                "value": "196"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "15"
+              },
+              {
+                "label": "odd",
+                "value": "29"
+              },
+              {
+                "label": "returned",
+                "value": "225"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "16"
+              },
+              {
+                "label": "odd",
+                "value": "31"
+              },
+              {
+                "label": "returned",
+                "value": "256"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "17"
+              },
+              {
+                "label": "odd",
+                "value": "33"
+              },
+              {
+                "label": "returned",
+                "value": "289"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "18"
+              },
+              {
+                "label": "odd",
+                "value": "35"
+              },
+              {
+                "label": "returned",
+                "value": "324"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: F(0) returns zero without another recursive call.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "324"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(n)",
+          "assumptions": "Recursive calls; frames show the unwind."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-recursion-odd-sum-018",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo recursion odd sum",
+        "answer": "361",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "n",
+                "value": "19"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "1"
+              },
+              {
+                "label": "odd",
+                "value": "1"
+              },
+              {
+                "label": "returned",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "2"
+              },
+              {
+                "label": "odd",
+                "value": "3"
+              },
+              {
+                "label": "returned",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "3"
+              },
+              {
+                "label": "odd",
+                "value": "5"
+              },
+              {
+                "label": "returned",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "4"
+              },
+              {
+                "label": "odd",
+                "value": "7"
+              },
+              {
+                "label": "returned",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "5"
+              },
+              {
+                "label": "odd",
+                "value": "9"
+              },
+              {
+                "label": "returned",
+                "value": "25"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "6"
+              },
+              {
+                "label": "odd",
+                "value": "11"
+              },
+              {
+                "label": "returned",
+                "value": "36"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "7"
+              },
+              {
+                "label": "odd",
+                "value": "13"
+              },
+              {
+                "label": "returned",
+                "value": "49"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "8"
+              },
+              {
+                "label": "odd",
+                "value": "15"
+              },
+              {
+                "label": "returned",
+                "value": "64"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "9"
+              },
+              {
+                "label": "odd",
+                "value": "17"
+              },
+              {
+                "label": "returned",
+                "value": "81"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "10"
+              },
+              {
+                "label": "odd",
+                "value": "19"
+              },
+              {
+                "label": "returned",
+                "value": "100"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "11"
+              },
+              {
+                "label": "odd",
+                "value": "21"
+              },
+              {
+                "label": "returned",
+                "value": "121"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "12"
+              },
+              {
+                "label": "odd",
+                "value": "23"
+              },
+              {
+                "label": "returned",
+                "value": "144"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "13"
+              },
+              {
+                "label": "odd",
+                "value": "25"
+              },
+              {
+                "label": "returned",
+                "value": "169"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "14"
+              },
+              {
+                "label": "odd",
+                "value": "27"
+              },
+              {
+                "label": "returned",
+                "value": "196"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "15"
+              },
+              {
+                "label": "odd",
+                "value": "29"
+              },
+              {
+                "label": "returned",
+                "value": "225"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "16"
+              },
+              {
+                "label": "odd",
+                "value": "31"
+              },
+              {
+                "label": "returned",
+                "value": "256"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "17"
+              },
+              {
+                "label": "odd",
+                "value": "33"
+              },
+              {
+                "label": "returned",
+                "value": "289"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "18"
+              },
+              {
+                "label": "odd",
+                "value": "35"
+              },
+              {
+                "label": "returned",
+                "value": "324"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "19"
+              },
+              {
+                "label": "odd",
+                "value": "37"
+              },
+              {
+                "label": "returned",
+                "value": "361"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: F(0) returns zero without another recursive call.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "361"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(n)",
+          "assumptions": "Recursive calls; frames show the unwind."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-recursion-odd-sum-019",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo recursion odd sum",
+        "answer": "400",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "n",
+                "value": "20"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "1"
+              },
+              {
+                "label": "odd",
+                "value": "1"
+              },
+              {
+                "label": "returned",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "2"
+              },
+              {
+                "label": "odd",
+                "value": "3"
+              },
+              {
+                "label": "returned",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "3"
+              },
+              {
+                "label": "odd",
+                "value": "5"
+              },
+              {
+                "label": "returned",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "4"
+              },
+              {
+                "label": "odd",
+                "value": "7"
+              },
+              {
+                "label": "returned",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "5"
+              },
+              {
+                "label": "odd",
+                "value": "9"
+              },
+              {
+                "label": "returned",
+                "value": "25"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "6"
+              },
+              {
+                "label": "odd",
+                "value": "11"
+              },
+              {
+                "label": "returned",
+                "value": "36"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "7"
+              },
+              {
+                "label": "odd",
+                "value": "13"
+              },
+              {
+                "label": "returned",
+                "value": "49"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "8"
+              },
+              {
+                "label": "odd",
+                "value": "15"
+              },
+              {
+                "label": "returned",
+                "value": "64"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "9"
+              },
+              {
+                "label": "odd",
+                "value": "17"
+              },
+              {
+                "label": "returned",
+                "value": "81"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "10"
+              },
+              {
+                "label": "odd",
+                "value": "19"
+              },
+              {
+                "label": "returned",
+                "value": "100"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "11"
+              },
+              {
+                "label": "odd",
+                "value": "21"
+              },
+              {
+                "label": "returned",
+                "value": "121"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "12"
+              },
+              {
+                "label": "odd",
+                "value": "23"
+              },
+              {
+                "label": "returned",
+                "value": "144"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "13"
+              },
+              {
+                "label": "odd",
+                "value": "25"
+              },
+              {
+                "label": "returned",
+                "value": "169"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "14"
+              },
+              {
+                "label": "odd",
+                "value": "27"
+              },
+              {
+                "label": "returned",
+                "value": "196"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "15"
+              },
+              {
+                "label": "odd",
+                "value": "29"
+              },
+              {
+                "label": "returned",
+                "value": "225"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "16"
+              },
+              {
+                "label": "odd",
+                "value": "31"
+              },
+              {
+                "label": "returned",
+                "value": "256"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "17"
+              },
+              {
+                "label": "odd",
+                "value": "33"
+              },
+              {
+                "label": "returned",
+                "value": "289"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "18"
+              },
+              {
+                "label": "odd",
+                "value": "35"
+              },
+              {
+                "label": "returned",
+                "value": "324"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "19"
+              },
+              {
+                "label": "odd",
+                "value": "37"
+              },
+              {
+                "label": "returned",
+                "value": "361"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "20"
+              },
+              {
+                "label": "odd",
+                "value": "39"
+              },
+              {
+                "label": "returned",
+                "value": "400"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: F(0) returns zero without another recursive call.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "400"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(n)",
+          "assumptions": "Recursive calls; frames show the unwind."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-recursion-odd-sum-020",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo recursion odd sum",
+        "answer": "441",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "n",
+                "value": "21"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "1"
+              },
+              {
+                "label": "odd",
+                "value": "1"
+              },
+              {
+                "label": "returned",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "2"
+              },
+              {
+                "label": "odd",
+                "value": "3"
+              },
+              {
+                "label": "returned",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "3"
+              },
+              {
+                "label": "odd",
+                "value": "5"
+              },
+              {
+                "label": "returned",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "4"
+              },
+              {
+                "label": "odd",
+                "value": "7"
+              },
+              {
+                "label": "returned",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "5"
+              },
+              {
+                "label": "odd",
+                "value": "9"
+              },
+              {
+                "label": "returned",
+                "value": "25"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "6"
+              },
+              {
+                "label": "odd",
+                "value": "11"
+              },
+              {
+                "label": "returned",
+                "value": "36"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "7"
+              },
+              {
+                "label": "odd",
+                "value": "13"
+              },
+              {
+                "label": "returned",
+                "value": "49"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "8"
+              },
+              {
+                "label": "odd",
+                "value": "15"
+              },
+              {
+                "label": "returned",
+                "value": "64"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "9"
+              },
+              {
+                "label": "odd",
+                "value": "17"
+              },
+              {
+                "label": "returned",
+                "value": "81"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "10"
+              },
+              {
+                "label": "odd",
+                "value": "19"
+              },
+              {
+                "label": "returned",
+                "value": "100"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "11"
+              },
+              {
+                "label": "odd",
+                "value": "21"
+              },
+              {
+                "label": "returned",
+                "value": "121"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "12"
+              },
+              {
+                "label": "odd",
+                "value": "23"
+              },
+              {
+                "label": "returned",
+                "value": "144"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "13"
+              },
+              {
+                "label": "odd",
+                "value": "25"
+              },
+              {
+                "label": "returned",
+                "value": "169"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "14"
+              },
+              {
+                "label": "odd",
+                "value": "27"
+              },
+              {
+                "label": "returned",
+                "value": "196"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "15"
+              },
+              {
+                "label": "odd",
+                "value": "29"
+              },
+              {
+                "label": "returned",
+                "value": "225"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "16"
+              },
+              {
+                "label": "odd",
+                "value": "31"
+              },
+              {
+                "label": "returned",
+                "value": "256"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "17"
+              },
+              {
+                "label": "odd",
+                "value": "33"
+              },
+              {
+                "label": "returned",
+                "value": "289"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "18"
+              },
+              {
+                "label": "odd",
+                "value": "35"
+              },
+              {
+                "label": "returned",
+                "value": "324"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "19"
+              },
+              {
+                "label": "odd",
+                "value": "37"
+              },
+              {
+                "label": "returned",
+                "value": "361"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "20"
+              },
+              {
+                "label": "odd",
+                "value": "39"
+              },
+              {
+                "label": "returned",
+                "value": "400"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one call and add the next odd number.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "21"
+              },
+              {
+                "label": "odd",
+                "value": "41"
+              },
+              {
+                "label": "returned",
+                "value": "441"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: F(0) returns zero without another recursive call.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "441"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(n)",
+          "assumptions": "Recursive calls; frames show the unwind."
+        }
+      }
+    }
+  ]
+}

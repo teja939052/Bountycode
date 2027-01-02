@@ -1,0 +1,1869 @@
+{
+  "schema": 1,
+  "source_blob": "0bd210d8c5d94a9f7b89643201e7edadc4ce45e2",
+  "source_batch": 223,
+  "family": "parametric:segment-tree-update-query",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "items": [
+    {
+      "id": "bc-g20-param-segment-tree-update-query-001",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Point update and interval sum",
+        "answer": "33",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Original",
+                "value": "[2, 4, 6, 8, 10, 12, 14, 16]"
+              },
+              {
+                "label": "Update",
+                "value": "1 ← 7"
+              },
+              {
+                "label": "Interval",
+                "value": "0..4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Update the specified element once, then sum exactly the inclusive interval.",
+            "cells": [
+              {
+                "label": "Original",
+                "value": "[2, 4, 6, 8, 10, 12, 14, 16]"
+              },
+              {
+                "label": "Update",
+                "value": "1 ← 7"
+              },
+              {
+                "label": "Interval",
+                "value": "0..4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Updated array [2, 7, 6, 8, 10, 12, 14, 16]. Positions 0 through 4 contain [2, 7, 6, 8, 10]; their sum is 33.",
+            "cells": [
+              {
+                "label": "Updated",
+                "value": "[2, 7, 6, 8, 10, 12, 14, 16]"
+              },
+              {
+                "label": "Range sum",
+                "value": "33"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-segment-tree-update-query-002",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Point update and interval sum",
+        "answer": "49",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Original",
+                "value": "[3, 5, 7, 9, 11, 13, 15, 17]"
+              },
+              {
+                "label": "Update",
+                "value": "2 ← 11"
+              },
+              {
+                "label": "Interval",
+                "value": "1..5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Update the specified element once, then sum exactly the inclusive interval.",
+            "cells": [
+              {
+                "label": "Original",
+                "value": "[3, 5, 7, 9, 11, 13, 15, 17]"
+              },
+              {
+                "label": "Update",
+                "value": "2 ← 11"
+              },
+              {
+                "label": "Interval",
+                "value": "1..5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Updated array [3, 5, 11, 9, 11, 13, 15, 17]. Positions 1 through 5 contain [5, 11, 9, 11, 13]; their sum is 49.",
+            "cells": [
+              {
+                "label": "Updated",
+                "value": "[3, 5, 11, 9, 11, 13, 15, 17]"
+              },
+              {
+                "label": "Range sum",
+                "value": "49"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-segment-tree-update-query-003",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Point update and interval sum",
+        "answer": "65",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Original",
+                "value": "[4, 6, 8, 10, 12, 14, 16, 18]"
+              },
+              {
+                "label": "Update",
+                "value": "3 ← 15"
+              },
+              {
+                "label": "Interval",
+                "value": "2..6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Update the specified element once, then sum exactly the inclusive interval.",
+            "cells": [
+              {
+                "label": "Original",
+                "value": "[4, 6, 8, 10, 12, 14, 16, 18]"
+              },
+              {
+                "label": "Update",
+                "value": "3 ← 15"
+              },
+              {
+                "label": "Interval",
+                "value": "2..6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Updated array [4, 6, 8, 15, 12, 14, 16, 18]. Positions 2 through 6 contain [8, 15, 12, 14, 16]; their sum is 65.",
+            "cells": [
+              {
+                "label": "Updated",
+                "value": "[4, 6, 8, 15, 12, 14, 16, 18]"
+              },
+              {
+                "label": "Range sum",
+                "value": "65"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-segment-tree-update-query-004",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Point update and interval sum",
+        "answer": "51",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Original",
+                "value": "[5, 7, 9, 11, 13, 15, 17, 19]"
+              },
+              {
+                "label": "Update",
+                "value": "4 ← 19"
+              },
+              {
+                "label": "Interval",
+                "value": "0..4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Update the specified element once, then sum exactly the inclusive interval.",
+            "cells": [
+              {
+                "label": "Original",
+                "value": "[5, 7, 9, 11, 13, 15, 17, 19]"
+              },
+              {
+                "label": "Update",
+                "value": "4 ← 19"
+              },
+              {
+                "label": "Interval",
+                "value": "0..4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Updated array [5, 7, 9, 11, 19, 15, 17, 19]. Positions 0 through 4 contain [5, 7, 9, 11, 19]; their sum is 51.",
+            "cells": [
+              {
+                "label": "Updated",
+                "value": "[5, 7, 9, 11, 19, 15, 17, 19]"
+              },
+              {
+                "label": "Range sum",
+                "value": "51"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-segment-tree-update-query-005",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Point update and interval sum",
+        "answer": "63",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Original",
+                "value": "[6, 8, 10, 12, 14, 16, 18, 20]"
+              },
+              {
+                "label": "Update",
+                "value": "5 ← 19"
+              },
+              {
+                "label": "Interval",
+                "value": "1..5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Update the specified element once, then sum exactly the inclusive interval.",
+            "cells": [
+              {
+                "label": "Original",
+                "value": "[6, 8, 10, 12, 14, 16, 18, 20]"
+              },
+              {
+                "label": "Update",
+                "value": "5 ← 19"
+              },
+              {
+                "label": "Interval",
+                "value": "1..5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Updated array [6, 8, 10, 12, 14, 19, 18, 20]. Positions 1 through 5 contain [8, 10, 12, 14, 19]; their sum is 63.",
+            "cells": [
+              {
+                "label": "Updated",
+                "value": "[6, 8, 10, 12, 14, 19, 18, 20]"
+              },
+              {
+                "label": "Range sum",
+                "value": "63"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-segment-tree-update-query-006",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Point update and interval sum",
+        "answer": "75",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Original",
+                "value": "[7, 9, 11, 13, 15, 17, 19, 21]"
+              },
+              {
+                "label": "Update",
+                "value": "1 ← 13"
+              },
+              {
+                "label": "Interval",
+                "value": "2..6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Update the specified element once, then sum exactly the inclusive interval.",
+            "cells": [
+              {
+                "label": "Original",
+                "value": "[7, 9, 11, 13, 15, 17, 19, 21]"
+              },
+              {
+                "label": "Update",
+                "value": "1 ← 13"
+              },
+              {
+                "label": "Interval",
+                "value": "2..6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Updated array [7, 13, 11, 13, 15, 17, 19, 21]. Positions 2 through 6 contain [11, 13, 15, 17, 19]; their sum is 75.",
+            "cells": [
+              {
+                "label": "Updated",
+                "value": "[7, 13, 11, 13, 15, 17, 19, 21]"
+              },
+              {
+                "label": "Range sum",
+                "value": "75"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-segment-tree-update-query-007",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Point update and interval sum",
+        "answer": "65",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Original",
+                "value": "[8, 10, 12, 14, 16, 18, 20, 22]"
+              },
+              {
+                "label": "Update",
+                "value": "2 ← 17"
+              },
+              {
+                "label": "Interval",
+                "value": "0..4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Update the specified element once, then sum exactly the inclusive interval.",
+            "cells": [
+              {
+                "label": "Original",
+                "value": "[8, 10, 12, 14, 16, 18, 20, 22]"
+              },
+              {
+                "label": "Update",
+                "value": "2 ← 17"
+              },
+              {
+                "label": "Interval",
+                "value": "0..4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Updated array [8, 10, 17, 14, 16, 18, 20, 22]. Positions 0 through 4 contain [8, 10, 17, 14, 16]; their sum is 65.",
+            "cells": [
+              {
+                "label": "Updated",
+                "value": "[8, 10, 17, 14, 16, 18, 20, 22]"
+              },
+              {
+                "label": "Range sum",
+                "value": "65"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-segment-tree-update-query-008",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Point update and interval sum",
+        "answer": "81",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Original",
+                "value": "[9, 11, 13, 15, 17, 19, 21, 23]"
+              },
+              {
+                "label": "Update",
+                "value": "3 ← 21"
+              },
+              {
+                "label": "Interval",
+                "value": "1..5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Update the specified element once, then sum exactly the inclusive interval.",
+            "cells": [
+              {
+                "label": "Original",
+                "value": "[9, 11, 13, 15, 17, 19, 21, 23]"
+              },
+              {
+                "label": "Update",
+                "value": "3 ← 21"
+              },
+              {
+                "label": "Interval",
+                "value": "1..5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Updated array [9, 11, 13, 21, 17, 19, 21, 23]. Positions 1 through 5 contain [11, 13, 21, 17, 19]; their sum is 81.",
+            "cells": [
+              {
+                "label": "Updated",
+                "value": "[9, 11, 13, 21, 17, 19, 21, 23]"
+              },
+              {
+                "label": "Range sum",
+                "value": "81"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-segment-tree-update-query-009",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Point update and interval sum",
+        "answer": "93",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Original",
+                "value": "[10, 12, 14, 16, 18, 20, 22, 24]"
+              },
+              {
+                "label": "Update",
+                "value": "4 ← 21"
+              },
+              {
+                "label": "Interval",
+                "value": "2..6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Update the specified element once, then sum exactly the inclusive interval.",
+            "cells": [
+              {
+                "label": "Original",
+                "value": "[10, 12, 14, 16, 18, 20, 22, 24]"
+              },
+              {
+                "label": "Update",
+                "value": "4 ← 21"
+              },
+              {
+                "label": "Interval",
+                "value": "2..6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Updated array [10, 12, 14, 16, 21, 20, 22, 24]. Positions 2 through 6 contain [14, 16, 21, 20, 22]; their sum is 93.",
+            "cells": [
+              {
+                "label": "Updated",
+                "value": "[10, 12, 14, 16, 21, 20, 22, 24]"
+              },
+              {
+                "label": "Range sum",
+                "value": "93"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-segment-tree-update-query-010",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Point update and interval sum",
+        "answer": "75",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Original",
+                "value": "[11, 13, 15, 17, 19, 21, 23, 25]"
+              },
+              {
+                "label": "Update",
+                "value": "5 ← 25"
+              },
+              {
+                "label": "Interval",
+                "value": "0..4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Update the specified element once, then sum exactly the inclusive interval.",
+            "cells": [
+              {
+                "label": "Original",
+                "value": "[11, 13, 15, 17, 19, 21, 23, 25]"
+              },
+              {
+                "label": "Update",
+                "value": "5 ← 25"
+              },
+              {
+                "label": "Interval",
+                "value": "0..4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Updated array [11, 13, 15, 17, 19, 25, 23, 25]. Positions 0 through 4 contain [11, 13, 15, 17, 19]; their sum is 75.",
+            "cells": [
+              {
+                "label": "Updated",
+                "value": "[11, 13, 15, 17, 19, 25, 23, 25]"
+              },
+              {
+                "label": "Range sum",
+                "value": "75"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-segment-tree-update-query-011",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Point update and interval sum",
+        "answer": "95",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Original",
+                "value": "[12, 14, 16, 18, 20, 22, 24, 26]"
+              },
+              {
+                "label": "Update",
+                "value": "1 ← 19"
+              },
+              {
+                "label": "Interval",
+                "value": "1..5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Update the specified element once, then sum exactly the inclusive interval.",
+            "cells": [
+              {
+                "label": "Original",
+                "value": "[12, 14, 16, 18, 20, 22, 24, 26]"
+              },
+              {
+                "label": "Update",
+                "value": "1 ← 19"
+              },
+              {
+                "label": "Interval",
+                "value": "1..5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Updated array [12, 19, 16, 18, 20, 22, 24, 26]. Positions 1 through 5 contain [19, 16, 18, 20, 22]; their sum is 95.",
+            "cells": [
+              {
+                "label": "Updated",
+                "value": "[12, 19, 16, 18, 20, 22, 24, 26]"
+              },
+              {
+                "label": "Range sum",
+                "value": "95"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-segment-tree-update-query-012",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Point update and interval sum",
+        "answer": "111",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Original",
+                "value": "[13, 15, 17, 19, 21, 23, 25, 27]"
+              },
+              {
+                "label": "Update",
+                "value": "2 ← 23"
+              },
+              {
+                "label": "Interval",
+                "value": "2..6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Update the specified element once, then sum exactly the inclusive interval.",
+            "cells": [
+              {
+                "label": "Original",
+                "value": "[13, 15, 17, 19, 21, 23, 25, 27]"
+              },
+              {
+                "label": "Update",
+                "value": "2 ← 23"
+              },
+              {
+                "label": "Interval",
+                "value": "2..6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Updated array [13, 15, 23, 19, 21, 23, 25, 27]. Positions 2 through 6 contain [23, 19, 21, 23, 25]; their sum is 111.",
+            "cells": [
+              {
+                "label": "Updated",
+                "value": "[13, 15, 23, 19, 21, 23, 25, 27]"
+              },
+              {
+                "label": "Range sum",
+                "value": "111"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-segment-tree-update-query-013",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Point update and interval sum",
+        "answer": "93",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Original",
+                "value": "[14, 16, 18, 20, 22, 24, 26, 28]"
+              },
+              {
+                "label": "Update",
+                "value": "3 ← 23"
+              },
+              {
+                "label": "Interval",
+                "value": "0..4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Update the specified element once, then sum exactly the inclusive interval.",
+            "cells": [
+              {
+                "label": "Original",
+                "value": "[14, 16, 18, 20, 22, 24, 26, 28]"
+              },
+              {
+                "label": "Update",
+                "value": "3 ← 23"
+              },
+              {
+                "label": "Interval",
+                "value": "0..4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Updated array [14, 16, 18, 23, 22, 24, 26, 28]. Positions 0 through 4 contain [14, 16, 18, 23, 22]; their sum is 93.",
+            "cells": [
+              {
+                "label": "Updated",
+                "value": "[14, 16, 18, 23, 22, 24, 26, 28]"
+              },
+              {
+                "label": "Range sum",
+                "value": "93"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-segment-tree-update-query-014",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Point update and interval sum",
+        "answer": "109",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Original",
+                "value": "[15, 17, 19, 21, 23, 25, 27, 29]"
+              },
+              {
+                "label": "Update",
+                "value": "4 ← 27"
+              },
+              {
+                "label": "Interval",
+                "value": "1..5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Update the specified element once, then sum exactly the inclusive interval.",
+            "cells": [
+              {
+                "label": "Original",
+                "value": "[15, 17, 19, 21, 23, 25, 27, 29]"
+              },
+              {
+                "label": "Update",
+                "value": "4 ← 27"
+              },
+              {
+                "label": "Interval",
+                "value": "1..5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Updated array [15, 17, 19, 21, 27, 25, 27, 29]. Positions 1 through 5 contain [17, 19, 21, 27, 25]; their sum is 109.",
+            "cells": [
+              {
+                "label": "Updated",
+                "value": "[15, 17, 19, 21, 27, 25, 27, 29]"
+              },
+              {
+                "label": "Range sum",
+                "value": "109"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-segment-tree-update-query-015",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Point update and interval sum",
+        "answer": "125",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Original",
+                "value": "[16, 18, 20, 22, 24, 26, 28, 30]"
+              },
+              {
+                "label": "Update",
+                "value": "5 ← 31"
+              },
+              {
+                "label": "Interval",
+                "value": "2..6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Update the specified element once, then sum exactly the inclusive interval.",
+            "cells": [
+              {
+                "label": "Original",
+                "value": "[16, 18, 20, 22, 24, 26, 28, 30]"
+              },
+              {
+                "label": "Update",
+                "value": "5 ← 31"
+              },
+              {
+                "label": "Interval",
+                "value": "2..6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Updated array [16, 18, 20, 22, 24, 31, 28, 30]. Positions 2 through 6 contain [20, 22, 24, 31, 28]; their sum is 125.",
+            "cells": [
+              {
+                "label": "Updated",
+                "value": "[16, 18, 20, 22, 24, 31, 28, 30]"
+              },
+              {
+                "label": "Range sum",
+                "value": "125"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-segment-tree-update-query-016",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Point update and interval sum",
+        "answer": "111",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Original",
+                "value": "[17, 19, 21, 23, 25, 27, 29, 31]"
+              },
+              {
+                "label": "Update",
+                "value": "1 ← 25"
+              },
+              {
+                "label": "Interval",
+                "value": "0..4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Update the specified element once, then sum exactly the inclusive interval.",
+            "cells": [
+              {
+                "label": "Original",
+                "value": "[17, 19, 21, 23, 25, 27, 29, 31]"
+              },
+              {
+                "label": "Update",
+                "value": "1 ← 25"
+              },
+              {
+                "label": "Interval",
+                "value": "0..4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Updated array [17, 25, 21, 23, 25, 27, 29, 31]. Positions 0 through 4 contain [17, 25, 21, 23, 25]; their sum is 111.",
+            "cells": [
+              {
+                "label": "Updated",
+                "value": "[17, 25, 21, 23, 25, 27, 29, 31]"
+              },
+              {
+                "label": "Range sum",
+                "value": "111"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-segment-tree-update-query-017",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Point update and interval sum",
+        "answer": "123",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Original",
+                "value": "[18, 20, 22, 24, 26, 28, 30, 32]"
+              },
+              {
+                "label": "Update",
+                "value": "2 ← 25"
+              },
+              {
+                "label": "Interval",
+                "value": "1..5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Update the specified element once, then sum exactly the inclusive interval.",
+            "cells": [
+              {
+                "label": "Original",
+                "value": "[18, 20, 22, 24, 26, 28, 30, 32]"
+              },
+              {
+                "label": "Update",
+                "value": "2 ← 25"
+              },
+              {
+                "label": "Interval",
+                "value": "1..5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Updated array [18, 20, 25, 24, 26, 28, 30, 32]. Positions 1 through 5 contain [20, 25, 24, 26, 28]; their sum is 123.",
+            "cells": [
+              {
+                "label": "Updated",
+                "value": "[18, 20, 25, 24, 26, 28, 30, 32]"
+              },
+              {
+                "label": "Range sum",
+                "value": "123"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-segment-tree-update-query-018",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Point update and interval sum",
+        "answer": "139",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Original",
+                "value": "[19, 21, 23, 25, 27, 29, 31, 33]"
+              },
+              {
+                "label": "Update",
+                "value": "3 ← 29"
+              },
+              {
+                "label": "Interval",
+                "value": "2..6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Update the specified element once, then sum exactly the inclusive interval.",
+            "cells": [
+              {
+                "label": "Original",
+                "value": "[19, 21, 23, 25, 27, 29, 31, 33]"
+              },
+              {
+                "label": "Update",
+                "value": "3 ← 29"
+              },
+              {
+                "label": "Interval",
+                "value": "2..6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Updated array [19, 21, 23, 29, 27, 29, 31, 33]. Positions 2 through 6 contain [23, 29, 27, 29, 31]; their sum is 139.",
+            "cells": [
+              {
+                "label": "Updated",
+                "value": "[19, 21, 23, 29, 27, 29, 31, 33]"
+              },
+              {
+                "label": "Range sum",
+                "value": "139"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-segment-tree-update-query-019",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Point update and interval sum",
+        "answer": "125",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Original",
+                "value": "[20, 22, 24, 26, 28, 30, 32, 34]"
+              },
+              {
+                "label": "Update",
+                "value": "4 ← 33"
+              },
+              {
+                "label": "Interval",
+                "value": "0..4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Update the specified element once, then sum exactly the inclusive interval.",
+            "cells": [
+              {
+                "label": "Original",
+                "value": "[20, 22, 24, 26, 28, 30, 32, 34]"
+              },
+              {
+                "label": "Update",
+                "value": "4 ← 33"
+              },
+              {
+                "label": "Interval",
+                "value": "0..4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Updated array [20, 22, 24, 26, 33, 30, 32, 34]. Positions 0 through 4 contain [20, 22, 24, 26, 33]; their sum is 125.",
+            "cells": [
+              {
+                "label": "Updated",
+                "value": "[20, 22, 24, 26, 33, 30, 32, 34]"
+              },
+              {
+                "label": "Range sum",
+                "value": "125"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-segment-tree-update-query-020",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Point update and interval sum",
+        "answer": "141",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Original",
+                "value": "[21, 23, 25, 27, 29, 31, 33, 35]"
+              },
+              {
+                "label": "Update",
+                "value": "5 ← 37"
+              },
+              {
+                "label": "Interval",
+                "value": "1..5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Update the specified element once, then sum exactly the inclusive interval.",
+            "cells": [
+              {
+                "label": "Original",
+                "value": "[21, 23, 25, 27, 29, 31, 33, 35]"
+              },
+              {
+                "label": "Update",
+                "value": "5 ← 37"
+              },
+              {
+                "label": "Interval",
+                "value": "1..5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Updated array [21, 23, 25, 27, 29, 37, 33, 35]. Positions 1 through 5 contain [23, 25, 27, 29, 37]; their sum is 141.",
+            "cells": [
+              {
+                "label": "Updated",
+                "value": "[21, 23, 25, 27, 29, 37, 33, 35]"
+              },
+              {
+                "label": "Range sum",
+                "value": "141"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-segment-tree-update-query-021",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Point update and interval sum",
+        "answer": "150",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Original",
+                "value": "[22, 24, 26, 28, 30, 32, 34, 36]"
+              },
+              {
+                "label": "Update",
+                "value": "1 ← 27"
+              },
+              {
+                "label": "Interval",
+                "value": "2..6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Update the specified element once, then sum exactly the inclusive interval.",
+            "cells": [
+              {
+                "label": "Original",
+                "value": "[22, 24, 26, 28, 30, 32, 34, 36]"
+              },
+              {
+                "label": "Update",
+                "value": "1 ← 27"
+              },
+              {
+                "label": "Interval",
+                "value": "2..6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Updated array [22, 27, 26, 28, 30, 32, 34, 36]. Positions 2 through 6 contain [26, 28, 30, 32, 34]; their sum is 150.",
+            "cells": [
+              {
+                "label": "Updated",
+                "value": "[22, 27, 26, 28, 30, 32, 34, 36]"
+              },
+              {
+                "label": "Range sum",
+                "value": "150"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-segment-tree-update-query-022",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Point update and interval sum",
+        "answer": "139",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Original",
+                "value": "[23, 25, 27, 29, 31, 33, 35, 37]"
+              },
+              {
+                "label": "Update",
+                "value": "2 ← 31"
+              },
+              {
+                "label": "Interval",
+                "value": "0..4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Update the specified element once, then sum exactly the inclusive interval.",
+            "cells": [
+              {
+                "label": "Original",
+                "value": "[23, 25, 27, 29, 31, 33, 35, 37]"
+              },
+              {
+                "label": "Update",
+                "value": "2 ← 31"
+              },
+              {
+                "label": "Interval",
+                "value": "0..4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Updated array [23, 25, 31, 29, 31, 33, 35, 37]. Positions 0 through 4 contain [23, 25, 31, 29, 31]; their sum is 139.",
+            "cells": [
+              {
+                "label": "Updated",
+                "value": "[23, 25, 31, 29, 31, 33, 35, 37]"
+              },
+              {
+                "label": "Range sum",
+                "value": "139"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-segment-tree-update-query-023",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Point update and interval sum",
+        "answer": "155",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Original",
+                "value": "[24, 26, 28, 30, 32, 34, 36, 38]"
+              },
+              {
+                "label": "Update",
+                "value": "3 ← 35"
+              },
+              {
+                "label": "Interval",
+                "value": "1..5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Update the specified element once, then sum exactly the inclusive interval.",
+            "cells": [
+              {
+                "label": "Original",
+                "value": "[24, 26, 28, 30, 32, 34, 36, 38]"
+              },
+              {
+                "label": "Update",
+                "value": "3 ← 35"
+              },
+              {
+                "label": "Interval",
+                "value": "1..5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Updated array [24, 26, 28, 35, 32, 34, 36, 38]. Positions 1 through 5 contain [26, 28, 35, 32, 34]; their sum is 155.",
+            "cells": [
+              {
+                "label": "Updated",
+                "value": "[24, 26, 28, 35, 32, 34, 36, 38]"
+              },
+              {
+                "label": "Range sum",
+                "value": "155"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-segment-tree-update-query-024",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Point update and interval sum",
+        "answer": "171",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Original",
+                "value": "[25, 27, 29, 31, 33, 35, 37, 39]"
+              },
+              {
+                "label": "Update",
+                "value": "4 ← 39"
+              },
+              {
+                "label": "Interval",
+                "value": "2..6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Update the specified element once, then sum exactly the inclusive interval.",
+            "cells": [
+              {
+                "label": "Original",
+                "value": "[25, 27, 29, 31, 33, 35, 37, 39]"
+              },
+              {
+                "label": "Update",
+                "value": "4 ← 39"
+              },
+              {
+                "label": "Interval",
+                "value": "2..6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Updated array [25, 27, 29, 31, 39, 35, 37, 39]. Positions 2 through 6 contain [29, 31, 39, 35, 37]; their sum is 171.",
+            "cells": [
+              {
+                "label": "Updated",
+                "value": "[25, 27, 29, 31, 39, 35, 37, 39]"
+              },
+              {
+                "label": "Range sum",
+                "value": "171"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-segment-tree-update-query-025",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Point update and interval sum",
+        "answer": "150",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Original",
+                "value": "[26, 28, 30, 32, 34, 36, 38, 40]"
+              },
+              {
+                "label": "Update",
+                "value": "5 ← 39"
+              },
+              {
+                "label": "Interval",
+                "value": "0..4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Update the specified element once, then sum exactly the inclusive interval.",
+            "cells": [
+              {
+                "label": "Original",
+                "value": "[26, 28, 30, 32, 34, 36, 38, 40]"
+              },
+              {
+                "label": "Update",
+                "value": "5 ← 39"
+              },
+              {
+                "label": "Interval",
+                "value": "0..4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Updated array [26, 28, 30, 32, 34, 39, 38, 40]. Positions 0 through 4 contain [26, 28, 30, 32, 34]; their sum is 150.",
+            "cells": [
+              {
+                "label": "Updated",
+                "value": "[26, 28, 30, 32, 34, 39, 38, 40]"
+              },
+              {
+                "label": "Range sum",
+                "value": "150"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-segment-tree-update-query-026",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Point update and interval sum",
+        "answer": "169",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Original",
+                "value": "[27, 29, 31, 33, 35, 37, 39, 41]"
+              },
+              {
+                "label": "Update",
+                "value": "1 ← 33"
+              },
+              {
+                "label": "Interval",
+                "value": "1..5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Update the specified element once, then sum exactly the inclusive interval.",
+            "cells": [
+              {
+                "label": "Original",
+                "value": "[27, 29, 31, 33, 35, 37, 39, 41]"
+              },
+              {
+                "label": "Update",
+                "value": "1 ← 33"
+              },
+              {
+                "label": "Interval",
+                "value": "1..5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Updated array [27, 33, 31, 33, 35, 37, 39, 41]. Positions 1 through 5 contain [33, 31, 33, 35, 37]; their sum is 169.",
+            "cells": [
+              {
+                "label": "Updated",
+                "value": "[27, 33, 31, 33, 35, 37, 39, 41]"
+              },
+              {
+                "label": "Range sum",
+                "value": "169"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-segment-tree-update-query-027",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Point update and interval sum",
+        "answer": "185",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Original",
+                "value": "[28, 30, 32, 34, 36, 38, 40, 42]"
+              },
+              {
+                "label": "Update",
+                "value": "2 ← 37"
+              },
+              {
+                "label": "Interval",
+                "value": "2..6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Update the specified element once, then sum exactly the inclusive interval.",
+            "cells": [
+              {
+                "label": "Original",
+                "value": "[28, 30, 32, 34, 36, 38, 40, 42]"
+              },
+              {
+                "label": "Update",
+                "value": "2 ← 37"
+              },
+              {
+                "label": "Interval",
+                "value": "2..6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Updated array [28, 30, 37, 34, 36, 38, 40, 42]. Positions 2 through 6 contain [37, 34, 36, 38, 40]; their sum is 185.",
+            "cells": [
+              {
+                "label": "Updated",
+                "value": "[28, 30, 37, 34, 36, 38, 40, 42]"
+              },
+              {
+                "label": "Range sum",
+                "value": "185"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-segment-tree-update-query-028",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Point update and interval sum",
+        "answer": "171",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Original",
+                "value": "[29, 31, 33, 35, 37, 39, 41, 43]"
+              },
+              {
+                "label": "Update",
+                "value": "3 ← 41"
+              },
+              {
+                "label": "Interval",
+                "value": "0..4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Update the specified element once, then sum exactly the inclusive interval.",
+            "cells": [
+              {
+                "label": "Original",
+                "value": "[29, 31, 33, 35, 37, 39, 41, 43]"
+              },
+              {
+                "label": "Update",
+                "value": "3 ← 41"
+              },
+              {
+                "label": "Interval",
+                "value": "0..4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Updated array [29, 31, 33, 41, 37, 39, 41, 43]. Positions 0 through 4 contain [29, 31, 33, 41, 37]; their sum is 171.",
+            "cells": [
+              {
+                "label": "Updated",
+                "value": "[29, 31, 33, 41, 37, 39, 41, 43]"
+              },
+              {
+                "label": "Range sum",
+                "value": "171"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-segment-tree-update-query-029",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Point update and interval sum",
+        "answer": "183",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Original",
+                "value": "[30, 32, 34, 36, 38, 40, 42, 44]"
+              },
+              {
+                "label": "Update",
+                "value": "4 ← 41"
+              },
+              {
+                "label": "Interval",
+                "value": "1..5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Update the specified element once, then sum exactly the inclusive interval.",
+            "cells": [
+              {
+                "label": "Original",
+                "value": "[30, 32, 34, 36, 38, 40, 42, 44]"
+              },
+              {
+                "label": "Update",
+                "value": "4 ← 41"
+              },
+              {
+                "label": "Interval",
+                "value": "1..5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Updated array [30, 32, 34, 36, 41, 40, 42, 44]. Positions 1 through 5 contain [32, 34, 36, 41, 40]; their sum is 183.",
+            "cells": [
+              {
+                "label": "Updated",
+                "value": "[30, 32, 34, 36, 41, 40, 42, 44]"
+              },
+              {
+                "label": "Range sum",
+                "value": "183"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-segment-tree-update-query-030",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Point update and interval sum",
+        "answer": "199",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Original",
+                "value": "[31, 33, 35, 37, 39, 41, 43, 45]"
+              },
+              {
+                "label": "Update",
+                "value": "5 ← 45"
+              },
+              {
+                "label": "Interval",
+                "value": "2..6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Update the specified element once, then sum exactly the inclusive interval.",
+            "cells": [
+              {
+                "label": "Original",
+                "value": "[31, 33, 35, 37, 39, 41, 43, 45]"
+              },
+              {
+                "label": "Update",
+                "value": "5 ← 45"
+              },
+              {
+                "label": "Interval",
+                "value": "2..6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Updated array [31, 33, 35, 37, 39, 45, 43, 45]. Positions 2 through 6 contain [35, 37, 39, 45, 43]; their sum is 199.",
+            "cells": [
+              {
+                "label": "Updated",
+                "value": "[31, 33, 35, 37, 39, 45, 43, 45]"
+              },
+              {
+                "label": "Range sum",
+                "value": "199"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    }
+  ]
+}

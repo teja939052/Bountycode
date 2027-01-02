@@ -1,0 +1,1729 @@
+{
+  "schema": 1,
+  "source_blob": "24535310fb4e45af3bf57208ec54b65386177825",
+  "source_batch": 33,
+  "family": "parametric:tree-inorder",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "items": [
+    {
+      "id": "bc-g20-param-tree-inorder-001",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through tree inorder",
+        "answer": "7, 10, 14",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Root",
+                "value": "10"
+              },
+              {
+                "label": "Left",
+                "value": "7"
+              },
+              {
+                "label": "Right",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Visit left in left-root-right order.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "7"
+              },
+              {
+                "label": "order",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Visit root in left-root-right order.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "10"
+              },
+              {
+                "label": "order",
+                "value": "7, 10"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Visit right in left-root-right order.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "14"
+              },
+              {
+                "label": "order",
+                "value": "7, 10, 14"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: An absent child contributes no visit; inorder is sorted only for a valid BST.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "7, 10, 14"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(h)",
+          "assumptions": "Recursive traversal, excluding output; h is tree height."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-tree-inorder-002",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through tree inorder",
+        "answer": "8, 11, 15",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Root",
+                "value": "11"
+              },
+              {
+                "label": "Left",
+                "value": "8"
+              },
+              {
+                "label": "Right",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Visit left in left-root-right order.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "8"
+              },
+              {
+                "label": "order",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Visit root in left-root-right order.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "11"
+              },
+              {
+                "label": "order",
+                "value": "8, 11"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Visit right in left-root-right order.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "15"
+              },
+              {
+                "label": "order",
+                "value": "8, 11, 15"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: An absent child contributes no visit; inorder is sorted only for a valid BST.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "8, 11, 15"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(h)",
+          "assumptions": "Recursive traversal, excluding output; h is tree height."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-tree-inorder-003",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through tree inorder",
+        "answer": "9, 12, 16",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Root",
+                "value": "12"
+              },
+              {
+                "label": "Left",
+                "value": "9"
+              },
+              {
+                "label": "Right",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Visit left in left-root-right order.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "9"
+              },
+              {
+                "label": "order",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Visit root in left-root-right order.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "12"
+              },
+              {
+                "label": "order",
+                "value": "9, 12"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Visit right in left-root-right order.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "16"
+              },
+              {
+                "label": "order",
+                "value": "9, 12, 16"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: An absent child contributes no visit; inorder is sorted only for a valid BST.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "9, 12, 16"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(h)",
+          "assumptions": "Recursive traversal, excluding output; h is tree height."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-tree-inorder-004",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through tree inorder",
+        "answer": "10, 13, 17",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Root",
+                "value": "13"
+              },
+              {
+                "label": "Left",
+                "value": "10"
+              },
+              {
+                "label": "Right",
+                "value": "17"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Visit left in left-root-right order.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "10"
+              },
+              {
+                "label": "order",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Visit root in left-root-right order.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "13"
+              },
+              {
+                "label": "order",
+                "value": "10, 13"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Visit right in left-root-right order.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "17"
+              },
+              {
+                "label": "order",
+                "value": "10, 13, 17"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: An absent child contributes no visit; inorder is sorted only for a valid BST.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "10, 13, 17"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(h)",
+          "assumptions": "Recursive traversal, excluding output; h is tree height."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-tree-inorder-005",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through tree inorder",
+        "answer": "11, 14, 18",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Root",
+                "value": "14"
+              },
+              {
+                "label": "Left",
+                "value": "11"
+              },
+              {
+                "label": "Right",
+                "value": "18"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Visit left in left-root-right order.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "11"
+              },
+              {
+                "label": "order",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Visit root in left-root-right order.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "14"
+              },
+              {
+                "label": "order",
+                "value": "11, 14"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Visit right in left-root-right order.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "18"
+              },
+              {
+                "label": "order",
+                "value": "11, 14, 18"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: An absent child contributes no visit; inorder is sorted only for a valid BST.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "11, 14, 18"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(h)",
+          "assumptions": "Recursive traversal, excluding output; h is tree height."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-tree-inorder-006",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through tree inorder",
+        "answer": "12, 15, 19",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Root",
+                "value": "15"
+              },
+              {
+                "label": "Left",
+                "value": "12"
+              },
+              {
+                "label": "Right",
+                "value": "19"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Visit left in left-root-right order.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "12"
+              },
+              {
+                "label": "order",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Visit root in left-root-right order.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "15"
+              },
+              {
+                "label": "order",
+                "value": "12, 15"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Visit right in left-root-right order.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "19"
+              },
+              {
+                "label": "order",
+                "value": "12, 15, 19"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: An absent child contributes no visit; inorder is sorted only for a valid BST.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "12, 15, 19"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(h)",
+          "assumptions": "Recursive traversal, excluding output; h is tree height."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-tree-inorder-007",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through tree inorder",
+        "answer": "13, 16, 20",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Root",
+                "value": "16"
+              },
+              {
+                "label": "Left",
+                "value": "13"
+              },
+              {
+                "label": "Right",
+                "value": "20"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Visit left in left-root-right order.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "13"
+              },
+              {
+                "label": "order",
+                "value": "13"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Visit root in left-root-right order.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "16"
+              },
+              {
+                "label": "order",
+                "value": "13, 16"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Visit right in left-root-right order.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "20"
+              },
+              {
+                "label": "order",
+                "value": "13, 16, 20"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: An absent child contributes no visit; inorder is sorted only for a valid BST.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "13, 16, 20"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(h)",
+          "assumptions": "Recursive traversal, excluding output; h is tree height."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-tree-inorder-008",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through tree inorder",
+        "answer": "14, 17, 21",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Root",
+                "value": "17"
+              },
+              {
+                "label": "Left",
+                "value": "14"
+              },
+              {
+                "label": "Right",
+                "value": "21"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Visit left in left-root-right order.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "14"
+              },
+              {
+                "label": "order",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Visit root in left-root-right order.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "17"
+              },
+              {
+                "label": "order",
+                "value": "14, 17"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Visit right in left-root-right order.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "21"
+              },
+              {
+                "label": "order",
+                "value": "14, 17, 21"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: An absent child contributes no visit; inorder is sorted only for a valid BST.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "14, 17, 21"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(h)",
+          "assumptions": "Recursive traversal, excluding output; h is tree height."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-tree-inorder-009",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through tree inorder",
+        "answer": "15, 18, 22",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Root",
+                "value": "18"
+              },
+              {
+                "label": "Left",
+                "value": "15"
+              },
+              {
+                "label": "Right",
+                "value": "22"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Visit left in left-root-right order.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "15"
+              },
+              {
+                "label": "order",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Visit root in left-root-right order.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "18"
+              },
+              {
+                "label": "order",
+                "value": "15, 18"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Visit right in left-root-right order.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "22"
+              },
+              {
+                "label": "order",
+                "value": "15, 18, 22"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: An absent child contributes no visit; inorder is sorted only for a valid BST.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "15, 18, 22"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(h)",
+          "assumptions": "Recursive traversal, excluding output; h is tree height."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-tree-inorder-010",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through tree inorder",
+        "answer": "16, 19, 23",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Root",
+                "value": "19"
+              },
+              {
+                "label": "Left",
+                "value": "16"
+              },
+              {
+                "label": "Right",
+                "value": "23"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Visit left in left-root-right order.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "16"
+              },
+              {
+                "label": "order",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Visit root in left-root-right order.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "19"
+              },
+              {
+                "label": "order",
+                "value": "16, 19"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Visit right in left-root-right order.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "23"
+              },
+              {
+                "label": "order",
+                "value": "16, 19, 23"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: An absent child contributes no visit; inorder is sorted only for a valid BST.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "16, 19, 23"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(h)",
+          "assumptions": "Recursive traversal, excluding output; h is tree height."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-tree-inorder-011",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through tree inorder",
+        "answer": "17, 20, 24",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Root",
+                "value": "20"
+              },
+              {
+                "label": "Left",
+                "value": "17"
+              },
+              {
+                "label": "Right",
+                "value": "24"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Visit left in left-root-right order.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "17"
+              },
+              {
+                "label": "order",
+                "value": "17"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Visit root in left-root-right order.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "20"
+              },
+              {
+                "label": "order",
+                "value": "17, 20"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Visit right in left-root-right order.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "24"
+              },
+              {
+                "label": "order",
+                "value": "17, 20, 24"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: An absent child contributes no visit; inorder is sorted only for a valid BST.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "17, 20, 24"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(h)",
+          "assumptions": "Recursive traversal, excluding output; h is tree height."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-tree-inorder-012",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through tree inorder",
+        "answer": "18, 21, 25",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Root",
+                "value": "21"
+              },
+              {
+                "label": "Left",
+                "value": "18"
+              },
+              {
+                "label": "Right",
+                "value": "25"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Visit left in left-root-right order.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "18"
+              },
+              {
+                "label": "order",
+                "value": "18"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Visit root in left-root-right order.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "21"
+              },
+              {
+                "label": "order",
+                "value": "18, 21"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Visit right in left-root-right order.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "25"
+              },
+              {
+                "label": "order",
+                "value": "18, 21, 25"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: An absent child contributes no visit; inorder is sorted only for a valid BST.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "18, 21, 25"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(h)",
+          "assumptions": "Recursive traversal, excluding output; h is tree height."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-tree-inorder-013",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through tree inorder",
+        "answer": "19, 22, 26",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Root",
+                "value": "22"
+              },
+              {
+                "label": "Left",
+                "value": "19"
+              },
+              {
+                "label": "Right",
+                "value": "26"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Visit left in left-root-right order.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "19"
+              },
+              {
+                "label": "order",
+                "value": "19"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Visit root in left-root-right order.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "22"
+              },
+              {
+                "label": "order",
+                "value": "19, 22"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Visit right in left-root-right order.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "26"
+              },
+              {
+                "label": "order",
+                "value": "19, 22, 26"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: An absent child contributes no visit; inorder is sorted only for a valid BST.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "19, 22, 26"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(h)",
+          "assumptions": "Recursive traversal, excluding output; h is tree height."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-tree-inorder-014",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through tree inorder",
+        "answer": "20, 23, 27",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Root",
+                "value": "23"
+              },
+              {
+                "label": "Left",
+                "value": "20"
+              },
+              {
+                "label": "Right",
+                "value": "27"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Visit left in left-root-right order.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "20"
+              },
+              {
+                "label": "order",
+                "value": "20"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Visit root in left-root-right order.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "23"
+              },
+              {
+                "label": "order",
+                "value": "20, 23"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Visit right in left-root-right order.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "27"
+              },
+              {
+                "label": "order",
+                "value": "20, 23, 27"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: An absent child contributes no visit; inorder is sorted only for a valid BST.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "20, 23, 27"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(h)",
+          "assumptions": "Recursive traversal, excluding output; h is tree height."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-tree-inorder-015",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through tree inorder",
+        "answer": "21, 24, 28",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Root",
+                "value": "24"
+              },
+              {
+                "label": "Left",
+                "value": "21"
+              },
+              {
+                "label": "Right",
+                "value": "28"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Visit left in left-root-right order.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "21"
+              },
+              {
+                "label": "order",
+                "value": "21"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Visit root in left-root-right order.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "24"
+              },
+              {
+                "label": "order",
+                "value": "21, 24"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Visit right in left-root-right order.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "28"
+              },
+              {
+                "label": "order",
+                "value": "21, 24, 28"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: An absent child contributes no visit; inorder is sorted only for a valid BST.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "21, 24, 28"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(h)",
+          "assumptions": "Recursive traversal, excluding output; h is tree height."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-tree-inorder-016",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through tree inorder",
+        "answer": "22, 25, 29",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Root",
+                "value": "25"
+              },
+              {
+                "label": "Left",
+                "value": "22"
+              },
+              {
+                "label": "Right",
+                "value": "29"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Visit left in left-root-right order.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "22"
+              },
+              {
+                "label": "order",
+                "value": "22"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Visit root in left-root-right order.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "25"
+              },
+              {
+                "label": "order",
+                "value": "22, 25"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Visit right in left-root-right order.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "29"
+              },
+              {
+                "label": "order",
+                "value": "22, 25, 29"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: An absent child contributes no visit; inorder is sorted only for a valid BST.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "22, 25, 29"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(h)",
+          "assumptions": "Recursive traversal, excluding output; h is tree height."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-tree-inorder-017",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through tree inorder",
+        "answer": "23, 26, 30",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Root",
+                "value": "26"
+              },
+              {
+                "label": "Left",
+                "value": "23"
+              },
+              {
+                "label": "Right",
+                "value": "30"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Visit left in left-root-right order.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "23"
+              },
+              {
+                "label": "order",
+                "value": "23"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Visit root in left-root-right order.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "26"
+              },
+              {
+                "label": "order",
+                "value": "23, 26"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Visit right in left-root-right order.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "30"
+              },
+              {
+                "label": "order",
+                "value": "23, 26, 30"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: An absent child contributes no visit; inorder is sorted only for a valid BST.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "23, 26, 30"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(h)",
+          "assumptions": "Recursive traversal, excluding output; h is tree height."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-tree-inorder-018",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through tree inorder",
+        "answer": "24, 27, 31",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Root",
+                "value": "27"
+              },
+              {
+                "label": "Left",
+                "value": "24"
+              },
+              {
+                "label": "Right",
+                "value": "31"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Visit left in left-root-right order.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "24"
+              },
+              {
+                "label": "order",
+                "value": "24"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Visit root in left-root-right order.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "27"
+              },
+              {
+                "label": "order",
+                "value": "24, 27"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Visit right in left-root-right order.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "31"
+              },
+              {
+                "label": "order",
+                "value": "24, 27, 31"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: An absent child contributes no visit; inorder is sorted only for a valid BST.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "24, 27, 31"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(h)",
+          "assumptions": "Recursive traversal, excluding output; h is tree height."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-tree-inorder-019",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through tree inorder",
+        "answer": "25, 28, 32",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Root",
+                "value": "28"
+              },
+              {
+                "label": "Left",
+                "value": "25"
+              },
+              {
+                "label": "Right",
+                "value": "32"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Visit left in left-root-right order.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "25"
+              },
+              {
+                "label": "order",
+                "value": "25"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Visit root in left-root-right order.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "28"
+              },
+              {
+                "label": "order",
+                "value": "25, 28"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Visit right in left-root-right order.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "32"
+              },
+              {
+                "label": "order",
+                "value": "25, 28, 32"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: An absent child contributes no visit; inorder is sorted only for a valid BST.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "25, 28, 32"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(h)",
+          "assumptions": "Recursive traversal, excluding output; h is tree height."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-tree-inorder-020",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through tree inorder",
+        "answer": "26, 29, 33",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Root",
+                "value": "29"
+              },
+              {
+                "label": "Left",
+                "value": "26"
+              },
+              {
+                "label": "Right",
+                "value": "33"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Visit left in left-root-right order.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "26"
+              },
+              {
+                "label": "order",
+                "value": "26"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Visit root in left-root-right order.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "29"
+              },
+              {
+                "label": "order",
+                "value": "26, 29"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Visit right in left-root-right order.",
+            "cells": [
+              {
+                "label": "node",
+                "value": "33"
+              },
+              {
+                "label": "order",
+                "value": "26, 29, 33"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: An absent child contributes no visit; inorder is sorted only for a valid BST.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "26, 29, 33"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(h)",
+          "assumptions": "Recursive traversal, excluding output; h is tree height."
+        }
+      }
+    }
+  ]
+}

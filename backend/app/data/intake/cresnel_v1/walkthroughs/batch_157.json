@@ -1,0 +1,3129 @@
+{
+  "schema": 1,
+  "source_blob": "a295e41e9a1170cbdafdbe3082c232434db31162",
+  "source_batch": 157,
+  "family": "parametric:graph-weighted-two-route",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "items": [
+    {
+      "id": "bc-g20-param-graph-weighted-two-route-001",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through graph weighted two route",
+        "answer": "3",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Edges",
+                "value": "0:1:3, 1:3:4, 0:2:2, 2:3:1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Relax the edge using the best cost to its source.",
+            "cells": [
+              {
+                "label": "u",
+                "value": "0"
+              },
+              {
+                "label": "v",
+                "value": "1"
+              },
+              {
+                "label": "w",
+                "value": "3"
+              },
+              {
+                "label": "previous",
+                "value": "Infinity"
+              },
+              {
+                "label": "candidate",
+                "value": "3"
+              },
+              {
+                "label": "updated",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Relax the edge using the best cost to its source.",
+            "cells": [
+              {
+                "label": "u",
+                "value": "1"
+              },
+              {
+                "label": "v",
+                "value": "3"
+              },
+              {
+                "label": "w",
+                "value": "4"
+              },
+              {
+                "label": "previous",
+                "value": "Infinity"
+              },
+              {
+                "label": "candidate",
+                "value": "7"
+              },
+              {
+                "label": "updated",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Relax the edge using the best cost to its source.",
+            "cells": [
+              {
+                "label": "u",
+                "value": "0"
+              },
+              {
+                "label": "v",
+                "value": "2"
+              },
+              {
+                "label": "w",
+                "value": "2"
+              },
+              {
+                "label": "previous",
+                "value": "Infinity"
+              },
+              {
+                "label": "candidate",
+                "value": "2"
+              },
+              {
+                "label": "updated",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Relax the edge using the best cost to its source.",
+            "cells": [
+              {
+                "label": "u",
+                "value": "2"
+              },
+              {
+                "label": "v",
+                "value": "3"
+              },
+              {
+                "label": "w",
+                "value": "1"
+              },
+              {
+                "label": "previous",
+                "value": "7"
+              },
+              {
+                "label": "candidate",
+                "value": "3"
+              },
+              {
+                "label": "updated",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: A single edge pass is not sufficient for arbitrary graphs.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "3"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(V+E)",
+          "space": "O(V)",
+          "assumptions": "Edges are ordered topologically for this specific DAG."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-graph-weighted-two-route-002",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through graph weighted two route",
+        "answer": "4",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Edges",
+                "value": "0:1:4, 1:3:4, 0:2:2, 2:3:2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Relax the edge using the best cost to its source.",
+            "cells": [
+              {
+                "label": "u",
+                "value": "0"
+              },
+              {
+                "label": "v",
+                "value": "1"
+              },
+              {
+                "label": "w",
+                "value": "4"
+              },
+              {
+                "label": "previous",
+                "value": "Infinity"
+              },
+              {
+                "label": "candidate",
+                "value": "4"
+              },
+              {
+                "label": "updated",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Relax the edge using the best cost to its source.",
+            "cells": [
+              {
+                "label": "u",
+                "value": "1"
+              },
+              {
+                "label": "v",
+                "value": "3"
+              },
+              {
+                "label": "w",
+                "value": "4"
+              },
+              {
+                "label": "previous",
+                "value": "Infinity"
+              },
+              {
+                "label": "candidate",
+                "value": "8"
+              },
+              {
+                "label": "updated",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Relax the edge using the best cost to its source.",
+            "cells": [
+              {
+                "label": "u",
+                "value": "0"
+              },
+              {
+                "label": "v",
+                "value": "2"
+              },
+              {
+                "label": "w",
+                "value": "2"
+              },
+              {
+                "label": "previous",
+                "value": "Infinity"
+              },
+              {
+                "label": "candidate",
+                "value": "2"
+              },
+              {
+                "label": "updated",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Relax the edge using the best cost to its source.",
+            "cells": [
+              {
+                "label": "u",
+                "value": "2"
+              },
+              {
+                "label": "v",
+                "value": "3"
+              },
+              {
+                "label": "w",
+                "value": "2"
+              },
+              {
+                "label": "previous",
+                "value": "8"
+              },
+              {
+                "label": "candidate",
+                "value": "4"
+              },
+              {
+                "label": "updated",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: A single edge pass is not sufficient for arbitrary graphs.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "4"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(V+E)",
+          "space": "O(V)",
+          "assumptions": "Edges are ordered topologically for this specific DAG."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-graph-weighted-two-route-003",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through graph weighted two route",
+        "answer": "5",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Edges",
+                "value": "0:1:5, 1:3:4, 0:2:2, 2:3:3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Relax the edge using the best cost to its source.",
+            "cells": [
+              {
+                "label": "u",
+                "value": "0"
+              },
+              {
+                "label": "v",
+                "value": "1"
+              },
+              {
+                "label": "w",
+                "value": "5"
+              },
+              {
+                "label": "previous",
+                "value": "Infinity"
+              },
+              {
+                "label": "candidate",
+                "value": "5"
+              },
+              {
+                "label": "updated",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Relax the edge using the best cost to its source.",
+            "cells": [
+              {
+                "label": "u",
+                "value": "1"
+              },
+              {
+                "label": "v",
+                "value": "3"
+              },
+              {
+                "label": "w",
+                "value": "4"
+              },
+              {
+                "label": "previous",
+                "value": "Infinity"
+              },
+              {
+                "label": "candidate",
+                "value": "9"
+              },
+              {
+                "label": "updated",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Relax the edge using the best cost to its source.",
+            "cells": [
+              {
+                "label": "u",
+                "value": "0"
+              },
+              {
+                "label": "v",
+                "value": "2"
+              },
+              {
+                "label": "w",
+                "value": "2"
+              },
+              {
+                "label": "previous",
+                "value": "Infinity"
+              },
+              {
+                "label": "candidate",
+                "value": "2"
+              },
+              {
+                "label": "updated",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Relax the edge using the best cost to its source.",
+            "cells": [
+              {
+                "label": "u",
+                "value": "2"
+              },
+              {
+                "label": "v",
+                "value": "3"
+              },
+              {
+                "label": "w",
+                "value": "3"
+              },
+              {
+                "label": "previous",
+                "value": "9"
+              },
+              {
+                "label": "candidate",
+                "value": "5"
+              },
+              {
+                "label": "updated",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: A single edge pass is not sufficient for arbitrary graphs.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "5"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(V+E)",
+          "space": "O(V)",
+          "assumptions": "Edges are ordered topologically for this specific DAG."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-graph-weighted-two-route-004",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through graph weighted two route",
+        "answer": "6",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Edges",
+                "value": "0:1:6, 1:3:4, 0:2:2, 2:3:4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Relax the edge using the best cost to its source.",
+            "cells": [
+              {
+                "label": "u",
+                "value": "0"
+              },
+              {
+                "label": "v",
+                "value": "1"
+              },
+              {
+                "label": "w",
+                "value": "6"
+              },
+              {
+                "label": "previous",
+                "value": "Infinity"
+              },
+              {
+                "label": "candidate",
+                "value": "6"
+              },
+              {
+                "label": "updated",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Relax the edge using the best cost to its source.",
+            "cells": [
+              {
+                "label": "u",
+                "value": "1"
+              },
+              {
+                "label": "v",
+                "value": "3"
+              },
+              {
+                "label": "w",
+                "value": "4"
+              },
+              {
+                "label": "previous",
+                "value": "Infinity"
+              },
+              {
+                "label": "candidate",
+                "value": "10"
+              },
+              {
+                "label": "updated",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Relax the edge using the best cost to its source.",
+            "cells": [
+              {
+                "label": "u",
+                "value": "0"
+              },
+              {
+                "label": "v",
+                "value": "2"
+              },
+              {
+                "label": "w",
+                "value": "2"
+              },
+              {
+                "label": "previous",
+                "value": "Infinity"
+              },
+              {
+                "label": "candidate",
+                "value": "2"
+              },
+              {
+                "label": "updated",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Relax the edge using the best cost to its source.",
+            "cells": [
+              {
+                "label": "u",
+                "value": "2"
+              },
+              {
+                "label": "v",
+                "value": "3"
+              },
+              {
+                "label": "w",
+                "value": "4"
+              },
+              {
+                "label": "previous",
+                "value": "10"
+              },
+              {
+                "label": "candidate",
+                "value": "6"
+              },
+              {
+                "label": "updated",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: A single edge pass is not sufficient for arbitrary graphs.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "6"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(V+E)",
+          "space": "O(V)",
+          "assumptions": "Edges are ordered topologically for this specific DAG."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-graph-weighted-two-route-005",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through graph weighted two route",
+        "answer": "7",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Edges",
+                "value": "0:1:7, 1:3:4, 0:2:2, 2:3:5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Relax the edge using the best cost to its source.",
+            "cells": [
+              {
+                "label": "u",
+                "value": "0"
+              },
+              {
+                "label": "v",
+                "value": "1"
+              },
+              {
+                "label": "w",
+                "value": "7"
+              },
+              {
+                "label": "previous",
+                "value": "Infinity"
+              },
+              {
+                "label": "candidate",
+                "value": "7"
+              },
+              {
+                "label": "updated",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Relax the edge using the best cost to its source.",
+            "cells": [
+              {
+                "label": "u",
+                "value": "1"
+              },
+              {
+                "label": "v",
+                "value": "3"
+              },
+              {
+                "label": "w",
+                "value": "4"
+              },
+              {
+                "label": "previous",
+                "value": "Infinity"
+              },
+              {
+                "label": "candidate",
+                "value": "11"
+              },
+              {
+                "label": "updated",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Relax the edge using the best cost to its source.",
+            "cells": [
+              {
+                "label": "u",
+                "value": "0"
+              },
+              {
+                "label": "v",
+                "value": "2"
+              },
+              {
+                "label": "w",
+                "value": "2"
+              },
+              {
+                "label": "previous",
+                "value": "Infinity"
+              },
+              {
+                "label": "candidate",
+                "value": "2"
+              },
+              {
+                "label": "updated",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Relax the edge using the best cost to its source.",
+            "cells": [
+              {
+                "label": "u",
+                "value": "2"
+              },
+              {
+                "label": "v",
+                "value": "3"
+              },
+              {
+                "label": "w",
+                "value": "5"
+              },
+              {
+                "label": "previous",
+                "value": "11"
+              },
+              {
+                "label": "candidate",
+                "value": "7"
+              },
+              {
+                "label": "updated",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: A single edge pass is not sufficient for arbitrary graphs.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "7"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(V+E)",
+          "space": "O(V)",
+          "assumptions": "Edges are ordered topologically for this specific DAG."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-graph-weighted-two-route-006",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through graph weighted two route",
+        "answer": "8",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Edges",
+                "value": "0:1:8, 1:3:4, 0:2:2, 2:3:6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Relax the edge using the best cost to its source.",
+            "cells": [
+              {
+                "label": "u",
+                "value": "0"
+              },
+              {
+                "label": "v",
+                "value": "1"
+              },
+              {
+                "label": "w",
+                "value": "8"
+              },
+              {
+                "label": "previous",
+                "value": "Infinity"
+              },
+              {
+                "label": "candidate",
+                "value": "8"
+              },
+              {
+                "label": "updated",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Relax the edge using the best cost to its source.",
+            "cells": [
+              {
+                "label": "u",
+                "value": "1"
+              },
+              {
+                "label": "v",
+                "value": "3"
+              },
+              {
+                "label": "w",
+                "value": "4"
+              },
+              {
+                "label": "previous",
+                "value": "Infinity"
+              },
+              {
+                "label": "candidate",
+                "value": "12"
+              },
+              {
+                "label": "updated",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Relax the edge using the best cost to its source.",
+            "cells": [
+              {
+                "label": "u",
+                "value": "0"
+              },
+              {
+                "label": "v",
+                "value": "2"
+              },
+              {
+                "label": "w",
+                "value": "2"
+              },
+              {
+                "label": "previous",
+                "value": "Infinity"
+              },
+              {
+                "label": "candidate",
+                "value": "2"
+              },
+              {
+                "label": "updated",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Relax the edge using the best cost to its source.",
+            "cells": [
+              {
+                "label": "u",
+                "value": "2"
+              },
+              {
+                "label": "v",
+                "value": "3"
+              },
+              {
+                "label": "w",
+                "value": "6"
+              },
+              {
+                "label": "previous",
+                "value": "12"
+              },
+              {
+                "label": "candidate",
+                "value": "8"
+              },
+              {
+                "label": "updated",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: A single edge pass is not sufficient for arbitrary graphs.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "8"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(V+E)",
+          "space": "O(V)",
+          "assumptions": "Edges are ordered topologically for this specific DAG."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-graph-weighted-two-route-007",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through graph weighted two route",
+        "answer": "9",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Edges",
+                "value": "0:1:9, 1:3:4, 0:2:2, 2:3:7"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Relax the edge using the best cost to its source.",
+            "cells": [
+              {
+                "label": "u",
+                "value": "0"
+              },
+              {
+                "label": "v",
+                "value": "1"
+              },
+              {
+                "label": "w",
+                "value": "9"
+              },
+              {
+                "label": "previous",
+                "value": "Infinity"
+              },
+              {
+                "label": "candidate",
+                "value": "9"
+              },
+              {
+                "label": "updated",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Relax the edge using the best cost to its source.",
+            "cells": [
+              {
+                "label": "u",
+                "value": "1"
+              },
+              {
+                "label": "v",
+                "value": "3"
+              },
+              {
+                "label": "w",
+                "value": "4"
+              },
+              {
+                "label": "previous",
+                "value": "Infinity"
+              },
+              {
+                "label": "candidate",
+                "value": "13"
+              },
+              {
+                "label": "updated",
+                "value": "13"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Relax the edge using the best cost to its source.",
+            "cells": [
+              {
+                "label": "u",
+                "value": "0"
+              },
+              {
+                "label": "v",
+                "value": "2"
+              },
+              {
+                "label": "w",
+                "value": "2"
+              },
+              {
+                "label": "previous",
+                "value": "Infinity"
+              },
+              {
+                "label": "candidate",
+                "value": "2"
+              },
+              {
+                "label": "updated",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Relax the edge using the best cost to its source.",
+            "cells": [
+              {
+                "label": "u",
+                "value": "2"
+              },
+              {
+                "label": "v",
+                "value": "3"
+              },
+              {
+                "label": "w",
+                "value": "7"
+              },
+              {
+                "label": "previous",
+                "value": "13"
+              },
+              {
+                "label": "candidate",
+                "value": "9"
+              },
+              {
+                "label": "updated",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: A single edge pass is not sufficient for arbitrary graphs.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "9"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(V+E)",
+          "space": "O(V)",
+          "assumptions": "Edges are ordered topologically for this specific DAG."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-graph-weighted-two-route-008",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through graph weighted two route",
+        "answer": "10",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Edges",
+                "value": "0:1:10, 1:3:4, 0:2:2, 2:3:8"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Relax the edge using the best cost to its source.",
+            "cells": [
+              {
+                "label": "u",
+                "value": "0"
+              },
+              {
+                "label": "v",
+                "value": "1"
+              },
+              {
+                "label": "w",
+                "value": "10"
+              },
+              {
+                "label": "previous",
+                "value": "Infinity"
+              },
+              {
+                "label": "candidate",
+                "value": "10"
+              },
+              {
+                "label": "updated",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Relax the edge using the best cost to its source.",
+            "cells": [
+              {
+                "label": "u",
+                "value": "1"
+              },
+              {
+                "label": "v",
+                "value": "3"
+              },
+              {
+                "label": "w",
+                "value": "4"
+              },
+              {
+                "label": "previous",
+                "value": "Infinity"
+              },
+              {
+                "label": "candidate",
+                "value": "14"
+              },
+              {
+                "label": "updated",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Relax the edge using the best cost to its source.",
+            "cells": [
+              {
+                "label": "u",
+                "value": "0"
+              },
+              {
+                "label": "v",
+                "value": "2"
+              },
+              {
+                "label": "w",
+                "value": "2"
+              },
+              {
+                "label": "previous",
+                "value": "Infinity"
+              },
+              {
+                "label": "candidate",
+                "value": "2"
+              },
+              {
+                "label": "updated",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Relax the edge using the best cost to its source.",
+            "cells": [
+              {
+                "label": "u",
+                "value": "2"
+              },
+              {
+                "label": "v",
+                "value": "3"
+              },
+              {
+                "label": "w",
+                "value": "8"
+              },
+              {
+                "label": "previous",
+                "value": "14"
+              },
+              {
+                "label": "candidate",
+                "value": "10"
+              },
+              {
+                "label": "updated",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: A single edge pass is not sufficient for arbitrary graphs.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "10"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(V+E)",
+          "space": "O(V)",
+          "assumptions": "Edges are ordered topologically for this specific DAG."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-graph-weighted-two-route-009",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through graph weighted two route",
+        "answer": "11",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Edges",
+                "value": "0:1:11, 1:3:4, 0:2:2, 2:3:9"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Relax the edge using the best cost to its source.",
+            "cells": [
+              {
+                "label": "u",
+                "value": "0"
+              },
+              {
+                "label": "v",
+                "value": "1"
+              },
+              {
+                "label": "w",
+                "value": "11"
+              },
+              {
+                "label": "previous",
+                "value": "Infinity"
+              },
+              {
+                "label": "candidate",
+                "value": "11"
+              },
+              {
+                "label": "updated",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Relax the edge using the best cost to its source.",
+            "cells": [
+              {
+                "label": "u",
+                "value": "1"
+              },
+              {
+                "label": "v",
+                "value": "3"
+              },
+              {
+                "label": "w",
+                "value": "4"
+              },
+              {
+                "label": "previous",
+                "value": "Infinity"
+              },
+              {
+                "label": "candidate",
+                "value": "15"
+              },
+              {
+                "label": "updated",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Relax the edge using the best cost to its source.",
+            "cells": [
+              {
+                "label": "u",
+                "value": "0"
+              },
+              {
+                "label": "v",
+                "value": "2"
+              },
+              {
+                "label": "w",
+                "value": "2"
+              },
+              {
+                "label": "previous",
+                "value": "Infinity"
+              },
+              {
+                "label": "candidate",
+                "value": "2"
+              },
+              {
+                "label": "updated",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Relax the edge using the best cost to its source.",
+            "cells": [
+              {
+                "label": "u",
+                "value": "2"
+              },
+              {
+                "label": "v",
+                "value": "3"
+              },
+              {
+                "label": "w",
+                "value": "9"
+              },
+              {
+                "label": "previous",
+                "value": "15"
+              },
+              {
+                "label": "candidate",
+                "value": "11"
+              },
+              {
+                "label": "updated",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: A single edge pass is not sufficient for arbitrary graphs.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "11"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(V+E)",
+          "space": "O(V)",
+          "assumptions": "Edges are ordered topologically for this specific DAG."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-graph-weighted-two-route-010",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through graph weighted two route",
+        "answer": "12",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Edges",
+                "value": "0:1:12, 1:3:4, 0:2:2, 2:3:10"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Relax the edge using the best cost to its source.",
+            "cells": [
+              {
+                "label": "u",
+                "value": "0"
+              },
+              {
+                "label": "v",
+                "value": "1"
+              },
+              {
+                "label": "w",
+                "value": "12"
+              },
+              {
+                "label": "previous",
+                "value": "Infinity"
+              },
+              {
+                "label": "candidate",
+                "value": "12"
+              },
+              {
+                "label": "updated",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Relax the edge using the best cost to its source.",
+            "cells": [
+              {
+                "label": "u",
+                "value": "1"
+              },
+              {
+                "label": "v",
+                "value": "3"
+              },
+              {
+                "label": "w",
+                "value": "4"
+              },
+              {
+                "label": "previous",
+                "value": "Infinity"
+              },
+              {
+                "label": "candidate",
+                "value": "16"
+              },
+              {
+                "label": "updated",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Relax the edge using the best cost to its source.",
+            "cells": [
+              {
+                "label": "u",
+                "value": "0"
+              },
+              {
+                "label": "v",
+                "value": "2"
+              },
+              {
+                "label": "w",
+                "value": "2"
+              },
+              {
+                "label": "previous",
+                "value": "Infinity"
+              },
+              {
+                "label": "candidate",
+                "value": "2"
+              },
+              {
+                "label": "updated",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Relax the edge using the best cost to its source.",
+            "cells": [
+              {
+                "label": "u",
+                "value": "2"
+              },
+              {
+                "label": "v",
+                "value": "3"
+              },
+              {
+                "label": "w",
+                "value": "10"
+              },
+              {
+                "label": "previous",
+                "value": "16"
+              },
+              {
+                "label": "candidate",
+                "value": "12"
+              },
+              {
+                "label": "updated",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: A single edge pass is not sufficient for arbitrary graphs.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "12"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(V+E)",
+          "space": "O(V)",
+          "assumptions": "Edges are ordered topologically for this specific DAG."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-graph-weighted-two-route-011",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through graph weighted two route",
+        "answer": "13",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Edges",
+                "value": "0:1:13, 1:3:4, 0:2:2, 2:3:11"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Relax the edge using the best cost to its source.",
+            "cells": [
+              {
+                "label": "u",
+                "value": "0"
+              },
+              {
+                "label": "v",
+                "value": "1"
+              },
+              {
+                "label": "w",
+                "value": "13"
+              },
+              {
+                "label": "previous",
+                "value": "Infinity"
+              },
+              {
+                "label": "candidate",
+                "value": "13"
+              },
+              {
+                "label": "updated",
+                "value": "13"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Relax the edge using the best cost to its source.",
+            "cells": [
+              {
+                "label": "u",
+                "value": "1"
+              },
+              {
+                "label": "v",
+                "value": "3"
+              },
+              {
+                "label": "w",
+                "value": "4"
+              },
+              {
+                "label": "previous",
+                "value": "Infinity"
+              },
+              {
+                "label": "candidate",
+                "value": "17"
+              },
+              {
+                "label": "updated",
+                "value": "17"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Relax the edge using the best cost to its source.",
+            "cells": [
+              {
+                "label": "u",
+                "value": "0"
+              },
+              {
+                "label": "v",
+                "value": "2"
+              },
+              {
+                "label": "w",
+                "value": "2"
+              },
+              {
+                "label": "previous",
+                "value": "Infinity"
+              },
+              {
+                "label": "candidate",
+                "value": "2"
+              },
+              {
+                "label": "updated",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Relax the edge using the best cost to its source.",
+            "cells": [
+              {
+                "label": "u",
+                "value": "2"
+              },
+              {
+                "label": "v",
+                "value": "3"
+              },
+              {
+                "label": "w",
+                "value": "11"
+              },
+              {
+                "label": "previous",
+                "value": "17"
+              },
+              {
+                "label": "candidate",
+                "value": "13"
+              },
+              {
+                "label": "updated",
+                "value": "13"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: A single edge pass is not sufficient for arbitrary graphs.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "13"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(V+E)",
+          "space": "O(V)",
+          "assumptions": "Edges are ordered topologically for this specific DAG."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-graph-weighted-two-route-012",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through graph weighted two route",
+        "answer": "14",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Edges",
+                "value": "0:1:14, 1:3:4, 0:2:2, 2:3:12"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Relax the edge using the best cost to its source.",
+            "cells": [
+              {
+                "label": "u",
+                "value": "0"
+              },
+              {
+                "label": "v",
+                "value": "1"
+              },
+              {
+                "label": "w",
+                "value": "14"
+              },
+              {
+                "label": "previous",
+                "value": "Infinity"
+              },
+              {
+                "label": "candidate",
+                "value": "14"
+              },
+              {
+                "label": "updated",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Relax the edge using the best cost to its source.",
+            "cells": [
+              {
+                "label": "u",
+                "value": "1"
+              },
+              {
+                "label": "v",
+                "value": "3"
+              },
+              {
+                "label": "w",
+                "value": "4"
+              },
+              {
+                "label": "previous",
+                "value": "Infinity"
+              },
+              {
+                "label": "candidate",
+                "value": "18"
+              },
+              {
+                "label": "updated",
+                "value": "18"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Relax the edge using the best cost to its source.",
+            "cells": [
+              {
+                "label": "u",
+                "value": "0"
+              },
+              {
+                "label": "v",
+                "value": "2"
+              },
+              {
+                "label": "w",
+                "value": "2"
+              },
+              {
+                "label": "previous",
+                "value": "Infinity"
+              },
+              {
+                "label": "candidate",
+                "value": "2"
+              },
+              {
+                "label": "updated",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Relax the edge using the best cost to its source.",
+            "cells": [
+              {
+                "label": "u",
+                "value": "2"
+              },
+              {
+                "label": "v",
+                "value": "3"
+              },
+              {
+                "label": "w",
+                "value": "12"
+              },
+              {
+                "label": "previous",
+                "value": "18"
+              },
+              {
+                "label": "candidate",
+                "value": "14"
+              },
+              {
+                "label": "updated",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: A single edge pass is not sufficient for arbitrary graphs.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "14"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(V+E)",
+          "space": "O(V)",
+          "assumptions": "Edges are ordered topologically for this specific DAG."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-graph-weighted-two-route-013",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through graph weighted two route",
+        "answer": "15",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Edges",
+                "value": "0:1:15, 1:3:4, 0:2:2, 2:3:13"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Relax the edge using the best cost to its source.",
+            "cells": [
+              {
+                "label": "u",
+                "value": "0"
+              },
+              {
+                "label": "v",
+                "value": "1"
+              },
+              {
+                "label": "w",
+                "value": "15"
+              },
+              {
+                "label": "previous",
+                "value": "Infinity"
+              },
+              {
+                "label": "candidate",
+                "value": "15"
+              },
+              {
+                "label": "updated",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Relax the edge using the best cost to its source.",
+            "cells": [
+              {
+                "label": "u",
+                "value": "1"
+              },
+              {
+                "label": "v",
+                "value": "3"
+              },
+              {
+                "label": "w",
+                "value": "4"
+              },
+              {
+                "label": "previous",
+                "value": "Infinity"
+              },
+              {
+                "label": "candidate",
+                "value": "19"
+              },
+              {
+                "label": "updated",
+                "value": "19"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Relax the edge using the best cost to its source.",
+            "cells": [
+              {
+                "label": "u",
+                "value": "0"
+              },
+              {
+                "label": "v",
+                "value": "2"
+              },
+              {
+                "label": "w",
+                "value": "2"
+              },
+              {
+                "label": "previous",
+                "value": "Infinity"
+              },
+              {
+                "label": "candidate",
+                "value": "2"
+              },
+              {
+                "label": "updated",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Relax the edge using the best cost to its source.",
+            "cells": [
+              {
+                "label": "u",
+                "value": "2"
+              },
+              {
+                "label": "v",
+                "value": "3"
+              },
+              {
+                "label": "w",
+                "value": "13"
+              },
+              {
+                "label": "previous",
+                "value": "19"
+              },
+              {
+                "label": "candidate",
+                "value": "15"
+              },
+              {
+                "label": "updated",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: A single edge pass is not sufficient for arbitrary graphs.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "15"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(V+E)",
+          "space": "O(V)",
+          "assumptions": "Edges are ordered topologically for this specific DAG."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-graph-weighted-two-route-014",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through graph weighted two route",
+        "answer": "16",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Edges",
+                "value": "0:1:16, 1:3:4, 0:2:2, 2:3:14"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Relax the edge using the best cost to its source.",
+            "cells": [
+              {
+                "label": "u",
+                "value": "0"
+              },
+              {
+                "label": "v",
+                "value": "1"
+              },
+              {
+                "label": "w",
+                "value": "16"
+              },
+              {
+                "label": "previous",
+                "value": "Infinity"
+              },
+              {
+                "label": "candidate",
+                "value": "16"
+              },
+              {
+                "label": "updated",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Relax the edge using the best cost to its source.",
+            "cells": [
+              {
+                "label": "u",
+                "value": "1"
+              },
+              {
+                "label": "v",
+                "value": "3"
+              },
+              {
+                "label": "w",
+                "value": "4"
+              },
+              {
+                "label": "previous",
+                "value": "Infinity"
+              },
+              {
+                "label": "candidate",
+                "value": "20"
+              },
+              {
+                "label": "updated",
+                "value": "20"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Relax the edge using the best cost to its source.",
+            "cells": [
+              {
+                "label": "u",
+                "value": "0"
+              },
+              {
+                "label": "v",
+                "value": "2"
+              },
+              {
+                "label": "w",
+                "value": "2"
+              },
+              {
+                "label": "previous",
+                "value": "Infinity"
+              },
+              {
+                "label": "candidate",
+                "value": "2"
+              },
+              {
+                "label": "updated",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Relax the edge using the best cost to its source.",
+            "cells": [
+              {
+                "label": "u",
+                "value": "2"
+              },
+              {
+                "label": "v",
+                "value": "3"
+              },
+              {
+                "label": "w",
+                "value": "14"
+              },
+              {
+                "label": "previous",
+                "value": "20"
+              },
+              {
+                "label": "candidate",
+                "value": "16"
+              },
+              {
+                "label": "updated",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: A single edge pass is not sufficient for arbitrary graphs.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "16"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(V+E)",
+          "space": "O(V)",
+          "assumptions": "Edges are ordered topologically for this specific DAG."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-graph-weighted-two-route-015",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through graph weighted two route",
+        "answer": "17",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Edges",
+                "value": "0:1:17, 1:3:4, 0:2:2, 2:3:15"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Relax the edge using the best cost to its source.",
+            "cells": [
+              {
+                "label": "u",
+                "value": "0"
+              },
+              {
+                "label": "v",
+                "value": "1"
+              },
+              {
+                "label": "w",
+                "value": "17"
+              },
+              {
+                "label": "previous",
+                "value": "Infinity"
+              },
+              {
+                "label": "candidate",
+                "value": "17"
+              },
+              {
+                "label": "updated",
+                "value": "17"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Relax the edge using the best cost to its source.",
+            "cells": [
+              {
+                "label": "u",
+                "value": "1"
+              },
+              {
+                "label": "v",
+                "value": "3"
+              },
+              {
+                "label": "w",
+                "value": "4"
+              },
+              {
+                "label": "previous",
+                "value": "Infinity"
+              },
+              {
+                "label": "candidate",
+                "value": "21"
+              },
+              {
+                "label": "updated",
+                "value": "21"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Relax the edge using the best cost to its source.",
+            "cells": [
+              {
+                "label": "u",
+                "value": "0"
+              },
+              {
+                "label": "v",
+                "value": "2"
+              },
+              {
+                "label": "w",
+                "value": "2"
+              },
+              {
+                "label": "previous",
+                "value": "Infinity"
+              },
+              {
+                "label": "candidate",
+                "value": "2"
+              },
+              {
+                "label": "updated",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Relax the edge using the best cost to its source.",
+            "cells": [
+              {
+                "label": "u",
+                "value": "2"
+              },
+              {
+                "label": "v",
+                "value": "3"
+              },
+              {
+                "label": "w",
+                "value": "15"
+              },
+              {
+                "label": "previous",
+                "value": "21"
+              },
+              {
+                "label": "candidate",
+                "value": "17"
+              },
+              {
+                "label": "updated",
+                "value": "17"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: A single edge pass is not sufficient for arbitrary graphs.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "17"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(V+E)",
+          "space": "O(V)",
+          "assumptions": "Edges are ordered topologically for this specific DAG."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-graph-weighted-two-route-016",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through graph weighted two route",
+        "answer": "18",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Edges",
+                "value": "0:1:18, 1:3:4, 0:2:2, 2:3:16"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Relax the edge using the best cost to its source.",
+            "cells": [
+              {
+                "label": "u",
+                "value": "0"
+              },
+              {
+                "label": "v",
+                "value": "1"
+              },
+              {
+                "label": "w",
+                "value": "18"
+              },
+              {
+                "label": "previous",
+                "value": "Infinity"
+              },
+              {
+                "label": "candidate",
+                "value": "18"
+              },
+              {
+                "label": "updated",
+                "value": "18"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Relax the edge using the best cost to its source.",
+            "cells": [
+              {
+                "label": "u",
+                "value": "1"
+              },
+              {
+                "label": "v",
+                "value": "3"
+              },
+              {
+                "label": "w",
+                "value": "4"
+              },
+              {
+                "label": "previous",
+                "value": "Infinity"
+              },
+              {
+                "label": "candidate",
+                "value": "22"
+              },
+              {
+                "label": "updated",
+                "value": "22"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Relax the edge using the best cost to its source.",
+            "cells": [
+              {
+                "label": "u",
+                "value": "0"
+              },
+              {
+                "label": "v",
+                "value": "2"
+              },
+              {
+                "label": "w",
+                "value": "2"
+              },
+              {
+                "label": "previous",
+                "value": "Infinity"
+              },
+              {
+                "label": "candidate",
+                "value": "2"
+              },
+              {
+                "label": "updated",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Relax the edge using the best cost to its source.",
+            "cells": [
+              {
+                "label": "u",
+                "value": "2"
+              },
+              {
+                "label": "v",
+                "value": "3"
+              },
+              {
+                "label": "w",
+                "value": "16"
+              },
+              {
+                "label": "previous",
+                "value": "22"
+              },
+              {
+                "label": "candidate",
+                "value": "18"
+              },
+              {
+                "label": "updated",
+                "value": "18"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: A single edge pass is not sufficient for arbitrary graphs.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "18"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(V+E)",
+          "space": "O(V)",
+          "assumptions": "Edges are ordered topologically for this specific DAG."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-graph-weighted-two-route-017",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through graph weighted two route",
+        "answer": "19",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Edges",
+                "value": "0:1:19, 1:3:4, 0:2:2, 2:3:17"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Relax the edge using the best cost to its source.",
+            "cells": [
+              {
+                "label": "u",
+                "value": "0"
+              },
+              {
+                "label": "v",
+                "value": "1"
+              },
+              {
+                "label": "w",
+                "value": "19"
+              },
+              {
+                "label": "previous",
+                "value": "Infinity"
+              },
+              {
+                "label": "candidate",
+                "value": "19"
+              },
+              {
+                "label": "updated",
+                "value": "19"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Relax the edge using the best cost to its source.",
+            "cells": [
+              {
+                "label": "u",
+                "value": "1"
+              },
+              {
+                "label": "v",
+                "value": "3"
+              },
+              {
+                "label": "w",
+                "value": "4"
+              },
+              {
+                "label": "previous",
+                "value": "Infinity"
+              },
+              {
+                "label": "candidate",
+                "value": "23"
+              },
+              {
+                "label": "updated",
+                "value": "23"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Relax the edge using the best cost to its source.",
+            "cells": [
+              {
+                "label": "u",
+                "value": "0"
+              },
+              {
+                "label": "v",
+                "value": "2"
+              },
+              {
+                "label": "w",
+                "value": "2"
+              },
+              {
+                "label": "previous",
+                "value": "Infinity"
+              },
+              {
+                "label": "candidate",
+                "value": "2"
+              },
+              {
+                "label": "updated",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Relax the edge using the best cost to its source.",
+            "cells": [
+              {
+                "label": "u",
+                "value": "2"
+              },
+              {
+                "label": "v",
+                "value": "3"
+              },
+              {
+                "label": "w",
+                "value": "17"
+              },
+              {
+                "label": "previous",
+                "value": "23"
+              },
+              {
+                "label": "candidate",
+                "value": "19"
+              },
+              {
+                "label": "updated",
+                "value": "19"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: A single edge pass is not sufficient for arbitrary graphs.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "19"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(V+E)",
+          "space": "O(V)",
+          "assumptions": "Edges are ordered topologically for this specific DAG."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-graph-weighted-two-route-018",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through graph weighted two route",
+        "answer": "20",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Edges",
+                "value": "0:1:20, 1:3:4, 0:2:2, 2:3:18"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Relax the edge using the best cost to its source.",
+            "cells": [
+              {
+                "label": "u",
+                "value": "0"
+              },
+              {
+                "label": "v",
+                "value": "1"
+              },
+              {
+                "label": "w",
+                "value": "20"
+              },
+              {
+                "label": "previous",
+                "value": "Infinity"
+              },
+              {
+                "label": "candidate",
+                "value": "20"
+              },
+              {
+                "label": "updated",
+                "value": "20"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Relax the edge using the best cost to its source.",
+            "cells": [
+              {
+                "label": "u",
+                "value": "1"
+              },
+              {
+                "label": "v",
+                "value": "3"
+              },
+              {
+                "label": "w",
+                "value": "4"
+              },
+              {
+                "label": "previous",
+                "value": "Infinity"
+              },
+              {
+                "label": "candidate",
+                "value": "24"
+              },
+              {
+                "label": "updated",
+                "value": "24"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Relax the edge using the best cost to its source.",
+            "cells": [
+              {
+                "label": "u",
+                "value": "0"
+              },
+              {
+                "label": "v",
+                "value": "2"
+              },
+              {
+                "label": "w",
+                "value": "2"
+              },
+              {
+                "label": "previous",
+                "value": "Infinity"
+              },
+              {
+                "label": "candidate",
+                "value": "2"
+              },
+              {
+                "label": "updated",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Relax the edge using the best cost to its source.",
+            "cells": [
+              {
+                "label": "u",
+                "value": "2"
+              },
+              {
+                "label": "v",
+                "value": "3"
+              },
+              {
+                "label": "w",
+                "value": "18"
+              },
+              {
+                "label": "previous",
+                "value": "24"
+              },
+              {
+                "label": "candidate",
+                "value": "20"
+              },
+              {
+                "label": "updated",
+                "value": "20"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: A single edge pass is not sufficient for arbitrary graphs.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "20"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(V+E)",
+          "space": "O(V)",
+          "assumptions": "Edges are ordered topologically for this specific DAG."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-graph-weighted-two-route-019",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through graph weighted two route",
+        "answer": "21",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Edges",
+                "value": "0:1:21, 1:3:4, 0:2:2, 2:3:19"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Relax the edge using the best cost to its source.",
+            "cells": [
+              {
+                "label": "u",
+                "value": "0"
+              },
+              {
+                "label": "v",
+                "value": "1"
+              },
+              {
+                "label": "w",
+                "value": "21"
+              },
+              {
+                "label": "previous",
+                "value": "Infinity"
+              },
+              {
+                "label": "candidate",
+                "value": "21"
+              },
+              {
+                "label": "updated",
+                "value": "21"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Relax the edge using the best cost to its source.",
+            "cells": [
+              {
+                "label": "u",
+                "value": "1"
+              },
+              {
+                "label": "v",
+                "value": "3"
+              },
+              {
+                "label": "w",
+                "value": "4"
+              },
+              {
+                "label": "previous",
+                "value": "Infinity"
+              },
+              {
+                "label": "candidate",
+                "value": "25"
+              },
+              {
+                "label": "updated",
+                "value": "25"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Relax the edge using the best cost to its source.",
+            "cells": [
+              {
+                "label": "u",
+                "value": "0"
+              },
+              {
+                "label": "v",
+                "value": "2"
+              },
+              {
+                "label": "w",
+                "value": "2"
+              },
+              {
+                "label": "previous",
+                "value": "Infinity"
+              },
+              {
+                "label": "candidate",
+                "value": "2"
+              },
+              {
+                "label": "updated",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Relax the edge using the best cost to its source.",
+            "cells": [
+              {
+                "label": "u",
+                "value": "2"
+              },
+              {
+                "label": "v",
+                "value": "3"
+              },
+              {
+                "label": "w",
+                "value": "19"
+              },
+              {
+                "label": "previous",
+                "value": "25"
+              },
+              {
+                "label": "candidate",
+                "value": "21"
+              },
+              {
+                "label": "updated",
+                "value": "21"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: A single edge pass is not sufficient for arbitrary graphs.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "21"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(V+E)",
+          "space": "O(V)",
+          "assumptions": "Edges are ordered topologically for this specific DAG."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-graph-weighted-two-route-020",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through graph weighted two route",
+        "answer": "22",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Edges",
+                "value": "0:1:22, 1:3:4, 0:2:2, 2:3:20"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Relax the edge using the best cost to its source.",
+            "cells": [
+              {
+                "label": "u",
+                "value": "0"
+              },
+              {
+                "label": "v",
+                "value": "1"
+              },
+              {
+                "label": "w",
+                "value": "22"
+              },
+              {
+                "label": "previous",
+                "value": "Infinity"
+              },
+              {
+                "label": "candidate",
+                "value": "22"
+              },
+              {
+                "label": "updated",
+                "value": "22"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Relax the edge using the best cost to its source.",
+            "cells": [
+              {
+                "label": "u",
+                "value": "1"
+              },
+              {
+                "label": "v",
+                "value": "3"
+              },
+              {
+                "label": "w",
+                "value": "4"
+              },
+              {
+                "label": "previous",
+                "value": "Infinity"
+              },
+              {
+                "label": "candidate",
+                "value": "26"
+              },
+              {
+                "label": "updated",
+                "value": "26"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Relax the edge using the best cost to its source.",
+            "cells": [
+              {
+                "label": "u",
+                "value": "0"
+              },
+              {
+                "label": "v",
+                "value": "2"
+              },
+              {
+                "label": "w",
+                "value": "2"
+              },
+              {
+                "label": "previous",
+                "value": "Infinity"
+              },
+              {
+                "label": "candidate",
+                "value": "2"
+              },
+              {
+                "label": "updated",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Relax the edge using the best cost to its source.",
+            "cells": [
+              {
+                "label": "u",
+                "value": "2"
+              },
+              {
+                "label": "v",
+                "value": "3"
+              },
+              {
+                "label": "w",
+                "value": "20"
+              },
+              {
+                "label": "previous",
+                "value": "26"
+              },
+              {
+                "label": "candidate",
+                "value": "22"
+              },
+              {
+                "label": "updated",
+                "value": "22"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: A single edge pass is not sufficient for arbitrary graphs.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "22"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(V+E)",
+          "space": "O(V)",
+          "assumptions": "Edges are ordered topologically for this specific DAG."
+        }
+      }
+    }
+  ]
+}

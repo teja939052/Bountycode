@@ -1,0 +1,4329 @@
+{
+  "schema": 1,
+  "source_blob": "461932de6e61766c9600391f9d3b57441ea27f53",
+  "source_batch": 118,
+  "family": "parametric:greedy-min-platforms",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "items": [
+    {
+      "id": "bc-g20-param-greedy-min-platforms-001",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through greedy min platforms",
+        "answer": "1",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Arrivals",
+                "value": "0, 1, 2, 5"
+              },
+              {
+                "label": "Departures",
+                "value": "1, 2, 4, 8"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrival needs a platform.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "0"
+              },
+              {
+                "label": "event",
+                "value": "arrive"
+              },
+              {
+                "label": "active",
+                "value": "1"
+              },
+              {
+                "label": "best",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Departure frees a platform before any simultaneous arrival.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "1"
+              },
+              {
+                "label": "event",
+                "value": "depart"
+              },
+              {
+                "label": "active",
+                "value": "0"
+              },
+              {
+                "label": "best",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrival needs a platform.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "1"
+              },
+              {
+                "label": "event",
+                "value": "arrive"
+              },
+              {
+                "label": "active",
+                "value": "1"
+              },
+              {
+                "label": "best",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Departure frees a platform before any simultaneous arrival.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "2"
+              },
+              {
+                "label": "event",
+                "value": "depart"
+              },
+              {
+                "label": "active",
+                "value": "0"
+              },
+              {
+                "label": "best",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrival needs a platform.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "2"
+              },
+              {
+                "label": "event",
+                "value": "arrive"
+              },
+              {
+                "label": "active",
+                "value": "1"
+              },
+              {
+                "label": "best",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Departure frees a platform before any simultaneous arrival.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "4"
+              },
+              {
+                "label": "event",
+                "value": "depart"
+              },
+              {
+                "label": "active",
+                "value": "0"
+              },
+              {
+                "label": "best",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrival needs a platform.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "5"
+              },
+              {
+                "label": "event",
+                "value": "arrive"
+              },
+              {
+                "label": "active",
+                "value": "1"
+              },
+              {
+                "label": "best",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Departure frees a platform before any simultaneous arrival.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "8"
+              },
+              {
+                "label": "event",
+                "value": "depart"
+              },
+              {
+                "label": "active",
+                "value": "0"
+              },
+              {
+                "label": "best",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: A departure at the same instant as an arrival frees a platform first for half-open occupancy.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "1"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n log n)",
+          "space": "O(n)",
+          "assumptions": "Sort events; positive-length half-open intervals."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-greedy-min-platforms-002",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through greedy min platforms",
+        "answer": "2",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Arrivals",
+                "value": "1, 2, 3, 6"
+              },
+              {
+                "label": "Departures",
+                "value": "3, 4, 5, 9"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrival needs a platform.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "1"
+              },
+              {
+                "label": "event",
+                "value": "arrive"
+              },
+              {
+                "label": "active",
+                "value": "1"
+              },
+              {
+                "label": "best",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrival needs a platform.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "2"
+              },
+              {
+                "label": "event",
+                "value": "arrive"
+              },
+              {
+                "label": "active",
+                "value": "2"
+              },
+              {
+                "label": "best",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Departure frees a platform before any simultaneous arrival.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "3"
+              },
+              {
+                "label": "event",
+                "value": "depart"
+              },
+              {
+                "label": "active",
+                "value": "1"
+              },
+              {
+                "label": "best",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrival needs a platform.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "3"
+              },
+              {
+                "label": "event",
+                "value": "arrive"
+              },
+              {
+                "label": "active",
+                "value": "2"
+              },
+              {
+                "label": "best",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Departure frees a platform before any simultaneous arrival.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "4"
+              },
+              {
+                "label": "event",
+                "value": "depart"
+              },
+              {
+                "label": "active",
+                "value": "1"
+              },
+              {
+                "label": "best",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Departure frees a platform before any simultaneous arrival.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "5"
+              },
+              {
+                "label": "event",
+                "value": "depart"
+              },
+              {
+                "label": "active",
+                "value": "0"
+              },
+              {
+                "label": "best",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrival needs a platform.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "6"
+              },
+              {
+                "label": "event",
+                "value": "arrive"
+              },
+              {
+                "label": "active",
+                "value": "1"
+              },
+              {
+                "label": "best",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Departure frees a platform before any simultaneous arrival.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "9"
+              },
+              {
+                "label": "event",
+                "value": "depart"
+              },
+              {
+                "label": "active",
+                "value": "0"
+              },
+              {
+                "label": "best",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: A departure at the same instant as an arrival frees a platform first for half-open occupancy.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "2"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n log n)",
+          "space": "O(n)",
+          "assumptions": "Sort events; positive-length half-open intervals."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-greedy-min-platforms-003",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through greedy min platforms",
+        "answer": "3",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Arrivals",
+                "value": "2, 3, 4, 7"
+              },
+              {
+                "label": "Departures",
+                "value": "5, 6, 6, 10"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrival needs a platform.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "2"
+              },
+              {
+                "label": "event",
+                "value": "arrive"
+              },
+              {
+                "label": "active",
+                "value": "1"
+              },
+              {
+                "label": "best",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrival needs a platform.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "3"
+              },
+              {
+                "label": "event",
+                "value": "arrive"
+              },
+              {
+                "label": "active",
+                "value": "2"
+              },
+              {
+                "label": "best",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrival needs a platform.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "4"
+              },
+              {
+                "label": "event",
+                "value": "arrive"
+              },
+              {
+                "label": "active",
+                "value": "3"
+              },
+              {
+                "label": "best",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Departure frees a platform before any simultaneous arrival.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "5"
+              },
+              {
+                "label": "event",
+                "value": "depart"
+              },
+              {
+                "label": "active",
+                "value": "2"
+              },
+              {
+                "label": "best",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Departure frees a platform before any simultaneous arrival.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "6"
+              },
+              {
+                "label": "event",
+                "value": "depart"
+              },
+              {
+                "label": "active",
+                "value": "1"
+              },
+              {
+                "label": "best",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Departure frees a platform before any simultaneous arrival.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "6"
+              },
+              {
+                "label": "event",
+                "value": "depart"
+              },
+              {
+                "label": "active",
+                "value": "0"
+              },
+              {
+                "label": "best",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrival needs a platform.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "7"
+              },
+              {
+                "label": "event",
+                "value": "arrive"
+              },
+              {
+                "label": "active",
+                "value": "1"
+              },
+              {
+                "label": "best",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Departure frees a platform before any simultaneous arrival.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "10"
+              },
+              {
+                "label": "event",
+                "value": "depart"
+              },
+              {
+                "label": "active",
+                "value": "0"
+              },
+              {
+                "label": "best",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: A departure at the same instant as an arrival frees a platform first for half-open occupancy.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "3"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n log n)",
+          "space": "O(n)",
+          "assumptions": "Sort events; positive-length half-open intervals."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-greedy-min-platforms-004",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through greedy min platforms",
+        "answer": "2",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Arrivals",
+                "value": "3, 4, 5, 8"
+              },
+              {
+                "label": "Departures",
+                "value": "7, 5, 7, 11"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrival needs a platform.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "3"
+              },
+              {
+                "label": "event",
+                "value": "arrive"
+              },
+              {
+                "label": "active",
+                "value": "1"
+              },
+              {
+                "label": "best",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrival needs a platform.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "4"
+              },
+              {
+                "label": "event",
+                "value": "arrive"
+              },
+              {
+                "label": "active",
+                "value": "2"
+              },
+              {
+                "label": "best",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Departure frees a platform before any simultaneous arrival.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "5"
+              },
+              {
+                "label": "event",
+                "value": "depart"
+              },
+              {
+                "label": "active",
+                "value": "1"
+              },
+              {
+                "label": "best",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrival needs a platform.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "5"
+              },
+              {
+                "label": "event",
+                "value": "arrive"
+              },
+              {
+                "label": "active",
+                "value": "2"
+              },
+              {
+                "label": "best",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Departure frees a platform before any simultaneous arrival.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "7"
+              },
+              {
+                "label": "event",
+                "value": "depart"
+              },
+              {
+                "label": "active",
+                "value": "1"
+              },
+              {
+                "label": "best",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Departure frees a platform before any simultaneous arrival.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "7"
+              },
+              {
+                "label": "event",
+                "value": "depart"
+              },
+              {
+                "label": "active",
+                "value": "0"
+              },
+              {
+                "label": "best",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrival needs a platform.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "8"
+              },
+              {
+                "label": "event",
+                "value": "arrive"
+              },
+              {
+                "label": "active",
+                "value": "1"
+              },
+              {
+                "label": "best",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Departure frees a platform before any simultaneous arrival.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "11"
+              },
+              {
+                "label": "event",
+                "value": "depart"
+              },
+              {
+                "label": "active",
+                "value": "0"
+              },
+              {
+                "label": "best",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: A departure at the same instant as an arrival frees a platform first for half-open occupancy.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "2"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n log n)",
+          "space": "O(n)",
+          "assumptions": "Sort events; positive-length half-open intervals."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-greedy-min-platforms-005",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through greedy min platforms",
+        "answer": "2",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Arrivals",
+                "value": "4, 5, 6, 9"
+              },
+              {
+                "label": "Departures",
+                "value": "5, 7, 8, 12"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrival needs a platform.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "4"
+              },
+              {
+                "label": "event",
+                "value": "arrive"
+              },
+              {
+                "label": "active",
+                "value": "1"
+              },
+              {
+                "label": "best",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Departure frees a platform before any simultaneous arrival.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "5"
+              },
+              {
+                "label": "event",
+                "value": "depart"
+              },
+              {
+                "label": "active",
+                "value": "0"
+              },
+              {
+                "label": "best",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrival needs a platform.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "5"
+              },
+              {
+                "label": "event",
+                "value": "arrive"
+              },
+              {
+                "label": "active",
+                "value": "1"
+              },
+              {
+                "label": "best",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrival needs a platform.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "6"
+              },
+              {
+                "label": "event",
+                "value": "arrive"
+              },
+              {
+                "label": "active",
+                "value": "2"
+              },
+              {
+                "label": "best",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Departure frees a platform before any simultaneous arrival.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "7"
+              },
+              {
+                "label": "event",
+                "value": "depart"
+              },
+              {
+                "label": "active",
+                "value": "1"
+              },
+              {
+                "label": "best",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Departure frees a platform before any simultaneous arrival.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "8"
+              },
+              {
+                "label": "event",
+                "value": "depart"
+              },
+              {
+                "label": "active",
+                "value": "0"
+              },
+              {
+                "label": "best",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrival needs a platform.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "9"
+              },
+              {
+                "label": "event",
+                "value": "arrive"
+              },
+              {
+                "label": "active",
+                "value": "1"
+              },
+              {
+                "label": "best",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Departure frees a platform before any simultaneous arrival.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "12"
+              },
+              {
+                "label": "event",
+                "value": "depart"
+              },
+              {
+                "label": "active",
+                "value": "0"
+              },
+              {
+                "label": "best",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: A departure at the same instant as an arrival frees a platform first for half-open occupancy.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "2"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n log n)",
+          "space": "O(n)",
+          "assumptions": "Sort events; positive-length half-open intervals."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-greedy-min-platforms-006",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through greedy min platforms",
+        "answer": "2",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Arrivals",
+                "value": "5, 6, 7, 10"
+              },
+              {
+                "label": "Departures",
+                "value": "7, 9, 9, 13"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrival needs a platform.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "5"
+              },
+              {
+                "label": "event",
+                "value": "arrive"
+              },
+              {
+                "label": "active",
+                "value": "1"
+              },
+              {
+                "label": "best",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrival needs a platform.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "6"
+              },
+              {
+                "label": "event",
+                "value": "arrive"
+              },
+              {
+                "label": "active",
+                "value": "2"
+              },
+              {
+                "label": "best",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Departure frees a platform before any simultaneous arrival.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "7"
+              },
+              {
+                "label": "event",
+                "value": "depart"
+              },
+              {
+                "label": "active",
+                "value": "1"
+              },
+              {
+                "label": "best",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrival needs a platform.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "7"
+              },
+              {
+                "label": "event",
+                "value": "arrive"
+              },
+              {
+                "label": "active",
+                "value": "2"
+              },
+              {
+                "label": "best",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Departure frees a platform before any simultaneous arrival.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "9"
+              },
+              {
+                "label": "event",
+                "value": "depart"
+              },
+              {
+                "label": "active",
+                "value": "1"
+              },
+              {
+                "label": "best",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Departure frees a platform before any simultaneous arrival.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "9"
+              },
+              {
+                "label": "event",
+                "value": "depart"
+              },
+              {
+                "label": "active",
+                "value": "0"
+              },
+              {
+                "label": "best",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrival needs a platform.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "10"
+              },
+              {
+                "label": "event",
+                "value": "arrive"
+              },
+              {
+                "label": "active",
+                "value": "1"
+              },
+              {
+                "label": "best",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Departure frees a platform before any simultaneous arrival.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "13"
+              },
+              {
+                "label": "event",
+                "value": "depart"
+              },
+              {
+                "label": "active",
+                "value": "0"
+              },
+              {
+                "label": "best",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: A departure at the same instant as an arrival frees a platform first for half-open occupancy.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "2"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n log n)",
+          "space": "O(n)",
+          "assumptions": "Sort events; positive-length half-open intervals."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-greedy-min-platforms-007",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through greedy min platforms",
+        "answer": "2",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Arrivals",
+                "value": "6, 7, 8, 11"
+              },
+              {
+                "label": "Departures",
+                "value": "9, 8, 10, 14"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrival needs a platform.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "6"
+              },
+              {
+                "label": "event",
+                "value": "arrive"
+              },
+              {
+                "label": "active",
+                "value": "1"
+              },
+              {
+                "label": "best",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrival needs a platform.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "7"
+              },
+              {
+                "label": "event",
+                "value": "arrive"
+              },
+              {
+                "label": "active",
+                "value": "2"
+              },
+              {
+                "label": "best",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Departure frees a platform before any simultaneous arrival.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "8"
+              },
+              {
+                "label": "event",
+                "value": "depart"
+              },
+              {
+                "label": "active",
+                "value": "1"
+              },
+              {
+                "label": "best",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrival needs a platform.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "8"
+              },
+              {
+                "label": "event",
+                "value": "arrive"
+              },
+              {
+                "label": "active",
+                "value": "2"
+              },
+              {
+                "label": "best",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Departure frees a platform before any simultaneous arrival.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "9"
+              },
+              {
+                "label": "event",
+                "value": "depart"
+              },
+              {
+                "label": "active",
+                "value": "1"
+              },
+              {
+                "label": "best",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Departure frees a platform before any simultaneous arrival.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "10"
+              },
+              {
+                "label": "event",
+                "value": "depart"
+              },
+              {
+                "label": "active",
+                "value": "0"
+              },
+              {
+                "label": "best",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrival needs a platform.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "11"
+              },
+              {
+                "label": "event",
+                "value": "arrive"
+              },
+              {
+                "label": "active",
+                "value": "1"
+              },
+              {
+                "label": "best",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Departure frees a platform before any simultaneous arrival.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "14"
+              },
+              {
+                "label": "event",
+                "value": "depart"
+              },
+              {
+                "label": "active",
+                "value": "0"
+              },
+              {
+                "label": "best",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: A departure at the same instant as an arrival frees a platform first for half-open occupancy.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "2"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n log n)",
+          "space": "O(n)",
+          "assumptions": "Sort events; positive-length half-open intervals."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-greedy-min-platforms-008",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through greedy min platforms",
+        "answer": "3",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Arrivals",
+                "value": "7, 8, 9, 12"
+              },
+              {
+                "label": "Departures",
+                "value": "11, 10, 11, 15"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrival needs a platform.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "7"
+              },
+              {
+                "label": "event",
+                "value": "arrive"
+              },
+              {
+                "label": "active",
+                "value": "1"
+              },
+              {
+                "label": "best",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrival needs a platform.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "8"
+              },
+              {
+                "label": "event",
+                "value": "arrive"
+              },
+              {
+                "label": "active",
+                "value": "2"
+              },
+              {
+                "label": "best",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrival needs a platform.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "9"
+              },
+              {
+                "label": "event",
+                "value": "arrive"
+              },
+              {
+                "label": "active",
+                "value": "3"
+              },
+              {
+                "label": "best",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Departure frees a platform before any simultaneous arrival.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "10"
+              },
+              {
+                "label": "event",
+                "value": "depart"
+              },
+              {
+                "label": "active",
+                "value": "2"
+              },
+              {
+                "label": "best",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Departure frees a platform before any simultaneous arrival.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "11"
+              },
+              {
+                "label": "event",
+                "value": "depart"
+              },
+              {
+                "label": "active",
+                "value": "1"
+              },
+              {
+                "label": "best",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Departure frees a platform before any simultaneous arrival.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "11"
+              },
+              {
+                "label": "event",
+                "value": "depart"
+              },
+              {
+                "label": "active",
+                "value": "0"
+              },
+              {
+                "label": "best",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrival needs a platform.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "12"
+              },
+              {
+                "label": "event",
+                "value": "arrive"
+              },
+              {
+                "label": "active",
+                "value": "1"
+              },
+              {
+                "label": "best",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Departure frees a platform before any simultaneous arrival.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "15"
+              },
+              {
+                "label": "event",
+                "value": "depart"
+              },
+              {
+                "label": "active",
+                "value": "0"
+              },
+              {
+                "label": "best",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: A departure at the same instant as an arrival frees a platform first for half-open occupancy.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "3"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n log n)",
+          "space": "O(n)",
+          "assumptions": "Sort events; positive-length half-open intervals."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-greedy-min-platforms-009",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through greedy min platforms",
+        "answer": "2",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Arrivals",
+                "value": "8, 9, 10, 13"
+              },
+              {
+                "label": "Departures",
+                "value": "9, 12, 12, 16"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrival needs a platform.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "8"
+              },
+              {
+                "label": "event",
+                "value": "arrive"
+              },
+              {
+                "label": "active",
+                "value": "1"
+              },
+              {
+                "label": "best",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Departure frees a platform before any simultaneous arrival.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "9"
+              },
+              {
+                "label": "event",
+                "value": "depart"
+              },
+              {
+                "label": "active",
+                "value": "0"
+              },
+              {
+                "label": "best",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrival needs a platform.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "9"
+              },
+              {
+                "label": "event",
+                "value": "arrive"
+              },
+              {
+                "label": "active",
+                "value": "1"
+              },
+              {
+                "label": "best",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrival needs a platform.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "10"
+              },
+              {
+                "label": "event",
+                "value": "arrive"
+              },
+              {
+                "label": "active",
+                "value": "2"
+              },
+              {
+                "label": "best",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Departure frees a platform before any simultaneous arrival.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "12"
+              },
+              {
+                "label": "event",
+                "value": "depart"
+              },
+              {
+                "label": "active",
+                "value": "1"
+              },
+              {
+                "label": "best",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Departure frees a platform before any simultaneous arrival.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "12"
+              },
+              {
+                "label": "event",
+                "value": "depart"
+              },
+              {
+                "label": "active",
+                "value": "0"
+              },
+              {
+                "label": "best",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrival needs a platform.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "13"
+              },
+              {
+                "label": "event",
+                "value": "arrive"
+              },
+              {
+                "label": "active",
+                "value": "1"
+              },
+              {
+                "label": "best",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Departure frees a platform before any simultaneous arrival.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "16"
+              },
+              {
+                "label": "event",
+                "value": "depart"
+              },
+              {
+                "label": "active",
+                "value": "0"
+              },
+              {
+                "label": "best",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: A departure at the same instant as an arrival frees a platform first for half-open occupancy.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "2"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n log n)",
+          "space": "O(n)",
+          "assumptions": "Sort events; positive-length half-open intervals."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-greedy-min-platforms-010",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through greedy min platforms",
+        "answer": "2",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Arrivals",
+                "value": "9, 10, 11, 14"
+              },
+              {
+                "label": "Departures",
+                "value": "11, 11, 13, 17"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrival needs a platform.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "9"
+              },
+              {
+                "label": "event",
+                "value": "arrive"
+              },
+              {
+                "label": "active",
+                "value": "1"
+              },
+              {
+                "label": "best",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrival needs a platform.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "10"
+              },
+              {
+                "label": "event",
+                "value": "arrive"
+              },
+              {
+                "label": "active",
+                "value": "2"
+              },
+              {
+                "label": "best",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Departure frees a platform before any simultaneous arrival.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "11"
+              },
+              {
+                "label": "event",
+                "value": "depart"
+              },
+              {
+                "label": "active",
+                "value": "1"
+              },
+              {
+                "label": "best",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Departure frees a platform before any simultaneous arrival.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "11"
+              },
+              {
+                "label": "event",
+                "value": "depart"
+              },
+              {
+                "label": "active",
+                "value": "0"
+              },
+              {
+                "label": "best",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrival needs a platform.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "11"
+              },
+              {
+                "label": "event",
+                "value": "arrive"
+              },
+              {
+                "label": "active",
+                "value": "1"
+              },
+              {
+                "label": "best",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Departure frees a platform before any simultaneous arrival.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "13"
+              },
+              {
+                "label": "event",
+                "value": "depart"
+              },
+              {
+                "label": "active",
+                "value": "0"
+              },
+              {
+                "label": "best",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrival needs a platform.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "14"
+              },
+              {
+                "label": "event",
+                "value": "arrive"
+              },
+              {
+                "label": "active",
+                "value": "1"
+              },
+              {
+                "label": "best",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Departure frees a platform before any simultaneous arrival.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "17"
+              },
+              {
+                "label": "event",
+                "value": "depart"
+              },
+              {
+                "label": "active",
+                "value": "0"
+              },
+              {
+                "label": "best",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: A departure at the same instant as an arrival frees a platform first for half-open occupancy.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "2"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n log n)",
+          "space": "O(n)",
+          "assumptions": "Sort events; positive-length half-open intervals."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-greedy-min-platforms-011",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through greedy min platforms",
+        "answer": "3",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Arrivals",
+                "value": "10, 11, 12, 15"
+              },
+              {
+                "label": "Departures",
+                "value": "13, 13, 14, 18"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrival needs a platform.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "10"
+              },
+              {
+                "label": "event",
+                "value": "arrive"
+              },
+              {
+                "label": "active",
+                "value": "1"
+              },
+              {
+                "label": "best",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrival needs a platform.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "11"
+              },
+              {
+                "label": "event",
+                "value": "arrive"
+              },
+              {
+                "label": "active",
+                "value": "2"
+              },
+              {
+                "label": "best",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrival needs a platform.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "12"
+              },
+              {
+                "label": "event",
+                "value": "arrive"
+              },
+              {
+                "label": "active",
+                "value": "3"
+              },
+              {
+                "label": "best",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Departure frees a platform before any simultaneous arrival.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "13"
+              },
+              {
+                "label": "event",
+                "value": "depart"
+              },
+              {
+                "label": "active",
+                "value": "2"
+              },
+              {
+                "label": "best",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Departure frees a platform before any simultaneous arrival.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "13"
+              },
+              {
+                "label": "event",
+                "value": "depart"
+              },
+              {
+                "label": "active",
+                "value": "1"
+              },
+              {
+                "label": "best",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Departure frees a platform before any simultaneous arrival.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "14"
+              },
+              {
+                "label": "event",
+                "value": "depart"
+              },
+              {
+                "label": "active",
+                "value": "0"
+              },
+              {
+                "label": "best",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrival needs a platform.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "15"
+              },
+              {
+                "label": "event",
+                "value": "arrive"
+              },
+              {
+                "label": "active",
+                "value": "1"
+              },
+              {
+                "label": "best",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Departure frees a platform before any simultaneous arrival.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "18"
+              },
+              {
+                "label": "event",
+                "value": "depart"
+              },
+              {
+                "label": "active",
+                "value": "0"
+              },
+              {
+                "label": "best",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: A departure at the same instant as an arrival frees a platform first for half-open occupancy.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "3"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n log n)",
+          "space": "O(n)",
+          "assumptions": "Sort events; positive-length half-open intervals."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-greedy-min-platforms-012",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through greedy min platforms",
+        "answer": "3",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Arrivals",
+                "value": "11, 12, 13, 16"
+              },
+              {
+                "label": "Departures",
+                "value": "15, 15, 15, 19"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrival needs a platform.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "11"
+              },
+              {
+                "label": "event",
+                "value": "arrive"
+              },
+              {
+                "label": "active",
+                "value": "1"
+              },
+              {
+                "label": "best",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrival needs a platform.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "12"
+              },
+              {
+                "label": "event",
+                "value": "arrive"
+              },
+              {
+                "label": "active",
+                "value": "2"
+              },
+              {
+                "label": "best",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrival needs a platform.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "13"
+              },
+              {
+                "label": "event",
+                "value": "arrive"
+              },
+              {
+                "label": "active",
+                "value": "3"
+              },
+              {
+                "label": "best",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Departure frees a platform before any simultaneous arrival.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "15"
+              },
+              {
+                "label": "event",
+                "value": "depart"
+              },
+              {
+                "label": "active",
+                "value": "2"
+              },
+              {
+                "label": "best",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Departure frees a platform before any simultaneous arrival.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "15"
+              },
+              {
+                "label": "event",
+                "value": "depart"
+              },
+              {
+                "label": "active",
+                "value": "1"
+              },
+              {
+                "label": "best",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Departure frees a platform before any simultaneous arrival.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "15"
+              },
+              {
+                "label": "event",
+                "value": "depart"
+              },
+              {
+                "label": "active",
+                "value": "0"
+              },
+              {
+                "label": "best",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrival needs a platform.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "16"
+              },
+              {
+                "label": "event",
+                "value": "arrive"
+              },
+              {
+                "label": "active",
+                "value": "1"
+              },
+              {
+                "label": "best",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Departure frees a platform before any simultaneous arrival.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "19"
+              },
+              {
+                "label": "event",
+                "value": "depart"
+              },
+              {
+                "label": "active",
+                "value": "0"
+              },
+              {
+                "label": "best",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: A departure at the same instant as an arrival frees a platform first for half-open occupancy.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "3"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n log n)",
+          "space": "O(n)",
+          "assumptions": "Sort events; positive-length half-open intervals."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-greedy-min-platforms-013",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through greedy min platforms",
+        "answer": "1",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Arrivals",
+                "value": "12, 13, 14, 17"
+              },
+              {
+                "label": "Departures",
+                "value": "13, 14, 16, 20"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrival needs a platform.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "12"
+              },
+              {
+                "label": "event",
+                "value": "arrive"
+              },
+              {
+                "label": "active",
+                "value": "1"
+              },
+              {
+                "label": "best",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Departure frees a platform before any simultaneous arrival.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "13"
+              },
+              {
+                "label": "event",
+                "value": "depart"
+              },
+              {
+                "label": "active",
+                "value": "0"
+              },
+              {
+                "label": "best",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrival needs a platform.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "13"
+              },
+              {
+                "label": "event",
+                "value": "arrive"
+              },
+              {
+                "label": "active",
+                "value": "1"
+              },
+              {
+                "label": "best",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Departure frees a platform before any simultaneous arrival.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "14"
+              },
+              {
+                "label": "event",
+                "value": "depart"
+              },
+              {
+                "label": "active",
+                "value": "0"
+              },
+              {
+                "label": "best",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrival needs a platform.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "14"
+              },
+              {
+                "label": "event",
+                "value": "arrive"
+              },
+              {
+                "label": "active",
+                "value": "1"
+              },
+              {
+                "label": "best",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Departure frees a platform before any simultaneous arrival.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "16"
+              },
+              {
+                "label": "event",
+                "value": "depart"
+              },
+              {
+                "label": "active",
+                "value": "0"
+              },
+              {
+                "label": "best",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrival needs a platform.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "17"
+              },
+              {
+                "label": "event",
+                "value": "arrive"
+              },
+              {
+                "label": "active",
+                "value": "1"
+              },
+              {
+                "label": "best",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Departure frees a platform before any simultaneous arrival.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "20"
+              },
+              {
+                "label": "event",
+                "value": "depart"
+              },
+              {
+                "label": "active",
+                "value": "0"
+              },
+              {
+                "label": "best",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: A departure at the same instant as an arrival frees a platform first for half-open occupancy.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "1"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n log n)",
+          "space": "O(n)",
+          "assumptions": "Sort events; positive-length half-open intervals."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-greedy-min-platforms-014",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through greedy min platforms",
+        "answer": "2",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Arrivals",
+                "value": "13, 14, 15, 18"
+              },
+              {
+                "label": "Departures",
+                "value": "15, 16, 17, 21"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrival needs a platform.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "13"
+              },
+              {
+                "label": "event",
+                "value": "arrive"
+              },
+              {
+                "label": "active",
+                "value": "1"
+              },
+              {
+                "label": "best",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrival needs a platform.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "14"
+              },
+              {
+                "label": "event",
+                "value": "arrive"
+              },
+              {
+                "label": "active",
+                "value": "2"
+              },
+              {
+                "label": "best",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Departure frees a platform before any simultaneous arrival.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "15"
+              },
+              {
+                "label": "event",
+                "value": "depart"
+              },
+              {
+                "label": "active",
+                "value": "1"
+              },
+              {
+                "label": "best",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrival needs a platform.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "15"
+              },
+              {
+                "label": "event",
+                "value": "arrive"
+              },
+              {
+                "label": "active",
+                "value": "2"
+              },
+              {
+                "label": "best",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Departure frees a platform before any simultaneous arrival.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "16"
+              },
+              {
+                "label": "event",
+                "value": "depart"
+              },
+              {
+                "label": "active",
+                "value": "1"
+              },
+              {
+                "label": "best",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Departure frees a platform before any simultaneous arrival.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "17"
+              },
+              {
+                "label": "event",
+                "value": "depart"
+              },
+              {
+                "label": "active",
+                "value": "0"
+              },
+              {
+                "label": "best",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrival needs a platform.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "18"
+              },
+              {
+                "label": "event",
+                "value": "arrive"
+              },
+              {
+                "label": "active",
+                "value": "1"
+              },
+              {
+                "label": "best",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Departure frees a platform before any simultaneous arrival.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "21"
+              },
+              {
+                "label": "event",
+                "value": "depart"
+              },
+              {
+                "label": "active",
+                "value": "0"
+              },
+              {
+                "label": "best",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: A departure at the same instant as an arrival frees a platform first for half-open occupancy.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "2"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n log n)",
+          "space": "O(n)",
+          "assumptions": "Sort events; positive-length half-open intervals."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-greedy-min-platforms-015",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through greedy min platforms",
+        "answer": "3",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Arrivals",
+                "value": "14, 15, 16, 19"
+              },
+              {
+                "label": "Departures",
+                "value": "17, 18, 18, 22"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrival needs a platform.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "14"
+              },
+              {
+                "label": "event",
+                "value": "arrive"
+              },
+              {
+                "label": "active",
+                "value": "1"
+              },
+              {
+                "label": "best",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrival needs a platform.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "15"
+              },
+              {
+                "label": "event",
+                "value": "arrive"
+              },
+              {
+                "label": "active",
+                "value": "2"
+              },
+              {
+                "label": "best",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrival needs a platform.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "16"
+              },
+              {
+                "label": "event",
+                "value": "arrive"
+              },
+              {
+                "label": "active",
+                "value": "3"
+              },
+              {
+                "label": "best",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Departure frees a platform before any simultaneous arrival.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "17"
+              },
+              {
+                "label": "event",
+                "value": "depart"
+              },
+              {
+                "label": "active",
+                "value": "2"
+              },
+              {
+                "label": "best",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Departure frees a platform before any simultaneous arrival.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "18"
+              },
+              {
+                "label": "event",
+                "value": "depart"
+              },
+              {
+                "label": "active",
+                "value": "1"
+              },
+              {
+                "label": "best",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Departure frees a platform before any simultaneous arrival.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "18"
+              },
+              {
+                "label": "event",
+                "value": "depart"
+              },
+              {
+                "label": "active",
+                "value": "0"
+              },
+              {
+                "label": "best",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrival needs a platform.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "19"
+              },
+              {
+                "label": "event",
+                "value": "arrive"
+              },
+              {
+                "label": "active",
+                "value": "1"
+              },
+              {
+                "label": "best",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Departure frees a platform before any simultaneous arrival.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "22"
+              },
+              {
+                "label": "event",
+                "value": "depart"
+              },
+              {
+                "label": "active",
+                "value": "0"
+              },
+              {
+                "label": "best",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: A departure at the same instant as an arrival frees a platform first for half-open occupancy.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "3"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n log n)",
+          "space": "O(n)",
+          "assumptions": "Sort events; positive-length half-open intervals."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-greedy-min-platforms-016",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through greedy min platforms",
+        "answer": "2",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Arrivals",
+                "value": "15, 16, 17, 20"
+              },
+              {
+                "label": "Departures",
+                "value": "19, 17, 19, 23"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrival needs a platform.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "15"
+              },
+              {
+                "label": "event",
+                "value": "arrive"
+              },
+              {
+                "label": "active",
+                "value": "1"
+              },
+              {
+                "label": "best",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrival needs a platform.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "16"
+              },
+              {
+                "label": "event",
+                "value": "arrive"
+              },
+              {
+                "label": "active",
+                "value": "2"
+              },
+              {
+                "label": "best",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Departure frees a platform before any simultaneous arrival.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "17"
+              },
+              {
+                "label": "event",
+                "value": "depart"
+              },
+              {
+                "label": "active",
+                "value": "1"
+              },
+              {
+                "label": "best",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrival needs a platform.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "17"
+              },
+              {
+                "label": "event",
+                "value": "arrive"
+              },
+              {
+                "label": "active",
+                "value": "2"
+              },
+              {
+                "label": "best",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Departure frees a platform before any simultaneous arrival.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "19"
+              },
+              {
+                "label": "event",
+                "value": "depart"
+              },
+              {
+                "label": "active",
+                "value": "1"
+              },
+              {
+                "label": "best",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Departure frees a platform before any simultaneous arrival.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "19"
+              },
+              {
+                "label": "event",
+                "value": "depart"
+              },
+              {
+                "label": "active",
+                "value": "0"
+              },
+              {
+                "label": "best",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrival needs a platform.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "20"
+              },
+              {
+                "label": "event",
+                "value": "arrive"
+              },
+              {
+                "label": "active",
+                "value": "1"
+              },
+              {
+                "label": "best",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Departure frees a platform before any simultaneous arrival.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "23"
+              },
+              {
+                "label": "event",
+                "value": "depart"
+              },
+              {
+                "label": "active",
+                "value": "0"
+              },
+              {
+                "label": "best",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: A departure at the same instant as an arrival frees a platform first for half-open occupancy.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "2"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n log n)",
+          "space": "O(n)",
+          "assumptions": "Sort events; positive-length half-open intervals."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-greedy-min-platforms-017",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through greedy min platforms",
+        "answer": "2",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Arrivals",
+                "value": "16, 17, 18, 21"
+              },
+              {
+                "label": "Departures",
+                "value": "17, 19, 20, 24"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrival needs a platform.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "16"
+              },
+              {
+                "label": "event",
+                "value": "arrive"
+              },
+              {
+                "label": "active",
+                "value": "1"
+              },
+              {
+                "label": "best",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Departure frees a platform before any simultaneous arrival.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "17"
+              },
+              {
+                "label": "event",
+                "value": "depart"
+              },
+              {
+                "label": "active",
+                "value": "0"
+              },
+              {
+                "label": "best",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrival needs a platform.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "17"
+              },
+              {
+                "label": "event",
+                "value": "arrive"
+              },
+              {
+                "label": "active",
+                "value": "1"
+              },
+              {
+                "label": "best",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrival needs a platform.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "18"
+              },
+              {
+                "label": "event",
+                "value": "arrive"
+              },
+              {
+                "label": "active",
+                "value": "2"
+              },
+              {
+                "label": "best",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Departure frees a platform before any simultaneous arrival.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "19"
+              },
+              {
+                "label": "event",
+                "value": "depart"
+              },
+              {
+                "label": "active",
+                "value": "1"
+              },
+              {
+                "label": "best",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Departure frees a platform before any simultaneous arrival.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "20"
+              },
+              {
+                "label": "event",
+                "value": "depart"
+              },
+              {
+                "label": "active",
+                "value": "0"
+              },
+              {
+                "label": "best",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrival needs a platform.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "21"
+              },
+              {
+                "label": "event",
+                "value": "arrive"
+              },
+              {
+                "label": "active",
+                "value": "1"
+              },
+              {
+                "label": "best",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Departure frees a platform before any simultaneous arrival.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "24"
+              },
+              {
+                "label": "event",
+                "value": "depart"
+              },
+              {
+                "label": "active",
+                "value": "0"
+              },
+              {
+                "label": "best",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: A departure at the same instant as an arrival frees a platform first for half-open occupancy.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "2"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n log n)",
+          "space": "O(n)",
+          "assumptions": "Sort events; positive-length half-open intervals."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-greedy-min-platforms-018",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through greedy min platforms",
+        "answer": "2",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Arrivals",
+                "value": "17, 18, 19, 22"
+              },
+              {
+                "label": "Departures",
+                "value": "19, 21, 21, 25"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrival needs a platform.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "17"
+              },
+              {
+                "label": "event",
+                "value": "arrive"
+              },
+              {
+                "label": "active",
+                "value": "1"
+              },
+              {
+                "label": "best",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrival needs a platform.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "18"
+              },
+              {
+                "label": "event",
+                "value": "arrive"
+              },
+              {
+                "label": "active",
+                "value": "2"
+              },
+              {
+                "label": "best",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Departure frees a platform before any simultaneous arrival.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "19"
+              },
+              {
+                "label": "event",
+                "value": "depart"
+              },
+              {
+                "label": "active",
+                "value": "1"
+              },
+              {
+                "label": "best",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrival needs a platform.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "19"
+              },
+              {
+                "label": "event",
+                "value": "arrive"
+              },
+              {
+                "label": "active",
+                "value": "2"
+              },
+              {
+                "label": "best",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Departure frees a platform before any simultaneous arrival.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "21"
+              },
+              {
+                "label": "event",
+                "value": "depart"
+              },
+              {
+                "label": "active",
+                "value": "1"
+              },
+              {
+                "label": "best",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Departure frees a platform before any simultaneous arrival.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "21"
+              },
+              {
+                "label": "event",
+                "value": "depart"
+              },
+              {
+                "label": "active",
+                "value": "0"
+              },
+              {
+                "label": "best",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrival needs a platform.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "22"
+              },
+              {
+                "label": "event",
+                "value": "arrive"
+              },
+              {
+                "label": "active",
+                "value": "1"
+              },
+              {
+                "label": "best",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Departure frees a platform before any simultaneous arrival.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "25"
+              },
+              {
+                "label": "event",
+                "value": "depart"
+              },
+              {
+                "label": "active",
+                "value": "0"
+              },
+              {
+                "label": "best",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: A departure at the same instant as an arrival frees a platform first for half-open occupancy.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "2"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n log n)",
+          "space": "O(n)",
+          "assumptions": "Sort events; positive-length half-open intervals."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-greedy-min-platforms-019",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through greedy min platforms",
+        "answer": "2",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Arrivals",
+                "value": "18, 19, 20, 23"
+              },
+              {
+                "label": "Departures",
+                "value": "21, 20, 22, 26"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrival needs a platform.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "18"
+              },
+              {
+                "label": "event",
+                "value": "arrive"
+              },
+              {
+                "label": "active",
+                "value": "1"
+              },
+              {
+                "label": "best",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrival needs a platform.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "19"
+              },
+              {
+                "label": "event",
+                "value": "arrive"
+              },
+              {
+                "label": "active",
+                "value": "2"
+              },
+              {
+                "label": "best",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Departure frees a platform before any simultaneous arrival.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "20"
+              },
+              {
+                "label": "event",
+                "value": "depart"
+              },
+              {
+                "label": "active",
+                "value": "1"
+              },
+              {
+                "label": "best",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrival needs a platform.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "20"
+              },
+              {
+                "label": "event",
+                "value": "arrive"
+              },
+              {
+                "label": "active",
+                "value": "2"
+              },
+              {
+                "label": "best",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Departure frees a platform before any simultaneous arrival.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "21"
+              },
+              {
+                "label": "event",
+                "value": "depart"
+              },
+              {
+                "label": "active",
+                "value": "1"
+              },
+              {
+                "label": "best",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Departure frees a platform before any simultaneous arrival.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "22"
+              },
+              {
+                "label": "event",
+                "value": "depart"
+              },
+              {
+                "label": "active",
+                "value": "0"
+              },
+              {
+                "label": "best",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrival needs a platform.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "23"
+              },
+              {
+                "label": "event",
+                "value": "arrive"
+              },
+              {
+                "label": "active",
+                "value": "1"
+              },
+              {
+                "label": "best",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Departure frees a platform before any simultaneous arrival.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "26"
+              },
+              {
+                "label": "event",
+                "value": "depart"
+              },
+              {
+                "label": "active",
+                "value": "0"
+              },
+              {
+                "label": "best",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: A departure at the same instant as an arrival frees a platform first for half-open occupancy.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "2"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n log n)",
+          "space": "O(n)",
+          "assumptions": "Sort events; positive-length half-open intervals."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-greedy-min-platforms-020",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through greedy min platforms",
+        "answer": "3",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Arrivals",
+                "value": "19, 20, 21, 24"
+              },
+              {
+                "label": "Departures",
+                "value": "23, 22, 23, 27"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrival needs a platform.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "19"
+              },
+              {
+                "label": "event",
+                "value": "arrive"
+              },
+              {
+                "label": "active",
+                "value": "1"
+              },
+              {
+                "label": "best",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrival needs a platform.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "20"
+              },
+              {
+                "label": "event",
+                "value": "arrive"
+              },
+              {
+                "label": "active",
+                "value": "2"
+              },
+              {
+                "label": "best",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrival needs a platform.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "21"
+              },
+              {
+                "label": "event",
+                "value": "arrive"
+              },
+              {
+                "label": "active",
+                "value": "3"
+              },
+              {
+                "label": "best",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Departure frees a platform before any simultaneous arrival.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "22"
+              },
+              {
+                "label": "event",
+                "value": "depart"
+              },
+              {
+                "label": "active",
+                "value": "2"
+              },
+              {
+                "label": "best",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Departure frees a platform before any simultaneous arrival.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "23"
+              },
+              {
+                "label": "event",
+                "value": "depart"
+              },
+              {
+                "label": "active",
+                "value": "1"
+              },
+              {
+                "label": "best",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Departure frees a platform before any simultaneous arrival.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "23"
+              },
+              {
+                "label": "event",
+                "value": "depart"
+              },
+              {
+                "label": "active",
+                "value": "0"
+              },
+              {
+                "label": "best",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Arrival needs a platform.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "24"
+              },
+              {
+                "label": "event",
+                "value": "arrive"
+              },
+              {
+                "label": "active",
+                "value": "1"
+              },
+              {
+                "label": "best",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Departure frees a platform before any simultaneous arrival.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "27"
+              },
+              {
+                "label": "event",
+                "value": "depart"
+              },
+              {
+                "label": "active",
+                "value": "0"
+              },
+              {
+                "label": "best",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: A departure at the same instant as an arrival frees a platform first for half-open occupancy.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "3"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n log n)",
+          "space": "O(n)",
+          "assumptions": "Sort events; positive-length half-open intervals."
+        }
+      }
+    }
+  ]
+}

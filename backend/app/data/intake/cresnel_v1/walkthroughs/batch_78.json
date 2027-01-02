@@ -1,0 +1,6009 @@
+{
+  "schema": 1,
+  "source_blob": "dca737dadf55fc22d384bffa5e22181b0f725716",
+  "source_batch": 78,
+  "family": "parametric:bubble-inversion-swaps",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "items": [
+    {
+      "id": "bc-g20-param-bubble-inversion-swaps-001",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through bubble inversion swaps",
+        "answer": "7",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Input",
+                "value": "4, 1, 3, 2, 1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Strict inversion: swap neighboring values.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "0"
+              },
+              {
+                "label": "right",
+                "value": "1"
+              },
+              {
+                "label": "compared",
+                "value": "4, 1"
+              },
+              {
+                "label": "array",
+                "value": "1, 4, 3, 2, 1"
+              },
+              {
+                "label": "swaps",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Strict inversion: swap neighboring values.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "1"
+              },
+              {
+                "label": "right",
+                "value": "2"
+              },
+              {
+                "label": "compared",
+                "value": "4, 3"
+              },
+              {
+                "label": "array",
+                "value": "1, 3, 4, 2, 1"
+              },
+              {
+                "label": "swaps",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Strict inversion: swap neighboring values.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "2"
+              },
+              {
+                "label": "right",
+                "value": "3"
+              },
+              {
+                "label": "compared",
+                "value": "4, 2"
+              },
+              {
+                "label": "array",
+                "value": "1, 3, 2, 4, 1"
+              },
+              {
+                "label": "swaps",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Strict inversion: swap neighboring values.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "3"
+              },
+              {
+                "label": "right",
+                "value": "4"
+              },
+              {
+                "label": "compared",
+                "value": "4, 1"
+              },
+              {
+                "label": "array",
+                "value": "1, 3, 2, 1, 4"
+              },
+              {
+                "label": "swaps",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Already ordered (or equal): keep the pair.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "0"
+              },
+              {
+                "label": "right",
+                "value": "1"
+              },
+              {
+                "label": "compared",
+                "value": "1, 3"
+              },
+              {
+                "label": "array",
+                "value": "1, 3, 2, 1, 4"
+              },
+              {
+                "label": "swaps",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Strict inversion: swap neighboring values.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "1"
+              },
+              {
+                "label": "right",
+                "value": "2"
+              },
+              {
+                "label": "compared",
+                "value": "3, 2"
+              },
+              {
+                "label": "array",
+                "value": "1, 2, 3, 1, 4"
+              },
+              {
+                "label": "swaps",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Strict inversion: swap neighboring values.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "2"
+              },
+              {
+                "label": "right",
+                "value": "3"
+              },
+              {
+                "label": "compared",
+                "value": "3, 1"
+              },
+              {
+                "label": "array",
+                "value": "1, 2, 1, 3, 4"
+              },
+              {
+                "label": "swaps",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Already ordered (or equal): keep the pair.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "0"
+              },
+              {
+                "label": "right",
+                "value": "1"
+              },
+              {
+                "label": "compared",
+                "value": "1, 2"
+              },
+              {
+                "label": "array",
+                "value": "1, 2, 1, 3, 4"
+              },
+              {
+                "label": "swaps",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Strict inversion: swap neighboring values.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "1"
+              },
+              {
+                "label": "right",
+                "value": "2"
+              },
+              {
+                "label": "compared",
+                "value": "2, 1"
+              },
+              {
+                "label": "array",
+                "value": "1, 1, 2, 3, 4"
+              },
+              {
+                "label": "swaps",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Already ordered (or equal): keep the pair.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "0"
+              },
+              {
+                "label": "right",
+                "value": "1"
+              },
+              {
+                "label": "compared",
+                "value": "1, 1"
+              },
+              {
+                "label": "array",
+                "value": "1, 1, 2, 3, 4"
+              },
+              {
+                "label": "swaps",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "The array is sorted; count the swaps.",
+            "cells": [
+              {
+                "label": "array",
+                "value": "1, 1, 2, 3, 4"
+              },
+              {
+                "label": "swaps",
+                "value": "7"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n²)",
+          "space": "O(1)",
+          "assumptions": "In-place fixed-pass bubble sort, excluding the teaching trace."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-bubble-inversion-swaps-002",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through bubble inversion swaps",
+        "answer": "4",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Input",
+                "value": "5, 3, 3, 3, 3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Strict inversion: swap neighboring values.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "0"
+              },
+              {
+                "label": "right",
+                "value": "1"
+              },
+              {
+                "label": "compared",
+                "value": "5, 3"
+              },
+              {
+                "label": "array",
+                "value": "3, 5, 3, 3, 3"
+              },
+              {
+                "label": "swaps",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Strict inversion: swap neighboring values.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "1"
+              },
+              {
+                "label": "right",
+                "value": "2"
+              },
+              {
+                "label": "compared",
+                "value": "5, 3"
+              },
+              {
+                "label": "array",
+                "value": "3, 3, 5, 3, 3"
+              },
+              {
+                "label": "swaps",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Strict inversion: swap neighboring values.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "2"
+              },
+              {
+                "label": "right",
+                "value": "3"
+              },
+              {
+                "label": "compared",
+                "value": "5, 3"
+              },
+              {
+                "label": "array",
+                "value": "3, 3, 3, 5, 3"
+              },
+              {
+                "label": "swaps",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Strict inversion: swap neighboring values.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "3"
+              },
+              {
+                "label": "right",
+                "value": "4"
+              },
+              {
+                "label": "compared",
+                "value": "5, 3"
+              },
+              {
+                "label": "array",
+                "value": "3, 3, 3, 3, 5"
+              },
+              {
+                "label": "swaps",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Already ordered (or equal): keep the pair.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "0"
+              },
+              {
+                "label": "right",
+                "value": "1"
+              },
+              {
+                "label": "compared",
+                "value": "3, 3"
+              },
+              {
+                "label": "array",
+                "value": "3, 3, 3, 3, 5"
+              },
+              {
+                "label": "swaps",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Already ordered (or equal): keep the pair.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "1"
+              },
+              {
+                "label": "right",
+                "value": "2"
+              },
+              {
+                "label": "compared",
+                "value": "3, 3"
+              },
+              {
+                "label": "array",
+                "value": "3, 3, 3, 3, 5"
+              },
+              {
+                "label": "swaps",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Already ordered (or equal): keep the pair.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "2"
+              },
+              {
+                "label": "right",
+                "value": "3"
+              },
+              {
+                "label": "compared",
+                "value": "3, 3"
+              },
+              {
+                "label": "array",
+                "value": "3, 3, 3, 3, 5"
+              },
+              {
+                "label": "swaps",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Already ordered (or equal): keep the pair.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "0"
+              },
+              {
+                "label": "right",
+                "value": "1"
+              },
+              {
+                "label": "compared",
+                "value": "3, 3"
+              },
+              {
+                "label": "array",
+                "value": "3, 3, 3, 3, 5"
+              },
+              {
+                "label": "swaps",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Already ordered (or equal): keep the pair.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "1"
+              },
+              {
+                "label": "right",
+                "value": "2"
+              },
+              {
+                "label": "compared",
+                "value": "3, 3"
+              },
+              {
+                "label": "array",
+                "value": "3, 3, 3, 3, 5"
+              },
+              {
+                "label": "swaps",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Already ordered (or equal): keep the pair.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "0"
+              },
+              {
+                "label": "right",
+                "value": "1"
+              },
+              {
+                "label": "compared",
+                "value": "3, 3"
+              },
+              {
+                "label": "array",
+                "value": "3, 3, 3, 3, 5"
+              },
+              {
+                "label": "swaps",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "The array is sorted; count the swaps.",
+            "cells": [
+              {
+                "label": "array",
+                "value": "3, 3, 3, 3, 5"
+              },
+              {
+                "label": "swaps",
+                "value": "4"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n²)",
+          "space": "O(1)",
+          "assumptions": "In-place fixed-pass bubble sort, excluding the teaching trace."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-bubble-inversion-swaps-003",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through bubble inversion swaps",
+        "answer": "8",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Input",
+                "value": "6, 5, 3, 4, 3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Strict inversion: swap neighboring values.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "0"
+              },
+              {
+                "label": "right",
+                "value": "1"
+              },
+              {
+                "label": "compared",
+                "value": "6, 5"
+              },
+              {
+                "label": "array",
+                "value": "5, 6, 3, 4, 3"
+              },
+              {
+                "label": "swaps",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Strict inversion: swap neighboring values.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "1"
+              },
+              {
+                "label": "right",
+                "value": "2"
+              },
+              {
+                "label": "compared",
+                "value": "6, 3"
+              },
+              {
+                "label": "array",
+                "value": "5, 3, 6, 4, 3"
+              },
+              {
+                "label": "swaps",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Strict inversion: swap neighboring values.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "2"
+              },
+              {
+                "label": "right",
+                "value": "3"
+              },
+              {
+                "label": "compared",
+                "value": "6, 4"
+              },
+              {
+                "label": "array",
+                "value": "5, 3, 4, 6, 3"
+              },
+              {
+                "label": "swaps",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Strict inversion: swap neighboring values.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "3"
+              },
+              {
+                "label": "right",
+                "value": "4"
+              },
+              {
+                "label": "compared",
+                "value": "6, 3"
+              },
+              {
+                "label": "array",
+                "value": "5, 3, 4, 3, 6"
+              },
+              {
+                "label": "swaps",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Strict inversion: swap neighboring values.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "0"
+              },
+              {
+                "label": "right",
+                "value": "1"
+              },
+              {
+                "label": "compared",
+                "value": "5, 3"
+              },
+              {
+                "label": "array",
+                "value": "3, 5, 4, 3, 6"
+              },
+              {
+                "label": "swaps",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Strict inversion: swap neighboring values.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "1"
+              },
+              {
+                "label": "right",
+                "value": "2"
+              },
+              {
+                "label": "compared",
+                "value": "5, 4"
+              },
+              {
+                "label": "array",
+                "value": "3, 4, 5, 3, 6"
+              },
+              {
+                "label": "swaps",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Strict inversion: swap neighboring values.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "2"
+              },
+              {
+                "label": "right",
+                "value": "3"
+              },
+              {
+                "label": "compared",
+                "value": "5, 3"
+              },
+              {
+                "label": "array",
+                "value": "3, 4, 3, 5, 6"
+              },
+              {
+                "label": "swaps",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Already ordered (or equal): keep the pair.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "0"
+              },
+              {
+                "label": "right",
+                "value": "1"
+              },
+              {
+                "label": "compared",
+                "value": "3, 4"
+              },
+              {
+                "label": "array",
+                "value": "3, 4, 3, 5, 6"
+              },
+              {
+                "label": "swaps",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Strict inversion: swap neighboring values.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "1"
+              },
+              {
+                "label": "right",
+                "value": "2"
+              },
+              {
+                "label": "compared",
+                "value": "4, 3"
+              },
+              {
+                "label": "array",
+                "value": "3, 3, 4, 5, 6"
+              },
+              {
+                "label": "swaps",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Already ordered (or equal): keep the pair.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "0"
+              },
+              {
+                "label": "right",
+                "value": "1"
+              },
+              {
+                "label": "compared",
+                "value": "3, 3"
+              },
+              {
+                "label": "array",
+                "value": "3, 3, 4, 5, 6"
+              },
+              {
+                "label": "swaps",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "The array is sorted; count the swaps.",
+            "cells": [
+              {
+                "label": "array",
+                "value": "3, 3, 4, 5, 6"
+              },
+              {
+                "label": "swaps",
+                "value": "8"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n²)",
+          "space": "O(1)",
+          "assumptions": "In-place fixed-pass bubble sort, excluding the teaching trace."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-bubble-inversion-swaps-004",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through bubble inversion swaps",
+        "answer": "8",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Input",
+                "value": "7, 7, 6, 5, 5"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Already ordered (or equal): keep the pair.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "0"
+              },
+              {
+                "label": "right",
+                "value": "1"
+              },
+              {
+                "label": "compared",
+                "value": "7, 7"
+              },
+              {
+                "label": "array",
+                "value": "7, 7, 6, 5, 5"
+              },
+              {
+                "label": "swaps",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Strict inversion: swap neighboring values.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "1"
+              },
+              {
+                "label": "right",
+                "value": "2"
+              },
+              {
+                "label": "compared",
+                "value": "7, 6"
+              },
+              {
+                "label": "array",
+                "value": "7, 6, 7, 5, 5"
+              },
+              {
+                "label": "swaps",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Strict inversion: swap neighboring values.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "2"
+              },
+              {
+                "label": "right",
+                "value": "3"
+              },
+              {
+                "label": "compared",
+                "value": "7, 5"
+              },
+              {
+                "label": "array",
+                "value": "7, 6, 5, 7, 5"
+              },
+              {
+                "label": "swaps",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Strict inversion: swap neighboring values.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "3"
+              },
+              {
+                "label": "right",
+                "value": "4"
+              },
+              {
+                "label": "compared",
+                "value": "7, 5"
+              },
+              {
+                "label": "array",
+                "value": "7, 6, 5, 5, 7"
+              },
+              {
+                "label": "swaps",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Strict inversion: swap neighboring values.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "0"
+              },
+              {
+                "label": "right",
+                "value": "1"
+              },
+              {
+                "label": "compared",
+                "value": "7, 6"
+              },
+              {
+                "label": "array",
+                "value": "6, 7, 5, 5, 7"
+              },
+              {
+                "label": "swaps",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Strict inversion: swap neighboring values.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "1"
+              },
+              {
+                "label": "right",
+                "value": "2"
+              },
+              {
+                "label": "compared",
+                "value": "7, 5"
+              },
+              {
+                "label": "array",
+                "value": "6, 5, 7, 5, 7"
+              },
+              {
+                "label": "swaps",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Strict inversion: swap neighboring values.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "2"
+              },
+              {
+                "label": "right",
+                "value": "3"
+              },
+              {
+                "label": "compared",
+                "value": "7, 5"
+              },
+              {
+                "label": "array",
+                "value": "6, 5, 5, 7, 7"
+              },
+              {
+                "label": "swaps",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Strict inversion: swap neighboring values.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "0"
+              },
+              {
+                "label": "right",
+                "value": "1"
+              },
+              {
+                "label": "compared",
+                "value": "6, 5"
+              },
+              {
+                "label": "array",
+                "value": "5, 6, 5, 7, 7"
+              },
+              {
+                "label": "swaps",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Strict inversion: swap neighboring values.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "1"
+              },
+              {
+                "label": "right",
+                "value": "2"
+              },
+              {
+                "label": "compared",
+                "value": "6, 5"
+              },
+              {
+                "label": "array",
+                "value": "5, 5, 6, 7, 7"
+              },
+              {
+                "label": "swaps",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Already ordered (or equal): keep the pair.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "0"
+              },
+              {
+                "label": "right",
+                "value": "1"
+              },
+              {
+                "label": "compared",
+                "value": "5, 5"
+              },
+              {
+                "label": "array",
+                "value": "5, 5, 6, 7, 7"
+              },
+              {
+                "label": "swaps",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "The array is sorted; count the swaps.",
+            "cells": [
+              {
+                "label": "array",
+                "value": "5, 5, 6, 7, 7"
+              },
+              {
+                "label": "swaps",
+                "value": "8"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n²)",
+          "space": "O(1)",
+          "assumptions": "In-place fixed-pass bubble sort, excluding the teaching trace."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-bubble-inversion-swaps-005",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through bubble inversion swaps",
+        "answer": "6",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Input",
+                "value": "8, 5, 6, 6, 5"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Strict inversion: swap neighboring values.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "0"
+              },
+              {
+                "label": "right",
+                "value": "1"
+              },
+              {
+                "label": "compared",
+                "value": "8, 5"
+              },
+              {
+                "label": "array",
+                "value": "5, 8, 6, 6, 5"
+              },
+              {
+                "label": "swaps",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Strict inversion: swap neighboring values.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "1"
+              },
+              {
+                "label": "right",
+                "value": "2"
+              },
+              {
+                "label": "compared",
+                "value": "8, 6"
+              },
+              {
+                "label": "array",
+                "value": "5, 6, 8, 6, 5"
+              },
+              {
+                "label": "swaps",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Strict inversion: swap neighboring values.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "2"
+              },
+              {
+                "label": "right",
+                "value": "3"
+              },
+              {
+                "label": "compared",
+                "value": "8, 6"
+              },
+              {
+                "label": "array",
+                "value": "5, 6, 6, 8, 5"
+              },
+              {
+                "label": "swaps",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Strict inversion: swap neighboring values.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "3"
+              },
+              {
+                "label": "right",
+                "value": "4"
+              },
+              {
+                "label": "compared",
+                "value": "8, 5"
+              },
+              {
+                "label": "array",
+                "value": "5, 6, 6, 5, 8"
+              },
+              {
+                "label": "swaps",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Already ordered (or equal): keep the pair.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "0"
+              },
+              {
+                "label": "right",
+                "value": "1"
+              },
+              {
+                "label": "compared",
+                "value": "5, 6"
+              },
+              {
+                "label": "array",
+                "value": "5, 6, 6, 5, 8"
+              },
+              {
+                "label": "swaps",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Already ordered (or equal): keep the pair.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "1"
+              },
+              {
+                "label": "right",
+                "value": "2"
+              },
+              {
+                "label": "compared",
+                "value": "6, 6"
+              },
+              {
+                "label": "array",
+                "value": "5, 6, 6, 5, 8"
+              },
+              {
+                "label": "swaps",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Strict inversion: swap neighboring values.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "2"
+              },
+              {
+                "label": "right",
+                "value": "3"
+              },
+              {
+                "label": "compared",
+                "value": "6, 5"
+              },
+              {
+                "label": "array",
+                "value": "5, 6, 5, 6, 8"
+              },
+              {
+                "label": "swaps",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Already ordered (or equal): keep the pair.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "0"
+              },
+              {
+                "label": "right",
+                "value": "1"
+              },
+              {
+                "label": "compared",
+                "value": "5, 6"
+              },
+              {
+                "label": "array",
+                "value": "5, 6, 5, 6, 8"
+              },
+              {
+                "label": "swaps",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Strict inversion: swap neighboring values.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "1"
+              },
+              {
+                "label": "right",
+                "value": "2"
+              },
+              {
+                "label": "compared",
+                "value": "6, 5"
+              },
+              {
+                "label": "array",
+                "value": "5, 5, 6, 6, 8"
+              },
+              {
+                "label": "swaps",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Already ordered (or equal): keep the pair.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "0"
+              },
+              {
+                "label": "right",
+                "value": "1"
+              },
+              {
+                "label": "compared",
+                "value": "5, 5"
+              },
+              {
+                "label": "array",
+                "value": "5, 5, 6, 6, 8"
+              },
+              {
+                "label": "swaps",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "The array is sorted; count the swaps.",
+            "cells": [
+              {
+                "label": "array",
+                "value": "5, 5, 6, 6, 8"
+              },
+              {
+                "label": "swaps",
+                "value": "6"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n²)",
+          "space": "O(1)",
+          "assumptions": "In-place fixed-pass bubble sort, excluding the teaching trace."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-bubble-inversion-swaps-006",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through bubble inversion swaps",
+        "answer": "5",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Input",
+                "value": "9, 7, 6, 7, 7"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Strict inversion: swap neighboring values.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "0"
+              },
+              {
+                "label": "right",
+                "value": "1"
+              },
+              {
+                "label": "compared",
+                "value": "9, 7"
+              },
+              {
+                "label": "array",
+                "value": "7, 9, 6, 7, 7"
+              },
+              {
+                "label": "swaps",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Strict inversion: swap neighboring values.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "1"
+              },
+              {
+                "label": "right",
+                "value": "2"
+              },
+              {
+                "label": "compared",
+                "value": "9, 6"
+              },
+              {
+                "label": "array",
+                "value": "7, 6, 9, 7, 7"
+              },
+              {
+                "label": "swaps",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Strict inversion: swap neighboring values.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "2"
+              },
+              {
+                "label": "right",
+                "value": "3"
+              },
+              {
+                "label": "compared",
+                "value": "9, 7"
+              },
+              {
+                "label": "array",
+                "value": "7, 6, 7, 9, 7"
+              },
+              {
+                "label": "swaps",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Strict inversion: swap neighboring values.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "3"
+              },
+              {
+                "label": "right",
+                "value": "4"
+              },
+              {
+                "label": "compared",
+                "value": "9, 7"
+              },
+              {
+                "label": "array",
+                "value": "7, 6, 7, 7, 9"
+              },
+              {
+                "label": "swaps",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Strict inversion: swap neighboring values.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "0"
+              },
+              {
+                "label": "right",
+                "value": "1"
+              },
+              {
+                "label": "compared",
+                "value": "7, 6"
+              },
+              {
+                "label": "array",
+                "value": "6, 7, 7, 7, 9"
+              },
+              {
+                "label": "swaps",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Already ordered (or equal): keep the pair.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "1"
+              },
+              {
+                "label": "right",
+                "value": "2"
+              },
+              {
+                "label": "compared",
+                "value": "7, 7"
+              },
+              {
+                "label": "array",
+                "value": "6, 7, 7, 7, 9"
+              },
+              {
+                "label": "swaps",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Already ordered (or equal): keep the pair.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "2"
+              },
+              {
+                "label": "right",
+                "value": "3"
+              },
+              {
+                "label": "compared",
+                "value": "7, 7"
+              },
+              {
+                "label": "array",
+                "value": "6, 7, 7, 7, 9"
+              },
+              {
+                "label": "swaps",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Already ordered (or equal): keep the pair.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "0"
+              },
+              {
+                "label": "right",
+                "value": "1"
+              },
+              {
+                "label": "compared",
+                "value": "6, 7"
+              },
+              {
+                "label": "array",
+                "value": "6, 7, 7, 7, 9"
+              },
+              {
+                "label": "swaps",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Already ordered (or equal): keep the pair.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "1"
+              },
+              {
+                "label": "right",
+                "value": "2"
+              },
+              {
+                "label": "compared",
+                "value": "7, 7"
+              },
+              {
+                "label": "array",
+                "value": "6, 7, 7, 7, 9"
+              },
+              {
+                "label": "swaps",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Already ordered (or equal): keep the pair.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "0"
+              },
+              {
+                "label": "right",
+                "value": "1"
+              },
+              {
+                "label": "compared",
+                "value": "6, 7"
+              },
+              {
+                "label": "array",
+                "value": "6, 7, 7, 7, 9"
+              },
+              {
+                "label": "swaps",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "The array is sorted; count the swaps.",
+            "cells": [
+              {
+                "label": "array",
+                "value": "6, 7, 7, 7, 9"
+              },
+              {
+                "label": "swaps",
+                "value": "5"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n²)",
+          "space": "O(1)",
+          "assumptions": "In-place fixed-pass bubble sort, excluding the teaching trace."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-bubble-inversion-swaps-007",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through bubble inversion swaps",
+        "answer": "9",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Input",
+                "value": "10, 9, 9, 8, 7"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Strict inversion: swap neighboring values.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "0"
+              },
+              {
+                "label": "right",
+                "value": "1"
+              },
+              {
+                "label": "compared",
+                "value": "10, 9"
+              },
+              {
+                "label": "array",
+                "value": "9, 10, 9, 8, 7"
+              },
+              {
+                "label": "swaps",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Strict inversion: swap neighboring values.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "1"
+              },
+              {
+                "label": "right",
+                "value": "2"
+              },
+              {
+                "label": "compared",
+                "value": "10, 9"
+              },
+              {
+                "label": "array",
+                "value": "9, 9, 10, 8, 7"
+              },
+              {
+                "label": "swaps",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Strict inversion: swap neighboring values.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "2"
+              },
+              {
+                "label": "right",
+                "value": "3"
+              },
+              {
+                "label": "compared",
+                "value": "10, 8"
+              },
+              {
+                "label": "array",
+                "value": "9, 9, 8, 10, 7"
+              },
+              {
+                "label": "swaps",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Strict inversion: swap neighboring values.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "3"
+              },
+              {
+                "label": "right",
+                "value": "4"
+              },
+              {
+                "label": "compared",
+                "value": "10, 7"
+              },
+              {
+                "label": "array",
+                "value": "9, 9, 8, 7, 10"
+              },
+              {
+                "label": "swaps",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Already ordered (or equal): keep the pair.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "0"
+              },
+              {
+                "label": "right",
+                "value": "1"
+              },
+              {
+                "label": "compared",
+                "value": "9, 9"
+              },
+              {
+                "label": "array",
+                "value": "9, 9, 8, 7, 10"
+              },
+              {
+                "label": "swaps",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Strict inversion: swap neighboring values.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "1"
+              },
+              {
+                "label": "right",
+                "value": "2"
+              },
+              {
+                "label": "compared",
+                "value": "9, 8"
+              },
+              {
+                "label": "array",
+                "value": "9, 8, 9, 7, 10"
+              },
+              {
+                "label": "swaps",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Strict inversion: swap neighboring values.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "2"
+              },
+              {
+                "label": "right",
+                "value": "3"
+              },
+              {
+                "label": "compared",
+                "value": "9, 7"
+              },
+              {
+                "label": "array",
+                "value": "9, 8, 7, 9, 10"
+              },
+              {
+                "label": "swaps",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Strict inversion: swap neighboring values.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "0"
+              },
+              {
+                "label": "right",
+                "value": "1"
+              },
+              {
+                "label": "compared",
+                "value": "9, 8"
+              },
+              {
+                "label": "array",
+                "value": "8, 9, 7, 9, 10"
+              },
+              {
+                "label": "swaps",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Strict inversion: swap neighboring values.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "1"
+              },
+              {
+                "label": "right",
+                "value": "2"
+              },
+              {
+                "label": "compared",
+                "value": "9, 7"
+              },
+              {
+                "label": "array",
+                "value": "8, 7, 9, 9, 10"
+              },
+              {
+                "label": "swaps",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Strict inversion: swap neighboring values.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "0"
+              },
+              {
+                "label": "right",
+                "value": "1"
+              },
+              {
+                "label": "compared",
+                "value": "8, 7"
+              },
+              {
+                "label": "array",
+                "value": "7, 8, 9, 9, 10"
+              },
+              {
+                "label": "swaps",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "The array is sorted; count the swaps.",
+            "cells": [
+              {
+                "label": "array",
+                "value": "7, 8, 9, 9, 10"
+              },
+              {
+                "label": "swaps",
+                "value": "9"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n²)",
+          "space": "O(1)",
+          "assumptions": "In-place fixed-pass bubble sort, excluding the teaching trace."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-bubble-inversion-swaps-008",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through bubble inversion swaps",
+        "answer": "6",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Input",
+                "value": "11, 11, 9, 9, 9"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Already ordered (or equal): keep the pair.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "0"
+              },
+              {
+                "label": "right",
+                "value": "1"
+              },
+              {
+                "label": "compared",
+                "value": "11, 11"
+              },
+              {
+                "label": "array",
+                "value": "11, 11, 9, 9, 9"
+              },
+              {
+                "label": "swaps",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Strict inversion: swap neighboring values.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "1"
+              },
+              {
+                "label": "right",
+                "value": "2"
+              },
+              {
+                "label": "compared",
+                "value": "11, 9"
+              },
+              {
+                "label": "array",
+                "value": "11, 9, 11, 9, 9"
+              },
+              {
+                "label": "swaps",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Strict inversion: swap neighboring values.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "2"
+              },
+              {
+                "label": "right",
+                "value": "3"
+              },
+              {
+                "label": "compared",
+                "value": "11, 9"
+              },
+              {
+                "label": "array",
+                "value": "11, 9, 9, 11, 9"
+              },
+              {
+                "label": "swaps",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Strict inversion: swap neighboring values.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "3"
+              },
+              {
+                "label": "right",
+                "value": "4"
+              },
+              {
+                "label": "compared",
+                "value": "11, 9"
+              },
+              {
+                "label": "array",
+                "value": "11, 9, 9, 9, 11"
+              },
+              {
+                "label": "swaps",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Strict inversion: swap neighboring values.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "0"
+              },
+              {
+                "label": "right",
+                "value": "1"
+              },
+              {
+                "label": "compared",
+                "value": "11, 9"
+              },
+              {
+                "label": "array",
+                "value": "9, 11, 9, 9, 11"
+              },
+              {
+                "label": "swaps",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Strict inversion: swap neighboring values.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "1"
+              },
+              {
+                "label": "right",
+                "value": "2"
+              },
+              {
+                "label": "compared",
+                "value": "11, 9"
+              },
+              {
+                "label": "array",
+                "value": "9, 9, 11, 9, 11"
+              },
+              {
+                "label": "swaps",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Strict inversion: swap neighboring values.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "2"
+              },
+              {
+                "label": "right",
+                "value": "3"
+              },
+              {
+                "label": "compared",
+                "value": "11, 9"
+              },
+              {
+                "label": "array",
+                "value": "9, 9, 9, 11, 11"
+              },
+              {
+                "label": "swaps",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Already ordered (or equal): keep the pair.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "0"
+              },
+              {
+                "label": "right",
+                "value": "1"
+              },
+              {
+                "label": "compared",
+                "value": "9, 9"
+              },
+              {
+                "label": "array",
+                "value": "9, 9, 9, 11, 11"
+              },
+              {
+                "label": "swaps",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Already ordered (or equal): keep the pair.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "1"
+              },
+              {
+                "label": "right",
+                "value": "2"
+              },
+              {
+                "label": "compared",
+                "value": "9, 9"
+              },
+              {
+                "label": "array",
+                "value": "9, 9, 9, 11, 11"
+              },
+              {
+                "label": "swaps",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Already ordered (or equal): keep the pair.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "0"
+              },
+              {
+                "label": "right",
+                "value": "1"
+              },
+              {
+                "label": "compared",
+                "value": "9, 9"
+              },
+              {
+                "label": "array",
+                "value": "9, 9, 9, 11, 11"
+              },
+              {
+                "label": "swaps",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "The array is sorted; count the swaps.",
+            "cells": [
+              {
+                "label": "array",
+                "value": "9, 9, 9, 11, 11"
+              },
+              {
+                "label": "swaps",
+                "value": "6"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n²)",
+          "space": "O(1)",
+          "assumptions": "In-place fixed-pass bubble sort, excluding the teaching trace."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-bubble-inversion-swaps-009",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through bubble inversion swaps",
+        "answer": "5",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Input",
+                "value": "12, 9, 9, 10, 9"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Strict inversion: swap neighboring values.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "0"
+              },
+              {
+                "label": "right",
+                "value": "1"
+              },
+              {
+                "label": "compared",
+                "value": "12, 9"
+              },
+              {
+                "label": "array",
+                "value": "9, 12, 9, 10, 9"
+              },
+              {
+                "label": "swaps",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Strict inversion: swap neighboring values.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "1"
+              },
+              {
+                "label": "right",
+                "value": "2"
+              },
+              {
+                "label": "compared",
+                "value": "12, 9"
+              },
+              {
+                "label": "array",
+                "value": "9, 9, 12, 10, 9"
+              },
+              {
+                "label": "swaps",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Strict inversion: swap neighboring values.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "2"
+              },
+              {
+                "label": "right",
+                "value": "3"
+              },
+              {
+                "label": "compared",
+                "value": "12, 10"
+              },
+              {
+                "label": "array",
+                "value": "9, 9, 10, 12, 9"
+              },
+              {
+                "label": "swaps",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Strict inversion: swap neighboring values.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "3"
+              },
+              {
+                "label": "right",
+                "value": "4"
+              },
+              {
+                "label": "compared",
+                "value": "12, 9"
+              },
+              {
+                "label": "array",
+                "value": "9, 9, 10, 9, 12"
+              },
+              {
+                "label": "swaps",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Already ordered (or equal): keep the pair.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "0"
+              },
+              {
+                "label": "right",
+                "value": "1"
+              },
+              {
+                "label": "compared",
+                "value": "9, 9"
+              },
+              {
+                "label": "array",
+                "value": "9, 9, 10, 9, 12"
+              },
+              {
+                "label": "swaps",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Already ordered (or equal): keep the pair.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "1"
+              },
+              {
+                "label": "right",
+                "value": "2"
+              },
+              {
+                "label": "compared",
+                "value": "9, 10"
+              },
+              {
+                "label": "array",
+                "value": "9, 9, 10, 9, 12"
+              },
+              {
+                "label": "swaps",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Strict inversion: swap neighboring values.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "2"
+              },
+              {
+                "label": "right",
+                "value": "3"
+              },
+              {
+                "label": "compared",
+                "value": "10, 9"
+              },
+              {
+                "label": "array",
+                "value": "9, 9, 9, 10, 12"
+              },
+              {
+                "label": "swaps",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Already ordered (or equal): keep the pair.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "0"
+              },
+              {
+                "label": "right",
+                "value": "1"
+              },
+              {
+                "label": "compared",
+                "value": "9, 9"
+              },
+              {
+                "label": "array",
+                "value": "9, 9, 9, 10, 12"
+              },
+              {
+                "label": "swaps",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Already ordered (or equal): keep the pair.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "1"
+              },
+              {
+                "label": "right",
+                "value": "2"
+              },
+              {
+                "label": "compared",
+                "value": "9, 9"
+              },
+              {
+                "label": "array",
+                "value": "9, 9, 9, 10, 12"
+              },
+              {
+                "label": "swaps",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Already ordered (or equal): keep the pair.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "0"
+              },
+              {
+                "label": "right",
+                "value": "1"
+              },
+              {
+                "label": "compared",
+                "value": "9, 9"
+              },
+              {
+                "label": "array",
+                "value": "9, 9, 9, 10, 12"
+              },
+              {
+                "label": "swaps",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "The array is sorted; count the swaps.",
+            "cells": [
+              {
+                "label": "array",
+                "value": "9, 9, 9, 10, 12"
+              },
+              {
+                "label": "swaps",
+                "value": "5"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n²)",
+          "space": "O(1)",
+          "assumptions": "In-place fixed-pass bubble sort, excluding the teaching trace."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-bubble-inversion-swaps-010",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through bubble inversion swaps",
+        "answer": "6",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Input",
+                "value": "13, 11, 12, 11, 11"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Strict inversion: swap neighboring values.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "0"
+              },
+              {
+                "label": "right",
+                "value": "1"
+              },
+              {
+                "label": "compared",
+                "value": "13, 11"
+              },
+              {
+                "label": "array",
+                "value": "11, 13, 12, 11, 11"
+              },
+              {
+                "label": "swaps",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Strict inversion: swap neighboring values.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "1"
+              },
+              {
+                "label": "right",
+                "value": "2"
+              },
+              {
+                "label": "compared",
+                "value": "13, 12"
+              },
+              {
+                "label": "array",
+                "value": "11, 12, 13, 11, 11"
+              },
+              {
+                "label": "swaps",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Strict inversion: swap neighboring values.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "2"
+              },
+              {
+                "label": "right",
+                "value": "3"
+              },
+              {
+                "label": "compared",
+                "value": "13, 11"
+              },
+              {
+                "label": "array",
+                "value": "11, 12, 11, 13, 11"
+              },
+              {
+                "label": "swaps",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Strict inversion: swap neighboring values.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "3"
+              },
+              {
+                "label": "right",
+                "value": "4"
+              },
+              {
+                "label": "compared",
+                "value": "13, 11"
+              },
+              {
+                "label": "array",
+                "value": "11, 12, 11, 11, 13"
+              },
+              {
+                "label": "swaps",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Already ordered (or equal): keep the pair.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "0"
+              },
+              {
+                "label": "right",
+                "value": "1"
+              },
+              {
+                "label": "compared",
+                "value": "11, 12"
+              },
+              {
+                "label": "array",
+                "value": "11, 12, 11, 11, 13"
+              },
+              {
+                "label": "swaps",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Strict inversion: swap neighboring values.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "1"
+              },
+              {
+                "label": "right",
+                "value": "2"
+              },
+              {
+                "label": "compared",
+                "value": "12, 11"
+              },
+              {
+                "label": "array",
+                "value": "11, 11, 12, 11, 13"
+              },
+              {
+                "label": "swaps",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Strict inversion: swap neighboring values.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "2"
+              },
+              {
+                "label": "right",
+                "value": "3"
+              },
+              {
+                "label": "compared",
+                "value": "12, 11"
+              },
+              {
+                "label": "array",
+                "value": "11, 11, 11, 12, 13"
+              },
+              {
+                "label": "swaps",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Already ordered (or equal): keep the pair.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "0"
+              },
+              {
+                "label": "right",
+                "value": "1"
+              },
+              {
+                "label": "compared",
+                "value": "11, 11"
+              },
+              {
+                "label": "array",
+                "value": "11, 11, 11, 12, 13"
+              },
+              {
+                "label": "swaps",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Already ordered (or equal): keep the pair.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "1"
+              },
+              {
+                "label": "right",
+                "value": "2"
+              },
+              {
+                "label": "compared",
+                "value": "11, 11"
+              },
+              {
+                "label": "array",
+                "value": "11, 11, 11, 12, 13"
+              },
+              {
+                "label": "swaps",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Already ordered (or equal): keep the pair.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "0"
+              },
+              {
+                "label": "right",
+                "value": "1"
+              },
+              {
+                "label": "compared",
+                "value": "11, 11"
+              },
+              {
+                "label": "array",
+                "value": "11, 11, 11, 12, 13"
+              },
+              {
+                "label": "swaps",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "The array is sorted; count the swaps.",
+            "cells": [
+              {
+                "label": "array",
+                "value": "11, 11, 11, 12, 13"
+              },
+              {
+                "label": "swaps",
+                "value": "6"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n²)",
+          "space": "O(1)",
+          "assumptions": "In-place fixed-pass bubble sort, excluding the teaching trace."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-bubble-inversion-swaps-011",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through bubble inversion swaps",
+        "answer": "9",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Input",
+                "value": "14, 13, 12, 12, 11"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Strict inversion: swap neighboring values.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "0"
+              },
+              {
+                "label": "right",
+                "value": "1"
+              },
+              {
+                "label": "compared",
+                "value": "14, 13"
+              },
+              {
+                "label": "array",
+                "value": "13, 14, 12, 12, 11"
+              },
+              {
+                "label": "swaps",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Strict inversion: swap neighboring values.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "1"
+              },
+              {
+                "label": "right",
+                "value": "2"
+              },
+              {
+                "label": "compared",
+                "value": "14, 12"
+              },
+              {
+                "label": "array",
+                "value": "13, 12, 14, 12, 11"
+              },
+              {
+                "label": "swaps",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Strict inversion: swap neighboring values.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "2"
+              },
+              {
+                "label": "right",
+                "value": "3"
+              },
+              {
+                "label": "compared",
+                "value": "14, 12"
+              },
+              {
+                "label": "array",
+                "value": "13, 12, 12, 14, 11"
+              },
+              {
+                "label": "swaps",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Strict inversion: swap neighboring values.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "3"
+              },
+              {
+                "label": "right",
+                "value": "4"
+              },
+              {
+                "label": "compared",
+                "value": "14, 11"
+              },
+              {
+                "label": "array",
+                "value": "13, 12, 12, 11, 14"
+              },
+              {
+                "label": "swaps",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Strict inversion: swap neighboring values.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "0"
+              },
+              {
+                "label": "right",
+                "value": "1"
+              },
+              {
+                "label": "compared",
+                "value": "13, 12"
+              },
+              {
+                "label": "array",
+                "value": "12, 13, 12, 11, 14"
+              },
+              {
+                "label": "swaps",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Strict inversion: swap neighboring values.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "1"
+              },
+              {
+                "label": "right",
+                "value": "2"
+              },
+              {
+                "label": "compared",
+                "value": "13, 12"
+              },
+              {
+                "label": "array",
+                "value": "12, 12, 13, 11, 14"
+              },
+              {
+                "label": "swaps",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Strict inversion: swap neighboring values.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "2"
+              },
+              {
+                "label": "right",
+                "value": "3"
+              },
+              {
+                "label": "compared",
+                "value": "13, 11"
+              },
+              {
+                "label": "array",
+                "value": "12, 12, 11, 13, 14"
+              },
+              {
+                "label": "swaps",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Already ordered (or equal): keep the pair.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "0"
+              },
+              {
+                "label": "right",
+                "value": "1"
+              },
+              {
+                "label": "compared",
+                "value": "12, 12"
+              },
+              {
+                "label": "array",
+                "value": "12, 12, 11, 13, 14"
+              },
+              {
+                "label": "swaps",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Strict inversion: swap neighboring values.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "1"
+              },
+              {
+                "label": "right",
+                "value": "2"
+              },
+              {
+                "label": "compared",
+                "value": "12, 11"
+              },
+              {
+                "label": "array",
+                "value": "12, 11, 12, 13, 14"
+              },
+              {
+                "label": "swaps",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Strict inversion: swap neighboring values.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "0"
+              },
+              {
+                "label": "right",
+                "value": "1"
+              },
+              {
+                "label": "compared",
+                "value": "12, 11"
+              },
+              {
+                "label": "array",
+                "value": "11, 12, 12, 13, 14"
+              },
+              {
+                "label": "swaps",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "The array is sorted; count the swaps.",
+            "cells": [
+              {
+                "label": "array",
+                "value": "11, 12, 12, 13, 14"
+              },
+              {
+                "label": "swaps",
+                "value": "9"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n²)",
+          "space": "O(1)",
+          "assumptions": "In-place fixed-pass bubble sort, excluding the teaching trace."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-bubble-inversion-swaps-012",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through bubble inversion swaps",
+        "answer": "6",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Input",
+                "value": "15, 15, 12, 13, 13"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Already ordered (or equal): keep the pair.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "0"
+              },
+              {
+                "label": "right",
+                "value": "1"
+              },
+              {
+                "label": "compared",
+                "value": "15, 15"
+              },
+              {
+                "label": "array",
+                "value": "15, 15, 12, 13, 13"
+              },
+              {
+                "label": "swaps",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Strict inversion: swap neighboring values.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "1"
+              },
+              {
+                "label": "right",
+                "value": "2"
+              },
+              {
+                "label": "compared",
+                "value": "15, 12"
+              },
+              {
+                "label": "array",
+                "value": "15, 12, 15, 13, 13"
+              },
+              {
+                "label": "swaps",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Strict inversion: swap neighboring values.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "2"
+              },
+              {
+                "label": "right",
+                "value": "3"
+              },
+              {
+                "label": "compared",
+                "value": "15, 13"
+              },
+              {
+                "label": "array",
+                "value": "15, 12, 13, 15, 13"
+              },
+              {
+                "label": "swaps",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Strict inversion: swap neighboring values.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "3"
+              },
+              {
+                "label": "right",
+                "value": "4"
+              },
+              {
+                "label": "compared",
+                "value": "15, 13"
+              },
+              {
+                "label": "array",
+                "value": "15, 12, 13, 13, 15"
+              },
+              {
+                "label": "swaps",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Strict inversion: swap neighboring values.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "0"
+              },
+              {
+                "label": "right",
+                "value": "1"
+              },
+              {
+                "label": "compared",
+                "value": "15, 12"
+              },
+              {
+                "label": "array",
+                "value": "12, 15, 13, 13, 15"
+              },
+              {
+                "label": "swaps",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Strict inversion: swap neighboring values.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "1"
+              },
+              {
+                "label": "right",
+                "value": "2"
+              },
+              {
+                "label": "compared",
+                "value": "15, 13"
+              },
+              {
+                "label": "array",
+                "value": "12, 13, 15, 13, 15"
+              },
+              {
+                "label": "swaps",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Strict inversion: swap neighboring values.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "2"
+              },
+              {
+                "label": "right",
+                "value": "3"
+              },
+              {
+                "label": "compared",
+                "value": "15, 13"
+              },
+              {
+                "label": "array",
+                "value": "12, 13, 13, 15, 15"
+              },
+              {
+                "label": "swaps",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Already ordered (or equal): keep the pair.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "0"
+              },
+              {
+                "label": "right",
+                "value": "1"
+              },
+              {
+                "label": "compared",
+                "value": "12, 13"
+              },
+              {
+                "label": "array",
+                "value": "12, 13, 13, 15, 15"
+              },
+              {
+                "label": "swaps",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Already ordered (or equal): keep the pair.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "1"
+              },
+              {
+                "label": "right",
+                "value": "2"
+              },
+              {
+                "label": "compared",
+                "value": "13, 13"
+              },
+              {
+                "label": "array",
+                "value": "12, 13, 13, 15, 15"
+              },
+              {
+                "label": "swaps",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Already ordered (or equal): keep the pair.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "0"
+              },
+              {
+                "label": "right",
+                "value": "1"
+              },
+              {
+                "label": "compared",
+                "value": "12, 13"
+              },
+              {
+                "label": "array",
+                "value": "12, 13, 13, 15, 15"
+              },
+              {
+                "label": "swaps",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "The array is sorted; count the swaps.",
+            "cells": [
+              {
+                "label": "array",
+                "value": "12, 13, 13, 15, 15"
+              },
+              {
+                "label": "swaps",
+                "value": "6"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n²)",
+          "space": "O(1)",
+          "assumptions": "In-place fixed-pass bubble sort, excluding the teaching trace."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-bubble-inversion-swaps-013",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through bubble inversion swaps",
+        "answer": "7",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Input",
+                "value": "16, 13, 15, 14, 13"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Strict inversion: swap neighboring values.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "0"
+              },
+              {
+                "label": "right",
+                "value": "1"
+              },
+              {
+                "label": "compared",
+                "value": "16, 13"
+              },
+              {
+                "label": "array",
+                "value": "13, 16, 15, 14, 13"
+              },
+              {
+                "label": "swaps",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Strict inversion: swap neighboring values.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "1"
+              },
+              {
+                "label": "right",
+                "value": "2"
+              },
+              {
+                "label": "compared",
+                "value": "16, 15"
+              },
+              {
+                "label": "array",
+                "value": "13, 15, 16, 14, 13"
+              },
+              {
+                "label": "swaps",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Strict inversion: swap neighboring values.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "2"
+              },
+              {
+                "label": "right",
+                "value": "3"
+              },
+              {
+                "label": "compared",
+                "value": "16, 14"
+              },
+              {
+                "label": "array",
+                "value": "13, 15, 14, 16, 13"
+              },
+              {
+                "label": "swaps",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Strict inversion: swap neighboring values.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "3"
+              },
+              {
+                "label": "right",
+                "value": "4"
+              },
+              {
+                "label": "compared",
+                "value": "16, 13"
+              },
+              {
+                "label": "array",
+                "value": "13, 15, 14, 13, 16"
+              },
+              {
+                "label": "swaps",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Already ordered (or equal): keep the pair.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "0"
+              },
+              {
+                "label": "right",
+                "value": "1"
+              },
+              {
+                "label": "compared",
+                "value": "13, 15"
+              },
+              {
+                "label": "array",
+                "value": "13, 15, 14, 13, 16"
+              },
+              {
+                "label": "swaps",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Strict inversion: swap neighboring values.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "1"
+              },
+              {
+                "label": "right",
+                "value": "2"
+              },
+              {
+                "label": "compared",
+                "value": "15, 14"
+              },
+              {
+                "label": "array",
+                "value": "13, 14, 15, 13, 16"
+              },
+              {
+                "label": "swaps",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Strict inversion: swap neighboring values.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "2"
+              },
+              {
+                "label": "right",
+                "value": "3"
+              },
+              {
+                "label": "compared",
+                "value": "15, 13"
+              },
+              {
+                "label": "array",
+                "value": "13, 14, 13, 15, 16"
+              },
+              {
+                "label": "swaps",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Already ordered (or equal): keep the pair.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "0"
+              },
+              {
+                "label": "right",
+                "value": "1"
+              },
+              {
+                "label": "compared",
+                "value": "13, 14"
+              },
+              {
+                "label": "array",
+                "value": "13, 14, 13, 15, 16"
+              },
+              {
+                "label": "swaps",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Strict inversion: swap neighboring values.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "1"
+              },
+              {
+                "label": "right",
+                "value": "2"
+              },
+              {
+                "label": "compared",
+                "value": "14, 13"
+              },
+              {
+                "label": "array",
+                "value": "13, 13, 14, 15, 16"
+              },
+              {
+                "label": "swaps",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Already ordered (or equal): keep the pair.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "0"
+              },
+              {
+                "label": "right",
+                "value": "1"
+              },
+              {
+                "label": "compared",
+                "value": "13, 13"
+              },
+              {
+                "label": "array",
+                "value": "13, 13, 14, 15, 16"
+              },
+              {
+                "label": "swaps",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "The array is sorted; count the swaps.",
+            "cells": [
+              {
+                "label": "array",
+                "value": "13, 13, 14, 15, 16"
+              },
+              {
+                "label": "swaps",
+                "value": "7"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n²)",
+          "space": "O(1)",
+          "assumptions": "In-place fixed-pass bubble sort, excluding the teaching trace."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-bubble-inversion-swaps-014",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through bubble inversion swaps",
+        "answer": "4",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Input",
+                "value": "17, 15, 15, 15, 15"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Strict inversion: swap neighboring values.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "0"
+              },
+              {
+                "label": "right",
+                "value": "1"
+              },
+              {
+                "label": "compared",
+                "value": "17, 15"
+              },
+              {
+                "label": "array",
+                "value": "15, 17, 15, 15, 15"
+              },
+              {
+                "label": "swaps",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Strict inversion: swap neighboring values.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "1"
+              },
+              {
+                "label": "right",
+                "value": "2"
+              },
+              {
+                "label": "compared",
+                "value": "17, 15"
+              },
+              {
+                "label": "array",
+                "value": "15, 15, 17, 15, 15"
+              },
+              {
+                "label": "swaps",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Strict inversion: swap neighboring values.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "2"
+              },
+              {
+                "label": "right",
+                "value": "3"
+              },
+              {
+                "label": "compared",
+                "value": "17, 15"
+              },
+              {
+                "label": "array",
+                "value": "15, 15, 15, 17, 15"
+              },
+              {
+                "label": "swaps",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Strict inversion: swap neighboring values.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "3"
+              },
+              {
+                "label": "right",
+                "value": "4"
+              },
+              {
+                "label": "compared",
+                "value": "17, 15"
+              },
+              {
+                "label": "array",
+                "value": "15, 15, 15, 15, 17"
+              },
+              {
+                "label": "swaps",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Already ordered (or equal): keep the pair.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "0"
+              },
+              {
+                "label": "right",
+                "value": "1"
+              },
+              {
+                "label": "compared",
+                "value": "15, 15"
+              },
+              {
+                "label": "array",
+                "value": "15, 15, 15, 15, 17"
+              },
+              {
+                "label": "swaps",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Already ordered (or equal): keep the pair.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "1"
+              },
+              {
+                "label": "right",
+                "value": "2"
+              },
+              {
+                "label": "compared",
+                "value": "15, 15"
+              },
+              {
+                "label": "array",
+                "value": "15, 15, 15, 15, 17"
+              },
+              {
+                "label": "swaps",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Already ordered (or equal): keep the pair.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "2"
+              },
+              {
+                "label": "right",
+                "value": "3"
+              },
+              {
+                "label": "compared",
+                "value": "15, 15"
+              },
+              {
+                "label": "array",
+                "value": "15, 15, 15, 15, 17"
+              },
+              {
+                "label": "swaps",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Already ordered (or equal): keep the pair.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "0"
+              },
+              {
+                "label": "right",
+                "value": "1"
+              },
+              {
+                "label": "compared",
+                "value": "15, 15"
+              },
+              {
+                "label": "array",
+                "value": "15, 15, 15, 15, 17"
+              },
+              {
+                "label": "swaps",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Already ordered (or equal): keep the pair.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "1"
+              },
+              {
+                "label": "right",
+                "value": "2"
+              },
+              {
+                "label": "compared",
+                "value": "15, 15"
+              },
+              {
+                "label": "array",
+                "value": "15, 15, 15, 15, 17"
+              },
+              {
+                "label": "swaps",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Already ordered (or equal): keep the pair.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "0"
+              },
+              {
+                "label": "right",
+                "value": "1"
+              },
+              {
+                "label": "compared",
+                "value": "15, 15"
+              },
+              {
+                "label": "array",
+                "value": "15, 15, 15, 15, 17"
+              },
+              {
+                "label": "swaps",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "The array is sorted; count the swaps.",
+            "cells": [
+              {
+                "label": "array",
+                "value": "15, 15, 15, 15, 17"
+              },
+              {
+                "label": "swaps",
+                "value": "4"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n²)",
+          "space": "O(1)",
+          "assumptions": "In-place fixed-pass bubble sort, excluding the teaching trace."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-bubble-inversion-swaps-015",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through bubble inversion swaps",
+        "answer": "8",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Input",
+                "value": "18, 17, 15, 16, 15"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Strict inversion: swap neighboring values.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "0"
+              },
+              {
+                "label": "right",
+                "value": "1"
+              },
+              {
+                "label": "compared",
+                "value": "18, 17"
+              },
+              {
+                "label": "array",
+                "value": "17, 18, 15, 16, 15"
+              },
+              {
+                "label": "swaps",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Strict inversion: swap neighboring values.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "1"
+              },
+              {
+                "label": "right",
+                "value": "2"
+              },
+              {
+                "label": "compared",
+                "value": "18, 15"
+              },
+              {
+                "label": "array",
+                "value": "17, 15, 18, 16, 15"
+              },
+              {
+                "label": "swaps",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Strict inversion: swap neighboring values.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "2"
+              },
+              {
+                "label": "right",
+                "value": "3"
+              },
+              {
+                "label": "compared",
+                "value": "18, 16"
+              },
+              {
+                "label": "array",
+                "value": "17, 15, 16, 18, 15"
+              },
+              {
+                "label": "swaps",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Strict inversion: swap neighboring values.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "3"
+              },
+              {
+                "label": "right",
+                "value": "4"
+              },
+              {
+                "label": "compared",
+                "value": "18, 15"
+              },
+              {
+                "label": "array",
+                "value": "17, 15, 16, 15, 18"
+              },
+              {
+                "label": "swaps",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Strict inversion: swap neighboring values.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "0"
+              },
+              {
+                "label": "right",
+                "value": "1"
+              },
+              {
+                "label": "compared",
+                "value": "17, 15"
+              },
+              {
+                "label": "array",
+                "value": "15, 17, 16, 15, 18"
+              },
+              {
+                "label": "swaps",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Strict inversion: swap neighboring values.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "1"
+              },
+              {
+                "label": "right",
+                "value": "2"
+              },
+              {
+                "label": "compared",
+                "value": "17, 16"
+              },
+              {
+                "label": "array",
+                "value": "15, 16, 17, 15, 18"
+              },
+              {
+                "label": "swaps",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Strict inversion: swap neighboring values.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "2"
+              },
+              {
+                "label": "right",
+                "value": "3"
+              },
+              {
+                "label": "compared",
+                "value": "17, 15"
+              },
+              {
+                "label": "array",
+                "value": "15, 16, 15, 17, 18"
+              },
+              {
+                "label": "swaps",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Already ordered (or equal): keep the pair.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "0"
+              },
+              {
+                "label": "right",
+                "value": "1"
+              },
+              {
+                "label": "compared",
+                "value": "15, 16"
+              },
+              {
+                "label": "array",
+                "value": "15, 16, 15, 17, 18"
+              },
+              {
+                "label": "swaps",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Strict inversion: swap neighboring values.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "1"
+              },
+              {
+                "label": "right",
+                "value": "2"
+              },
+              {
+                "label": "compared",
+                "value": "16, 15"
+              },
+              {
+                "label": "array",
+                "value": "15, 15, 16, 17, 18"
+              },
+              {
+                "label": "swaps",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Already ordered (or equal): keep the pair.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "0"
+              },
+              {
+                "label": "right",
+                "value": "1"
+              },
+              {
+                "label": "compared",
+                "value": "15, 15"
+              },
+              {
+                "label": "array",
+                "value": "15, 15, 16, 17, 18"
+              },
+              {
+                "label": "swaps",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "The array is sorted; count the swaps.",
+            "cells": [
+              {
+                "label": "array",
+                "value": "15, 15, 16, 17, 18"
+              },
+              {
+                "label": "swaps",
+                "value": "8"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n²)",
+          "space": "O(1)",
+          "assumptions": "In-place fixed-pass bubble sort, excluding the teaching trace."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-bubble-inversion-swaps-016",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through bubble inversion swaps",
+        "answer": "8",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Input",
+                "value": "19, 19, 18, 17, 17"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Already ordered (or equal): keep the pair.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "0"
+              },
+              {
+                "label": "right",
+                "value": "1"
+              },
+              {
+                "label": "compared",
+                "value": "19, 19"
+              },
+              {
+                "label": "array",
+                "value": "19, 19, 18, 17, 17"
+              },
+              {
+                "label": "swaps",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Strict inversion: swap neighboring values.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "1"
+              },
+              {
+                "label": "right",
+                "value": "2"
+              },
+              {
+                "label": "compared",
+                "value": "19, 18"
+              },
+              {
+                "label": "array",
+                "value": "19, 18, 19, 17, 17"
+              },
+              {
+                "label": "swaps",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Strict inversion: swap neighboring values.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "2"
+              },
+              {
+                "label": "right",
+                "value": "3"
+              },
+              {
+                "label": "compared",
+                "value": "19, 17"
+              },
+              {
+                "label": "array",
+                "value": "19, 18, 17, 19, 17"
+              },
+              {
+                "label": "swaps",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Strict inversion: swap neighboring values.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "3"
+              },
+              {
+                "label": "right",
+                "value": "4"
+              },
+              {
+                "label": "compared",
+                "value": "19, 17"
+              },
+              {
+                "label": "array",
+                "value": "19, 18, 17, 17, 19"
+              },
+              {
+                "label": "swaps",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Strict inversion: swap neighboring values.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "0"
+              },
+              {
+                "label": "right",
+                "value": "1"
+              },
+              {
+                "label": "compared",
+                "value": "19, 18"
+              },
+              {
+                "label": "array",
+                "value": "18, 19, 17, 17, 19"
+              },
+              {
+                "label": "swaps",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Strict inversion: swap neighboring values.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "1"
+              },
+              {
+                "label": "right",
+                "value": "2"
+              },
+              {
+                "label": "compared",
+                "value": "19, 17"
+              },
+              {
+                "label": "array",
+                "value": "18, 17, 19, 17, 19"
+              },
+              {
+                "label": "swaps",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Strict inversion: swap neighboring values.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "2"
+              },
+              {
+                "label": "right",
+                "value": "3"
+              },
+              {
+                "label": "compared",
+                "value": "19, 17"
+              },
+              {
+                "label": "array",
+                "value": "18, 17, 17, 19, 19"
+              },
+              {
+                "label": "swaps",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Strict inversion: swap neighboring values.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "0"
+              },
+              {
+                "label": "right",
+                "value": "1"
+              },
+              {
+                "label": "compared",
+                "value": "18, 17"
+              },
+              {
+                "label": "array",
+                "value": "17, 18, 17, 19, 19"
+              },
+              {
+                "label": "swaps",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Strict inversion: swap neighboring values.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "1"
+              },
+              {
+                "label": "right",
+                "value": "2"
+              },
+              {
+                "label": "compared",
+                "value": "18, 17"
+              },
+              {
+                "label": "array",
+                "value": "17, 17, 18, 19, 19"
+              },
+              {
+                "label": "swaps",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Already ordered (or equal): keep the pair.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "0"
+              },
+              {
+                "label": "right",
+                "value": "1"
+              },
+              {
+                "label": "compared",
+                "value": "17, 17"
+              },
+              {
+                "label": "array",
+                "value": "17, 17, 18, 19, 19"
+              },
+              {
+                "label": "swaps",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "The array is sorted; count the swaps.",
+            "cells": [
+              {
+                "label": "array",
+                "value": "17, 17, 18, 19, 19"
+              },
+              {
+                "label": "swaps",
+                "value": "8"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n²)",
+          "space": "O(1)",
+          "assumptions": "In-place fixed-pass bubble sort, excluding the teaching trace."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-bubble-inversion-swaps-017",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through bubble inversion swaps",
+        "answer": "6",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Input",
+                "value": "20, 17, 18, 18, 17"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Strict inversion: swap neighboring values.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "0"
+              },
+              {
+                "label": "right",
+                "value": "1"
+              },
+              {
+                "label": "compared",
+                "value": "20, 17"
+              },
+              {
+                "label": "array",
+                "value": "17, 20, 18, 18, 17"
+              },
+              {
+                "label": "swaps",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Strict inversion: swap neighboring values.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "1"
+              },
+              {
+                "label": "right",
+                "value": "2"
+              },
+              {
+                "label": "compared",
+                "value": "20, 18"
+              },
+              {
+                "label": "array",
+                "value": "17, 18, 20, 18, 17"
+              },
+              {
+                "label": "swaps",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Strict inversion: swap neighboring values.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "2"
+              },
+              {
+                "label": "right",
+                "value": "3"
+              },
+              {
+                "label": "compared",
+                "value": "20, 18"
+              },
+              {
+                "label": "array",
+                "value": "17, 18, 18, 20, 17"
+              },
+              {
+                "label": "swaps",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Strict inversion: swap neighboring values.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "3"
+              },
+              {
+                "label": "right",
+                "value": "4"
+              },
+              {
+                "label": "compared",
+                "value": "20, 17"
+              },
+              {
+                "label": "array",
+                "value": "17, 18, 18, 17, 20"
+              },
+              {
+                "label": "swaps",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Already ordered (or equal): keep the pair.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "0"
+              },
+              {
+                "label": "right",
+                "value": "1"
+              },
+              {
+                "label": "compared",
+                "value": "17, 18"
+              },
+              {
+                "label": "array",
+                "value": "17, 18, 18, 17, 20"
+              },
+              {
+                "label": "swaps",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Already ordered (or equal): keep the pair.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "1"
+              },
+              {
+                "label": "right",
+                "value": "2"
+              },
+              {
+                "label": "compared",
+                "value": "18, 18"
+              },
+              {
+                "label": "array",
+                "value": "17, 18, 18, 17, 20"
+              },
+              {
+                "label": "swaps",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Strict inversion: swap neighboring values.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "2"
+              },
+              {
+                "label": "right",
+                "value": "3"
+              },
+              {
+                "label": "compared",
+                "value": "18, 17"
+              },
+              {
+                "label": "array",
+                "value": "17, 18, 17, 18, 20"
+              },
+              {
+                "label": "swaps",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Already ordered (or equal): keep the pair.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "0"
+              },
+              {
+                "label": "right",
+                "value": "1"
+              },
+              {
+                "label": "compared",
+                "value": "17, 18"
+              },
+              {
+                "label": "array",
+                "value": "17, 18, 17, 18, 20"
+              },
+              {
+                "label": "swaps",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Strict inversion: swap neighboring values.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "1"
+              },
+              {
+                "label": "right",
+                "value": "2"
+              },
+              {
+                "label": "compared",
+                "value": "18, 17"
+              },
+              {
+                "label": "array",
+                "value": "17, 17, 18, 18, 20"
+              },
+              {
+                "label": "swaps",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Already ordered (or equal): keep the pair.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "0"
+              },
+              {
+                "label": "right",
+                "value": "1"
+              },
+              {
+                "label": "compared",
+                "value": "17, 17"
+              },
+              {
+                "label": "array",
+                "value": "17, 17, 18, 18, 20"
+              },
+              {
+                "label": "swaps",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "The array is sorted; count the swaps.",
+            "cells": [
+              {
+                "label": "array",
+                "value": "17, 17, 18, 18, 20"
+              },
+              {
+                "label": "swaps",
+                "value": "6"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n²)",
+          "space": "O(1)",
+          "assumptions": "In-place fixed-pass bubble sort, excluding the teaching trace."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-bubble-inversion-swaps-018",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through bubble inversion swaps",
+        "answer": "5",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Input",
+                "value": "21, 19, 18, 19, 19"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Strict inversion: swap neighboring values.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "0"
+              },
+              {
+                "label": "right",
+                "value": "1"
+              },
+              {
+                "label": "compared",
+                "value": "21, 19"
+              },
+              {
+                "label": "array",
+                "value": "19, 21, 18, 19, 19"
+              },
+              {
+                "label": "swaps",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Strict inversion: swap neighboring values.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "1"
+              },
+              {
+                "label": "right",
+                "value": "2"
+              },
+              {
+                "label": "compared",
+                "value": "21, 18"
+              },
+              {
+                "label": "array",
+                "value": "19, 18, 21, 19, 19"
+              },
+              {
+                "label": "swaps",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Strict inversion: swap neighboring values.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "2"
+              },
+              {
+                "label": "right",
+                "value": "3"
+              },
+              {
+                "label": "compared",
+                "value": "21, 19"
+              },
+              {
+                "label": "array",
+                "value": "19, 18, 19, 21, 19"
+              },
+              {
+                "label": "swaps",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Strict inversion: swap neighboring values.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "3"
+              },
+              {
+                "label": "right",
+                "value": "4"
+              },
+              {
+                "label": "compared",
+                "value": "21, 19"
+              },
+              {
+                "label": "array",
+                "value": "19, 18, 19, 19, 21"
+              },
+              {
+                "label": "swaps",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Strict inversion: swap neighboring values.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "0"
+              },
+              {
+                "label": "right",
+                "value": "1"
+              },
+              {
+                "label": "compared",
+                "value": "19, 18"
+              },
+              {
+                "label": "array",
+                "value": "18, 19, 19, 19, 21"
+              },
+              {
+                "label": "swaps",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Already ordered (or equal): keep the pair.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "1"
+              },
+              {
+                "label": "right",
+                "value": "2"
+              },
+              {
+                "label": "compared",
+                "value": "19, 19"
+              },
+              {
+                "label": "array",
+                "value": "18, 19, 19, 19, 21"
+              },
+              {
+                "label": "swaps",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Already ordered (or equal): keep the pair.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "2"
+              },
+              {
+                "label": "right",
+                "value": "3"
+              },
+              {
+                "label": "compared",
+                "value": "19, 19"
+              },
+              {
+                "label": "array",
+                "value": "18, 19, 19, 19, 21"
+              },
+              {
+                "label": "swaps",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Already ordered (or equal): keep the pair.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "0"
+              },
+              {
+                "label": "right",
+                "value": "1"
+              },
+              {
+                "label": "compared",
+                "value": "18, 19"
+              },
+              {
+                "label": "array",
+                "value": "18, 19, 19, 19, 21"
+              },
+              {
+                "label": "swaps",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Already ordered (or equal): keep the pair.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "1"
+              },
+              {
+                "label": "right",
+                "value": "2"
+              },
+              {
+                "label": "compared",
+                "value": "19, 19"
+              },
+              {
+                "label": "array",
+                "value": "18, 19, 19, 19, 21"
+              },
+              {
+                "label": "swaps",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Already ordered (or equal): keep the pair.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "0"
+              },
+              {
+                "label": "right",
+                "value": "1"
+              },
+              {
+                "label": "compared",
+                "value": "18, 19"
+              },
+              {
+                "label": "array",
+                "value": "18, 19, 19, 19, 21"
+              },
+              {
+                "label": "swaps",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "The array is sorted; count the swaps.",
+            "cells": [
+              {
+                "label": "array",
+                "value": "18, 19, 19, 19, 21"
+              },
+              {
+                "label": "swaps",
+                "value": "5"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n²)",
+          "space": "O(1)",
+          "assumptions": "In-place fixed-pass bubble sort, excluding the teaching trace."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-bubble-inversion-swaps-019",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through bubble inversion swaps",
+        "answer": "9",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Input",
+                "value": "22, 21, 21, 20, 19"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Strict inversion: swap neighboring values.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "0"
+              },
+              {
+                "label": "right",
+                "value": "1"
+              },
+              {
+                "label": "compared",
+                "value": "22, 21"
+              },
+              {
+                "label": "array",
+                "value": "21, 22, 21, 20, 19"
+              },
+              {
+                "label": "swaps",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Strict inversion: swap neighboring values.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "1"
+              },
+              {
+                "label": "right",
+                "value": "2"
+              },
+              {
+                "label": "compared",
+                "value": "22, 21"
+              },
+              {
+                "label": "array",
+                "value": "21, 21, 22, 20, 19"
+              },
+              {
+                "label": "swaps",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Strict inversion: swap neighboring values.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "2"
+              },
+              {
+                "label": "right",
+                "value": "3"
+              },
+              {
+                "label": "compared",
+                "value": "22, 20"
+              },
+              {
+                "label": "array",
+                "value": "21, 21, 20, 22, 19"
+              },
+              {
+                "label": "swaps",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Strict inversion: swap neighboring values.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "3"
+              },
+              {
+                "label": "right",
+                "value": "4"
+              },
+              {
+                "label": "compared",
+                "value": "22, 19"
+              },
+              {
+                "label": "array",
+                "value": "21, 21, 20, 19, 22"
+              },
+              {
+                "label": "swaps",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Already ordered (or equal): keep the pair.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "0"
+              },
+              {
+                "label": "right",
+                "value": "1"
+              },
+              {
+                "label": "compared",
+                "value": "21, 21"
+              },
+              {
+                "label": "array",
+                "value": "21, 21, 20, 19, 22"
+              },
+              {
+                "label": "swaps",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Strict inversion: swap neighboring values.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "1"
+              },
+              {
+                "label": "right",
+                "value": "2"
+              },
+              {
+                "label": "compared",
+                "value": "21, 20"
+              },
+              {
+                "label": "array",
+                "value": "21, 20, 21, 19, 22"
+              },
+              {
+                "label": "swaps",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Strict inversion: swap neighboring values.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "2"
+              },
+              {
+                "label": "right",
+                "value": "3"
+              },
+              {
+                "label": "compared",
+                "value": "21, 19"
+              },
+              {
+                "label": "array",
+                "value": "21, 20, 19, 21, 22"
+              },
+              {
+                "label": "swaps",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Strict inversion: swap neighboring values.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "0"
+              },
+              {
+                "label": "right",
+                "value": "1"
+              },
+              {
+                "label": "compared",
+                "value": "21, 20"
+              },
+              {
+                "label": "array",
+                "value": "20, 21, 19, 21, 22"
+              },
+              {
+                "label": "swaps",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Strict inversion: swap neighboring values.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "1"
+              },
+              {
+                "label": "right",
+                "value": "2"
+              },
+              {
+                "label": "compared",
+                "value": "21, 19"
+              },
+              {
+                "label": "array",
+                "value": "20, 19, 21, 21, 22"
+              },
+              {
+                "label": "swaps",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Strict inversion: swap neighboring values.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "0"
+              },
+              {
+                "label": "right",
+                "value": "1"
+              },
+              {
+                "label": "compared",
+                "value": "20, 19"
+              },
+              {
+                "label": "array",
+                "value": "19, 20, 21, 21, 22"
+              },
+              {
+                "label": "swaps",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "The array is sorted; count the swaps.",
+            "cells": [
+              {
+                "label": "array",
+                "value": "19, 20, 21, 21, 22"
+              },
+              {
+                "label": "swaps",
+                "value": "9"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n²)",
+          "space": "O(1)",
+          "assumptions": "In-place fixed-pass bubble sort, excluding the teaching trace."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-bubble-inversion-swaps-020",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through bubble inversion swaps",
+        "answer": "6",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Input",
+                "value": "23, 23, 21, 21, 21"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Already ordered (or equal): keep the pair.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "0"
+              },
+              {
+                "label": "right",
+                "value": "1"
+              },
+              {
+                "label": "compared",
+                "value": "23, 23"
+              },
+              {
+                "label": "array",
+                "value": "23, 23, 21, 21, 21"
+              },
+              {
+                "label": "swaps",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Strict inversion: swap neighboring values.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "1"
+              },
+              {
+                "label": "right",
+                "value": "2"
+              },
+              {
+                "label": "compared",
+                "value": "23, 21"
+              },
+              {
+                "label": "array",
+                "value": "23, 21, 23, 21, 21"
+              },
+              {
+                "label": "swaps",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Strict inversion: swap neighboring values.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "2"
+              },
+              {
+                "label": "right",
+                "value": "3"
+              },
+              {
+                "label": "compared",
+                "value": "23, 21"
+              },
+              {
+                "label": "array",
+                "value": "23, 21, 21, 23, 21"
+              },
+              {
+                "label": "swaps",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Strict inversion: swap neighboring values.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "3"
+              },
+              {
+                "label": "right",
+                "value": "4"
+              },
+              {
+                "label": "compared",
+                "value": "23, 21"
+              },
+              {
+                "label": "array",
+                "value": "23, 21, 21, 21, 23"
+              },
+              {
+                "label": "swaps",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Strict inversion: swap neighboring values.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "0"
+              },
+              {
+                "label": "right",
+                "value": "1"
+              },
+              {
+                "label": "compared",
+                "value": "23, 21"
+              },
+              {
+                "label": "array",
+                "value": "21, 23, 21, 21, 23"
+              },
+              {
+                "label": "swaps",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Strict inversion: swap neighboring values.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "1"
+              },
+              {
+                "label": "right",
+                "value": "2"
+              },
+              {
+                "label": "compared",
+                "value": "23, 21"
+              },
+              {
+                "label": "array",
+                "value": "21, 21, 23, 21, 23"
+              },
+              {
+                "label": "swaps",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Strict inversion: swap neighboring values.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "2"
+              },
+              {
+                "label": "right",
+                "value": "3"
+              },
+              {
+                "label": "compared",
+                "value": "23, 21"
+              },
+              {
+                "label": "array",
+                "value": "21, 21, 21, 23, 23"
+              },
+              {
+                "label": "swaps",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Already ordered (or equal): keep the pair.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "0"
+              },
+              {
+                "label": "right",
+                "value": "1"
+              },
+              {
+                "label": "compared",
+                "value": "21, 21"
+              },
+              {
+                "label": "array",
+                "value": "21, 21, 21, 23, 23"
+              },
+              {
+                "label": "swaps",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Already ordered (or equal): keep the pair.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "1"
+              },
+              {
+                "label": "right",
+                "value": "2"
+              },
+              {
+                "label": "compared",
+                "value": "21, 21"
+              },
+              {
+                "label": "array",
+                "value": "21, 21, 21, 23, 23"
+              },
+              {
+                "label": "swaps",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Already ordered (or equal): keep the pair.",
+            "cells": [
+              {
+                "label": "left",
+                "value": "0"
+              },
+              {
+                "label": "right",
+                "value": "1"
+              },
+              {
+                "label": "compared",
+                "value": "21, 21"
+              },
+              {
+                "label": "array",
+                "value": "21, 21, 21, 23, 23"
+              },
+              {
+                "label": "swaps",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "The array is sorted; count the swaps.",
+            "cells": [
+              {
+                "label": "array",
+                "value": "21, 21, 21, 23, 23"
+              },
+              {
+                "label": "swaps",
+                "value": "6"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n²)",
+          "space": "O(1)",
+          "assumptions": "In-place fixed-pass bubble sort, excluding the teaching trace."
+        }
+      }
+    }
+  ]
+}
