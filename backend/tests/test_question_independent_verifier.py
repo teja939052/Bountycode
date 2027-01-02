@@ -42,6 +42,27 @@ class ExactOracleTests(TestCase):
                               "correct_index": 1, "correct_answer": "O(log n)"}
         self.assertEqual(verify_payload("fixture-binary-search", complexity_payload)["status"], "passed")
 
+    def test_stack_implementation_oracle_requires_the_exact_choice_family(self):
+        prompt = "Which data structure is most suitable for implementing a stack?"
+        oracle = exact_oracle(prompt)
+        self.assertIsNotNone(oracle)
+        self.assertEqual((oracle.kind, oracle.answer), ("stack_array_implementation", "Array"))
+        payload = {"type": "mcq", "question": prompt,
+                   "options": ["Queue", "Array", "Graph", "Tree"],
+                   "correct_index": 1, "correct_answer": "Array"}
+        result = verify_payload("fixture-stack-array", payload)
+        self.assertEqual(result["status"], "passed")
+        self.assertEqual(result["oracle_kind"], "stack_array_implementation")
+        self.assertFalse(result["publication_authorized"])
+
+        changed_choices = {**payload, "options": ["Queue", "Linked list", "Graph", "Tree"]}
+        self.assertEqual(verify_payload("fixture-stack-alternative", changed_choices)["blocked_reason"],
+                         "unparseable_or_equivalent_choices")
+        extra_choice_family = {**payload, "options": ["Queue", "Array", "Graph", "Tree", "Heap"]}
+        self.assertEqual(verify_payload("fixture-stack-extra-choice", extra_choice_family)["blocked_reason"],
+                         "unparseable_or_equivalent_choices")
+        self.assertIsNone(exact_oracle("Which data structure is best for a stack?"))
+
     def test_monthly_mean_rejects_count_mismatch_and_binary_search_requires_sorted_input(self):
         self.assertIsNone(exact_oracle("A chart shows sales of 100, 120, and 150 units over four months. What is the average monthly sales?"))
         self.assertIsNone(exact_oracle("What is the time complexity of binary search on an unsorted array?"))
@@ -213,3 +234,4 @@ class ExactOracleTests(TestCase):
                 bank.write_text(json.dumps([dict(raw, question="Changed after scan")]))
                 with self.assertRaises(ValueError):
                     write_private_repair_patches(report, base / "other_private")
+
