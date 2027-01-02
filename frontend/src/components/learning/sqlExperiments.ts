@@ -189,7 +189,7 @@ export const sqlExperiments={
       {key:"right",label:"Shipment item IDs",initial:"B,C,D",help:"Matched item IDs appear once; unmatched shipment IDs remain too."},
       {key:"mode",label:"Join type",initial:"FULL",help:"FULL preserves matched rows and unmatched rows from both sides; the missing side is NULL."},
     ],
-  },,
+  },
   "kinetic.sql.extension.064.v3":{
     engine:"sqlCorrelatedMean",
     title:"Compare each employee with their department mean",
@@ -199,7 +199,7 @@ export const sqlExperiments={
     fields:[
       {key:"employees",label:"Employee:department:salary rows",initial:"e1:A:100,e2:A:200,e3:B:50,e4:B:150,e5:C:NULL,e6:C:NULL",help:"Each employee is compared with AVG(salary) from that employee's department. NULL salaries are ignored by AVG; an all-NULL department produces NULL."},
     ],
-  },,
+  },
   "kinetic.sql.extension.063.v3":{
     engine:"sqlExists",
     title:"Find customers with no paid order",
@@ -212,7 +212,7 @@ export const sqlExperiments={
       {key:"selectValue",label:"Subquery select-list expression",initial:"1",help:"NOT EXISTS checks only whether the correlated query returns rows."},
       {key:"mode",label:"Existence test",initial:"NOT EXISTS",help:"NOT EXISTS is true only when this customer has no matching paid order."},
     ],
-  },,
+  },
   "kinetic.sql.extension.062.v3":{
     engine:"sqlExists",
     title:"Keep customers with a paid order",
@@ -224,7 +224,7 @@ export const sqlExperiments={
       {key:"orders",label:"Order ID:customer ID:amount:status rows",initial:"10:1:80:paid,11:1:NULL:pending,12:2:20:paid,13:4:80:paid",help:"Use order-id:customer-id:amount-or-NULL:status rows. EXISTS checks qualifying row presence, not the projected value."},
       {key:"selectValue",label:"Subquery select-list expression",initial:"1",help:"Try 1, NULL, or amount. EXISTS returns the same Boolean result for the same rows."},
     ],
-  },,
+  },
   "kinetic.sql.extension.061.v3":{
     engine:"sqlNamedCte",
     title:"Name and read grouped totals",
@@ -235,7 +235,7 @@ export const sqlExperiments={
       {key:"rows",label:"Customer:amount order rows",initial:"1:120,2:40,1:30,3:80",help:"The WITH query groups orders by customer and sums amounts into a named totals relation."},
       {key:"name",label:"CTE name",initial:"totals",help:"The outer SELECT reads this statement-scoped name."},
     ],
-  },,
+  },
   "kinetic.sql.extension.060.v3":{
     engine:"sqlDerivedTable",
     title:"Filter a derived department table",
@@ -247,7 +247,7 @@ export const sqlExperiments={
       {key:"alias",label:"Derived table alias",initial:"d",help:"The parenthesized FROM query is named d for the outer query."},
       {key:"minCount",label:"Minimum count in outer WHERE",initial:"2",help:"Keep derived rows where d.n is at least this count."},
     ],
-  },,
+  },
   "kinetic.sql.extension.059.v3":{
     engine:"sqlInSubquery",
     title:"Trace IN subquery membership",
@@ -258,7 +258,7 @@ export const sqlExperiments={
       {key:"candidate",label:"Candidate department ID",initial:"7",help:"Use an integer or NULL."},
       {key:"values",label:"IDs returned by the subquery",initial:"2,7,NULL",help:"Use comma-separated integer IDs, NULL, or no values. A nonmatch with a NULL result is UNKNOWN, so WHERE does not keep it."},
     ],
-  },,
+  },
   "kinetic.sql.extension.066.v3":{
     engine:"sqlSetUnion",
     title:"Combine sets and remove duplicates",
@@ -270,7 +270,7 @@ export const sqlExperiments={
       {key:"right",label:"Second query values",initial:"2,3,3,4"},
       {key:"mode",label:"Set operation",initial:"UNION",help:"UNION removes duplicate result rows; it does not promise a display order without ORDER BY."},
     ],
-  },,
+  },
   "kinetic.sql.extension.065.v3":{
     engine:"sqlAll",
     title:"Compare a value with ALL subquery values",
