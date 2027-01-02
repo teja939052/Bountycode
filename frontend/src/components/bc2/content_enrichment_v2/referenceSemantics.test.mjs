@@ -112,3 +112,13 @@ test('cumulative ACK advances only when the missing prefix arrives',()=>{
  assert.match(gap.frames.at(-1).detail,/does not prove application processing/);
  assert.throws(()=>runLab('tcpCumulativeAck',{arrival:'unknown'}),/in_order or gap_first/);
 });
+
+test('direction model distinguishes displacement coordinates from total distance',()=>{
+ for(const [east,north,west] of [[3,4,3],[0,0,4],[8,6,2],[0,0,0]]){
+  const result=runLab('directionDisplacement',{east,north,west});
+  assert.deepEqual(result.result,[east-west,north]);
+  assert.equal(result.frames.at(-1).cells.find(c=>c.label==='distance').value,String(east+north+west));
+  assert.deepEqual(result.frames.at(-1).coordinate,{x:east-west,y:north});
+ }
+ assert.throws(()=>runLab('directionDisplacement',{east:-1,north:4,west:3}),/whole number/);
+});

@@ -18,7 +18,7 @@ import {sqlGroupCountExperiments} from "./sqlGroupCountExperiment";
 import {pythonGeneratorExperiments} from "./pythonGeneratorExperiment";
 import {cIntegerPromotionsExperiments} from "./cIntegerPromotionsExperiment";
 import {breakEvenExperiments} from "./breakEvenExperiment";
-import {pythonReferenceExperiments,javaReferenceExperiments,computationalThinkingExperiments,cStringExperiments,tcpAckExperiments} from "./referenceSemanticsExperiments";
+import {pythonReferenceExperiments,javaReferenceExperiments,computationalThinkingExperiments,cStringExperiments,tcpAckExperiments,directionExperiments} from "./referenceSemanticsExperiments";
 
 /** Public semantic recipes composed by the existing notebook player. A recipe
  * declares what the learner can do; assessment and release policy stay server owned. */
@@ -34,7 +34,7 @@ const recipes:Readonly<Record<string,TeachingCapabilityProfile>>=Object.freeze({
   ...backtrackingExperiments,...sqlExperiments,...representationExperiments,
   ...oopExperiments,...dbmsExperiments,...weightedGrowthExperiments,
   ...translationUnitExperiments,...successivePercentageExperiments,...fixedWindowExperiments,
-  ...cppObjectLifetimeExperiments,...dnsResolutionExperiments,...cppRAIIExperiments,...dnsSiblingExperiments,...kahnGraphExperiments,...sqlGroupCountExperiments,...pythonGeneratorExperiments,...cIntegerPromotionsExperiments,...breakEvenExperiments,...pythonReferenceExperiments,...javaReferenceExperiments,...computationalThinkingExperiments,...cStringExperiments,...tcpAckExperiments,
+  ...cppObjectLifetimeExperiments,...dnsResolutionExperiments,...cppRAIIExperiments,...dnsSiblingExperiments,...kahnGraphExperiments,...sqlGroupCountExperiments,...pythonGeneratorExperiments,...cIntegerPromotionsExperiments,...breakEvenExperiments,...pythonReferenceExperiments,...javaReferenceExperiments,...computationalThinkingExperiments,...cStringExperiments,...tcpAckExperiments,...directionExperiments,
 });
 const domains:Readonly<Record<string,string>>=Object.freeze({
   ...Object.fromEntries(Object.keys(backtrackingExperiments).map(id=>[id,"dsa"])),
@@ -60,6 +60,7 @@ const domains:Readonly<Record<string,string>>=Object.freeze({
   ...Object.fromEntries(Object.keys(computationalThinkingExperiments).map(id=>[id,"ct"])),
   ...Object.fromEntries(Object.keys(cStringExperiments).map(id=>[id,"c"])),
   ...Object.fromEntries(Object.keys(tcpAckExperiments).map(id=>[id,"cn"])),
+  ...Object.fromEntries(Object.keys(directionExperiments).map(id=>[id,"reasoning"])),
 });
 export function capabilityProfile(lessonId:string){return recipes[lessonId];}
 export function capabilityBinding(lessonId:string):TeachingCapabilityBinding|undefined {

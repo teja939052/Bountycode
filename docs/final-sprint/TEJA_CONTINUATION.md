@@ -1,5 +1,9 @@
 # Teja frontend continuation
 
+## Direction and displacement — 2027-01-02 IST
+
+Remote base `0456511447a457549fb4f7d46d199176b90da461`. Added source-bound `kinetic.reasoning.006.v1`: predict final coordinates, replay east/north/west movement on a coordinate diagram, and compare position with accumulated travel distance. Values are bounded; the model is illustrative. Cohort bindings 45→46/100; human review, independent assessment and release gates remain unverified. Focused model 11/11, frontend/registry 17/17, source/hash cohort 101/101. No new typecheck, browser or PostgreSQL verification this batch; no trust or learner state changed. Continue private assessment supply, v2 integration and remaining source-backed scenes. Revert this commit for rollback.
+
 ## TCP cumulative acknowledgment — 2027-01-02 IST
 
 Remote base `937428c6d747ea728e24f198b76ef200e277de70`. Added source-bound `kinetic.cn.016.v1` to shared replay: predict the cumulative ACK after in-order or gap-first delivery, then inspect progression after the missing prefix arrives. Explicit assumptions include initial expected byte 100 and buffering of out-of-order bytes; an ACK does not assert application processing. This is an illustrative deterministic model, not captured network traffic. Cohort bindings 44→45/100; learning, visual review and release gates remain unverified. Focused model 10/10, frontend/registry 16/16 and cohort source/hash 101/101. Prior typecheck passed; current batch has not run typecheck. No trust or learner state changed. Continue private assessment supply, schema v2 integration, remaining scenes and actual browser/PostgreSQL verification. Revert this commit for rollback.

@@ -127,3 +127,15 @@ it("shows why an out-of-order TCP arrival keeps the cumulative ACK at the gap",a
  fireEvent.click(screen.getByRole("button",{name:"Build and compare trace"}));
  expect(screen.getByRole("status")).toHaveTextContent("Prediction matched. First cumulative ACK: 100");
 });
+
+it("compares a direction journey with its displacement",async()=>{
+ render(<ConceptExperiment lessonId="kinetic.reasoning.006.v1" skill="reasoning.direction_sense"/>);
+ const answer=await screen.findByLabelText("Predict the final coordinates, such as [0,4]");
+ fireEvent.change(answer,{target:{value:"[0,4]"}});
+ fireEvent.click(screen.getByRole("button",{name:"Build and compare trace"}));
+ expect(screen.getByRole("status")).toHaveTextContent("Prediction matched. Final position (east, north): [0,4]");
+ fireEvent.change(screen.getByLabelText("West distance (km)"),{target:{value:"5"}});
+ fireEvent.change(answer,{target:{value:"[-2,4]"}});
+ fireEvent.click(screen.getByRole("button",{name:"Build and compare trace"}));
+ expect(screen.getByRole("status")).toHaveTextContent("Prediction matched. Final position (east, north): [-2,4]");
+});

@@ -86,3 +86,14 @@ export const tcpAckExperiments={
   ],
  },
 } satisfies Record<string,TeachingCapabilityProfile>;
+
+export const directionExperiments={
+ "kinetic.reasoning.006.v1":{
+  engine:"directionDisplacement",title:"Separate distance traveled from displacement",predictionLabel:"Predict the final coordinates, such as [0,4]",resultLabel:"Final position (east, north)",
+  fields:[
+   {key:"east",label:"East distance (km)",initial:"3",help:"Enter a whole number from 0 to 100."},
+   {key:"north",label:"North distance (km)",initial:"4",help:"Enter a whole number from 0 to 100."},
+   {key:"west",label:"West distance (km)",initial:"3",help:"Enter a whole number from 0 to 100."},
+  ],
+ },
+} satisfies Record<string,TeachingCapabilityProfile>;

@@ -192,4 +192,15 @@ function tcpCumulativeAck(input){
  const source=['next_expected = 100',...events.map(([a,b])=>`receive(${a}, ${b})  # inclusive byte range`)].join('\n');
  return {source,frames,result:ordered?200:100};
 }
-export const referenceSemantics={pythonComprehension:comprehension,pythonDefaultList:defaults,javaPassByValue,pythonNames,javaHashLookup,javaToolchain,reportDecomposition,prefixInvariant,cNullTerminator,tcpCumulativeAck};
+function directionDisplacement(input){
+ const east=integer(input.east,'East distance',0,100),north=integer(input.north,'North distance',0,100),west=integer(input.west,'West distance',0,100);
+ let x=0,y=0,distance=0;
+ const states=[['Start',0,0,0,'Begin at the origin.'],['Walk east',east,0,east,'East increases the horizontal coordinate.'],['Walk north',east,north,east+north,'North increases the vertical coordinate.'],['Walk west',east-west,north,east+north+west,'West reduces the horizontal coordinate.']];
+ const frames=states.map(([title,nx,ny,travel,detail],index)=>{
+  x=nx;y=ny;distance=travel;
+  return {...frame(title,detail,Math.max(1,index),{x,y,distance},['Position','Distance traveled'],[[`(${x}, ${y})`,distance]]),coordinate:{x,y}};
+ });
+ const source=[`walk east ${east} km`,`walk north ${north} km`,`walk west ${west} km`].join('\n');
+ return {source,frames,result:[x,y]};
+}
+export const referenceSemantics={pythonComprehension:comprehension,pythonDefaultList:defaults,javaPassByValue,pythonNames,javaHashLookup,javaToolchain,reportDecomposition,prefixInvariant,cNullTerminator,tcpCumulativeAck,directionDisplacement};
