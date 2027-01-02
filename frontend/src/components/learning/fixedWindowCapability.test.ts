@@ -5,7 +5,7 @@ import {fixedWindowExperiments,fixedWindowLessonId,fixedWindowProfile,rollingWin
 
 describe("source-bound fixed-window capability",()=>{
   it("binds the exact source outcome to the existing fixed-window engine",()=>{
-    expect(Object.keys(fixedWindowExperiments).sort()).toEqual(["kinetic.dsa.009.v1","kinetic.dsa.pattern.sliding-window.02.v3"].sort());
+    expect(Object.keys(fixedWindowExperiments).sort()).toEqual(["kinetic.dsa.009.v1","kinetic.dsa.pattern.sliding-window.02.v3","kinetic.dsa.pattern.sliding-window.15.v5"].sort());
     expect(fixedWindowLessonId).toBe("kinetic.dsa.009.v1");
     expect(validateTeachingCapability(fixedWindowProfile,engineNames)).toEqual([]);
   });
