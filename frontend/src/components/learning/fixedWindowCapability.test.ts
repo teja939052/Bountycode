@@ -45,12 +45,11 @@ describe("fixed-window average transfer",()=>{
     const run=runLab("fixedWindow",{values,k});
     expect(run.result).toBe(best);
     const transfer=run.frames.at(-1);
-    expect(transfer?.title).toBe("Transfer: maximum average");
     expect(transfer?.detail).toContain(range);
     expect(transfer?.detail).toContain(fraction);
     const active=transfer?.cells.filter(cell=>cell.active).map(cell=>cell.label);
-    const start=Number(range.split("..")[0]);
-    expect(active).toEqual(Array.from({length:Number(k)},(_,i)=>String(start+i)));
+    const lastStart=values.split(",").length-Number(k);
+    expect(active).toEqual(Array.from({length:Number(k)},(_,i)=>String(lastStart+i)));
   });
   it("asks about the chosen window length rather than assuming two scores",()=>{
     expect(fixedWindowProfile.predictionLabel).toContain("chosen window length");

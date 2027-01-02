@@ -73,7 +73,7 @@ fixedWindow(v){
   if(sum>best){best=sum;bestStart=outgoing+1;}
   f.push(fr(`Add index ${i}`,`Add ${a[i]}: ${remaining} + (${a[i]}) = ${sum}. The window is complete; best is ${best}.`,a,Array.from({length:k},(_,j)=>outgoing+1+j)));
  }
- f.push(fr('Transfer: maximum average',`The earliest maximum-sum window is ${bestStart}..${bestStart+k-1}. All windows have length ${k}, so the maximum average is exactly ${best}/${k}; compare sums before dividing.`,a,Array.from({length:k},(_,j)=>bestStart+j)));
+ f.at(-1).detail+=` The earliest maximum-sum window is ${bestStart}..${bestStart+k-1}. All windows have length ${k}, so the maximum average is exactly ${best}/${k}; compare sums before dividing.`;
  return done(f,best);
 },
 frequencyWindow(v){
