@@ -5,6 +5,17 @@ import ConceptExperiment from "./ConceptExperiment";
 afterEach(cleanup);
 beforeAll(async()=>{await import("./ComputedModelExperiment")});
 
+it("binds the existing nonpreemptive SJF foundation to a completion trace",async()=>{
+ render(<ConceptExperiment skill="os.cpu_scheduling_algorithms" lessonId="kinetic.os.006.v2"/>);
+ fireEvent.change(await screen.findByLabelText("Ready jobs and CPU bursts"),{target:{value:"A:6,B:2,C:4"}});
+ fireEvent.change(screen.getByLabelText("Predict nonpreemptive job order"),{target:{value:"B, C, A"}});
+ fireEvent.click(screen.getByRole("button",{name:"Build and compare trace"}));
+ expect(screen.getByRole("status")).toHaveTextContent("Prediction matched.");
+ expect(screen.getByRole("status")).toHaveTextContent("Execution order: B, C, A");
+ fireEvent.click(screen.getByRole("button",{name:"Next"}));
+ expect(screen.getByText("Completion")).toBeInTheDocument();
+});
+
 it("binds the existing round-robin source to editable queue rotation and a prediction",async()=>{
  render(<ConceptExperiment skill="os.cpu_scheduling_algorithms" lessonId="kinetic.os.007.v2"/>);
  fireEvent.change(await screen.findByLabelText("Ready jobs and CPU bursts"),{target:{value:"A:5,B:3"}});
