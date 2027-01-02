@@ -33,3 +33,34 @@ it("changing the default strategy produces a genuinely different result",async()
  expect(screen.getByLabelText("First changed recorded state")).toHaveTextContent("list A");
  expect(screen.getByLabelText("First changed recorded state")).toHaveTextContent("None");
 });
+
+it("aliasing and copying keep distinct list identities and computed outputs",async()=>{
+ render(<ConceptExperiment lessonId="kinetic.python.001.v1" skill="python.object_references"/>);
+ const prediction=await screen.findByLabelText("Predict the list printed by a, such as [1,2]");
+ fireEvent.change(prediction,{target:{value:"[1,2]"}});
+ fireEvent.click(screen.getByRole("button",{name:"Build and compare trace"}));
+ expect(screen.getByRole("status")).toHaveTextContent("Printed list: [1,2]");
+ fireEvent.click(screen.getByRole("button",{name:"Next"}));
+ expect(screen.getByRole("img",{name:"Connections. a to A, b to A"})).toBeInTheDocument();
+ fireEvent.change(screen.getByLabelText("Binding strategy"),{target:{value:"copy"}});
+ expect(screen.queryByRole("status")).toBeNull();
+ fireEvent.change(prediction,{target:{value:"[1]"}});
+ fireEvent.click(screen.getByRole("button",{name:"Build and compare trace"}));
+ expect(screen.getByRole("status")).toHaveTextContent("Prediction matched. Printed list: [1]");
+ expect(screen.getByLabelText("First changed recorded state")).toHaveTextContent("Step 2");
+ fireEvent.click(screen.getByRole("button",{name:"Next"}));
+ expect(screen.getByRole("img",{name:"Connections. a to A, b to B"})).toBeInTheDocument();
+});
+
+it("same Java hash does not imply equal lookup keys",async()=>{
+ render(<ConceptExperiment lessonId="kinetic.java.023.v1" skill="java.collections_framework"/>);
+ const prediction=await screen.findByLabelText("Predict the lookup value, or NULL");
+ fireEvent.change(prediction,{target:{value:"7"}});
+ fireEvent.click(screen.getByRole("button",{name:"Build and compare trace"}));
+ expect(screen.getByRole("status")).toHaveTextContent("Prediction matched. Lookup result: 7");
+ fireEvent.change(screen.getByLabelText("Stored String key"),{target:{value:"Aa"}});
+ fireEvent.change(screen.getByLabelText("Lookup String key"),{target:{value:"BB"}});
+ fireEvent.change(prediction,{target:{value:"NULL"}});
+ fireEvent.click(screen.getByRole("button",{name:"Build and compare trace"}));
+ expect(screen.getByRole("status")).toHaveTextContent("Prediction matched. Lookup result: NULL");
+});

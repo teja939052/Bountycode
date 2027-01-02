@@ -76,4 +76,45 @@ function javaPassByValue(input){
  ];
  return {source,frames,result:mutation};
 }
-export const referenceSemantics={pythonComprehension:comprehension,pythonDefaultList:defaults,javaPassByValue};
+function pythonNames(input){
+ const a=integer(input.initial,'Initial element',-1000,1000),b=integer(input.append,'Appended element',-1000,1000);
+ const mode=String(input.mode);
+ if(!['alias','copy'].includes(mode))throw Error('Choose alias or copy.');
+ const alias=mode==='alias',target=alias?'A':'B';
+ const source=`a = [${a}]\nb = ${alias?'a':'a.copy()'}\nb.append(${b})\nprint(a)`;
+ const headers=['Name','Object identity','List contents'];
+ const result=alias?[a,b]:[a];
+ const frames=[
+  frame('Create list A','The name a is bound to a list object.',1,{a:'A','A':list([a])},headers,[['a','A',list([a])]]),
+  frame('Bind b',alias?'Assignment binds b to the same list; it does not copy the object.':'A shallow copy makes a second outer list.',2,{a:'A',b:target},headers,[['a','A',list([a])],['b',target,list([a])]]),
+  frame('Append through b','Append mutates the list object that b references.',3,{a:'A',b:target,'a contents':list(result),'b contents':list([a,b])},headers,[['a','A',list(result)],['b',target,list([a,b])]]),
+  frame('Print a','The name a still points to its original object.',4,{output:list(result)},headers,[['a','A',list(result)]]),
+ ];
+ const visual=(bound,mutated)=>({kind:'network',directed:true,nodes:[
+  {id:'a',label:'a',x:65,y:65,status:'idle'},
+  ...(bound?[{id:'b',label:'b',x:65,y:145,status:'idle'}]:[]),
+  {id:'A',label:'A',x:280,y:65,status:mutated&&alias?'active':'idle'},
+  ...(bound&&!alias?[{id:'B',label:'B',x:280,y:145,status:mutated?'active':'idle'}]:[]),
+ ],edges:[{from:'a',to:'A'},...(bound?[{from:'b',to:target}]:[])]});
+ frames.forEach((snapshot,index)=>{snapshot.visual=visual(index>0,index>1)});
+ return {source,frames,result};
+}
+
+function javaStringHash(value){let hash=0;for(let i=0;i<value.length;i++)hash=(Math.imul(hash,31)+value.charCodeAt(i))|0;return hash;}
+function javaHashLookup(input){
+ const insert=String(input.insert),lookup=String(input.lookup),value=integer(input.value,'Stored value',-1000,1000);
+ if(![insert,lookup].every(key=>/^[A-Za-z0-9_]{1,20}$/.test(key)))throw Error('Use 1–20 letters, digits or underscores in each key.');
+ const equal=insert===lookup,ih=javaStringHash(insert),lh=javaStringHash(lookup),result=equal?value:null;
+ const source=`import java.util.*;\nclass Main {\n    public static void main(String[] args) {\n        Map<String,Integer> m = new HashMap<>();\n        m.put(new String("${insert}"), ${value});\n        System.out.println(m.get(new String("${lookup}")));\n    }\n}`;
+ const headers=['String object','Contents','String.hashCode()'];
+ const stored=['A',insert,ih],query=['B',lookup,lh];
+ const frames=[
+  frame('Store the entry','A new String object A is a key. Its contents determine its String hash code.',5,{key:insert,hash:ih,value},headers,[stored]),
+  frame('Create the lookup key','The lookup uses a distinct String object B, even when its contents are equal.',6,{key:lookup,hash:lh},headers,[stored,query]),
+  frame('Compare hash codes',ih===lh?'Equal hash codes allow a possible match; they do not prove equality.':'Different String hash codes rule out equality.',6,{'stored hash':ih,'lookup hash':lh},headers,[stored,query]),
+  frame('Compare contents',equal?'String.equals matches equal contents.':'Unequal contents are distinct keys, even in a hash collision.',6,{equals:equal},headers,[stored,query]),
+  frame('Return lookup result',equal?'The matching entry supplies the stored value.':'No equal key is stored, so get returns null.',6,{output:result===null?'NULL':result},['Lookup','Result'],[[lookup,result===null?'NULL':result]]),
+ ];
+ return {source,frames,result};
+}
+export const referenceSemantics={pythonComprehension:comprehension,pythonDefaultList:defaults,javaPassByValue,pythonNames,javaHashLookup};

@@ -2,6 +2,14 @@ import type {TeachingCapabilityProfile} from "./teachingCapabilityRegistry";
 
 /** Exact source examples, with bounded alterations on the same mechanism. */
 export const pythonReferenceExperiments={
+ "kinetic.python.001.v1":{
+  engine:"pythonNames",title:"Names bind to list objects",predictionLabel:"Predict the list printed by a, such as [1,2]",resultLabel:"Printed list",
+  fields:[
+   {key:"initial",label:"Initial list element",initial:"1",help:"The authored example starts with a=[1]."},
+   {key:"append",label:"Element appended through b",initial:"2",help:"The append mutates the object b references."},
+   {key:"mode",label:"Binding strategy",initial:"alias",help:"Enter alias for b=a or copy for b=a.copy()."},
+  ],
+ },
  "kinetic.python.018.v1":{
   engine:"pythonComprehension",title:"Filter before transforming a list",predictionLabel:"Predict the resulting list, such as [1,4]",resultLabel:"Resulting list",
   fields:[
@@ -18,6 +26,14 @@ export const pythonReferenceExperiments={
  },
 } satisfies Record<string,TeachingCapabilityProfile>;
 export const javaReferenceExperiments={
+ "kinetic.java.023.v1":{
+  engine:"javaHashLookup",title:"Hash codes narrow a lookup; equality selects the key",predictionLabel:"Predict the lookup value, or NULL",resultLabel:"Lookup result",
+  fields:[
+   {key:"insert",label:"Stored String key",initial:"id",help:"The authored map uses new String(\"id\"). Try Aa and BB for a collision."},
+   {key:"lookup",label:"Lookup String key",initial:"id",help:"This is a separate String object. Compare equal and unequal contents."},
+   {key:"value",label:"Stored integer",initial:"7",help:"The map contains one entry. Use a whole number from −1000 to 1000."},
+  ],
+ },
  "kinetic.java.011.v1":{
   engine:"javaPassByValue",title:"Follow an array reference through a Java call",predictionLabel:"Predict x[0] after the method returns",resultLabel:"Caller array element",
   fields:[

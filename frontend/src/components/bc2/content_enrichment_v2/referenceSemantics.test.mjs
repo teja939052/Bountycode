@@ -42,3 +42,29 @@ test('rejects invalid bounds before model creation',()=>{
  assert.throws(()=>runLab('pythonDefaultList',{mode:'fresh',values:''}),/Enter Call value/);
  assert.throws(()=>runLab('javaPassByValue',{initial:1,mutation:2,replacement:'oops'}),/whole number/);
 });
+
+test('Python alias and shallow-copy contrast matches native list output',{skip:!nativePython},()=>{
+ for(const mode of ['alias','copy'])for(const [initial,append] of [[1,2],[-5,0],[8,8]]){
+  const r=runLab('pythonNames',{initial,append,mode});
+  assert.deepEqual(r.result,python(r.source));
+  assert.equal(r.frames[1].rows[1][1],mode==='alias'?'A':'B');
+ }
+});
+
+test('Java String content equality and hash collisions match native HashMap lookup',{skip:!nativeJava},()=>{
+ const dir=mkdtempSync(join(tmpdir(),'bounty-java-hash-'));
+ try{
+  for(const [insert,lookup,value] of [['id','id',7],['Aa','BB',8],['id','other',4],['negative_hash_key','negative_hash_key',-5]]){
+   const r=runLab('javaHashLookup',{insert,lookup,value}),file=join(dir,'Main.java');
+   writeFileSync(file,r.source);
+   const native=spawnSync('java',[file],{encoding:'utf8',timeout:15000});
+   assert.equal(native.status,0,native.stderr);
+   assert.equal(r.result,native.stdout.trim()==='null'?null:Number(native.stdout.trim()));
+   const hashSource=r.source.replace('System.out.println(m.get(new String("'+lookup+'")));',`System.out.println("${insert}".hashCode()+","+"${lookup}".hashCode());`);
+   writeFileSync(file,hashSource);
+   const hashes=spawnSync('java',[file],{encoding:'utf8',timeout:15000});
+   assert.equal(hashes.status,0,hashes.stderr);
+   assert.deepEqual(r.frames[2].rows.map(row=>row[2]),hashes.stdout.trim().split(',').map(Number));
+  }
+ }finally{rmSync(dir,{recursive:true,force:true});}
+});
