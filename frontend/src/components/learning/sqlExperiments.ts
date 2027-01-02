@@ -155,6 +155,17 @@ export const sqlExperiments={
     ],
   },
 
+  "kinetic.sql.extension.058.v3":{
+    engine:"sqlScalarSubquery",
+    title:"Check scalar subquery cardinality",
+    predictionLabel:"Predict the scalar result (number, NULL, or ERROR)",
+    predictionProjection:"scalar-subquery-result",
+    resultLabel:"Scalar subquery result",
+    fields:[
+      {key:"values",label:"One-column subquery result rows",initial:"42",help:"Use zero, one, or multiple comma-separated values to inspect scalar cardinality. An ungrouped AVG still returns one row, whose value is NULL when its input is empty."},
+    ],
+  },
+
   "kinetic.sql.extension.057.v3":{
     engine:"sqlJoin",
     title:"Keep every customer",

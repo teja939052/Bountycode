@@ -170,3 +170,18 @@ it("preserves every right-side customer and null-extends missing orders",()=>{
  expect(model.result.filter(([,customer])=>customer!==null).map(([,customer])=>customer)).toContain(2);
  expect(model.result.filter(([order])=>order===null).map(([,customer])=>customer)).toEqual([2,4]);
 });
+
+
+it("models scalar subquery zero, one, and multiple row cardinality",()=>{
+ const empty=runLab("sqlScalarSubquery",{values:""});
+ expect(empty.result).toBeNull();
+ expect(projectPrediction(empty,"scalar-subquery-result")).toBeNull();
+ expect(empty.frames.at(-1).detail).toContain("UNKNOWN");
+ const one=runLab("sqlScalarSubquery",{values:"42"});
+ expect(one.result).toBe(42);
+ expect(projectPrediction(one,"scalar-subquery-result")).toBe(42);
+ const many=runLab("sqlScalarSubquery",{values:"42,43"});
+ expect(many.result).toBe("ERROR: scalar subquery returned more than one row");
+ expect(many.frames.at(-1).detail).toContain("cannot return more than one row");
+ expect(()=>runLab("sqlScalarSubquery",{values:Array(13).fill("1").join(",")})).toThrow("Use at most 12 subquery result rows.");
+});

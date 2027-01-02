@@ -88,4 +88,23 @@ function sqlRecursiveNumbers(input){
   return {frames,result:rows.length,rows};
 }
 
-export const sqlModels={sqlLag,sqlWindowFrame,sqlTopN,sqlRecursiveNumbers};
+function sqlScalarSubquery(input){
+  const raw=String(input.values??"").trim();
+  const values=raw?raw.split(",").map(value=>whole(value,-100000,100000)):[];
+  if(values.length>12)throw Error("Use at most 12 subquery result rows.");
+  const frames=[frame("Run the inner query","A scalar subquery must return exactly one column and at most one row.",values.map((value,index)=>({id:index+1,value})))];
+  let result;
+  if(values.length===0){
+    result=null;
+    frames.push(frame("Check scalar cardinality","Zero rows produce a scalar NULL. In a comparison, the result is UNKNOWN, so a WHERE clause does not keep the row.",[{id:1,n:"NULL"}]));
+  }else if(values.length===1){
+    result=values[0];
+    frames.push(frame("Extract the scalar","One row with one column supplies the scalar value.",[{id:1,n:result}]));
+  }else{
+    result="ERROR: scalar subquery returned more than one row";
+    frames.push(frame("Reject multiple rows","A scalar subquery cannot return more than one row; SQL reports a cardinality error.",values.map((value,index)=>({id:index+1,value}))));
+  }
+  return {frames,result};
+}
+
+export const sqlModels={sqlLag,sqlWindowFrame,sqlTopN,sqlRecursiveNumbers,sqlScalarSubquery};

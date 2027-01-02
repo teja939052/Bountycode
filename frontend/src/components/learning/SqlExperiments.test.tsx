@@ -174,3 +174,12 @@ it("shows unmatched customers retained by a RIGHT JOIN",async()=>{
   expect(screen.getByRole("status")).toHaveTextContent("Prediction matched. Right-preserved order/customer rows: 5");
   expect(screen.getByRole("region",{name:"Keep every customer"})).toBeTruthy();
 });
+
+
+it("renders the scalar subquery cardinality experiment",async()=>{
+  render(<ConceptExperiment skill="sql.subqueries" lessonId="kinetic.sql.extension.058.v3"/>);
+  fireEvent.change(await screen.findByLabelText("Predict the scalar result (number, NULL, or ERROR)"),{target:{value:"42"}});
+  fireEvent.click(screen.getByRole("button",{name:"Build and compare trace"}));
+  expect(screen.getByRole("status")).toHaveTextContent("Prediction matched. Scalar subquery result: 42");
+  expect(screen.getByRole("region",{name:"Check scalar subquery cardinality"})).toBeTruthy();
+});
