@@ -109,3 +109,45 @@ async def test_in_subquery_null_membership_matches_postgres_and_lesson_model():
     finally:
         await connection.execute(f"DROP SCHEMA IF EXISTS {schema} CASCADE")
         await connection.close()
+
+
+@pytest.mark.asyncio
+async def test_derived_table_group_filter_matches_postgres_and_lesson_model():
+    url=os.environ.get("SUPABASE_DB_URL","")
+    parsed=urlsplit(url)
+    cluster=os.environ.get("BOUNTYCODE_TEST_CLUSTER_NAME","")
+    if (parsed.scheme!="postgresql+asyncpg" or parsed.hostname not in {"127.0.0.1","localhost"}
+            or parsed.path!="/bountycode_test" or parsed.username!="bountyops_test"
+            or not cluster.startswith("bountycode-release-") or parsed.query or parsed.fragment):
+        pytest.fail("Use the maintained disposable PostgreSQL release runner")
+    connection=await asyncpg.connect(url.replace("postgresql+asyncpg://","postgresql://",1),timeout=10)
+    schema="teja_derived_table_"+uuid4().hex
+    inputs={"rows":"East:e1,East:e2,West:w1,North:n1,North:n2,North:n3","alias":"d","minCount":"2"}
+    try:
+        identity=await connection.fetchrow(
+            "SELECT current_database(), current_user, host(inet_server_addr()), current_setting('cluster_name')")
+        assert tuple(identity)==("bountycode_test","bountyops_test",
+                                 os.environ["BOUNTYCODE_TEST_SERVER_ADDRESS"],cluster)
+        await connection.execute(f"CREATE SCHEMA {schema}")
+        await connection.execute(f"SET search_path TO {schema}")
+        await connection.execute("SET statement_timeout='5s'")
+        await connection.execute("CREATE TABLE employees(department text NOT NULL, employee_id text PRIMARY KEY)")
+        entries=[(department,employee) for pair in inputs["rows"].split(",") for department,employee in [pair.split(":")]]
+        await connection.executemany("INSERT INTO employees VALUES ($1,$2)",entries)
+        actual=await connection.fetch(
+            "SELECT d.department,d.n FROM (SELECT department,COUNT(*) AS n FROM employees GROUP BY department) AS d WHERE d.n >= $1 ORDER BY d.department",
+            int(inputs["minCount"]))
+        proc=subprocess.run([
+            "node","--input-type=module","--eval",
+            "import fs from 'node:fs';const {runLab}=await import(process.argv[1]);"
+            "const input=JSON.parse(fs.readFileSync(0,'utf8'));"
+            "console.log(JSON.stringify(runLab('sqlDerivedTable',input)));",ENGINE.as_uri(),
+        ],input=json.dumps(inputs),text=True,capture_output=True,check=True,timeout=15)
+        modeled=json.loads(proc.stdout)
+        actual_rows=[(row["department"],row["n"]) for row in actual]
+        model_rows=[(row["department"],row["n"]) for row in modeled["derived"]]
+        assert actual_rows==model_rows==[("East",2),("North",3)]
+        assert modeled["result"]==len(actual_rows)
+    finally:
+        await connection.execute(f"DROP SCHEMA IF EXISTS {schema} CASCADE")
+        await connection.close()
