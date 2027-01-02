@@ -5,6 +5,18 @@ import ConceptExperiment from "./ConceptExperiment";
 afterEach(cleanup);
 beforeAll(async()=>{await import("./ComputedModelExperiment")});
 
+it("requires failed pull-request checks to be investigated",async()=>{
+ render(<ConceptExperiment skill="software_engineering.code_review" lessonId="kinetic.git_se.009.v2"/>);
+ const prediction=await screen.findByLabelText("Predict next review step");
+ fireEvent.change(prediction,{target:{value:"investigate failures"}});
+ fireEvent.click(screen.getByRole("button",{name:"Build and compare trace"}));
+ expect(screen.getByRole("status")).toHaveTextContent("Next step: investigate failures");
+ fireEvent.change(screen.getByLabelText("Automated checks"),{target:{value:"pass"}});
+ fireEvent.change(prediction,{target:{value:"await review"}});
+ fireEvent.click(screen.getByRole("button",{name:"Build and compare trace"}));
+ expect(screen.getByRole("status")).toHaveTextContent("Next step: await review");
+});
+
 it("compares reset modes across HEAD, index and tracked working files",async()=>{
  render(<ConceptExperiment skill="software_engineering.git_version_control" lessonId="kinetic.git_se.011.v2"/>);
  const mode=await screen.findByLabelText("Reset mode");
