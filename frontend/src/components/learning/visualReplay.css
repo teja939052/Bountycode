@@ -62,3 +62,9 @@
 .vr-canvas[data-layout=array] .vr-cells{gap:4px}
 .vr-canvas[data-layout=array] .vr-cell{flex:0 1 auto;min-width:52px;text-align:center}
 @media(max-width:480px){.vr-canvas[data-layout=flow] .vr-cells,.vr-canvas[data-layout=timeline] .vr-cells{display:grid;gap:18px}.vr-arrow{right:auto;left:50%;top:auto;bottom:-20px;transform:translateX(-50%) rotate(90deg)}}
+.vr-proportion{width:min(100%,460px);margin:0 auto 12px;padding:12px;border:1px solid #cbd5e1;border-radius:10px;background:#fff}
+.vr-proportion-label{display:flex;justify-content:space-between;gap:12px;font-size:.85rem;color:#334155}
+.vr-proportion-track{height:20px;margin-top:10px;overflow:hidden;border:1px solid #94a3b8;border-radius:999px;background:repeating-linear-gradient(90deg,#f1f5f9 0,#f1f5f9 calc(10% - 1px),#cbd5e1 calc(10% - 1px),#cbd5e1 10%)}
+.vr-proportion-fill{display:block;height:100%;background:#0f766e;border-right:2px solid #064e3b}
+.vr-proportion p{margin:8px 0 0;color:#475569;font-size:.75rem}
+.vr-number-line text{font-size:12px}
