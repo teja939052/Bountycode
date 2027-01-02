@@ -254,8 +254,10 @@ class PostgresAssessmentService:
     async def get_coding_submission(
         self,
         submission_id: UUID,
+        *,
+        lock: bool = False,
     ) -> Optional[CodingSubmission]:
-        return await self.submission_repo.get_by_id(submission_id)
+        return await self.submission_repo.get_by_id(submission_id, lock=lock)
 
     async def list_user_submissions(
         self,
