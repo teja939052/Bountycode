@@ -549,4 +549,18 @@ function sqlExplainSemantics(input){
   return {frames,result};
 }
 
-export const sqlModels={sqlLag,sqlWindowFrame,sqlTopN,sqlRecursiveNumbers,sqlScalarSubquery,sqlInSubquery,sqlDerivedTable,sqlNamedCte,sqlExists,sqlCorrelatedMean,sqlAll,sqlSetUnion,sqlPrimaryKey,sqlForeignKey,sqlUniqueConstraint,sqlCheckConstraint,sqlInsertExplicit,sqlUpdate,sqlDelete,sqlCreateTable,sqlTransactionDecision,sqlSavepoint,sqlIndexPrefix,sqlIndexMaintenance,sqlExplainSemantics};
+function sqlSargableRange(input){
+  const column=String(input.column??"").trim(),shape=String(input.shape??"");
+  if(!/^[A-Za-z_][A-Za-z0-9_]{0,23}$/.test(column))throw Error("Use a simple timestamp column name.");
+  if(!["DIRECT RANGE","WRAPPED FUNCTION"].includes(shape))throw Error("Choose direct range or wrapped function.");
+  const result=shape==="DIRECT RANGE"?"DIRECT RANGE SHAPE":"WRAPPED COLUMN FUNCTION";
+  const predicate=shape==="DIRECT RANGE"?`${column} >= start AND ${column} < end`:`DATE(${column}) = day`;
+  const frames=[
+    frame("Read equivalent filter intent","Filter rows in one day-sized timestamp interval; the exact timezone/day boundaries must match the application.",[{id:1,column,shape}]),
+    frame("Inspect predicate shape",`${predicate}. A direct half-open range is generally more amenable to an ordinary index than wrapping the indexed column.`,[{id:1,predicate,result}]),
+    frame("Avoid claiming a plan","Index use remains optimizer- and DBMS-dependent; verify with the target system's EXPLAIN output.",[{id:1,plan:"not fetched"}]),
+  ];
+  return {frames,result};
+}
+
+export const sqlModels={sqlLag,sqlWindowFrame,sqlTopN,sqlRecursiveNumbers,sqlScalarSubquery,sqlInSubquery,sqlDerivedTable,sqlNamedCte,sqlExists,sqlCorrelatedMean,sqlAll,sqlSetUnion,sqlPrimaryKey,sqlForeignKey,sqlUniqueConstraint,sqlCheckConstraint,sqlInsertExplicit,sqlUpdate,sqlDelete,sqlCreateTable,sqlTransactionDecision,sqlSavepoint,sqlIndexPrefix,sqlIndexMaintenance,sqlExplainSemantics,sqlSargableRange};

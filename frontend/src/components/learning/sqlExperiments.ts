@@ -155,6 +155,18 @@ export const sqlExperiments={
     ],
   },
 
+  "kinetic.sql.extension.085.v3":{
+    engine:"sqlSargableRange",
+    title:"Compare direct and wrapped timestamp filters",
+    predictionLabel:"Predict the predicate shape",
+    predictionProjection:"sargable-range-shape",
+    resultLabel:"Timestamp filter shape",
+    fields:[
+      {key:"column",label:"Indexed timestamp column",initial:"created_at"},
+      {key:"shape",label:"Predicate shape",initial:"DIRECT RANGE",help:"Compare ts >= start AND ts < end with DATE(ts) = day where the time-zone/day boundaries are equivalent. Actual index use depends on the optimizer."},
+    ],
+  },
+
   "kinetic.sql.extension.084.v3":{
     engine:"sqlExplainSemantics",
     title:"Inspect a database execution plan",
