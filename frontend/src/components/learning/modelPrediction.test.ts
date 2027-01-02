@@ -67,3 +67,11 @@ it("compares relationship matching with the larger Cartesian product",()=>{
  expect(cross.result).toHaveLength(12);
  expect(projectPrediction(cross,"join-row-count")).toBe(12);
 });
+
+
+it("keeps every left customer and marks missing orders NULL",()=>{
+ const model=runLab("sqlJoin",{left:"1,2,3",right:"1,1,3",mode:"LEFT"});
+ expect(model.result).toEqual([[1,1],[1,1],[2,null],[3,3]]);
+ expect(projectPrediction(model,"join-row-count")).toBe(4);
+ expect(model.frames.at(-1).rows).toContainEqual([2,null]);
+});
