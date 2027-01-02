@@ -1356,3 +1356,39 @@ def test_prism_candidates_reference_known_canonical_skills():
         assert package is not None
         assert package.skill_id in canonical, file.stem
         assert set(package.prerequisites).issubset(canonical), file.stem
+
+
+def test_quantitative_transfer_examples_have_exact_worked_results():
+    """Fixed authored examples, checked as formative traces rather than grading keys."""
+    expected = {
+        "aptitude.algebra.01": {"First root": "2", "Second root": "5"},
+        "aptitude.averages.weighted.01": {"Combined mean": "21"},
+        "aptitude.combinations.01": {"Unordered selections": "35"},
+        "aptitude.combined_work.01": {"Completion time (days)": "6"},
+        "aptitude.compound_interest.01": {"Balance after period 3": "9261/4"},
+        "aptitude.data_interpretation.01": {"East pass percent": "80", "West pass percent": "160/3"},
+        "aptitude.fractions.decimals.01": {"Sum": "23/20"},
+        "aptitude.geometry.mensuration.01": {"Perimeter": "26", "Area": "36"},
+        "aptitude.hcf_lcm.01": {"Least common multiple": "105"},
+        "aptitude.mixtures.alligation.01": {"Combined concentration (percent)": "14"},
+        "aptitude.pipes_cisterns.01": {"Fill time (hours)": "12"},
+        "aptitude.prism.ages.01": {"Older age": "28"},
+        "aptitude.prism.coordinate.01": {"Distance": "10", "Midpoint x": "1", "Midpoint y": "5"},
+        "aptitude.prism.partnership.01": {"First share": "600", "Second share": "600"},
+        "aptitude.prism.plane_geometry.01": {"Hypotenuse": "15"},
+        "aptitude.prism.powers.01": {"Power": "1/25"},
+        "aptitude.prism.progression.01": {"Nth term": "3"},
+        "aptitude.prism.strategy.01": {"After discount": "4482/5"},
+        "aptitude.probability.without_replacement.01": {"Both red probability": "1/7"},
+        "aptitude.profit_loss.01": {"Profit percent": "-10"},
+        "aptitude.ratios.proportions.01": {"First share": "45", "Second share": "105"},
+        "aptitude.speed_distance.01": {"Average speed (km/h)": "80/3"},
+        "aptitude.successive_percentage.01": {"Original quantity": "200"},
+        "aptitude.trains_boats.01": {"Seconds": "20"},
+    }
+    for lesson_id, target in expected.items():
+        package = _load(lesson_id)
+        assert package is not None
+        view = teaching_view(package.activities[5].parameters, reveal_reasoning_models=True)
+        actual = {state["label"]: state["value"] for state in view["states"]}
+        assert all(actual.get(label) == value for label, value in target.items()), lesson_id
