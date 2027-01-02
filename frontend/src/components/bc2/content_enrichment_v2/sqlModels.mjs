@@ -88,4 +88,148 @@ function sqlRecursiveNumbers(input){
   return {frames,result:rows.length,rows};
 }
 
-export const sqlModels={sqlLag,sqlWindowFrame,sqlTopN,sqlRecursiveNumbers};
+function sqlScalarSubquery(input){
+  const raw=String(input.values??"").trim();
+  const values=raw?raw.split(",").map(value=>whole(value,-100000,100000)):[];
+  if(values.length>12)throw Error("Use at most 12 subquery result rows.");
+  const frames=[frame("Run the inner query","A scalar subquery must return exactly one column and at most one row.",values.map((value,index)=>({id:index+1,value})))];
+  let result;
+  if(values.length===0){
+    result=null;
+    frames.push(frame("Check scalar cardinality","Zero rows produce a scalar NULL. In a comparison, the result is UNKNOWN, so a WHERE clause does not keep the row.",[{id:1,n:"NULL"}]));
+  }else if(values.length===1){
+    result=values[0];
+    frames.push(frame("Extract the scalar","One row with one column supplies the scalar value.",[{id:1,n:result}]));
+  }else{
+    result="ERROR: scalar subquery returned more than one row";
+    frames.push(frame("Reject multiple rows","A scalar subquery cannot return more than one row; SQL reports a cardinality error.",values.map((value,index)=>({id:index+1,value}))));
+  }
+  return {frames,result};
+}
+
+function sqlInSubquery(input){
+  const raw=String(input.values??"").trim();
+  const values=raw?raw.split(",").map(value=>value.trim().toUpperCase()==="NULL"?null:whole(value,-100000,100000)):[];
+  if(values.length>12)throw Error("Use at most 12 subquery result rows.");
+  const candidateRaw=String(input.candidate??"").trim();
+  const candidate=candidateRaw.toUpperCase()==="NULL"?null:whole(candidateRaw,-100000,100000);
+  const frames=[frame("Read the subquery result","IN compares the candidate with each value in the one-column result; NULL comparisons can be UNKNOWN.",values.map((value,index)=>({id:index+1,value})))];
+  let result;
+  if(values.length===0){
+    result="FALSE";
+    frames.push(frame("Check empty membership","No row can match, so IN an empty subquery is FALSE, including when the candidate is NULL.",[{id:1,candidate,value:"empty set",membership:result}]));
+  }else if(candidate===null){
+    result="UNKNOWN";
+    frames.push(frame("Compare NULL candidate","NULL equals no value as TRUE; with a nonempty subquery, membership is UNKNOWN.",[{id:1,candidate:"NULL",value:values.map(value=>value??"NULL").join(", "),membership:result}]));
+  }else if(values.includes(candidate)){
+    result="TRUE";
+    frames.push(frame("Find a matching value",candidate+" matches a non-NULL subquery value, so IN is TRUE.",[{id:1,candidate,value:values.map(value=>value??"NULL").join(", "),membership:result}]));
+  }else if(values.includes(null)){
+    result="UNKNOWN";
+    frames.push(frame("No match, but NULL is present","No value matches, and comparing with a subquery NULL is UNKNOWN; WHERE does not keep this row.",[{id:1,candidate,value:values.map(value=>value??"NULL").join(", "),membership:result}]));
+  }else{
+    result="FALSE";
+    frames.push(frame("No membership match","Every non-NULL value differs from the candidate, so IN is FALSE.",[{id:1,candidate,value:values.join(", "),membership:result}]));
+  }
+  return {frames,result};
+}
+
+function sqlDerivedTable(input){
+  const raw=String(input.rows??"").trim(),entries=raw?raw.split(","):[];
+  if(!entries.length||entries.length>32)throw Error("Use 1–32 department:employee rows.");
+  const alias=String(input.alias??"").trim();
+  if(!/^[A-Za-z_][A-Za-z0-9_]{0,15}$/.test(alias))throw Error("Use a simple SQL table alias.");
+  const minimum=whole(input.minCount,1,32),groups=new Map();
+  for(const entry of entries){
+    const fields=entry.trim().split(":");
+    if(fields.length!==2||!/^[A-Za-z][A-Za-z ]{0,19}$/.test(fields[0].trim())||!/^[A-Za-z0-9_-]{1,16}$/.test(fields[1].trim()))throw Error("Use department:employee rows, such as East:e1.");
+    const department=fields[0].trim(),employee=fields[1].trim();
+    if(!groups.has(department))groups.set(department,[]);
+    groups.get(department).push(employee);
+  }
+  const derived=[...groups].map(([department,employees],index)=>({id:index+1,department,n:employees.length,employees:employees.join(", ")}));
+  const kept=derived.filter(row=>row.n>=minimum),frames=[
+    frame("Build the derived relation",`The parenthesized GROUP BY query produces relation ${alias}(department, n) before the outer query runs.`,derived),
+    frame("Apply the outer filter",`The outer query reads ${alias}.n and keeps groups where n >= ${minimum}.`,kept),
+  ];
+  return {frames,result:kept.length,rows:derived,derived:kept};
+}
+
+function sqlNamedCte(input){
+  const raw=String(input.rows??"").trim(),entries=raw?raw.split(",").map(entry=>{const fields=entry.trim().split(":");if(fields.length!==2)throw Error("Use customer:amount rows.");return fields.map(value=>whole(value,-10000,100000))}):[];
+  if(!entries.length||entries.length>32)throw Error("Use 1–32 customer:amount rows.");
+  const name=String(input.name??"").trim();
+  if(!/^[A-Za-z_][A-Za-z0-9_]{0,15}$/.test(name))throw Error("Use a simple SQL CTE name.");
+  const totals=new Map();
+  for(const [customer,amount] of entries){
+    const old=totals.get(customer)||{sum:0,count:0};
+    old.sum+=amount;old.count++;
+    if(!Number.isSafeInteger(old.sum))throw Error("Use smaller amounts.");
+    totals.set(customer,old);
+  }
+  const rows=[...totals].map(([customer,total],index)=>({id:index+1,customer,sum:total.sum,orders:total.count}));
+  const frames=[
+    frame("Name the CTE",`WITH ${name} AS (...) gives the grouped total relation a statement-scoped name. The database may inline or materialize it; this trace makes no physical execution claim.`,rows),
+    frame("Select from the CTE",`The outer SELECT reads the logical rows exposed by ${name}.`,rows),
+  ];
+  return {frames,result:rows.length,rows};
+}
+
+function sqlExists(input){
+  const customerRaw=String(input.customers??"").trim(),customerValues=customerRaw?customerRaw.split(",").map(value=>whole(value,-10000,10000)):[];
+  if(!customerValues.length||customerValues.length>32)throw Error("Use 1–32 customer IDs.");
+  if(new Set(customerValues).size!==customerValues.length)throw Error("Customer IDs must be unique.");
+  const raw=String(input.orders??"").trim(),entries=raw?raw.split(","):[];
+  if(entries.length>32)throw Error("Use at most 32 orders.");
+  const mode=String(input.mode??"EXISTS");
+  if(!["EXISTS","NOT EXISTS"].includes(mode))throw Error("Choose EXISTS or NOT EXISTS.");
+  const orders=entries.map(entry=>{
+    const fields=entry.trim().split(":");
+    if(fields.length!==4)throw Error("Use order-id:customer-id:amount-or-NULL:status rows.");
+    const id=whole(fields[0],1,100000),rawCustomer=fields[1].trim(),customer=rawCustomer.toUpperCase()==="NULL"?null:whole(rawCustomer,-10000,10000),rawAmount=fields[2].trim(),amount=rawAmount.toUpperCase()==="NULL"?null:whole(rawAmount,-100000,100000),status=fields[3].trim().toLowerCase();
+    if(!["paid","pending","cancelled"].includes(status))throw Error("Use paid, pending, or cancelled order status.");
+    if(customer!==null&&!customerValues.includes(customer))throw Error("Each non-NULL order customer ID must reference an input customer.");
+    return {id,customer,amount,status};
+  });
+  if(new Set(orders.map(order=>order.id)).size!==orders.length)throw Error("Order IDs must be unique.");
+  const selected=[],frames=[],projection=String(input.selectValue??"1");
+  if(!["1","NULL","amount"].includes(projection))throw Error("Choose 1, NULL, or amount for the subquery select list.");
+  for(const customer of customerValues){
+    const matching=orders.filter(order=>order.customer===customer&&order.status==="paid");
+    const qualifies=mode==="NOT EXISTS"?matching.length===0:matching.length>0;
+    if(qualifies)selected.push(customer);
+    frames.push(frame(`Evaluate ${mode}`,`Customer ${customer}: ${matching.length} paid row(s). ${mode} depends on row presence; SELECT ${projection} does not change the Boolean. NULL order customer IDs do not equal this customer.`,[{id:customer,customer,paidRows:matching.length,exists:qualifies?"TRUE":"FALSE",selected:qualifies?"keep":"filter out"}]));
+  }
+  frames.push(frame("Return qualifying customers once",`Each outer customer appears at most once under ${mode}; multiple matching orders do not duplicate it.`,selected.map((customer,index)=>({id:index+1,customer}))));
+  return {frames,result:selected};
+}
+
+function sqlCorrelatedMean(input){
+  const raw=String(input.employees??"").trim(),entries=raw?raw.split(","):[];
+  if(!entries.length||entries.length>32)throw Error("Use 1–32 employee:department:salary rows.");
+  const employees=entries.map((entry,index)=>{
+    const fields=entry.trim().split(":");
+    if(fields.length!==3||!/^[A-Za-z0-9_-]{1,16}$/.test(fields[0].trim())||!/^[A-Za-z][A-Za-z ]{0,19}$/.test(fields[1].trim()))throw Error("Use employee:department:salary-or-NULL rows.");
+    const id=fields[0].trim(),department=fields[1].trim(),rawSalary=fields[2].trim(),salary=rawSalary.toUpperCase()==="NULL"?null:whole(rawSalary,0,100000);
+    return {index:index+1,id,department,salary};
+  });
+  if(new Set(employees.map(employee=>employee.id)).size!==employees.length)throw Error("Employee IDs must be unique.");
+  const means=new Map();
+  for(const employee of employees){
+    if(employee.salary===null)continue;
+    const total=means.get(employee.department)||{sum:0,count:0};
+    total.sum+=employee.salary;total.count++;
+    means.set(employee.department,total);
+  }
+  const rows=employees.map(employee=>{
+    const total=means.get(employee.department),average=total?total.sum/total.count:null;
+    const comparison=employee.salary===null||average===null?"UNKNOWN":employee.salary>average?"TRUE":"FALSE";
+    return {id:employee.index,employee:employee.id,department:employee.department,salary:employee.salary,departmentMean:average,comparison};
+  });
+  const selected=rows.filter(row=>row.comparison==="TRUE").map(row=>row.employee);
+  const frames=rows.map(row=>frame("Evaluate correlated mean",row.departmentMean===null?`Employee ${row.employee}: correlated AVG for department ${row.department} is NULL; comparison is UNKNOWN.`:`Employee ${row.employee}: correlated AVG for department ${row.department} is ${row.departmentMean}; ${row.salary} > ${row.departmentMean} is ${row.comparison}.`,[row]));
+  frames.push(frame("Keep rows above their department mean","The correlated predicate is evaluated against each employee's own department.",rows.filter(row=>row.comparison==="TRUE")));
+  return {frames,result:selected,rows};
+}
+
+export const sqlModels={sqlLag,sqlWindowFrame,sqlTopN,sqlRecursiveNumbers,sqlScalarSubquery,sqlInSubquery,sqlDerivedTable,sqlNamedCte,sqlExists,sqlCorrelatedMean};
