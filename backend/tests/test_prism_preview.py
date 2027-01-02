@@ -590,3 +590,30 @@ def test_percentage_qualifier_separates_percent_from_percentage_points():
 class TestQualifierArithmetic(unittest.TestCase):
     def test_break_models_percentage_points_and_relative_change(self):
         test_percentage_qualifier_separates_percent_from_percentage_points()
+
+
+def test_vocabulary_context_explains_option_evidence_and_break_counterfactual():
+    package = _load("verbal.vocabulary_context.01")
+    assert package is not None
+    feel = package.activities[0]
+    step = {"id": "prism-preview.vocabulary_feel", "title": "Feel", "simulation_parameters": feel.parameters}
+    state, error = check_action(step, None, "prism_commit", {
+        "prism_step_id": step["id"], "prism_response": "Context matters", "selected_option_id": "yes"})
+    assert error is None
+    assert not any("Evidence status" in str(frame) for frame in state["view"]["evidence_frames"])
+
+    revealed = teaching_view(package.activities[2].parameters, reveal_reasoning_models=True)["evidence_frames"]
+    statuses = [frame["cells"][2]["value"] for frame in revealed[1:]]
+    assert statuses == ["Supported", "Contradicted", "Not established"]
+    broken = teaching_view(package.activities[4].parameters, reveal_reasoning_models=True)["evidence_frames"]
+    contrast = [frame for frame in broken if any(cell["label"] == "Counterfactual sentence" for cell in frame["cells"])]
+    assert len(contrast) == 1
+    cells = {cell["label"]: cell["value"] for cell in contrast[0]["cells"]}
+    assert cells["Replacement"] == "detailed"
+    assert cells["Counterfactual sentence"] == "The first proposal was detailed, but the revised one specified every cost and deadline."
+    assert "no longer supplies a clear opposite" in cells["Effect on clue"]
+
+
+class TestVocabularyContextEvidence(unittest.TestCase):
+    def test_context_option_status_and_word_swap(self):
+        test_vocabulary_context_explains_option_evidence_and_break_counterfactual()

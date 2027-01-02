@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "lesson_id": "verbal.vocabulary_context.01",
-  "content_version": 3,
+  "content_version": 4,
   "skill_id": "verbal.vocabulary",
   "title": "Context clue contrast",
   "estimated_minutes": 20,
@@ -26,7 +26,27 @@
             "revised"
           ],
           "model_name": "Context clue contrast",
-          "presentation_recipe": "language_evidence"
+          "presentation_recipe": "language_evidence",
+          "evidence_annotations": [
+            {
+              "claim": "Vague means imprecise in this context.",
+              "status": "Supported",
+              "evidence": "but the revised one specified every cost and deadline.",
+              "rationale": "The contrast with a proposal that specifies every cost and deadline supports a lack of precision in the first proposal."
+            },
+            {
+              "claim": "Vague means detailed in this context.",
+              "status": "Contradicted",
+              "evidence": "but the revised one specified every cost and deadline.",
+              "rationale": "Detailed describes the contrasting revised proposal; it does not fit the first proposal in this sentence."
+            },
+            {
+              "claim": "Vague means costly in this context.",
+              "status": "Not established",
+              "evidence": "specified every cost and deadline.",
+              "rationale": "The sentence says costs were specified, not that the proposal's price was high."
+            }
+          ]
         },
         "presentation_recipe": "language_evidence",
         "response_mode": "select_and_explain",
@@ -79,7 +99,27 @@
             "revised"
           ],
           "model_name": "Context clue contrast",
-          "presentation_recipe": "language_evidence"
+          "presentation_recipe": "language_evidence",
+          "evidence_annotations": [
+            {
+              "claim": "Vague means imprecise in this context.",
+              "status": "Supported",
+              "evidence": "but the revised one specified every cost and deadline.",
+              "rationale": "The contrast with a proposal that specifies every cost and deadline supports a lack of precision in the first proposal."
+            },
+            {
+              "claim": "Vague means detailed in this context.",
+              "status": "Contradicted",
+              "evidence": "but the revised one specified every cost and deadline.",
+              "rationale": "Detailed describes the contrasting revised proposal; it does not fit the first proposal in this sentence."
+            },
+            {
+              "claim": "Vague means costly in this context.",
+              "status": "Not established",
+              "evidence": "specified every cost and deadline.",
+              "rationale": "The sentence says costs were specified, not that the proposal's price was high."
+            }
+          ]
         },
         "presentation_recipe": "language_evidence",
         "response_mode": "explain",
@@ -121,7 +161,27 @@
             "revised"
           ],
           "model_name": "Context clue contrast",
-          "presentation_recipe": "language_evidence"
+          "presentation_recipe": "language_evidence",
+          "evidence_annotations": [
+            {
+              "claim": "Vague means imprecise in this context.",
+              "status": "Supported",
+              "evidence": "but the revised one specified every cost and deadline.",
+              "rationale": "The contrast with a proposal that specifies every cost and deadline supports a lack of precision in the first proposal."
+            },
+            {
+              "claim": "Vague means detailed in this context.",
+              "status": "Contradicted",
+              "evidence": "but the revised one specified every cost and deadline.",
+              "rationale": "Detailed describes the contrasting revised proposal; it does not fit the first proposal in this sentence."
+            },
+            {
+              "claim": "Vague means costly in this context.",
+              "status": "Not established",
+              "evidence": "specified every cost and deadline.",
+              "rationale": "The sentence says costs were specified, not that the proposal's price was high."
+            }
+          ]
         },
         "presentation_recipe": "language_evidence",
         "response_mode": "explain",
@@ -163,7 +223,27 @@
             "revised"
           ],
           "model_name": "Context clue contrast",
-          "presentation_recipe": "language_evidence"
+          "presentation_recipe": "language_evidence",
+          "evidence_annotations": [
+            {
+              "claim": "Vague means imprecise in this context.",
+              "status": "Supported",
+              "evidence": "but the revised one specified every cost and deadline.",
+              "rationale": "The contrast with a proposal that specifies every cost and deadline supports a lack of precision in the first proposal."
+            },
+            {
+              "claim": "Vague means detailed in this context.",
+              "status": "Contradicted",
+              "evidence": "but the revised one specified every cost and deadline.",
+              "rationale": "Detailed describes the contrasting revised proposal; it does not fit the first proposal in this sentence."
+            },
+            {
+              "claim": "Vague means costly in this context.",
+              "status": "Not established",
+              "evidence": "specified every cost and deadline.",
+              "rationale": "The sentence says costs were specified, not that the proposal's price was high."
+            }
+          ]
         },
         "presentation_recipe": "language_evidence",
         "response_mode": "explain",
@@ -192,9 +272,9 @@
       "widget_id": "language_lab",
       "simulation_engine_id": null,
       "scored": false,
-      "objective": "Swap vague with detailed and check how contrast collapses.",
+      "objective": "Replace “vague” with “detailed”; compare both clauses and explain why the contrast clue weakens.",
       "parameters": {
-        "prompt": "Swap vague with detailed and check how contrast collapses.",
+        "prompt": "Replace “vague” with “detailed”; compare both clauses and explain why the contrast clue weakens.",
         "model_inputs": {
           "passage": "The first proposal was vague, but the revised one specified every cost and deadline.",
           "target": "vague",
@@ -205,7 +285,12 @@
             "revised"
           ],
           "model_name": "Context clue contrast",
-          "presentation_recipe": "language_evidence"
+          "presentation_recipe": "language_evidence",
+          "contrast_model": {
+            "replacement": "detailed",
+            "sentence": "The first proposal was detailed, but the revised one specified every cost and deadline.",
+            "effect": "Both clauses now describe a specific proposal, so the contrast no longer supplies a clear opposite in level of detail."
+          }
         },
         "presentation_recipe": "language_evidence",
         "response_mode": "explain",
@@ -278,7 +363,27 @@
             "revised"
           ],
           "model_name": "Context clue contrast",
-          "presentation_recipe": "language_evidence"
+          "presentation_recipe": "language_evidence",
+          "evidence_annotations": [
+            {
+              "claim": "Vague means imprecise in this context.",
+              "status": "Supported",
+              "evidence": "but the revised one specified every cost and deadline.",
+              "rationale": "The contrast with a proposal that specifies every cost and deadline supports a lack of precision in the first proposal."
+            },
+            {
+              "claim": "Vague means detailed in this context.",
+              "status": "Contradicted",
+              "evidence": "but the revised one specified every cost and deadline.",
+              "rationale": "Detailed describes the contrasting revised proposal; it does not fit the first proposal in this sentence."
+            },
+            {
+              "claim": "Vague means costly in this context.",
+              "status": "Not established",
+              "evidence": "specified every cost and deadline.",
+              "rationale": "The sentence says costs were specified, not that the proposal's price was high."
+            }
+          ]
         },
         "presentation_recipe": "language_evidence",
         "response_mode": "explain",
@@ -317,7 +422,7 @@
       "prd_section": "H3.4/I3.4/J1",
       "named_model": "Context clue contrast",
       "proposed_canonical_skill": "verbal.vocabulary",
-      "previous_version": 2,
+      "previous_version": 3,
       "existing_skill_preserved": true,
       "source_provenance": "Original formative teaching design aligned to pinned PRD; pattern relevant only; no employer attribution.",
       "learning_mode": "formative_only",
