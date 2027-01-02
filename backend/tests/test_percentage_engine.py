@@ -27,3 +27,24 @@ class TestEngine(unittest.TestCase):
 
     def test_no_forced_diagnosis(self): self.assertEqual(diagnose(scenario(),42)['candidates'],['unclassified'])
 if __name__=='__main__': unittest.main()
+
+
+def test_percentage_extremes_and_changing_base_invariants():
+    from fractions import Fraction
+
+    for base in ("1", "80.25", "100", "1000000"):
+        for increase in (0, 20, 100):
+            for decrease in (0, 20, 100):
+                case = scenario(base, increase, decrease)
+                values = trace(case)
+                original = Fraction(base)
+                assert values[0] == original
+                assert values[1] - original == original * Fraction(increase, 100)
+                assert values[1] - values[2] == values[1] * Fraction(decrease, 100)
+                assert Fraction(0) <= values[2] <= values[1]
+                view = scene(case, 2)
+                assert Fraction(view["edges"][1]["base"]) == values[1]
+                assert Fraction(view["edges"][1]["delta"]) == values[2] - values[1]
+                assert diagnose(case, display(values[-1]))["correct"] is True
+                if increase == 0:
+                    assert evaluate_probe(case, display(original), ["original_base"]) == "uncertain"
