@@ -73,7 +73,71 @@ function predicateWindow(a,limit,predicate,unit,frames,stage){
  }
  return {total,best,bestStart};
 }
+// This is a mathematical curve, not collected timings. n is the number of
+// input elements, and the series share a precisely defined comparison unit.
+function analyticalGrowth(label,unit,focus,definitions){
+ return {kind:'analytical_growth',label,unit,focus,series:definitions.map(([name,formula,evaluate])=>({name,formula,points:Array.from({length:MAX+1},(_,n)=>({n,value:evaluate(n)}))}))};
+}
+const firstSearchGrowth=n=>analyticalGrowth('Worst-case value comparisons','Value comparisons',n,[
+ ['Forward scan','n',x=>x],
+ ['Lower bound + final equality','⌊log₂ n⌋ + 2 for n > 0',x=>x===0?0:Math.floor(Math.log2(x))+2],
+]);
+const scanCaseGrowth=n=>{
+ const chart=analyticalGrowth('Successful forward search: cases','Value comparisons',n,[
+  ['Best','1',()=>1],['Uniform target position','(n+1)/2',x=>(x+1)/2],['Worst','n',x=>x],
+ ]);
+ // A successful search is impossible for empty input.
+ chart.series.forEach(s=>{s.points=s.points.slice(1)});
+ return chart;
+};
+const recursiveSearchGrowth=n=>analyticalGrowth('Worst-case active call depth','Active search frames',n,[
+ ['Iterative search','1',()=>1],
+ ['Recursive search without tail-call elimination','n + 1 (missing target)',x=>x+1],
+]);
 const E={
+firstOccurrenceComparison(v){
+ const a=sorted(csv(v.values,{empty:true})),target=num(v.target),frames=[];
+ let linear=-1,linearCount=0,binaryCount=0;
+ for(let i=0;i<a.length;i++){
+  linearCount++;
+  frames.push(fr(`Forward scan: inspect ${i}`,`Compare ${a[i]} with ${target}. ${a[i]===target?'Stop at the first match.':'Continue right.'}`,a,[i],{headers:['Method','Value comparisons'],rows:[['Forward scan',linearCount]],stage:'Brute force'}));
+  if(a[i]===target){linear=i;break;}
+ }
+ let left=0,right=a.length;
+ while(left<right){
+  const mid=left+Math.floor((right-left)/2),oldLeft=left,oldRight=right;
+  binaryCount++;
+  if(a[mid]<target)left=mid+1;else right=mid;
+  frames.push(fr(`Lower bound: midpoint ${mid}`,`Before [${oldLeft}, ${oldRight}); after [${left}, ${right}). Values below left are strictly smaller; at and above right they are at least the target. Equality keeps the left side eligible.`,a,Array.from({length:right-left},(_,i)=>left+i),{headers:['Boundary','Value'],rows:[['Left',left],['Right (exclusive)',right],['Midpoint compared',mid],['Value comparisons',binaryCount]],stage:'Optimized: half-open invariant'}));
+ }
+ if(left<a.length)binaryCount++;
+ const result=left<a.length&&a[left]===target?left:-1;
+ frames.push(fr('Compare answers and operations',`Both methods return the first matching index, or −1. Forward scan: ${linearCount} equality checks. Lower bound: ${binaryCount} value comparisons including the final equality when in bounds. Both use O(1) auxiliary algorithm storage; sortedness is required only for the lower-bound method.`,a,result<0?[]:[result],{headers:['Method','Result','Value comparisons'],rows:[['Forward scan',linear,linearCount],['Lower bound',result,binaryCount]],stage:'Counted model operations, not timings'}));
+ frames.push(fr('Scale the same comparison contract','Analytical worst-case comparisons, not measured timings. A successful scan on uniformly distributed distinct target positions averages (n+1)/2 comparisons; its best successful case is one. Lower bound repeatedly halves candidates, even on equality. Sorting an unsorted input incurs additional work not included here.',a,[],{visual:firstSearchGrowth(a.length)}));
+ frames.push(fr('Compare successful search cases','For distinct values with a target uniformly drawn from the array: best is a first-element match, worst is a last-element match, and average is (n+1)/2. This expected count does not apply to arbitrary distributions, duplicate-heavy inputs or unsuccessful searches.',a,[],{visual:scanCaseGrowth(a.length)}));
+ return done(frames,result);
+},
+recursiveSearchComparison(v){
+ const a=csv(v.values,{empty:true}),target=num(v.target),frames=[];
+ let index=0,count=0,result=-1;
+ const stack=[];
+ // Explicit simulated calls, not native execution or a VM stack capture.
+ for(;;index++){
+  stack.push(index);
+  if(index<a.length)count++;
+  const matched=index<a.length&&a[index]===target;
+  frames.push(fr(`Call search(${index})`,index===a.length?'Empty suffix: return −1.':matched?'Equal: return this first index.':`Not equal; recurse on suffix beginning at ${index+1}.`,a,index<a.length?[index]:[],{headers:['Active frame','Index'],rows:stack.map((i,j)=>[j+1,i]),stage:`Call depth ${stack.length}` }));
+  if(index===a.length||matched){result=matched?index:-1;break;}
+ }
+ const peak=stack.length;
+ while(stack.length){
+  const returning=stack.pop();
+  frames.push(fr(`Return from search(${returning})`,`Propagate ${result}; remaining active calls: ${stack.length}.`,a,result<0?[]:[result],{headers:['Active frame','Index'],rows:stack.map((i,j)=>[j+1,i]),stage:'Unwind'}));
+ }
+ frames.push(fr('Compare iterative and recursive search',`Both inspect the same prefix and return ${result}. Both perform ${count} element equality checks. Iteration needs one active search frame; recursion reaches ${peak} active frames in this model without tail-call elimination.`,a,result<0?[]:[result],{headers:['Method','Value comparisons','Peak search frames'],rows:[['Iterative',count,1],['Recursive',count,peak]],stage:'Modeled counts, not VM measurements'}));
+ frames.push(fr('Scale auxiliary call depth','For a missing target, recursive linear search also invokes the empty-suffix base case: n+1 active frames. The loop keeps one frame. This is analytical auxiliary storage in logical frames, not bytes or measured stack memory; tail-call elimination is not assumed.',a,[],{visual:recursiveSearchGrowth(a.length)}));
+ return done(frames,result);
+},
 oddWindowCounts(v){
  const a=csv(v.values),k=num(v.k,0,32),frames=[],odd=x=>Math.abs(x)%2===1;
  const upper=predicateWindow(a,k,odd,'Odd count',frames,`At most ${k} odds`).total;

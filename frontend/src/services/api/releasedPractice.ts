@@ -6,6 +6,9 @@ export type VisualGraphic =
  | {kind:"indexed_array";label:string;items:string[];changed:number[]}
  | {kind:"network";nodes:{id:string;label:string;x:number;y:number;status?:"idle"|"active"|"checked"|"match"}[];edges:{from:string;to:string}[];directed:boolean}
  | {kind:"coordinates";x:number;y:number;extent:number}
+ // Computed teaching-only analytical series. Not an observed benchmark or
+ // authorization for the server to send private visual solution material.
+ | {kind:"analytical_growth";label:string;unit:string;focus:number;series:{name:string;formula:string;points:{n:number;value:number}[]}[]}
  | {kind:"clock";hour:number;minute:number};
 export type PracticeFrame={layout:"array"|"flow"|"relation"|"timeline"|"passage";cells:{label:string;value:string;active?:boolean}[];caption:string;source_line?:number;visual?:VisualGraphic;visuals?:VisualGraphic[]};
 export type PracticeLab={version:"guided-trace-v1";title:string;goal:string;scenarios:{label:string;setup:string;steps:{state:{label:string;value:string}[];prompt:string;options:string[];correct_index:number;explanation:string;next_state:{label:string;value:string}[]}[]}[]};

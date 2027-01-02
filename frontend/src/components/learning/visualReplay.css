@@ -12,6 +12,11 @@
 .vr-cell[data-changed=true],.vr-slot[data-changed=true]{background:#e6f6f2;border-color:#0f766e;box-shadow:inset 0 2px #0f766e}
 .vr-cell[data-active=true]{outline:3px solid #0f766e;outline-offset:-3px;background:#d4f3e6}
 .vr-svg{width:100%;max-width:460px;max-height:240px;display:block;margin:0 auto 10px}
+.vr-growth{margin:0;padding:12px;border:1px solid #d7e5dc;border-radius:12px;background:#fff;color:#17231c;min-width:0}
+.vr-growth figcaption{font-weight:650;margin-bottom:6px}.vr-growth figcaption span{display:block;font-size:.75rem;font-weight:400;color:#52645d}
+.vr-growth-legend{display:grid;gap:8px;margin:8px 0 12px}.vr-growth-legend dt{display:flex;align-items:center;gap:6px;font-size:.82rem;font-weight:650}
+.vr-growth-legend dt span{width:12px;height:4px;flex:none;border-radius:2px}.vr-growth-legend dd{margin:3px 0 0 18px;color:#475569;font-size:.75rem;overflow-wrap:anywhere}
+.vr-growth summary{font-size:.8rem;font-weight:600;cursor:pointer;padding:8px 0}.vr-growth summary:focus-visible{outline:2px solid #0f766e;outline-offset:2px}
 .vr-node circle{fill:#fff;stroke:#64748b;stroke-width:2}.vr-node text{font-size:11px;fill:#172b35;font-weight:600}
 .vr-node[data-status=active] circle,.vr-node[data-status=match] circle{fill:#ccfbf1;stroke:#0f766e}
 .vr-node[data-status=checked] circle{fill:#fef3c7;stroke:#b45309}
