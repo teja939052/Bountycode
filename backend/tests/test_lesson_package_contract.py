@@ -91,6 +91,17 @@ def test_scored_activity_requires_assessment_ref():
         ])
 
 
+def test_scored_activity_rejects_nested_private_answer_material():
+    with pytest.raises(ValidationError, match="private grading parameters"):
+        Activity(id="a", intent="predict", widget_id="decision_card", scored=True,
+                 assessment_ref="ref", parameters={"questions": [{"options": ["A", "B"], "correct_index": 0}]})
+    package = _base_package()
+    package.activities[1].parameters = {"nested": [{"explanation": "answer reveal"}]}
+    assert any(e.category == "scoring" for e in validate_lesson_package(package, skill_ids=set()))
+    assert Activity(id="a", intent="predict", widget_id="decision_card", scored=True,
+                    assessment_ref="ref", parameters={"questions": [{"options": ["A", "B"]}]}).scored
+
+
 def test_unscored_activity_forbids_assessment_ref():
     with pytest.raises(ValidationError):
         _base_package(activities=[
@@ -173,3 +184,20 @@ def test_corrected_packages_reference_canonical_competencies(slug, skill):
     ids = set(all_canonical_ids())
     assert validate_lesson_package(package, skill_ids=ids, prerequisite_skills=ids) == []
     assert next(row for row in LESSONS if row["lesson_id"] == slug)["skill_id"] == skill
+
+
+@pytest.mark.parametrize("dependent,source", [
+    ("java.exceptions.try_catch.01", "java.classes.objects.02"),
+    ("python.collections.tuples.01", "python.variables.types.01"),
+    ("dsa.sorting.bubble.01", "dsa.arrays.traversal.01"),
+    ("cpp.classes.encapsulation.01", "cpp.classes.objects.02"),
+])
+def test_prerequisite_uses_exact_referenced_lesson_skill(dependent, source):
+    from app.services.skill_taxonomy import all_canonical_ids
+    directory = Path(__file__).resolve().parents[1] / "app/content/lesson_packages"
+    package = LessonPackage.model_validate_json((directory / f"{dependent}.json").read_bytes())
+    previous = LessonPackage.model_validate_json((directory / f"{source}.json").read_bytes())
+    assert previous.skill_id in all_canonical_ids()
+    assert previous.skill_id in package.prerequisites
+    assert source not in package.prerequisites
+    assert package.skill_id not in package.prerequisites

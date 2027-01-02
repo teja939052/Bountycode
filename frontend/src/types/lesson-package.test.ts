@@ -34,4 +34,15 @@ describe("lesson package network boundary", () => {
     const activity = { ...sample.activities[0], scored: true, assessment_ref: "" };
     expect(() => validateLessonPackage({ ...sample, activities: [activity] })).toThrow();
   });
+
+  it("rejects nested answers in a scored activity but accepts neutral choices", () => {
+    const sample = lesson();
+    const activity = { ...sample.activities[0], scored: true, assessment_ref: "ref" };
+    expect(() => validateLessonPackage({ ...sample, activities: [{ ...activity,
+      parameters: { questions: [{ options: ["A", "B"], correct_index: 0 }] },
+    }] })).toThrow();
+    expect(validateLessonPackage({ ...sample, activities: [{ ...activity,
+      parameters: { questions: [{ options: ["A", "B"] }] },
+    }] }).activities[0].scored).toBe(true);
+  });
 });

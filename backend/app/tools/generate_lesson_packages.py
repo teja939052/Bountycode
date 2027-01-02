@@ -581,7 +581,7 @@ LESSONS += [
                       {"language": "cpp", "code": "class Base {};\nclass Derived : public Base {};"}, ["instantiate", "reset"]),
             _activity("construct", "construct", "code_sandbox", True, "Override a virtual method",
                       {}, ["run_tests", "submit"], assessment_ref="cpp.inheritance.01.assess"),
-        ], prerequisites=["cpp.classes"]),
+        ], prerequisites=["cpp.classes_objects"]),
     _lesson(
         "cpp.polymorphism.01", CPP, "Polymorphism and Virtual Functions", "concept_journey", 12,
         [

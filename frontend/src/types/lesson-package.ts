@@ -126,6 +126,27 @@ function isPlainObject(v: unknown): v is Record<string, unknown> {
   return typeof v === "object" && v !== null && !Array.isArray(v);
 }
 
+// Mirrors the backend scored-activity privacy contract. Reject rather than
+// dropping fields and accidentally treating a malformed package as usable.
+const PRIVATE_SCORED_PARAMETERS = new Set([
+  "answer", "answers", "correct", "correct_index", "correct_answer", "correct_order",
+  "correct_option_id", "correct_option_ids", "expected_assignment", "expected_output",
+  "expected_result", "expected_query", "schema_ddl", "seed_inserts", "formative_sql_labs",
+  "expected_answer", "hidden_testcases", "hidden_test_cases", "private_data", "solution",
+  "solutions", "private_solution", "private_solutions", "answer_key", "grading_key",
+  "misconception_feedback", "fix_steps", "correctIndex", "tests", "correctAnswer",
+  "correctOrder", "hiddenTests", "hiddenTestCases", "expected_failure", "reference_solution",
+  "deterministic_answer_key", "correct_answers", "answer_keys", "private_tests", "grading",
+  "is_correct", "isCorrect", "test_cases", "rubric", "correct_option", "expected_value",
+  "explanation", "hidden_tests", "feedback",
+]);
+
+function hasPrivateScoredParameters(value: unknown): boolean {
+  if (Array.isArray(value)) return value.some(hasPrivateScoredParameters);
+  return isPlainObject(value) && Object.entries(value).some(([key, child]) =>
+    PRIVATE_SCORED_PARAMETERS.has(key) || hasPrivateScoredParameters(child));
+}
+
 function isArrayOfStrings(v: unknown): v is string[] {
   return Array.isArray(v) && v.every(isString);
 }
@@ -273,6 +294,16 @@ function validateActivity(
   }
 
   const params = act["parameters"];
+  if (scored === true && hasPrivateScoredParameters(params)) {
+    errors.push({
+      lesson_id: "",
+      activity_id: id ?? String(index),
+      field_path: `${prefix}.parameters`,
+      category: "scoring",
+      message: "scored activity contains private grading parameters",
+      expected: "public prompts and choices only",
+    });
+  }
   if (params !== undefined && !isPlainObject(params)) {
     errors.push({
       lesson_id: "",

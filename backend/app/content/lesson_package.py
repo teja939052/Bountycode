@@ -24,6 +24,19 @@ from app.content.curriculum_manifest import (
     SIMULATION_ENGINE_TYPES,
     WIDGET_TYPES,
 )
+from app.content.lesson_public import _PRIVATE_KEYS
+
+
+def _has_private_scored_parameters(value: Any) -> bool:
+    if isinstance(value, dict):
+        return any(
+            key in _PRIVATE_KEYS or key in {"explanation", "hidden_tests", "feedback"}
+            or _has_private_scored_parameters(child)
+            for key, child in value.items()
+        )
+    if isinstance(value, list):
+        return any(_has_private_scored_parameters(child) for child in value)
+    return False
 
 # ─── Experience templates ───────────────────────────────────────────────────
 
@@ -102,6 +115,8 @@ class Activity(BaseModel):
     def _assessment_scoped(self) -> "Activity":
         if self.scored and not self.assessment_ref:
             raise ValueError(f"scored activity '{self.id}' must reference an assessment_ref")
+        if self.scored and _has_private_scored_parameters(self.parameters):
+            raise ValueError(f"scored activity '{self.id}' must not carry private grading parameters")
         if not self.scored and self.assessment_ref is not None:
             raise ValueError(f"unscored activity '{self.id}' must not reference an assessment_ref")
         return self
@@ -276,6 +291,12 @@ def validate_lesson_package(
                     expected="a non-empty assessment_ref resolved server-side",
                 )
             )
+        if act.scored and _has_private_scored_parameters(act.parameters):
+            errors.append(PackageValidationError(
+                lesson_id=lid, activity_id=aid, field_path=f"{prefix}.parameters",
+                category="scoring", message="scored activity contains private grading parameters",
+                expected="public prompts and choices only; grading material resolved server-side",
+            ))
         if not act.scored and act.assessment_ref is not None:
             errors.append(
                 PackageValidationError(
