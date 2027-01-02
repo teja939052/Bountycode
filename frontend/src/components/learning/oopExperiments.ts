@@ -4,6 +4,10 @@ const balances=[
   {key:"amount",label:"Deposit amount",initial:"5",help:"A whole number from 0 to 1000."},
 ];
 export const oopExperiments={
+  "kinetic.oop.extension.016.v3":{engine:"objectBalances",title:"Keep two account objects independent",predictionLabel:"Predict balances A,B",resultLabel:"Balances A,B",fields:balances},
+  "kinetic.oop.extension.017.v3":{engine:"guardedWithdrawal",title:"Protect an account invariant",predictionLabel:"Predict the final balance",resultLabel:"Final balance",fields:[{key:"balance",label:"Initial balance",initial:"50",help:"The account starts with 50 units."},{key:"amount",label:"Withdrawal amount",initial:"70",help:"Try an amount above the balance or a negative amount."},{key:"mode",label:"Update method",initial:"guarded",help:"Compare guarded and direct mutation."}]},
+  "kinetic.oop.extension.018.v3":{engine:"javaAccessBoundary",title:"Choose a public access boundary",predictionLabel:"Predict allowed or blocked",resultLabel:"Modeled access",fields:[{key:"visibility",label:"Getter visibility",initial:"public",help:"The caller is another top-level class in the same package."},{key:"balance",label:"Private balance",initial:"50",help:"The getter reads this field inside its declaring class."}]},
+
   "kinetic.oop.extension.011.v3":{engine:"objectBalances",title:"Change one account, inspect both objects",predictionLabel:"Predict balances A,B",resultLabel:"Balances A,B",fields:balances},
   "kinetic.oop.extension.012.v3":{engine:"classCounter",title:"Follow one shared construction counter",predictionLabel:"Predict Account.created",resultLabel:"Accounts constructed",fields:[
     {key:"count",label:"Accounts to construct",initial:"3",help:"Use 0–8 instances."},
