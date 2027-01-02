@@ -60,9 +60,13 @@ async def test_concurrent_booking_submit_persists_one_completion_and_reward(isol
         ledger_count = await session.scalar(select(func.count()).select_from(XPEventLedger).where(
             XPEventLedger.user_id == user_id,
             XPEventLedger.idempotency_key == f"interview-booking:{booking_id}"))
+        detail = await interview_booking.get_booking_detail(
+            str(booking_id), user={"id": str(user_id)}, session=session,
+        )
     assert booking.status == "completed"
     assert booking.score == 7
     assert booking.ai_feedback["overall_score"] == 7.0
+    assert detail["ai_feedback"]["overall_score"] == 7.0
     assert ledger_count == 1
 
 
