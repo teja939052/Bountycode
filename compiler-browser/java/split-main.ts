@@ -226,14 +226,37 @@ addEventListener("message", async (event: MessageEvent) => {
     deadline(240000);
     if(freshReactor)discardCompiler();
     const reused=Boolean(compiler);
-    if(prefetch && reused && compilerRuns<20){profile.compilerReused=1;finish("result",0,undefined,true);return;}
     if(!retained) retained=Promise.all([loadWorker(),loadRuntime(21,({loaded,total})=>{if(!finished)send(origin,{type:"runtime-progress",id:m.id,loaded,total});},"java")]).catch(e=>{retained=undefined;throw e;});
-    const [url,assets]=await retained;
-    if(finished)return;
-    profile.immutableModuleCount=immutableModules.size;
-    if(freshReactor&&prefetch){finish("result",0);return;}
-    profile.assetsMs=Math.round(performance.now()-started);
-    const cacheKey = prefetch ? "" : await classCacheKey(m.code);
+    let runtime: [string, Assets] | undefined;
+    // The certified static compiler has its own worker and SDK. It can compile
+    // concurrently with the verified execution runtime download. Legacy guest
+    // compilation still waits for its own runtime; never run student bytecode
+    // until both the class validation and runtime asset verification succeed.
+    const runtimeReady=retained.then(value=>{
+      if(!finished){runtime=value;profile.assetsMs=Math.round(performance.now()-started);profile.immutableModuleCount=immutableModules.size;}
+      return value;
+    }).catch(error=>{
+      if(!finished){stderr=String(error).slice(0,65536);finish("unavailable");}
+      return undefined;
+    });
+    if(!staticCompilerPath){
+      await runtimeReady;
+      if(finished||!runtime)return;
+    }
+    const whenRuntimeReady=(action:(value:[string,Assets])=>void)=>{
+      if(finished)return;
+      const apply=(value:[string,Assets])=>{if(!finished){try{action(value);}catch(error){stderr=String(error).slice(0,65536);finish("unavailable");}}};
+      if(runtime){apply(runtime);return;}
+      phaseChange("runtimeAwait","initializing");deadline(240000);
+      void runtimeReady.then(value=>{if(value)apply(value);});
+    };
+    if(prefetch&&reused&&compilerRuns<20){profile.compilerReused=1;whenRuntimeReady(()=>finish("result",0,undefined,true));return;}
+    if(freshReactor&&prefetch){whenRuntimeReady(()=>finish("result",0));return;}
+    const source=prefetch
+      ? "public class Main { public static void main(String[] args) {} }"
+      : (m.trace===true ? instrumentSource("java",m.code).source : m.code);
+    // Distinguish traced and ordinary execution class files.
+    const cacheKey = prefetch ? "" : await classCacheKey(source);
     if(finished)return;
     const cached = cacheKey ? classCache.get(cacheKey) : undefined;
     if (cached) {
@@ -247,24 +270,27 @@ addEventListener("message", async (event: MessageEvent) => {
     const runExecution = (classFiles: ClassFiles) => {
       if (compiler) compiler.onmessage=null;
       if (freshReactor) discardCompiler();
-      phaseChange("executionLoading","initializing"); deadline(240000);
-      const hadExecutionWorker = Boolean(executionWorker);
-      execution = persistentAssetWorker ? (executionWorker ??= startWorker(url)) : startWorker(url);
-      const runId=++nextId;
-      let running=false;
-      wire(execution,runId,r=>{
-        if(r.type==="phase"&&r.phase==="running"&&!running){running=true;phaseChange("running","running");deadline(10000,false);}
-        else if(r.type==="output")append(r.stream,r.text);
-        else if(r.type==="error"){if(!r.reported)append("stderr",r.message);if(!finished)finish(r.fatal||!running?"unavailable":"result",1,undefined,true);}
-        else if(r.type==="done"){if(!running||r.fatal)finish("unavailable");else finish("result",r.exitCode??0,undefined,true);}
+      whenRuntimeReady(([url,assets])=>{
+        phaseChange("executionLoading","initializing"); deadline(240000);
+        const hadExecutionWorker = Boolean(executionWorker);
+        execution = persistentAssetWorker ? (executionWorker ??= startWorker(url)) : startWorker(url);
+        const runId=++nextId;
+        let running=false;
+        wire(execution,runId,r=>{
+          if(r.type==="phase"&&r.phase==="running"&&!running){running=true;phaseChange("running","running");deadline(10000,false);}
+          else if(r.type==="output")append(r.stream,r.text);
+          else if(r.type==="error"){if(!r.reported)append("stderr",r.message);if(!finished)finish(r.fatal||!running?"unavailable":"result",1,undefined,true);}
+          else if(r.type==="done"){if(!running||r.fatal)finish("unavailable");else finish("result",r.exitCode??0,undefined,true);}
+        });
+        post(execution,{id:runId,action:"run",language:"java",javaVersion:21,className:"Main",source:"",stdin:m.stdin,classBytes:cloneClassFiles(classFiles)},hadExecutionWorker ? undefined : assets);
       });
-      post(execution,{id:runId,action:"run",language:"java",javaVersion:21,className:"Main",source:"",stdin:m.stdin,classBytes:cloneClassFiles(classFiles)},hadExecutionWorker ? undefined : assets);
     };
     if (cached) { profile.compilerReused=0; runExecution(cached.files); return; }
     if(compilerRuns>=20)discardCompiler();
     const fresh=!compiler;
     profile.compilerReused=fresh?0:1;
-    compiler??=startWorker(staticCompilerPath?new URL(staticCompilerPath,location.href).href:url);
+    if(staticCompilerPath) profile.staticCompileBeforeRuntime=Number(!runtime);
+    compiler??=startWorker(staticCompilerPath?new URL(staticCompilerPath,location.href).href:runtime![0]);
     phaseChange("compilerLoading","initializing");
     wire(compiler,compileId,e=>{
       if(e.type==="phase"&&e.phase==="compiling"&&!compiling) {
@@ -286,16 +312,13 @@ addEventListener("message", async (event: MessageEvent) => {
         if(e.fatal||e.exitCode!==undefined&&e.exitCode!==0||!compiled){finish("unavailable");return;}
         compilerRuns++;
         if (cacheKey) rememberClassFiles(cacheKey, compiled);
-        if(prefetch){finish("result",0,undefined,true);return;}
+        if(prefetch){if(compiler)compiler.onmessage=null;whenRuntimeReady(()=>finish("result",0,undefined,true));return;}
         runExecution(compiled);
         compiled=undefined;
       }
     });
-    const source=prefetch
-      ? "public class Main { public static void main(String[] args) {} }"
-      : (m.trace===true ? instrumentSource("java",m.code).source : m.code);
     if(staticCompilerPath)compiler.postMessage({id:String(compileId),source,backend:"js",reuse:true});
-    else post(compiler,{id:compileId,action:"compile",language:"java",javaVersion:21,className:"Main",source,stdin:"",emitClassFiles:true},fresh?assets:undefined);
+    else post(compiler,{id:compileId,action:"compile",language:"java",javaVersion:21,className:"Main",source,stdin:"",emitClassFiles:true},fresh?runtime![1]:undefined);
   } catch(e) { if(!finished){stderr=String(e).slice(0,65536);finish("unavailable");} }
 });
 for(const origin of allowedParents)send(origin,{type:"ready",javaSplitWorkers:true,javaFreshReactor:freshReactor,javaSharedModules:shareModules,javaResourceLimits:resourceLimits,javaStaticCompiler:staticCompilerPath!==null});
