@@ -213,6 +213,19 @@ def test_data_interpretation_break_matches_zero_row_denominators():
     assert view["contrast"][3]["value"] == "undefined"
     assert view["contrast"][5]["value"] == "0"
 
+def test_future_perfect_break_uses_future_timeline_evidence():
+    package = _load("english.grammar.tenses.01")
+    assert package is not None
+    activity = package.activities[4]
+    model = activity.parameters["model_inputs"]
+    assert "meeting begins tomorrow" in model["sentence"]
+    assert model["future_reference"] == "meeting begins tomorrow"
+    assert model["past_reference"] == "meeting begins tomorrow (future reference point)"
+    assert model["model_name"] == "Future perfect ordering"
+    assert model["tense_model"]["correct_form"] == "will have submitted"
+    assert "future reference point" in activity.parameters["prompt"]
+
+
 def test_percentage_existing_scene():
     view = teaching_view({"problem_type":"successive_percentage","base_value":100,"first_change":20,"second_change":-20})
     assert [n["value"] for n in view["nodes"]] == ["100","120","96"]
