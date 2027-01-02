@@ -360,6 +360,17 @@ def test_seating_hints_progress_from_constraints_to_query_uniqueness():
     assert "anchor" in circular.activities[6].hints[0].lower()
 
 
+def test_quantitative_hints_progress_through_signed_rates_and_parts():
+    profit = _load("aptitude.profit_loss.01")
+    ratio = _load("aptitude.ratios.proportions.01")
+    for package in (profit, ratio):
+        assert package is not None
+        assert all(len(activity.hints) >= 2 and len(set(activity.hints)) == len(activity.hints) for activity in package.activities)
+    assert "negative result means loss" in profit.activities[3].hints[0]
+    assert "second has 6" in ratio.activities[4].hints[0]
+    assert "selling price instead" in profit.activities[6].hints[1]
+
+
 def test_percentage_existing_scene():
     view = teaching_view({"problem_type":"successive_percentage","base_value":100,"first_change":20,"second_change":-20})
     assert [n["value"] for n in view["nodes"]] == ["100","120","96"]
