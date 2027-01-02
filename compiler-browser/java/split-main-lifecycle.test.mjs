@@ -30,7 +30,7 @@ function setup({hidden=false,staticCompiler=null,primeVm=false,earlyModules=fals
     __BOUNTYFORGE_PARENTS__:[origin],__BOUNTYFORGE_PARENT_SUFFIXES__:[],
     __BOUNTYFORGE_FRESH_REACTOR__:false,__BOUNTYFORGE_SHARE_MODULES__:false,
     __BOUNTYFORGE_PERSISTENT_ASSETS__:false,__BOUNTYFORGE_RESOURCE_LIMITS__:false,
-    __BOUNTYFORGE_STATIC_COMPILER__:staticCompiler,__BOUNTYFORGE_PRIME_VM__:primeVm,__BOUNTYFORGE_EARLY_MODULES__:earlyModules,__BOUNTYFORGE_EXECUTION_DIAGNOSTIC__:executionDiagnostic,
+    __BOUNTYFORGE_STATIC_COMPILER__:staticCompiler,__BOUNTYFORGE_PRIME_VM__:primeVm,__BOUNTYFORGE_EARLY_MODULES__:earlyModules,__BOUNTYFORGE_EXECUTION_DIAGNOSTIC__:executionDiagnostic,__BOUNTYFORGE_STRING_CODER_INTRINSICS__:false,
     navigator:{deviceMemory,hardwareConcurrency},
     Worker,parent,document,location:{href:"https://runtime.example/ristretto/bountyforge/"},
     URL,TextEncoder,Uint8Array,crypto:webcrypto,WebAssembly,

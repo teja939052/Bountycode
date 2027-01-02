@@ -15,6 +15,7 @@ const resourceLimits: boolean = __BOUNTYFORGE_RESOURCE_LIMITS__;
 const primeVm: boolean = __BOUNTYFORGE_PRIME_VM__;
 const earlyModules: boolean = __BOUNTYFORGE_EARLY_MODULES__;
 const executionDiagnostic: boolean = __BOUNTYFORGE_EXECUTION_DIAGNOSTIC__;
+const stringCoderIntrinsics: boolean = __BOUNTYFORGE_STRING_CODER_INTRINSICS__;
 const staticCompilerPath: string | null = __BOUNTYFORGE_STATIC_COMPILER__;
 const immutableModules = new Map<string, WebAssembly.Module>();
 const JAVA_RUNTIME_CACHE_VERSION = "ristretto-bbdaa31-config-b-java21:"+ (staticCompilerPath??"legacy");
@@ -194,7 +195,7 @@ function guestMethodRecord(raw: any) {
     interpreterEntries:raw.interpreterEntries,intrinsicEntries:raw.intrinsicEntries,compiledEntries:raw.compiledEntries,
     entrypointEntries:raw.entrypointEntries,top};
 }
-const capabilities={type:"ready",javaExecutionDiagnostic:executionDiagnostic,javaSplitWorkers:true,javaDraftPrecompile:true,javaFreshReactor:freshReactor,javaSharedModules:shareModules,javaResourceLimits:resourceLimits,javaPrimeVm:primeVm,javaEarlyModules:earlyModules,javaStaticCompiler:staticCompilerPath!==null};
+const capabilities={type:"ready",javaExecutionDiagnostic:executionDiagnostic,javaStringCoderIntrinsics:stringCoderIntrinsics,javaSplitWorkers:true,javaDraftPrecompile:true,javaFreshReactor:freshReactor,javaSharedModules:shareModules,javaResourceLimits:resourceLimits,javaPrimeVm:primeVm,javaEarlyModules:earlyModules,javaStaticCompiler:staticCompilerPath!==null};
 addEventListener("message", async (event: MessageEvent) => {
   const m=event.data;
   if (event.source!==parent || !isAllowed(event.origin) || m?.protocol!==protocol) return;

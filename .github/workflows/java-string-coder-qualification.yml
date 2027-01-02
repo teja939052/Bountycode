@@ -1,0 +1,90 @@
+name: Java String coder intrinsic candidate qualification
+on:
+  push:
+    branches: [sprint/programming-execution]
+    paths:
+      - ".github/workflows/java-string-coder-qualification.yml"
+      - "compiler-browser/java/string-coder-intrinsics-patch.mjs"
+      - "compiler-browser/java/string-coder-source-check.mjs"
+      - "compiler-browser/java/string-coder-parity.mjs"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: java-string-coder-candidate-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  string-candidate:
+    if: github.ref == 'refs/heads/sprint/programming-execution'
+    runs-on: ubuntu-latest
+    timeout-minutes: 70
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: theseus-rs/ristretto
+          ref: bbdaa31e1c0761cb10c019d67e80d3484429f4e0
+          path: ristretto-string-source
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Confirm exact pinned sources and build existing isolated runtime
+        env:
+          BOUNTYFORGE_PARENTS: https://127.0.0.1:8443
+          BOUNTYFORGE_RISTRETTO_REF: bbdaa31e1c0761cb10c019d67e80d3484429f4e0
+          BOUNTYFORGE_JAVA_SPLIT_WORKERS: 'true'
+          BOUNTYFORGE_JAVA_RESOURCE_LIMITS: 'true'
+          BOUNTYFORGE_JAVA_PRIME_VM: 'true'
+          BOUNTYFORGE_JAVA_EARLY_MODULES: 'true'
+          BOUNTYFORGE_JAVA_NO_JSHELL: 'true'
+          BOUNTYFORGE_JAVA_STRING_CODER_INTRINSICS: 'true'
+        run: |
+          node compiler-browser/java/string-coder-source-check.mjs ristretto-string-source/ristretto_intrinsics/src/java/lang/string.rs ristretto-string-source/web/jdks.json
+          node compiler-browser/build-host.mjs "$RUNNER_TEMP/bountyforge-string-candidate"
+          node compiler-browser/verify-package.mjs "$RUNNER_TEMP/bountyforge-string-candidate"
+      - name: Install pinned browser tooling
+        working-directory: compiler-browser
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium
+      - name: Actual Java prime correctness, noninstrumented 20-run latency and native Unicode differential
+        env:
+          BOUNTYFORGE_LANGUAGES: java
+          BOUNTYFORGE_MODE: java-prime
+          BOUNTYFORGE_EXPECT_EARLY_JAVA_MODULES: 'true'
+          BOUNTYFORGE_JAVA_SPEED_SAMPLES: "20"
+          BOUNTYFORGE_JAVA_SPEED_TARGET_MS: "250"
+          BOUNTYFORGE_JAVA_IMMEDIATE_SAMPLES: "5"
+          BOUNTYFORGE_LOOPBACK_HARNESS: 'true'
+          BOUNTYFORGE_JAVA_SPLIT_WORKERS: 'true'
+          BOUNTYFORGE_JAVA_RESOURCE_LIMITS: 'true'
+          BOUNTYFORGE_EXPECT_STRING_CODER_INTRINSICS: 'true'
+          BROWSER_IGNORE_CERT_ERRORS: 'true'
+        run: |
+          set -euo pipefail
+          openssl req -x509 -newkey rsa:2048 -sha256 -days 1 -nodes -subj '/CN=127.0.0.1' -keyout "$RUNNER_TEMP/string-key.pem" -out "$RUNNER_TEMP/string-cert.pem"
+          BOUNTYFORGE_ROOT="$RUNNER_TEMP/bountyforge-string-candidate" TLS_KEY="$RUNNER_TEMP/string-key.pem" TLS_CERT="$RUNNER_TEMP/string-cert.pem" HOST=127.0.0.1 PORT=9443 node compiler-browser/serve-host.mjs > "$RUNNER_TEMP/string-host.log" 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          for attempt in {1..30}; do
+            if curl --fail --silent --insecure --max-time 2 https://127.0.0.1:9443/runtime-inventory.json > /dev/null; then break; fi
+            sleep 1
+          done
+          curl --fail --silent --insecure --max-time 2 https://127.0.0.1:9443/runtime-inventory.json > /dev/null
+          BOUNTYFORGE_HARNESS_TLS_KEY="$RUNNER_TEMP/string-key.pem" BOUNTYFORGE_HARNESS_TLS_CERT="$RUNNER_TEMP/string-cert.pem" BOUNTYFORGE_REPORT="$RUNNER_TEMP/java-string-coder.json" node compiler-browser/smoke.mjs https://127.0.0.1:8443 https://127.0.0.1:9443
+      - name: Preserve actual candidate evidence without runtime distribution
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: java-string-coder-candidate
+          path: |
+            ${{ runner.temp }}/java-string-coder.json
+            ${{ runner.temp }}/string-host.log
+            ${{ runner.temp }}/bountyforge-string-candidate/runtime-inventory.json
