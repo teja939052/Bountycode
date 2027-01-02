@@ -21,7 +21,7 @@ export const sqlExperiments={
     engine:"sqlJoin",
     title:"Match the complete order-line key",
     predictionLabel:'Predict matched order/line keys (JSON list such as ["1:2","2:1"])',
-    predictionProjection:"composite-join-keys",
+    predictionProjection:"composite-join-keys" as const,
     resultLabel:"Composite order-line matches",
     fields:[
       {key:"left",label:"Order ID and line number in table A",initial:"1:1,1:2,2:1",help:"Enter order-id:line-number keys separated by commas."},
@@ -35,7 +35,7 @@ export const sqlExperiments={
     engine:"sqlJoin",
     title:"Trace one-to-many join rows",
     predictionLabel:"Predict the number of joined rows",
-    predictionProjection:"join-row-count",
+    predictionProjection:"join-row-count" as const,
     resultLabel:"Joined row count",
     fields:[
       {key:"left",label:"Customer IDs in the parent table",initial:"1,2,3",help:"Enter one customer ID per parent row."},
@@ -48,7 +48,7 @@ export const sqlExperiments={
     engine:"sqlJoin",
     title:"Place scores in half-open bands",
     predictionLabel:"Predict scores that match a band (e.g. [50, 59, 60])",
-    predictionProjection:"group-keys",
+    predictionProjection:"group-keys" as const,
     resultLabel:"Scores matched to bands",
     fields:[
       {key:"left",label:"Scores to match",initial:"49,50,59,60,75",help:"Enter scores separated by commas. A score can match more than one overlapping range."},
@@ -62,7 +62,7 @@ export const sqlExperiments={
     engine:"sqlJoin",
     title:"Use the customer relationship predicate",
     predictionLabel:"Predict joined row count",
-    predictionProjection:"join-row-count",
+    predictionProjection:"join-row-count" as const,
     resultLabel:"Joined row count",
     fields:[
       {key:"left",label:"Customer IDs in customer table",initial:"1,2,3",help:"Enter one customer ID per customer row."},
@@ -75,7 +75,7 @@ export const sqlExperiments={
     engine:"sqlJoin",
     title:"Retain unmatched customers",
     predictionLabel:"Predict the number of customer rows retained",
-    predictionProjection:"join-row-count",
+    predictionProjection:"join-row-count" as const,
     resultLabel:"Customer rows retained",
     fields:[
       {key:"left",label:"Customer IDs in the customer table",initial:"1,2,3",help:"Enter every customer ID; LEFT JOIN keeps all of these rows."},
@@ -88,7 +88,7 @@ export const sqlExperiments={
     engine:"sqlJoin",
     title:"Filter order matches while retaining customers",
     predictionLabel:"Predict the number of customer rows retained",
-    predictionProjection:"join-row-count",
+    predictionProjection:"join-row-count" as const,
     resultLabel:"Customer rows retained",
     fields:[
       {key:"left",label:"Customer IDs",initial:"1,2,3,4",help:"Every customer row remains in a LEFT JOIN."},
@@ -103,7 +103,7 @@ export const sqlExperiments={
     engine:"sqlJoin",
     title:"See WHERE reject unmatched left rows",
     predictionLabel:"Predict customer rows after the WHERE filter",
-    predictionProjection:"join-row-count",
+    predictionProjection:"join-row-count" as const,
     resultLabel:"Customer rows after WHERE",
     fields:[
       {key:"left",label:"Customer IDs",initial:"1,2,3,4",help:"Start with every customer in a LEFT JOIN."},
