@@ -150,6 +150,18 @@ describe("VisualReplay",()=>{
     fireEvent.click(screen.getByRole("button",{name:"Previous"}));
     expect(screen.getByText("Initial input")).toBeTruthy();
   });
+  it("renders proportion bars and number lines with accessible numerical labels",()=>{
+    render(<VisualReplay title="Quantitative models" frames={[{layout:"relation",caption:"Compare a part with its base.",cells:[],
+      visual:{kind:"proportion_bar",label:"Requested share",base:240,percent:15},visuals:[{
+        kind:"number_line",label:"Locate the comparison values",min:0,max:1,
+        points:[{value:0,label:"zero"},{value:.5,label:"half",status:"focus"},{value:1,label:"whole",status:"comparison"}],
+      }]}]}/>);
+    expect(screen.getByRole("img",{name:"Requested share: 15% of 240"})).toBeTruthy();
+    expect(screen.getByText("Whole amount").parentElement).toHaveTextContent("240");
+    const line=screen.getByRole("img",{name:"Locate the comparison values: zero at 0, half at 0.5, whole at 1"});
+    expect(within(line).getByText("half")).toBeTruthy();
+    expect(line.querySelector('[data-status="focus"]')).toBeTruthy();
+  });
   it("renders table visuals supplied by the shared teaching frame adapter",()=>{
     render(<VisualReplay frames={[{layout:"relation",caption:"A changed relation.",cells:[],visuals:[{
       kind:"table",label:"Relation state",headers:["Key","Value"],rows:[["A","NULL"],["A","7"]],row_ids:["left-1","left-1"],stage:"After left join",
