@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "lesson_id": "reasoning.number_series.01",
-  "content_version": 4,
+  "content_version": 5,
   "skill_id": "reasoning.series",
   "title": "Arithmetic number series",
   "estimated_minutes": 20,
@@ -228,7 +228,17 @@
       "objective": "Under the constant-difference rule, continue 21,16,11,6. Explain the sign.",
       "parameters": {
         "prompt": "Under the constant-difference rule, continue 21,16,11,6. Explain the sign.",
-        "model_inputs": {},
+        "model_inputs": {
+          "terms": [
+            21,
+            16,
+            11,
+            6
+          ],
+          "admissible_rule": "constant adjacent difference",
+          "model_name": "Descending arithmetic sequence transfer",
+          "presentation_recipe": "reasoning_evidence"
+        },
         "presentation_recipe": "reasoning_evidence",
         "response_mode": "explain",
         "mode": "sentence_construction",
