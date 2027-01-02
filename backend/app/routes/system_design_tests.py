@@ -1,5 +1,6 @@
 """System Design tests — PostgreSQL-backed, no MongoDB."""
 from datetime import datetime, timezone
+import hashlib
 import math
 from typing import Dict, List, Optional
 
@@ -80,7 +81,21 @@ async def evaluate_design(
     if (isinstance(score, bool) or not isinstance(score, (int, float))
             or not math.isfinite(score) or not 0 <= score <= 10):
         raise HTTPException(status_code=502, detail="System design evaluation score is invalid")
-    await record_practice(user["id"], "system_design", score=float(score))
+    answer_fingerprint = hashlib.sha256(
+        f"{result.question_id}\0{result.answer.strip()}".encode("utf-8")
+    ).hexdigest()
+    await record_practice(
+        user["id"],
+        "system_design",
+        score=float(score),
+        metadata={
+            "question_id": result.question_id,
+            "time_taken_seconds": result.time_taken,
+            "source": "system_design_tests",
+        },
+        role=user.get("role") or user.get("target_role") or "sde",
+        idempotency_key=f"system-design:{answer_fingerprint}",
+    )
     return parsed
 
 
