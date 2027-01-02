@@ -161,3 +161,16 @@ describe("VisualReplay",()=>{
     expect(within(table).getByText("7")).toBeTruthy();
   });
 });
+
+
+it("shows active window cells and updates them while stepping",()=>{
+ const windowFrames=[
+  {layout:"array" as const,caption:"First",cells:[{label:"0",value:"1",active:true},{label:"1",value:"2",active:false}]},
+  {layout:"array" as const,caption:"Second",cells:[{label:"0",value:"1",active:false},{label:"1",value:"2",active:true}]},
+ ];
+ render(<VisualReplay frames={windowFrames} title="Window"/>);
+ expect(screen.getByText("0 · active").closest(".vr-cell")).toHaveAttribute("data-active","true");
+ fireEvent.click(screen.getByRole("button",{name:"Next"}));
+ expect(screen.getByText("1 · active").closest(".vr-cell")).toHaveAttribute("data-active","true");
+ expect(screen.queryByText("0 · active")).toBeNull();
+});

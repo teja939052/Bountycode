@@ -7,7 +7,7 @@ export type VisualGraphic =
  | {kind:"network";nodes:{id:string;label:string;x:number;y:number;status?:"idle"|"active"|"checked"|"match"}[];edges:{from:string;to:string}[];directed:boolean}
  | {kind:"coordinates";x:number;y:number;extent:number}
  | {kind:"clock";hour:number;minute:number};
-export type PracticeFrame={layout:"array"|"flow"|"relation"|"timeline"|"passage";cells:{label:string;value:string}[];caption:string;source_line?:number;visual?:VisualGraphic;visuals?:VisualGraphic[]};
+export type PracticeFrame={layout:"array"|"flow"|"relation"|"timeline"|"passage";cells:{label:string;value:string;active?:boolean}[];caption:string;source_line?:number;visual?:VisualGraphic;visuals?:VisualGraphic[]};
 export type PracticeLab={version:"guided-trace-v1";title:string;goal:string;scenarios:{label:string;setup:string;steps:{state:{label:string;value:string}[];prompt:string;options:string[];correct_index:number;explanation:string;next_state:{label:string;value:string}[]}[]}[]};
 export type PracticeVisuals={neutral:PracticeFrame;hints:(PracticeFrame|null)[];neutral_sequence?:PracticeFrame[];hint_sequences?:(PracticeFrame[]|null)[];solution_sequence?:PracticeFrame[];solution?:PracticeLab};
 export type PracticeWalkthrough={version:"practice-walkthrough-v1";title:string;frames:PracticeFrame[];provenance:"authored_model";execution_verified:false;source?:{language:string;code:string};complexity?:{time:string;space:string;assumptions:string}|null;program?:{language:string;code:string;illustrative_output:string}};

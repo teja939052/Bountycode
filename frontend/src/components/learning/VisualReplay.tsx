@@ -128,8 +128,8 @@ function ReplayPlayer({frames:active,source,speed,setSpeed}:{frames:PracticeFram
       {frame.visual&&<Graphic visual={frame.visual}/>}
       {frame.visuals?.map((visual,visualIndex)=><Graphic key={visualIndex} visual={visual}/>)}
       <div className="vr-cells">
-        {frame.cells.map((c,i)=><div key={c.label} className="vr-cell" data-changed={!!previous&&!previous.cells.some(p=>p.label===c.label&&p.value===c.value)}>
-          <span>{c.label}</span><strong>{c.value}</strong>
+        {frame.cells.map((c,i)=><div key={c.label} className="vr-cell" data-active={c.active===true} data-changed={!!previous&&!previous.cells.some(p=>p.label===c.label&&p.value===c.value)}>
+          <span>{c.label}{c.active===true?" · active":""}</span><strong>{c.value}</strong>
           {(frame.layout==="flow"||frame.layout==="timeline")&&i<frame.cells.length-1&&<i className="vr-arrow" aria-hidden="true">→</i>}
         </div>)}
       </div>

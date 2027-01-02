@@ -6,7 +6,7 @@ import {displayPrediction,predictionMatches,projectPrediction,type PredictionVal
 import {toTeachingFrames,type TeachingCapabilityProfile} from "./teachingCapabilityRegistry";
 
 type ModelResult = {
-  frames:{title:string;detail:string;source_line?:number;visual?:VisualGraphic;cells:{label:string;value:string}[];board?:{
+  frames:{title:string;detail:string;source_line?:number;visual?:VisualGraphic;cells:{label:string;value:string;active?:boolean}[];board?:{
     rows:string[][];active?:[number,number];path?:[number,number][];selected?:[number,number][];
   };headers?:string[];rows?:unknown[][];rowIds?:string[];stage?:string;graph?:{n:number;edges:[number,number][];active:number;visited:number[];directed?:boolean};coordinate?:{x:number;y:number}}[];
   result:unknown;
@@ -24,6 +24,9 @@ export function firstChangedState(before:ModelResult["frames"],after:ModelResult
       const previous=left.cells.find(cell=>cell.label===label)?.value;
       const current=right.cells.find(cell=>cell.label===label)?.value;
       if(previous!==current)return {index,label,before:previous??"Not present",after:current??"Not present"};
+      const wasActive=left.cells.find(cell=>cell.label===label)?.active===true;
+      const isActive=right.cells.find(cell=>cell.label===label)?.active===true;
+      if(wasActive!==isActive)return {index,label:`${label} active state`,before:wasActive?"Active":"Inactive",after:isActive?"Active":"Inactive"};
     }
     for(const [label,key] of [["Table rows","rows"],["Board","board"],["Graph","graph"],["Coordinates","coordinate"],["Visual","visual"]] as const){
       if(JSON.stringify(left[key])!==JSON.stringify(right[key]))return {index,label,before:JSON.stringify(left[key]??null),after:JSON.stringify(right[key]??null)};
