@@ -95,3 +95,22 @@ it("keeps left rows when right-side status and amount ON conditions reject order
   [4,80,"paid","keep match"],
  ]);
 });
+
+
+it("shows a null-rejecting WHERE after LEFT JOIN and removes unmatched customers",()=>{
+ const values={
+  left:"1,2,3,4",
+  right:"1:80:paid,1:NULL:pending,2:20:paid,4:80:paid",
+  onStatus:"paid",
+  minimumRightAmount:"50",
+  mode:"LEFT",
+ };
+ const where=runLab("sqlJoin",{...values,filterPlacement:"WHERE"});
+ const on=runLab("sqlJoin",{...values,filterPlacement:"ON"});
+ expect(where.frames[0].title).toBe("WHERE candidates");
+ expect(where.frames.find(frame=>frame.title==="Apply WHERE")?.detail).toContain("Unmatched left rows and NULL amounts are not TRUE.");
+ expect(where.result).toEqual([[1,[1,80,"paid"]],[4,[4,80,"paid"]]]);
+ expect(projectPrediction(where,"join-row-count")).toBe(2);
+ expect(on.result).toEqual([[1,[1,80,"paid"]],[2,null],[3,null],[4,[4,80,"paid"]]]);
+ expect(projectPrediction(on,"join-row-count")).toBe(4);
+});

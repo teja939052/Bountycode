@@ -346,13 +346,13 @@ sqlJoin(v){
  const placement=v.filterPlacement;
  if(placement!==undefined&&(mode!=='LEFT'||!['ON','WHERE'].includes(placement)))throw Error('Choose ON or WHERE for the LEFT JOIN filter.');
  if((composite||predicate==='range')&&placement!==undefined)throw Error('Composite-key and range joins do not use the scalar right-key filter.');
- if(onFilter&&placement!==undefined)throw Error('Use the status and amount fields for ON filtering.');
- const minimum=placement===undefined?0:num(v.minimumRightKey,-10000,10000);
+ if(onFilter&&placement!==undefined&&!['ON','WHERE'].includes(placement))throw Error('Choose ON or WHERE for the status and amount conditions.');
+ const minimum=placement===undefined||onFilter?0:num(v.minimumRightKey,-10000,10000);
  const rightValues=onFilter?rightRecords.map(record=>[record.customer,record.amount,record.status]):right;
  const frames=[],usedRight=new Set();
  let joined=[];
  const matches=(leftKey,rightKey)=>composite?leftKey[0]===rightKey[0]&&leftKey[1]===rightKey[1]:predicate==='range'?leftKey>=rightKey[0]&&leftKey<rightKey[1]:leftKey===rightKey;
- const onKeeps=index=>!onFilter||(rightRecords[index].status===onStatus&&rightRecords[index].amount!==null&&rightRecords[index].amount>=minimumRightAmount);
+ const onKeeps=index=>!onFilter||placement==='WHERE'||(rightRecords[index].status===onStatus&&rightRecords[index].amount!==null&&rightRecords[index].amount>=minimumRightAmount);
  const keyLabel=key=>Array.isArray(key)?key.join(':'):key;
  const emit=(leftIndex,rightIndex)=>joined.push({
   id:`${leftIndex===null?'–':'L'+(leftIndex+1)} / ${rightIndex===null?'–':'R'+(rightIndex+1)}`,
@@ -362,8 +362,8 @@ sqlJoin(v){
   headers:onFilter?['Customer ID','Order (customer, amount, status)']:['Left key','Right key'],
   rows:joined.map(row=>row.values),rowIds:joined.map(row=>row.id),stage,
  });
- if(onFilter)frames.push(fr('ON',`Match customer ID and status = '${onStatus}' and amount >= ${minimumRightAmount}; NULL amount is not TRUE.`,[],[],{
-  headers:['Order customer','Amount','Status','ON'],
+ if(onFilter)frames.push(fr(placement==='WHERE'?'WHERE candidates':'ON',`Evaluate customer ID with status = '${onStatus}' and amount >= ${minimumRightAmount}; NULL amount is not TRUE.${placement==='WHERE'?' Unmatched left rows are removed by the later WHERE.':' Only qualifying orders match; unmatched customers remain.'}`,[],[],{
+  headers:['Order customer','Amount','Status',placement==='WHERE'?'WHERE check':'ON'],
   rows:rightRecords.map((record,index)=>[record.customer,record.amount,record.status,onKeeps(index)?'keep match':'filter out']),
  }));
  left.forEach((key,leftIndex)=>{
@@ -383,8 +383,9 @@ sqlJoin(v){
  if(['RIGHT','FULL'].includes(mode))right.forEach((_,index)=>{if(!usedRight.has(index))emit(null,index)});
  if(placement==='WHERE'){
   const before=joined.length;
-  joined=joined.filter(({values:[,rightKey]})=>rightKey!==null&&rightKey>=minimum);
-  frames.push(frame('Apply WHERE','Remove '+(before-joined.length)+' row(s). WHERE keeps only TRUE. Comparing NULL to '+minimum+' yields UNKNOWN.','filter'));
+  joined=joined.filter(({values:[,rightValue]})=>onFilter?rightValue!==null&&rightValue[2]===onStatus&&rightValue[1]!==null&&rightValue[1]>=minimumRightAmount:rightValue!==null&&rightValue>=minimum);
+  const explanation=onFilter?'Remove rows without a paid order of at least '+minimumRightAmount+'. Unmatched left rows and NULL amounts are not TRUE.':'Remove '+(before-joined.length)+' row(s). WHERE keeps only TRUE. Comparing NULL to '+minimum+' yields UNKNOWN.';
+  frames.push(frame('Apply WHERE',explanation,'filter'));
  }
  frames.push(frame('Join result',joined.length+' row(s).','result'));
  return done(frames,joined.map(row=>row.values));

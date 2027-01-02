@@ -122,3 +122,11 @@ it("retains customers without qualifying ON matches and shows NULL",async()=>{
   expect(screen.getByRole("status")).toHaveTextContent("Prediction matched. Customer rows retained: 4");
   expect(screen.getAllByText("NULL").length).toBeGreaterThan(0);
 });
+
+
+it("shows WHERE removing NULL-extended rows after a LEFT JOIN",async()=>{
+  render(<ConceptExperiment skill="sql.left_join" lessonId="kinetic.sql.extension.052.v3"/>);
+  fireEvent.change(await screen.findByLabelText("Predict customer rows after the WHERE filter"),{target:{value:"2"}});
+  fireEvent.click(screen.getByRole("button",{name:"Build and compare trace"}));
+  expect(screen.getByRole("status")).toHaveTextContent("Prediction matched. Customer rows after WHERE: 2");
+});
