@@ -128,8 +128,11 @@ class PostgresAssessmentService:
         user_id: UUID,
         limit: int = 50,
         offset: int = 0,
+        assessment_id: Optional[UUID] = None,
     ) -> List[AssessmentAttempt]:
-        return await self.attempt_repo.get_by_user(user_id, limit=limit, offset=offset)
+        return await self.attempt_repo.get_by_user(
+            user_id, limit=limit, offset=offset, assessment_id=assessment_id
+        )
 
     async def complete_assessment(
         self,
