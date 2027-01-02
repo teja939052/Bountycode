@@ -5,6 +5,23 @@ import ConceptExperiment from "./ConceptExperiment";
 afterEach(cleanup);
 beforeAll(async()=>{await import("./ComputedModelExperiment")});
 
+it("keeps an edited conflict unmerged until it is staged",async()=>{
+ render(<ConceptExperiment skill="software_engineering.merge_rebase" lessonId="kinetic.git_se.007.v2"/>);
+ const step=await screen.findByLabelText("Resolution step");
+ const prediction=screen.getByLabelText("Predict conflict state");
+ fireEvent.change(prediction,{target:{value:"unmerged"}});
+ fireEvent.click(screen.getByRole("button",{name:"Build and compare trace"}));
+ expect(screen.getByRole("status")).toHaveTextContent("Conflict state: unmerged");
+ fireEvent.change(step,{target:{value:"stage"}});
+ fireEvent.change(prediction,{target:{value:"staged"}});
+ fireEvent.click(screen.getByRole("button",{name:"Build and compare trace"}));
+ expect(screen.getByRole("status")).toHaveTextContent("Conflict state: staged");
+ fireEvent.change(step,{target:{value:"complete"}});
+ fireEvent.change(prediction,{target:{value:"merge complete"}});
+ fireEvent.click(screen.getByRole("button",{name:"Build and compare trace"}));
+ expect(screen.getByRole("status")).toHaveTextContent("Conflict state: merge complete");
+});
+
 it("shows rebase producing a replacement commit or pausing for conflict",async()=>{
  render(<ConceptExperiment skill="software_engineering.merge_rebase" lessonId="kinetic.git_se.006.v2"/>);
  const outcome=await screen.findByLabelText("Replay outcome");
