@@ -2,7 +2,7 @@ export const gitSeExperiments={
   "kinetic.git_se.extension.013.v3": {
     "engine": "gitSe013",
     "title": "Inspect uncommitted changes",
-    "predictionLabel": "Predict the modeled operation’s result",
+    "predictionLabel": "Predict clean or changed",
     "resultLabel": "Observed model result",
     "fields": [
       {
@@ -16,7 +16,7 @@ export const gitSeExperiments={
   "kinetic.git_se.extension.014.v3": {
     "engine": "gitSe014",
     "title": "Inspect staged changes",
-    "predictionLabel": "Predict the modeled operation’s result",
+    "predictionLabel": "Predict clean or changed",
     "resultLabel": "Observed model result",
     "fields": [
       {
@@ -30,7 +30,7 @@ export const gitSeExperiments={
   "kinetic.git_se.extension.015.v3": {
     "engine": "gitSe015",
     "title": "Inspect history of commits",
-    "predictionLabel": "Predict the modeled operation’s result",
+    "predictionLabel": "Predict comma-separated history IDs",
     "resultLabel": "Observed model result",
     "fields": [
       {
@@ -44,7 +44,7 @@ export const gitSeExperiments={
   "kinetic.git_se.extension.016.v3": {
     "engine": "gitSe016",
     "title": "Inspect one historical object",
-    "predictionLabel": "Predict the modeled operation’s result",
+    "predictionLabel": "Predict commit subject (init, validate or tests)",
     "resultLabel": "Observed model result",
     "fields": [
       {
@@ -58,7 +58,7 @@ export const gitSeExperiments={
   "kinetic.git_se.extension.017.v3": {
     "engine": "gitSe017",
     "title": "Find changes by commit attribution",
-    "predictionLabel": "Predict the modeled operation’s result",
+    "predictionLabel": "Predict commit ID (a, b or c)",
     "resultLabel": "Observed model result",
     "fields": [
       {
@@ -72,7 +72,7 @@ export const gitSeExperiments={
   "kinetic.git_se.extension.018.v3": {
     "engine": "gitSe018",
     "title": "Locate regression via binary search",
-    "predictionLabel": "Predict the modeled operation’s result",
+    "predictionLabel": "Predict first bad revision",
     "resultLabel": "Observed model result",
     "fields": [
       {
@@ -86,7 +86,7 @@ export const gitSeExperiments={
   "kinetic.git_se.extension.019.v3": {
     "engine": "gitSe019",
     "title": "Save uncommitted changes temporarily",
-    "predictionLabel": "Predict the modeled operation’s result",
+    "predictionLabel": "Predict number of stashed files",
     "resultLabel": "Observed model result",
     "fields": [
       {
@@ -100,7 +100,7 @@ export const gitSeExperiments={
   "kinetic.git_se.extension.020.v3": {
     "engine": "gitSe020",
     "title": "Label a release commit",
-    "predictionLabel": "Predict the modeled operation’s result",
+    "predictionLabel": "Predict tag target ID",
     "resultLabel": "Observed model result",
     "fields": [
       {
@@ -114,7 +114,7 @@ export const gitSeExperiments={
   "kinetic.git_se.extension.021.v3": {
     "engine": "gitSe021",
     "title": "Short-lived feature branches",
-    "predictionLabel": "Predict the modeled operation’s result",
+    "predictionLabel": "Predict merged or pending",
     "resultLabel": "Observed model result",
     "fields": [
       {
@@ -128,7 +128,7 @@ export const gitSeExperiments={
   "kinetic.git_se.extension.022.v3": {
     "engine": "gitSe022",
     "title": "Maintenance branch for releases",
-    "predictionLabel": "Predict the modeled operation’s result",
+    "predictionLabel": "Predict release revision (a or a-fix)",
     "resultLabel": "Observed model result",
     "fields": [
       {
@@ -142,7 +142,7 @@ export const gitSeExperiments={
   "kinetic.git_se.extension.023.v3": {
     "engine": "gitSe023",
     "title": "Trunk-based integration",
-    "predictionLabel": "Predict the modeled operation’s result",
+    "predictionLabel": "Predict integrated or blocked",
     "resultLabel": "Observed model result",
     "fields": [
       {
@@ -156,7 +156,7 @@ export const gitSeExperiments={
   "kinetic.git_se.extension.024.v3": {
     "engine": "gitSe024",
     "title": "Decouple rollout from deployment",
-    "predictionLabel": "Predict the modeled operation’s result",
+    "predictionLabel": "Predict visible or hidden",
     "resultLabel": "Observed model result",
     "fields": [
       {
@@ -170,7 +170,7 @@ export const gitSeExperiments={
   "kinetic.git_se.extension.025.v3": {
     "engine": "gitSe025",
     "title": "Fast-forward integration",
-    "predictionLabel": "Predict the modeled operation’s result",
+    "predictionLabel": "Predict fast-forward or not possible",
     "resultLabel": "Observed model result",
     "fields": [
       {
@@ -184,7 +184,7 @@ export const gitSeExperiments={
   "kinetic.git_se.extension.026.v3": {
     "engine": "gitSe026",
     "title": "Explicit merge commit history",
-    "predictionLabel": "Predict the modeled operation’s result",
+    "predictionLabel": "Predict number of merge parents (0 if pending)",
     "resultLabel": "Observed model result",
     "fields": [
       {
@@ -198,7 +198,7 @@ export const gitSeExperiments={
   "kinetic.git_se.extension.027.v3": {
     "engine": "gitSe027",
     "title": "Apply selected commit changes",
-    "predictionLabel": "Predict the modeled operation’s result",
+    "predictionLabel": "Predict new commit or conflict",
     "resultLabel": "Observed model result",
     "fields": [
       {
@@ -212,7 +212,7 @@ export const gitSeExperiments={
   "kinetic.git_se.extension.028.v3": {
     "engine": "gitSe028",
     "title": "Abort an in-progress merge",
-    "predictionLabel": "Predict the modeled operation’s result",
+    "predictionLabel": "Predict restored or inspect manually",
     "resultLabel": "Observed model result",
     "fields": [
       {
@@ -226,7 +226,7 @@ export const gitSeExperiments={
   "kinetic.git_se.extension.029.v3": {
     "engine": "gitSe029",
     "title": "Boundary-value unit tests",
-    "predictionLabel": "Predict the modeled operation’s result",
+    "predictionLabel": "Predict eligible or ineligible",
     "resultLabel": "Observed model result",
     "fields": [
       {
@@ -240,7 +240,7 @@ export const gitSeExperiments={
   "kinetic.git_se.extension.030.v3": {
     "engine": "gitSe030",
     "title": "Partition input cases",
-    "predictionLabel": "Predict the modeled operation’s result",
+    "predictionLabel": "Predict empty, short or valid length",
     "resultLabel": "Observed model result",
     "fields": [
       {
@@ -254,7 +254,7 @@ export const gitSeExperiments={
   "kinetic.git_se.extension.031.v3": {
     "engine": "gitSe031",
     "title": "Test doubles supplying known responses",
-    "predictionLabel": "Predict the modeled operation’s result",
+    "predictionLabel": "Predict greet Ada or not found",
     "resultLabel": "Observed model result",
     "fields": [
       {
@@ -268,7 +268,7 @@ export const gitSeExperiments={
   "kinetic.git_se.extension.032.v3": {
     "engine": "gitSe032",
     "title": "Stateful lightweight dependency replacement",
-    "predictionLabel": "Predict the modeled operation’s result",
+    "predictionLabel": "Predict Ada or missing",
     "resultLabel": "Observed model result",
     "fields": [
       {
@@ -282,7 +282,7 @@ export const gitSeExperiments={
   "kinetic.git_se.extension.033.v3": {
     "engine": "gitSe033",
     "title": "Real component interaction check",
-    "predictionLabel": "Predict the modeled operation’s result",
+    "predictionLabel": "Predict requires execution or unit only",
     "resultLabel": "Observed model result",
     "fields": [
       {
@@ -296,7 +296,7 @@ export const gitSeExperiments={
   "kinetic.git_se.extension.034.v3": {
     "engine": "gitSe034",
     "title": "Consumer provider interface agreement",
-    "predictionLabel": "Predict the modeled operation’s result",
+    "predictionLabel": "Predict passes or fails",
     "resultLabel": "Observed model result",
     "fields": [
       {
@@ -310,7 +310,7 @@ export const gitSeExperiments={
   "kinetic.git_se.extension.035.v3": {
     "engine": "gitSe035",
     "title": "Backward-compatible database change",
-    "predictionLabel": "Predict the modeled operation’s result",
+    "predictionLabel": "Predict preserved or blocked",
     "resultLabel": "Observed model result",
     "fields": [
       {
@@ -324,7 +324,7 @@ export const gitSeExperiments={
   "kinetic.git_se.extension.036.v3": {
     "engine": "gitSe036",
     "title": "Transaction rollback verification",
-    "predictionLabel": "Predict the modeled operation’s result",
+    "predictionLabel": "Predict comma-separated final balances",
     "resultLabel": "Observed model result",
     "fields": [
       {
@@ -338,7 +338,7 @@ export const gitSeExperiments={
   "kinetic.git_se.extension.037.v3": {
     "engine": "gitSe037",
     "title": "Full user journey check",
-    "predictionLabel": "Predict the modeled operation’s result",
+    "predictionLabel": "Predict passes or fails",
     "resultLabel": "Observed model result",
     "fields": [
       {
@@ -352,7 +352,7 @@ export const gitSeExperiments={
   "kinetic.git_se.extension.038.v3": {
     "engine": "gitSe038",
     "title": "Minimal critical-path verification",
-    "predictionLabel": "Predict the modeled operation’s result",
+    "predictionLabel": "Predict number of failed checks",
     "resultLabel": "Observed model result",
     "fields": [
       {
@@ -366,7 +366,7 @@ export const gitSeExperiments={
   "kinetic.git_se.extension.039.v3": {
     "engine": "gitSe039",
     "title": "Previously fixed bug guard",
-    "predictionLabel": "Predict the modeled operation’s result",
+    "predictionLabel": "Predict passes or fails",
     "resultLabel": "Observed model result",
     "fields": [
       {
@@ -380,7 +380,7 @@ export const gitSeExperiments={
   "kinetic.git_se.extension.040.v3": {
     "engine": "gitSe040",
     "title": "Unreliable test diagnosis",
-    "predictionLabel": "Predict the modeled operation’s result",
+    "predictionLabel": "Predict passes or fails",
     "resultLabel": "Observed model result",
     "fields": [
       {
@@ -394,7 +394,7 @@ export const gitSeExperiments={
   "kinetic.git_se.extension.041.v3": {
     "engine": "gitSe041",
     "title": "Red phase",
-    "predictionLabel": "Predict the modeled operation’s result",
+    "predictionLabel": "Predict fails or passes",
     "resultLabel": "Observed model result",
     "fields": [
       {
@@ -408,7 +408,7 @@ export const gitSeExperiments={
   "kinetic.git_se.extension.042.v3": {
     "engine": "gitSe042",
     "title": "Green phase",
-    "predictionLabel": "Predict the modeled operation’s result",
+    "predictionLabel": "Predict number of failing cases",
     "resultLabel": "Observed model result",
     "fields": [
       {
@@ -422,7 +422,7 @@ export const gitSeExperiments={
   "kinetic.git_se.extension.043.v3": {
     "engine": "gitSe043",
     "title": "Refactor phase",
-    "predictionLabel": "Predict the modeled operation’s result",
+    "predictionLabel": "Predict number of observable differences",
     "resultLabel": "Observed model result",
     "fields": [
       {
@@ -436,7 +436,7 @@ export const gitSeExperiments={
   "kinetic.git_se.extension.044.v3": {
     "engine": "gitSe044",
     "title": "Arrange act assert structure",
-    "predictionLabel": "Predict the modeled operation’s result",
+    "predictionLabel": "Predict passes or fails",
     "resultLabel": "Observed model result",
     "fields": [
       {
@@ -450,7 +450,7 @@ export const gitSeExperiments={
   "kinetic.git_se.extension.045.v3": {
     "engine": "gitSe045",
     "title": "Automated build checks on integration",
-    "predictionLabel": "Predict the modeled operation’s result",
+    "predictionLabel": "Predict open or blocked",
     "resultLabel": "Observed model result",
     "fields": [
       {
@@ -464,7 +464,7 @@ export const gitSeExperiments={
   "kinetic.git_se.extension.046.v3": {
     "engine": "gitSe046",
     "title": "Deployable state with approval",
-    "predictionLabel": "Predict the modeled operation’s result",
+    "predictionLabel": "Predict eligible, blocked or awaits approval",
     "resultLabel": "Observed model result",
     "fields": [
       {
@@ -478,7 +478,7 @@ export const gitSeExperiments={
   "kinetic.git_se.extension.047.v3": {
     "engine": "gitSe047",
     "title": "Automatic production rollout",
-    "predictionLabel": "Predict the modeled operation’s result",
+    "predictionLabel": "Predict eligible or blocked",
     "resultLabel": "Observed model result",
     "fields": [
       {
@@ -492,7 +492,7 @@ export const gitSeExperiments={
   "kinetic.git_se.extension.048.v3": {
     "engine": "gitSe048",
     "title": "Build output reuse",
-    "predictionLabel": "Predict the modeled operation’s result",
+    "predictionLabel": "Predict matches or mismatch",
     "resultLabel": "Observed model result",
     "fields": [
       {
@@ -506,7 +506,7 @@ export const gitSeExperiments={
   "kinetic.git_se.extension.049.v3": {
     "engine": "gitSe049",
     "title": "Container image versus instance",
-    "predictionLabel": "Predict the modeled operation’s result",
+    "predictionLabel": "Predict number of containers",
     "resultLabel": "Observed model result",
     "fields": [
       {
@@ -520,7 +520,7 @@ export const gitSeExperiments={
   "kinetic.git_se.extension.050.v3": {
     "engine": "gitSe050",
     "title": "Preserve data beyond container lifetime",
-    "predictionLabel": "Predict the modeled operation’s result",
+    "predictionLabel": "Predict retained or lost",
     "resultLabel": "Observed model result",
     "fields": [
       {
@@ -534,7 +534,7 @@ export const gitSeExperiments={
   "kinetic.git_se.extension.051.v3": {
     "engine": "gitSe051",
     "title": "Container build stages",
-    "predictionLabel": "Predict the modeled operation’s result",
+    "predictionLabel": "Predict illustrative final image size in MB",
     "resultLabel": "Observed model result",
     "fields": [
       {
@@ -548,7 +548,7 @@ export const gitSeExperiments={
   "kinetic.git_se.extension.052.v3": {
     "engine": "gitSe052",
     "title": "Runtime configuration injection",
-    "predictionLabel": "Predict the modeled operation’s result",
+    "predictionLabel": "Predict not baked or exposed in image",
     "resultLabel": "Observed model result",
     "fields": [
       {
@@ -562,7 +562,7 @@ export const gitSeExperiments={
   "kinetic.git_se.extension.053.v3": {
     "engine": "gitSe053",
     "title": "Two parallel environments switch",
-    "predictionLabel": "Predict the modeled operation’s result",
+    "predictionLabel": "Predict blue or green",
     "resultLabel": "Observed model result",
     "fields": [
       {
@@ -576,7 +576,7 @@ export const gitSeExperiments={
   "kinetic.git_se.extension.054.v3": {
     "engine": "gitSe054",
     "title": "Gradual traffic exposure",
-    "predictionLabel": "Predict the modeled operation’s result",
+    "predictionLabel": "Predict new-version request count",
     "resultLabel": "Observed model result",
     "fields": [
       {
@@ -590,7 +590,7 @@ export const gitSeExperiments={
   "kinetic.git_se.extension.055.v3": {
     "engine": "gitSe055",
     "title": "Replace instances progressively",
-    "predictionLabel": "Predict the modeled operation’s result",
+    "predictionLabel": "Predict minimum healthy instances",
     "resultLabel": "Observed model result",
     "fields": [
       {
