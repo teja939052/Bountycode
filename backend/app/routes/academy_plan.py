@@ -1,24 +1,9 @@
 """Deterministic personalized learning plan built from profile + diagnostic evidence."""
-from datetime import datetime, timezone
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List
 
 from fastapi import APIRouter, Depends, HTTPException
-
-from app.database import get_session
 from app.middleware.auth import get_current_user
-from app.services.learning_paths import get_all_company_tracks
-from app.services.adaptive_learning import assess_user_skills
-from app.services.spaced_repetition import deserialize_state, get_due_cards
 from app.services.service_company_sprint import DOMAIN_ENTRY_LESSON, daily_focus_plan
-from app.services.observability import record_event
-from app.repositories.identity import UserRepository
-from app.repositories.learning import (
-    AcademyDiagnosticSessionRepository,
-    AcademyLearningPlanRepository,
-    UserLearningProgressRepository,
-    LearningModuleRepository,
-)
-from app.models.identity import User as UserModel
 
 ROLE_SKILLS: Dict[str, List[str]] = {
     "sde": ["programming_fundamentals", "arrays_hashing", "sql", "system_design", "debugging", "testing"],
