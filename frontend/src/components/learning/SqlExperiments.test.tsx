@@ -346,3 +346,12 @@ it("renders targeted DELETE behavior",async()=>{
   expect(screen.getByRole("status")).toHaveTextContent("Prediction matched. Rows removed: 1");
   expect(screen.getByRole("region",{name:"Delete rows selected by WHERE"})).toBeTruthy();
 });
+
+
+it("renders CREATE TABLE as schema definition without row data",async()=>{
+  render(<ConceptExperiment skill="sql.queries" lessonId="kinetic.sql.extension.077.v3"/>);
+  fireEvent.change(await screen.findByLabelText("Predict rows immediately after CREATE TABLE"),{target:{value:"0"}});
+  fireEvent.click(screen.getByRole("button",{name:"Build and compare trace"}));
+  expect(screen.getByRole("status")).toHaveTextContent("Prediction matched. Rows in the new table: 0");
+  expect(screen.getByRole("region",{name:"Define an empty relation"})).toBeTruthy();
+});

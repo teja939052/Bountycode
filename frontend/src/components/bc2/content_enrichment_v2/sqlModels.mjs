@@ -424,4 +424,26 @@ function sqlDelete(input){
   return {frames,result:deleted.length,rows:remaining,deleted};
 }
 
-export const sqlModels={sqlLag,sqlWindowFrame,sqlTopN,sqlRecursiveNumbers,sqlScalarSubquery,sqlInSubquery,sqlDerivedTable,sqlNamedCte,sqlExists,sqlCorrelatedMean,sqlAll,sqlSetUnion,sqlPrimaryKey,sqlForeignKey,sqlUniqueConstraint,sqlCheckConstraint,sqlInsertExplicit,sqlUpdate,sqlDelete};
+function sqlCreateTable(input){
+  const table=String(input.tableName??"").trim(),raw=String(input.columns??"").trim(),entries=raw?raw.split(","):[];
+  if(!/^[A-Za-z_][A-Za-z0-9_]{0,23}$/.test(table))throw Error("Use a simple table name.");
+  if(!entries.length||entries.length>8)throw Error("Declare 1–8 columns.");
+  const columns=entries.map(entry=>{
+    const fields=entry.trim().split(":");
+    if(fields.length!==3||!/^[A-Za-z_][A-Za-z0-9_]{0,23}$/.test(fields[0].trim()))throw Error("Use column:type:constraint declarations.");
+    const name=fields[0].trim(),type=fields[1].trim().toUpperCase(),constraint=fields[2].trim().toUpperCase();
+    if(!["INTEGER","VARCHAR(50)","TEXT"].includes(type))throw Error("Use INTEGER, VARCHAR(50), or TEXT types.");
+    if(!["PRIMARY KEY","NOT NULL","NONE"].includes(constraint))throw Error("Use PRIMARY KEY, NOT NULL, or NONE constraint.");
+    return {name,type,constraint};
+  });
+  if(new Set(columns.map(column=>column.name)).size!==columns.length)throw Error("Column names must be unique.");
+  if(columns.filter(column=>column.constraint==="PRIMARY KEY").length>1)throw Error("This example allows one primary key.");
+  const primary=columns.find(column=>column.constraint==="PRIMARY KEY");
+  const frames=[
+    frame("Declare relation schema",`CREATE TABLE ${table} declares columns, types and constraints. It defines structure, not row data.`,columns.map((column,index)=>({id:index+1,column:column.name,type:column.type,constraint:column.constraint}))),
+    frame("Inspect the new table",`Table ${table} exists with ${columns.length} declared column(s) and zero rows.`,[]),
+  ];
+  return {frames,result:0,rows:[],schema:{table,columns,primaryKey:primary?.name??null}};
+}
+
+export const sqlModels={sqlLag,sqlWindowFrame,sqlTopN,sqlRecursiveNumbers,sqlScalarSubquery,sqlInSubquery,sqlDerivedTable,sqlNamedCte,sqlExists,sqlCorrelatedMean,sqlAll,sqlSetUnion,sqlPrimaryKey,sqlForeignKey,sqlUniqueConstraint,sqlCheckConstraint,sqlInsertExplicit,sqlUpdate,sqlDelete,sqlCreateTable};

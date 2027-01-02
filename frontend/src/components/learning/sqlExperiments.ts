@@ -155,6 +155,18 @@ export const sqlExperiments={
     ],
   },
 
+  "kinetic.sql.extension.077.v3":{
+    engine:"sqlCreateTable",
+    title:"Define an empty relation",
+    predictionLabel:"Predict rows immediately after CREATE TABLE",
+    predictionProjection:"created-table-row-count",
+    resultLabel:"Rows in the new table",
+    fields:[
+      {key:"tableName",label:"Table name",initial:"items"},
+      {key:"columns",label:"Column:type:constraint declarations",initial:"id:INTEGER:PRIMARY KEY,name:VARCHAR(50):NOT NULL",help:"Declare each column's type and constraint. CREATE TABLE defines schema but inserts no rows."},
+    ],
+  },
+
   "kinetic.sql.extension.076.v3":{
     engine:"sqlDelete",
     title:"Delete rows selected by WHERE",

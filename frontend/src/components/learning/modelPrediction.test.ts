@@ -377,3 +377,14 @@ it("deletes targeted rows, reports zero matches, and shows no-WHERE deletion",()
  expect(all.result).toBe(2);
  expect(all.rows).toEqual([]);
 });
+
+
+it("creates a constrained schema with zero row data",()=>{
+ const model=runLab("sqlCreateTable",{tableName:"items",columns:"id:INTEGER:PRIMARY KEY,name:VARCHAR(50):NOT NULL"});
+ expect(model.result).toBe(0);
+ expect(model.rows).toEqual([]);
+ expect(model.schema.primaryKey).toBe("id");
+ expect(model.schema.columns.map(column=>column.name)).toEqual(["id","name"]);
+ expect(projectPrediction(model,"created-table-row-count")).toBe(0);
+ expect(()=>runLab("sqlCreateTable",{tableName:"items",columns:"id:INTEGER:NONE,id:TEXT:NONE"})).toThrow("Column names must be unique");
+});
