@@ -51,7 +51,6 @@ const SKILL_RINGS = [
   { key: "resume", label: "Resume", color: "#EAB74D", icon: FileText },
 ];
 
-const DEFAULT_MISSION = { label: "Start Today's Practice", to: "/practice", minutes: 15, xp: 50 };
 
 export default function Home() {
   const storeUser = useAuthStore((s) => s.user);
@@ -103,7 +102,7 @@ export default function Home() {
 
   const firstName = s.name?.split(" ")[0] || "there";
   const readiness = s.readiness;
-  const mission = s.next_mission || DEFAULT_MISSION;
+  const mission = s.next_mission;
 
   const greeting = useMemo(() => {
     const h = new Date().getHours();
@@ -183,13 +182,13 @@ export default function Home() {
                     <Target size={24} />
                   </div>
                   <div>
-                    <h3 className="text-lg font-bold text-slate-700">{mission.label}</h3>
-                    <p className="text-sm text-slate-500 mt-1">~{mission.minutes} minutes · +{mission.xp || 50} XP</p>
+                    <h3 className="text-lg font-bold text-slate-700">{mission?.label ?? "Your next study activity"}</h3>
+                    <p className="text-sm text-slate-500 mt-1">{mission ? `~${mission.minutes} minutes` : "No eligible activity is currently scheduled."}</p>
                   </div>
                 </div>
-                <Link to={mission.to} className="w-full sm:w-auto">
+                <Link to={mission?.to ?? "/study"} className="w-full sm:w-auto">
                   <Button variant="primary" rightIcon={<ArrowRight size={16} />} className="w-full sm:w-auto">
-                    Start
+                    {mission ? "Start" : "View study plan"}
                   </Button>
                 </Link>
               </div>
@@ -203,7 +202,7 @@ export default function Home() {
               <LSectionTitle title="Your Skills" icon={<BarChart3 size={16} className="text-[#ffa116]" />} />
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
                 {SKILL_RINGS.map((ring, i) => {
-                  const value = s.categories[ring.key] ?? 0;
+                  const value = s.categories[ring.key] ?? null;
                   return (
                     <motion.div
                       key={ring.key}
@@ -222,7 +221,7 @@ export default function Home() {
                             stroke={ring.color}
                             strokeWidth={8}
                             strokeDasharray={2 * Math.PI * 40}
-                            strokeDashoffset={2 * Math.PI * 40 * (1 - Math.min(100, Math.max(0, value)) / 100)}
+                            strokeDashoffset={2 * Math.PI * 40 * (1 - Math.min(100, Math.max(0, value ?? 0)) / 100)}
                             fill="none"
                             strokeLinecap="round"
                             style={{ transition: "stroke-dashoffset 700ms ease-out" }}
@@ -233,7 +232,7 @@ export default function Home() {
                         </div>
                       </div>
                       <p className="text-sm font-semibold text-slate-700">{ring.label}</p>
-                      <p className="text-xs text-slate-500">{Math.round(value)}%</p>
+                      <p className="text-xs text-slate-500">{value === null ? "Not assessed" : `${Math.round(value)}%`}</p>
                     </motion.div>
                   );
                 })}
