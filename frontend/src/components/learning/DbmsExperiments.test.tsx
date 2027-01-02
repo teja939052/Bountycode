@@ -1,7 +1,8 @@
 import {cleanup,fireEvent,render,screen} from "@testing-library/react";
-import {afterEach,expect,it} from "vitest";
+import {afterEach,beforeAll,expect,it} from "vitest";
 import ConceptExperiment from "./ConceptExperiment";
 afterEach(cleanup);
+beforeAll(async()=>{await import("./ComputedModelExperiment")});
 it.each([
   ["kinetic.dbms.002.v1","Predict candidate, superkey or neither","superkey","Key classification: superkey"],
   ["kinetic.dbms.004.v1","Predict conflicting student IDs count","1","Dependency conflicts: 1"],
@@ -53,4 +54,16 @@ it("predicts a real PostgreSQL reread, compares isolation levels, and exposes th
   expect(screen.getByRole("status")).toHaveTextContent("T1 reread: 10");
   expect(screen.getByLabelText("Compare experiments")).toHaveTextContent("20 → 10");
   expect(screen.getByLabelText("Authored source with current line highlighted")).toHaveTextContent("BEGIN ISOLATION LEVEL REPEATABLE READ");
+});
+
+it("shows a captured PostgreSQL index plan beside the nested-loop model",async()=>{
+  render(<ConceptExperiment skill="dbms.join_strategy" lessonId="kinetic.dbms.extension.074.v3"/>);
+  fireEvent.change(await screen.findByLabelText("Predict joined rows"),{target:{value:"3"}});
+  fireEvent.click(screen.getByRole("button",{name:"Build and compare trace"}));
+  expect(screen.getByRole("status")).toHaveTextContent("Joined rows: 3");
+  expect(screen.getByText(/fixed synthetic reference query/)).toBeInTheDocument();
+  expect(screen.getByLabelText("Authored source with current line highlighted")).toHaveTextContent("SELECT p.id,c.id FROM parents p JOIN children c");
+  fireEvent.change(screen.getByRole("slider",{name:"Jump to illustration step"}),{target:{value:"3"}});
+  expect(screen.getByRole("table",{name:"Probe child matches in a nested-loop join"})).toHaveTextContent("Bitmap Index Scan");
+  expect(screen.getByRole("table",{name:"Probe child matches in a nested-loop join"})).toHaveTextContent("children_parent_id_idx");
 });
