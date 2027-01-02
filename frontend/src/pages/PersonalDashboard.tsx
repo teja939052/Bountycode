@@ -189,7 +189,14 @@ export default function PersonalDashboard() {
       if (fast[0]?.status === "fulfilled") setOverview(fast[0].value);
       if (fast[1]?.status === "fulfilled") setHeatmap(fast[1].value);
       if (fast[2]?.status === "fulfilled") setStreak(fast[2].value);
-      if (fast[3]?.status === "fulfilled") setTopicProgress(fast[3].value?.topics || []);
+      if (fast[3]?.status === "fulfilled") {
+        const topics = fast[3].value?.topics || {};
+        setTopicProgress(Object.entries(topics).map(([topic, data]: [string, any]) => ({
+          ...data,
+          topic,
+          percentage: typeof data?.avg_mastery === "number" ? data.avg_mastery : null,
+        })));
+      }
       if (fast[4]?.status === "fulfilled") setWeeklyGoal(fast[4].value);
       if (fast[5]?.status === "fulfilled") setDailyGoalProgress(fast[5].value);
       if (fast[6]?.status === "fulfilled") setGamProfile(fast[6].value);
@@ -265,13 +272,17 @@ export default function PersonalDashboard() {
       .sort((a, b) => b.score - a.score);
   }, [profileStats, analyticsOverview, skillGraph]);
 
+  const assessedTopics = useMemo(
+    () => topicProgress.filter((topic) => typeof topic.percentage === "number"),
+    [topicProgress],
+  );
   const topTopics = useMemo(() => {
-    return [...topicProgress].sort((a, b) => b.percentage - a.percentage).slice(0, 5);
-  }, [topicProgress]);
+    return [...assessedTopics].sort((a, b) => b.percentage - a.percentage).slice(0, 5);
+  }, [assessedTopics]);
 
   const weakTopics = useMemo(() => {
-    return [...topicProgress].sort((a, b) => a.percentage - b.percentage).filter((t) => t.percentage < 60).slice(0, 3);
-  }, [topicProgress]);
+    return [...assessedTopics].sort((a, b) => a.percentage - b.percentage).filter((topic) => topic.percentage < 60).slice(0, 3);
+  }, [assessedTopics]);
 
   const planData = plan?.data || null;
   const planTasks = planData?.tasks || [];
@@ -691,10 +702,12 @@ export default function PersonalDashboard() {
         )}
 
         {/* ── Topic Progress ── */}
-        {topTopics.length > 0 && (
+        {topicProgress.length > 0 && (
           <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.55 }} className={cardCls}>
-            <SectionHeader icon={<BookOpen size={14} />} title="Topic Progress" subtitle="Solve coverage across DSA topics" />
-            <div className="space-y-3">
+            <SectionHeader icon={<BookOpen size={14} />} title="Topic Progress" subtitle="Average mastery across assessed skills" />
+            {topTopics.length === 0 ? (
+              <p className="text-xs text-brand-muted text-center py-4">Topic mastery is not assessed yet. Complete an independent check to build evidence.</p>
+            ) : <div className="space-y-3">
               {topTopics.map((t, i) => (
                 <div key={t.topic || i} className="flex items-center gap-3">
                   <div className="w-24 sm:w-32 text-xs text-gray-500 truncate shrink-0">{t.topic}</div>
@@ -702,11 +715,11 @@ export default function PersonalDashboard() {
                     <Bar value={t.percentage} color={t.percentage >= 80 ? "bg-green-500" : t.percentage >= 50 ? "bg-yellow-500" : "bg-red-500"} />
                   </div>
                   <div className="w-16 text-right text-[10px] text-gray-500 shrink-0">
-                    {t.solved}/{t.total} <span className="text-gray-600">({t.percentage}%)</span>
+                    {t.assessed_skills} assessed <span className="text-gray-600">({t.percentage}%)</span>
                   </div>
                 </div>
               ))}
-            </div>
+            </div>}
             {weakAreasPd.length > 0 && (
               <div className="mt-4 pt-4 border-t border-black/10">
                 <h3 className="text-xs font-medium text-red-600 mb-2 flex items-center gap-1">
