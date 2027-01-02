@@ -155,6 +155,17 @@ export const sqlExperiments={
     ],
   },
 
+  "kinetic.sql.extension.064.v3":{
+    engine:"sqlCorrelatedMean",
+    title:"Compare each employee with their department mean",
+    predictionLabel:"Predict employee IDs above their own department mean",
+    predictionProjection:"correlated-mean-ids",
+    resultLabel:"Employees above department mean",
+    fields:[
+      {key:"employees",label:"Employee:department:salary rows",initial:"e1:A:100,e2:A:200,e3:B:50,e4:B:150,e5:C:NULL,e6:C:NULL",help:"Each employee is compared with AVG(salary) from that employee's department. NULL salaries are ignored by AVG; an all-NULL department produces NULL."},
+    ],
+  },
+
   "kinetic.sql.extension.063.v3":{
     engine:"sqlExists",
     title:"Find customers with no paid order",

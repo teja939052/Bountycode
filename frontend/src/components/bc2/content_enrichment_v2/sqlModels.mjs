@@ -204,4 +204,32 @@ function sqlExists(input){
   return {frames,result:selected};
 }
 
-export const sqlModels={sqlLag,sqlWindowFrame,sqlTopN,sqlRecursiveNumbers,sqlScalarSubquery,sqlInSubquery,sqlDerivedTable,sqlNamedCte,sqlExists};
+function sqlCorrelatedMean(input){
+  const raw=String(input.employees??"").trim(),entries=raw?raw.split(","):[];
+  if(!entries.length||entries.length>32)throw Error("Use 1–32 employee:department:salary rows.");
+  const employees=entries.map((entry,index)=>{
+    const fields=entry.trim().split(":");
+    if(fields.length!==3||!/^[A-Za-z0-9_-]{1,16}$/.test(fields[0].trim())||!/^[A-Za-z][A-Za-z ]{0,19}$/.test(fields[1].trim()))throw Error("Use employee:department:salary-or-NULL rows.");
+    const id=fields[0].trim(),department=fields[1].trim(),rawSalary=fields[2].trim(),salary=rawSalary.toUpperCase()==="NULL"?null:whole(rawSalary,0,100000);
+    return {index:index+1,id,department,salary};
+  });
+  if(new Set(employees.map(employee=>employee.id)).size!==employees.length)throw Error("Employee IDs must be unique.");
+  const means=new Map();
+  for(const employee of employees){
+    if(employee.salary===null)continue;
+    const total=means.get(employee.department)||{sum:0,count:0};
+    total.sum+=employee.salary;total.count++;
+    means.set(employee.department,total);
+  }
+  const rows=employees.map(employee=>{
+    const total=means.get(employee.department),average=total?total.sum/total.count:null;
+    const comparison=employee.salary===null||average===null?"UNKNOWN":employee.salary>average?"TRUE":"FALSE";
+    return {id:employee.index,employee:employee.id,department:employee.department,salary:employee.salary,departmentMean:average,comparison};
+  });
+  const selected=rows.filter(row=>row.comparison==="TRUE").map(row=>row.employee);
+  const frames=rows.map(row=>frame("Evaluate correlated mean",row.departmentMean===null?`Employee ${row.employee}: correlated AVG for department ${row.department} is NULL; comparison is UNKNOWN.`:`Employee ${row.employee}: correlated AVG for department ${row.department} is ${row.departmentMean}; ${row.salary} > ${row.departmentMean} is ${row.comparison}.`,[row]));
+  frames.push(frame("Keep rows above their department mean","The correlated predicate is evaluated against each employee's own department.",rows.filter(row=>row.comparison==="TRUE")));
+  return {frames,result:selected,rows};
+}
+
+export const sqlModels={sqlLag,sqlWindowFrame,sqlTopN,sqlRecursiveNumbers,sqlScalarSubquery,sqlInSubquery,sqlDerivedTable,sqlNamedCte,sqlExists,sqlCorrelatedMean};

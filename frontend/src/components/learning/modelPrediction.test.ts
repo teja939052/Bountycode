@@ -239,3 +239,13 @@ it("finds customers with no correlated paid order and ignores NULL child keys",(
  const allNoMatch=runLab("sqlExists",{customers:"2,3",orders:"10:NULL:80:paid",selectValue:"NULL",mode:"NOT EXISTS"});
  expect(allNoMatch.result).toEqual([2,3]);
 });
+
+
+it("compares employees to their own department mean with SQL NULL behavior",()=>{
+ const model=runLab("sqlCorrelatedMean",{employees:"e1:A:100,e2:A:200,e3:B:50,e4:B:150,e5:C:NULL,e6:C:NULL"});
+ expect(model.result).toEqual(["e2","e4"]);
+ expect(model.rows.map(({employee,departmentMean,comparison})=>[employee,departmentMean,comparison])).toEqual([
+  ["e1",150,"FALSE"],["e2",150,"TRUE"],["e3",100,"FALSE"],["e4",100,"TRUE"],["e5",null,"UNKNOWN"],["e6",null,"UNKNOWN"],
+ ]);
+ expect(projectPrediction(model,"correlated-mean-ids")).toEqual(["e2","e4"]);
+});

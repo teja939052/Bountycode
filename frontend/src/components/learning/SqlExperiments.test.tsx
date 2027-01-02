@@ -229,3 +229,12 @@ it("renders correlated NOT EXISTS with a NULL child key",async()=>{
   expect(screen.getByRole("status")).toHaveTextContent("Prediction matched. Customers with no paid order: [3]");
   expect(screen.getByRole("region",{name:"Find customers with no paid order"})).toBeTruthy();
 });
+
+
+it("renders the per-row correlated department mean",async()=>{
+  render(<ConceptExperiment skill="sql.exists_clause" lessonId="kinetic.sql.extension.064.v3"/>);
+  fireEvent.change(await screen.findByLabelText("Predict employee IDs above their own department mean"),{target:{value:'["e2","e4"]'}});
+  fireEvent.click(screen.getByRole("button",{name:"Build and compare trace"}));
+  expect(screen.getByRole("status")).toHaveTextContent('Prediction matched. Employees above department mean: ["e2","e4"]');
+  expect(screen.getByRole("region",{name:"Compare each employee with their department mean"})).toBeTruthy();
+});
