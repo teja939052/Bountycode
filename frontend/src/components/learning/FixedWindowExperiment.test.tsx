@@ -20,7 +20,10 @@ it("connects the fixed-window skill to an editable, unscored trace",async()=>{
  expect(within(trace).getByLabelText("Index 0: -8, outside current window")).toBeTruthy();
  expect(within(trace).getByLabelText("Index 1: -1, in current window")).toBeTruthy();
  fireEvent.click(within(trace).getByRole("button",{name:"Next"}));
+ expect(within(trace).getByText(/Add -3:/)).toBeTruthy();
+ fireEvent.click(within(trace).getByRole("button",{name:"Next"}));
  expect(within(trace).getByText("Maximum complete-window sum: -4")).toBeTruthy();
+ expect(within(trace).getByText(/maximum average is exactly -4\/2/)).toBeTruthy();
  expect(screen.getByText(/not a compiler run or independent assessment/)).toBeTruthy();
 });
 

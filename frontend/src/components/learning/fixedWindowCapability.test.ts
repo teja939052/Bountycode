@@ -1,11 +1,11 @@
 import {describe,expect,it} from "vitest";
 import {engineNames,runLab} from "../bc2/content_enrichment_v2/engines.mjs";
 import {validateTeachingCapability} from "./teachingCapabilityRegistry";
-import {fixedWindowExperiments,fixedWindowLessonId,fixedWindowProfile} from "./fixedWindowCapability";
+import {fixedWindowExperiments,fixedWindowLessonId,fixedWindowProfile,rollingWindowLessonId,rollingWindowProfile} from "./fixedWindowCapability";
 
 describe("source-bound fixed-window capability",()=>{
   it("binds the exact source outcome to the existing fixed-window engine",()=>{
-    expect(Object.keys(fixedWindowExperiments)).toEqual(["kinetic.dsa.009.v1"]);
+    expect(Object.keys(fixedWindowExperiments).sort()).toEqual(["kinetic.dsa.009.v1","kinetic.dsa.pattern.sliding-window.02.v3"].sort());
     expect(fixedWindowLessonId).toBe("kinetic.dsa.009.v1");
     expect(validateTeachingCapability(fixedWindowProfile,engineNames)).toEqual([]);
   });
@@ -55,4 +55,16 @@ describe("fixed-window average transfer",()=>{
   it("asks about the chosen window length rather than assuming two scores",()=>{
     expect(fixedWindowProfile.predictionLabel).toContain("chosen window length");
   });
+});
+
+it("reuses rolling sums for the exact source example and its negative-data transfer",()=>{
+  expect(rollingWindowLessonId).toBe("kinetic.dsa.pattern.sliding-window.02.v3");
+  expect(validateTeachingCapability(rollingWindowProfile,engineNames)).toEqual([]);
+  const defaults=Object.fromEntries(rollingWindowProfile.fields.map(field=>[field.key,field.initial]));
+  const run=runLab(rollingWindowProfile.engine,defaults);
+  expect(run.result).toBe(13);
+  expect(run.frames.at(-1)?.detail).toContain("1..3");
+  const negative=runLab(rollingWindowProfile.engine,{values:"-5,-2,-8",k:"2"});
+  expect(negative.result).toBe(-7);
+  expect(negative.frames.at(-1)?.detail).toContain("0..1");
 });
