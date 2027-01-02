@@ -70,4 +70,89 @@ function deadlineOrder(input){
  const mode=choice(input.mode,["deadline","period"]),a=whole(input.a,1,1000),b=whole(input.b,1,1000);
  return {frames:[step("Compare two ready jobs",mode==="deadline"?"Earliest deadline first picks the nearest absolute deadline.":"Rate-monotonic priority assigns higher fixed priority to shorter periods.",{A:a,B:b}),step("Select priority","Ties favor A for this fixture; no schedulability guarantee is inferred.",{Selected:a<=b?"A":"B"})],result:a<=b?"A":"B"};
 }
-export const osModels={pcbResume,processState,childLifecycle,forkReturn,execImage,orphanCase,memoryAdmission,timerSlice,dispatchDelay,agingPriority,shortestRemaining,feedbackPriority,quantumSlices,schedulingMeasure,deadlineOrder};
+function lockOwnership(input){
+ const owner=choice(input.owner,["a","b","none"]),actor=choice(input.actor,["a","b"]),action=choice(input.action,["acquire","release"]);
+ const allowed=action==="acquire"?owner==="none":owner===actor;
+ const next=allowed?(action==="acquire"?actor:"none"):owner;
+ return {frames:[step("Inspect exclusive ownership","The example mutex is nonrecursive; only its owner may release it.",{Owner:owner,Actor:actor}),step("Apply requested operation",allowed?"Ownership changes according to the request.":"The request cannot proceed; existing ownership stays intact.",{Action:action,Owner:next,Decision:allowed?"allowed":"blocked"})],result:allowed?"allowed":"blocked"};
+}
+function holdAndWait(input){
+ const holds=whole(input.holds,0,8),available=whole(input.available,0,8),requests=whole(input.requests,1,8);
+ return {frames:[step("Inspect retained resources","The task keeps its existing resource allocation while requesting more.",{Held:holds,Requested:requests,Available:available}),step("Check whether it waits","Holding a resource while an unsatisfied request waits meets the hold-and-wait condition.",{Condition:holds>0&&requests>available?"holds":"absent"})],result:holds>0&&requests>available?"holds":"absent"};
+}
+function waitGraph(input){
+ const mode=choice(input.mode,["detect","abort"]),nodes=String(input.nodes).trim().split(",");
+ if(nodes.length<1||nodes.length>8||nodes.some(n=>!/^[A-Za-z0-9]{1,8}$/.test(n))||new Set(nodes).size!==nodes.length)throw Error("Use 1–8 distinct task IDs.");
+ const raw=String(input.edges??"").trim(),edges=raw?raw.split(",").map(e=>e.split(":")):[];
+ if(edges.length>32||edges.some(e=>e.length!==2||!nodes.includes(e[0])||!nodes.includes(e[1])))throw Error("Use waiting-task:holder-task edges.");
+ function cycle(es){const visited=new Set(),active=new Set();function visit(n){if(active.has(n))return true;if(visited.has(n))return false;visited.add(n);active.add(n);for(const [,to] of es.filter(([from])=>from===n))if(visit(to))return true;active.delete(n);return false;}return nodes.some(visit)}
+ const before=cycle(edges),frames=[step("Read the wait-for graph","For this single-instance resource model, directed cycles represent deadlocked waits.",{Edges:edges.map(x=>x.join("→")).join(",")||"none",Cycle:before?"yes":"no"})];
+ let after=before;
+ if(mode==="abort"){const victim=String(input.victim).trim();if(!nodes.includes(victim))throw Error("Choose an existing task ID.");const remain=edges.filter(e=>!e.includes(victim));after=cycle(remain);frames.push(step("Remove the chosen victim","The example assumes abort releases all victim resources and removes its waits. Other cycles may remain; this is not a live database rollback.",{Victim:victim,"Remaining edges":remain.map(x=>x.join("→")).join(",")||"none",Cycle:after?"yes":"no"}))}
+ return {frames,result:after?"cycle":"no cycle"};
+}
+function safeAllocation(input){
+ const available=whole(input.available,0,20),raw=String(input.tasks).trim().split(",");
+ if(raw.length<1||raw.length>8)throw Error("Use 1–8 allocation:maximum pairs.");
+ const tasks=raw.map((s,i)=>{const a=s.split(":");if(a.length!==2)throw Error("Use allocation:maximum pairs.");const allocation=whole(a[0],0,20),max=whole(a[1],allocation,20);return {id:i+1,allocation,need:max-allocation}});
+ const task=whole(input.task,1,tasks.length)-1,request=whole(input.request,0,20);
+ const frames=[step("Check resource request","This single-resource-type Banker's algorithm checks remaining need and availability before tentatively granting.",{Available:available,Need:tasks[task].need,Request:request})];
+ if(request>available||request>tasks[task].need)return {frames:[...frames,step("Reject request","The request exceeds available units or the declared maximum.",{Decision:"reject"})],result:"reject"};
+ tasks[task].allocation+=request;tasks[task].need-=request;let work=available-request;const finished=new Set(),sequence=[];
+ while(finished.size<tasks.length){const next=tasks.find(t=>!finished.has(t.id)&&t.need<=work);if(!next)break;finished.add(next.id);sequence.push(next.id);work+=next.allocation;frames.push(step("Test one completion","Assume this task can finish and release its allocated units.",{Task:next.id,Work:work,Sequence:sequence.join(",")}))}
+ const safe=finished.size===tasks.length;frames.push(step("Decide safe allocation","Grant only if every task can finish in a safe sequence under declared maximum claims.",{Decision:safe?"grant":"reject"}));return {frames,result:safe?"grant":"reject"};
+}
+function lockOrder(input){
+ const first=choice(input.first,["x,y","y,x"]),second=choice(input.second,["x,y","y,x"]);
+ return {frames:[step("Compare acquisition order","Both tasks need X and Y. A consistent global ordering eliminates circular wait for these two locks.",{TaskA:first,TaskB:second}),step("Check ordering constraint",first===second?"Both tasks acquire resources in a consistent order.":"Opposite order permits a circular-wait schedule; it does not prove deadlock occurred.",{Result:first===second?"consistent":"risk"})],result:first===second?"consistent":"risk"};
+}
+function addressTranslation(input){
+ const pageSize=whole(input.pageSize,1,4096),address=whole(input.address,0,65535),a=whole(input.a,0,1000),b=whole(input.b,0,1000),process=choice(input.process,["a","b"]);
+ const page=Math.floor(address/pageSize),offset=address%pageSize,frame=process==="a"?a:b;
+ return {frames:[step("Split virtual address","The fixture supplies a frame mapping for the referenced virtual page in each process.",{Page:page,Offset:offset,"Process A frame":a,"Process B frame":b}),step("Select process mapping","Each process has its own page table. Physical address is frame × page size + offset.",{Process:process,Frame:frame,"Physical address":frame*pageSize+offset})],result:frame*pageSize+offset};
+}
+function fragmentation(input){
+ const mode=choice(input.mode,["internal","external"]),request=whole(input.request,1,1000);
+ if(mode==="internal"){const allocated=whole(input.allocated,request,1000);return {frames:[step("Compare allocation and demand","Internal fragmentation is unused space within the assigned region.",{Allocated:allocated,Requested:request}),step("Calculate unused space","Allocated minus requested.",{Unused:allocated-request})],result:allocated-request}}
+ const holes=String(input.holes).trim().split(",").map(v=>whole(v,1,1000));if(holes.length>12)throw Error("Use up to 12 holes.");
+ const total=holes.reduce((a,b)=>a+b,0),largest=Math.max(...holes),result=largest>=request?"fits":total>=request?"fragmented":"insufficient";
+ return {frames:[step("Inspect separated free regions","A contiguous request must fit one hole; total free space is not enough by itself.",{Total:total,Largest:largest,Request:request}),step("Classify the request","The model assumes the holes are separated by allocated regions.",{Result:result})],result};
+}
+function memoryFit(input){
+ const mode=choice(input.mode,["first","best","worst"]),holes=String(input.holes).trim().split(",").map(v=>whole(v,1,1000)),request=whole(input.request,1,1000);
+ if(holes.length>12)throw Error("Use up to 12 holes.");
+ let chosen=-1;
+ for(let i=0;i<holes.length;i++)if(holes[i]>=request&&(chosen<0||(mode==="best"&&holes[i]<holes[chosen])||(mode==="worst"&&holes[i]>holes[chosen])))chosen=i;
+ return {frames:[step("Inspect candidates","First fit keeps the earliest sufficient hole, best fit chooses the smallest sufficient hole, and worst fit chooses the largest. Ties keep the first.",{Holes:holes.join(","),Request:request,Rule:mode}),step("Select a region",chosen<0?"No contiguous hole is large enough.":"Allocate the request from the chosen hole.",{Selected:chosen<0?"none":holes[chosen],Remainder:chosen<0?"none":holes[chosen]-request})],result:chosen<0?"none":holes[chosen]};
+}
+function coalesceBlocks(input){
+ const a=whole(input.a,1,1000),b=whole(input.b,1,1000),adjacent=choice(input.adjacent,["yes","no"])==="yes";
+ return {frames:[step("Read free block boundaries","Only physically adjacent free blocks coalesce in this simplified contiguous allocator.",{A:a,B:b,Adjacent:adjacent?"yes":"no"}),step("Merge if contiguous","Separated holes remain distinct.",{"Largest block":adjacent?a+b:Math.max(a,b)})],result:adjacent?a+b:Math.max(a,b)};
+}
+function buddySplit(input){
+ const total=whole(input.total,1,1024),request=whole(input.request,1,total);
+ if((total&(total-1))!==0)throw Error("Initial block must be a power of two.");
+ let block=total;const frames=[step("Begin with a free buddy block","The example allocates the smallest power-of-two block that fits the request.",{Block:block,Request:request})];
+ while(block/2>=request){block/=2;frames.push(step("Split into equal buddies","One half remains available while the other may be split again.",{Buddy:block}))}
+ frames.push(step("Allocate the fitting block","Unused space inside the chosen block is internal fragmentation.",{Allocated:block,Unused:block-request}));
+ return {frames,result:block};
+}
+function pageResidency(input){
+ const mode=choice(input.mode,["tlb","resident","lazy","fifo"]),capacity=whole(input.capacity,1,8),sequence=String(input.sequence).trim().split(",").map(v=>whole(v,0,100));
+ if(sequence.length>32)throw Error("Use up to 32 references.");
+ const entries=[],frames=[];let misses=0;
+ for(const page of sequence){const hit=entries.includes(page);if(!hit){misses++;if(entries.length===capacity)entries.shift();entries.push(page)}frames.push(step(hit?"Hit":"Miss",mode==="tlb"?"This example caches translations with FIFO replacement; a TLB miss is not necessarily a page fault.":"Begin empty and load a referenced page on a miss. This example uses FIFO when full.",{Page:page,Entries:entries.join(","),Misses:misses}))}
+ return {frames,result:mode==="lazy"?entries.length:misses};
+}
+function pageVictim(input){
+ const mode=choice(input.mode,["lru","second","optimal"]),pairs=String(input.entries).trim().split(",").map(s=>s.split(":"));
+ if(!pairs.length||pairs.length>8||pairs.some(x=>x.length!==2))throw Error("Use page:metric pairs.");
+ const entries=pairs.map(([p,v])=>({page:whole(p,0,100),metric:mode==="optimal"&&v.trim().toLowerCase()==="never"?Infinity:whole(v,0,mode==="second"?1:1000)}));
+ if(new Set(entries.map(e=>e.page)).size!==entries.length)throw Error("Use unique resident page IDs.");
+ let victim,frames=[step("Read replacement candidates","For LRU use last-use time; for second chance use reference bits in queue order; for optimal use next-use position or never.",{Mode:mode,Entries:input.entries})];
+ if(mode==="second"){let q=entries.map(e=>({...e}));while(q[0].metric===1){const e=q.shift();e.metric=0;q.push(e);frames.push(step("Give a second chance","Clear the reference bit and move past this candidate.",{Page:e.page}))}victim=q[0]}
+ else victim=entries.reduce((a,b)=>mode==="lru"?b.metric<a.metric?b:a:b.metric>a.metric?b:a);
+ frames.push(step("Choose victim","LRU picks oldest last use; future-optimal picks farthest next use. Ties retain initial order.",{Victim:victim.page}));
+ return {frames,result:victim.page};
+}
+export const osModels={addressTranslation,fragmentation,memoryFit,coalesceBlocks,buddySplit,pageResidency,pageVictim,lockOwnership,holdAndWait,waitGraph,safeAllocation,lockOrder,pcbResume,processState,childLifecycle,forkReturn,execImage,orphanCase,memoryAdmission,timerSlice,dispatchDelay,agingPriority,shortestRemaining,feedbackPriority,quantumSlices,schedulingMeasure,deadlineOrder};
