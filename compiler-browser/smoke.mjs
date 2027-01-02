@@ -10,6 +10,7 @@ import {startLoopbackParent} from "./loopback-parent.mjs";
 import {assertPythonReadyProfile,summarizePythonWarm,PYTHON_WARM_PREFIX,pythonWarmInput} from "./python-prime-metrics.mjs";
 import {STRING_CODER_FIXTURE,nativeStringCoderOracle} from "./java/string-coder-parity.mjs";
 import {scannerReferenceFixtures,triangularReferenceFixtures} from "./reference-runtime-fixtures.mjs";
+import {CC_WARM_SPEED_PREFIX,validateCcWarmSample,summarizeCcWarmSpeed} from "./cc-warm-metrics.mjs";
 const [app,host]=process.argv.slice(2).map(s=>new URL(s).origin);
 const languages=(process.env.BOUNTYFORGE_LANGUAGES||"c,cpp,python,java").split(",").map(s=>s.trim()).filter(Boolean);
 const repetitions=Number(process.env.BOUNTYFORGE_REPETITIONS||1);
@@ -27,6 +28,8 @@ const ccFunction=mode==="cc-function";
 const ccPch=mode==="cc-pch";
 const ccWarm=mode==="cc-warm"||ccFunction||ccPch;
 const expectCcSplit=process.env.BOUNTYFORGE_EXPECT_CC_SPLIT==="true";
+const ccWarmSpeedSamples=Number(process.env.BOUNTYFORGE_CC_WARM_SPEED_SAMPLES||0);
+if(!Number.isInteger(ccWarmSpeedSamples)||ccWarmSpeedSamples!==0&&(mode!=="cc-warm"||!expectCcSplit||process.env.BOUNTYFORGE_LOOPBACK_HARNESS!=="true"||ccWarmSpeedSamples<20||ccWarmSpeedSamples>100))throw Error("Native warm speed qualification requires 20–100 isolated split-runtime pairs");
 if((ccFunction||ccPch)&&!expectCcSplit)throw Error("C/C++ function/PCH certification requires split runtime");
 if(ccPch&&(languages.length!==1||languages[0]!=="cpp"||repetitions!==1))throw Error("PCH qualification requires one C++ schedule");
 if(ccFunction&&(selectedCase||selectedCases.length))throw Error("Do not filter function certification");
@@ -107,7 +110,8 @@ function saveReport(complete=false) {
     primeImmediate:primeImmediateSamples?{scheduled:primeImmediateSamples,attempted:evidence.filter(r=>r.label.startsWith("prime:immediate ")).length,
       samples:evidence.filter(r=>r.label.startsWith("prime:immediate ")).map(r=>({label:r.label,pass:r.pass,browserRunMs:r.browserRunMs,guestVmPrepared:r.profile?.guestVmPrepared,guestVmWaitMs:r.profile?.guestVmWaitMs,guestVmFallback:r.profile?.guestVmFallback}))}:null,
     ccPch:ccPch?{scheduled:7,attempted:evidence.length,passed:evidence.filter(r=>r.pass).length,fullSuite:evidence.length===7&&evidence.every(r=>r.pass)}:null,
-    ccWarm:mode==="cc-warm"?{scheduled:languages.length*10,attempted:evidence.length,passed:evidence.filter(r=>r.pass).length,fullSuite:evidence.length===languages.length*10&&evidence.every(r=>r.pass)}:null,
+    ccWarm:mode==="cc-warm"?{scheduled:languages.length*(10+2*ccWarmSpeedSamples),attempted:evidence.length,passed:evidence.filter(r=>r.pass).length,fullSuite:evidence.length===languages.length*(10+2*ccWarmSpeedSamples)&&evidence.every(r=>r.pass)}:null,
+    ccWarmSpeed:ccWarmSpeedSamples?summarizeCcWarmSpeed(evidence,languages,ccWarmSpeedSamples):null,
     parity:mode==="java-parity"?{selected:parityCases.map(c=>({id:c.id,sha256:c.sha256})),attempted:evidence.length,passed:evidence.filter(r=>r.pass).length,fullSuite:parityCases.length===250&&evidence.length===250&&evidence.every(r=>r.pass)}:null,stress:mode==="java-stress"?{scheduled:100,attempted:evidence.length,passed:evidence.filter(r=>r.pass).length,fullSuite:evidence.length===100&&evidence.every(r=>r.pass)}:null,security:mode==="java-security"?{scheduled:5,attempted:evidence.length,passed:evidence.filter(r=>r.pass).length,fullSuite:evidence.length===5&&evidence.every(r=>r.pass)}:null,summary,evidence},null,2));
   renameSync(report+".tmp",report);
 }
@@ -432,6 +436,16 @@ try {
         ["cc:warm-replacement",expectCcSplit?(language==="c"?code.replace("*p+1","*p+3"):code.replace("{x,42}","{x,44}")):edited,"41\n",good(expectCcSplit?"44":"43")]
       ];
       for(const test of cases)schedule.push({test,repetition:1});
+      for(let i=1;i<=ccWarmSpeedSamples;i++){
+        const delta=100+i,otherInput=1000+i;
+        const source=language==="c"?code.replace("*p+1","*p+"+delta):code.replace("{x,42}","{x,"+delta+"}");
+        const first=language==="c"?41+delta:delta,second=language==="c"?otherInput+delta:otherInput;
+        for(const [kind,input,value] of [["compile","41\n",first],["cache",String(otherInput)+"\n",second]]){
+          schedule.push({test:[CC_WARM_SPEED_PREFIX+kind+":"+i,source,input,(r,e)=>{
+            good(String(value))(r);validateCcWarmSample({...e,result:r},kind);
+          }],repetition:1});
+        }
+      }
     }else if(mode==="java-parity"){
       for(const c of parityCases)schedule.push({test:["parity:"+c.id,c.source,c.stdin,r=>{
         assert.equal(r.success,true);assert.equal(r.exit_code,0);
@@ -589,7 +603,12 @@ try {
   if(mode==="java-security"&&evidence.length!==5)throw Error("Incomplete resource-limit suite");
   if(mode==="java-dispatch"&&evidence.length!==dispatchFixtures.length)throw Error("Incomplete dispatch parity suite");
   if(ccPch&&evidence.length!==7)throw Error("Incomplete PCH qualification");
-  if(mode==="cc-warm"&&evidence.length!==languages.length*10)throw Error("Incomplete C/C++ warm session suite");
+  if(mode==="cc-warm"&&evidence.length!==languages.length*(10+2*ccWarmSpeedSamples))throw Error("Incomplete C/C++ warm session suite");
+  if(ccWarmSpeedSamples){
+    const warm=summarizeCcWarmSpeed(evidence,languages,ccWarmSpeedSamples);
+    console.log("CC_WARM_SPEED",JSON.stringify(warm));
+    assert.ok(Object.values(warm).every(row=>row.compile.complete&&row.cache.complete),"Incomplete native speed qualification");
+  }
   if(ccFunction&&evidence.length!==languages.reduce((n,l)=>n+functionLabels(l).length,0))throw Error("Incomplete C/C++ function suite");
   saveReport(true);
   if(pythonPrime){

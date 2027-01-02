@@ -1,0 +1,74 @@
+name: C and C++ retained runtime warm qualification
+on:
+  push:
+    branches: [sprint/programming-execution]
+    paths:
+      - ".github/workflows/cc-warm-certification.yml"
+      - "compiler-browser/cc-warm-metrics*.mjs"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: cc-warm-certification-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  native-warm:
+    if: github.ref == 'refs/heads/sprint/programming-execution'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: compiler-browser/package-lock.json
+      - name: Verify qualification rules and install pinned browser tooling
+        working-directory: compiler-browser
+        run: |
+          node --test cc-warm-metrics.test.mjs
+          npm ci
+          npx playwright install --with-deps chromium
+      - name: Build and verify existing isolated C/C++ split package
+        env:
+          BOUNTYFORGE_PARENTS: https://127.0.0.1:8443
+          BOUNTYFORGE_SKIP_JAVA: 'true'
+          BOUNTYFORGE_CC_SPLIT_WORKERS: 'true'
+          BOUNTYFORGE_BROWSERCC_PCH: 'true'
+        run: |
+          node compiler-browser/build-host.mjs "$RUNNER_TEMP/bountyforge-cc-warm"
+          node compiler-browser/verify-package.mjs "$RUNNER_TEMP/bountyforge-cc-warm"
+      - name: Actual C and C++ correctness, isolation and paired warm timing
+        env:
+          BOUNTYFORGE_LANGUAGES: c,cpp
+          BOUNTYFORGE_MODE: cc-warm
+          BOUNTYFORGE_CC_WARM_SPEED_SAMPLES: "20"
+          BOUNTYFORGE_EXPECT_CC_SPLIT: 'true'
+          BOUNTYFORGE_LOOPBACK_HARNESS: 'true'
+          BROWSER_IGNORE_CERT_ERRORS: 'true'
+        run: |
+          set -euo pipefail
+          openssl req -x509 -newkey rsa:2048 -sha256 -days 1 -nodes -subj '/CN=127.0.0.1' -keyout "$RUNNER_TEMP/cc-key.pem" -out "$RUNNER_TEMP/cc-cert.pem"
+          BOUNTYFORGE_ROOT="$RUNNER_TEMP/bountyforge-cc-warm" TLS_KEY="$RUNNER_TEMP/cc-key.pem" TLS_CERT="$RUNNER_TEMP/cc-cert.pem" HOST=127.0.0.1 PORT=9443 node compiler-browser/serve-host.mjs > "$RUNNER_TEMP/cc-host.log" 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          for attempt in {1..30}; do
+            if curl --fail --silent --insecure --max-time 2 https://127.0.0.1:9443/runtime-inventory.json > /dev/null; then break; fi
+            sleep 1
+          done
+          curl --fail --silent --insecure --max-time 2 https://127.0.0.1:9443/runtime-inventory.json > /dev/null
+          export BOUNTYFORGE_HARNESS_TLS_KEY="$RUNNER_TEMP/cc-key.pem"
+          export BOUNTYFORGE_HARNESS_TLS_CERT="$RUNNER_TEMP/cc-cert.pem"
+          BOUNTYFORGE_REPORT="$RUNNER_TEMP/cc-warm.json" node compiler-browser/smoke.mjs https://127.0.0.1:8443 https://127.0.0.1:9443
+      - name: Preserve actual browser reports without distributing package
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: native-warm-browser
+          path: |
+            ${{ runner.temp }}/cc-warm.json
+            ${{ runner.temp }}/cc-host.log
+            ${{ runner.temp }}/bountyforge-cc-warm/runtime-inventory.json
+          if-no-files-found: warn
