@@ -198,3 +198,13 @@ it("models SQL IN subquery TRUE, FALSE, and UNKNOWN including NULL",()=>{
  expect(run("7","").result).toBe("FALSE");
  expect(()=>run("7",Array(13).fill("1").join(","))).toThrow("Use at most 12 subquery result rows.");
 });
+
+
+it("builds a grouped derived table before applying the outer query",()=>{
+ const model=runLab("sqlDerivedTable",{rows:"East:e1,East:e2,West:w1,North:n1,North:n2,North:n3",alias:"d",minCount:"2"});
+ expect(model.rows.map(({department,n})=>[department,n])).toEqual([["East",2],["West",1],["North",3]]);
+ expect(model.derived.map(({department,n})=>[department,n])).toEqual([["East",2],["North",3]]);
+ expect(model.result).toBe(2);
+ expect(model.frames[0].detail).toContain("relation d(department, n)");
+ expect(()=>runLab("sqlDerivedTable",{rows:"East:e1",alias:"d; DROP TABLE x",minCount:"1"})).toThrow("simple SQL table alias");
+});

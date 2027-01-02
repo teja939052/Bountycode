@@ -134,4 +134,25 @@ function sqlInSubquery(input){
   return {frames,result};
 }
 
-export const sqlModels={sqlLag,sqlWindowFrame,sqlTopN,sqlRecursiveNumbers,sqlScalarSubquery,sqlInSubquery};
+function sqlDerivedTable(input){
+  const raw=String(input.rows??"").trim(),entries=raw?raw.split(","):[];
+  if(!entries.length||entries.length>32)throw Error("Use 1–32 department:employee rows.");
+  const alias=String(input.alias??"").trim();
+  if(!/^[A-Za-z_][A-Za-z0-9_]{0,15}$/.test(alias))throw Error("Use a simple SQL table alias.");
+  const minimum=whole(input.minCount,1,32),groups=new Map();
+  for(const entry of entries){
+    const fields=entry.trim().split(":");
+    if(fields.length!==2||!/^[A-Za-z][A-Za-z ]{0,19}$/.test(fields[0].trim())||!/^[A-Za-z0-9_-]{1,16}$/.test(fields[1].trim()))throw Error("Use department:employee rows, such as East:e1.");
+    const department=fields[0].trim(),employee=fields[1].trim();
+    if(!groups.has(department))groups.set(department,[]);
+    groups.get(department).push(employee);
+  }
+  const derived=[...groups].map(([department,employees],index)=>({id:index+1,department,n:employees.length,employees:employees.join(", ")}));
+  const kept=derived.filter(row=>row.n>=minimum),frames=[
+    frame("Build the derived relation",`The parenthesized GROUP BY query produces relation ${alias}(department, n) before the outer query runs.`,derived),
+    frame("Apply the outer filter",`The outer query reads ${alias}.n and keeps groups where n >= ${minimum}.`,kept),
+  ];
+  return {frames,result:kept.length,rows:derived,derived:kept};
+}
+
+export const sqlModels={sqlLag,sqlWindowFrame,sqlTopN,sqlRecursiveNumbers,sqlScalarSubquery,sqlInSubquery,sqlDerivedTable};

@@ -155,6 +155,19 @@ export const sqlExperiments={
     ],
   },
 
+  "kinetic.sql.extension.060.v3":{
+    engine:"sqlDerivedTable",
+    title:"Filter a derived department table",
+    predictionLabel:"Predict groups kept by the outer query",
+    predictionProjection:"derived-table-group-count",
+    resultLabel:"Groups kept by the outer query",
+    fields:[
+      {key:"rows",label:"Department:employee rows",initial:"East:e1,East:e2,West:w1,North:n1,North:n2,North:n3",help:"The inner GROUP BY counts employees per department before the outer filter runs."},
+      {key:"alias",label:"Derived table alias",initial:"d",help:"The parenthesized FROM query is named d for the outer query."},
+      {key:"minCount",label:"Minimum count in outer WHERE",initial:"2",help:"Keep derived rows where d.n is at least this count."},
+    ],
+  },
+
   "kinetic.sql.extension.059.v3":{
     engine:"sqlInSubquery",
     title:"Trace IN subquery membership",

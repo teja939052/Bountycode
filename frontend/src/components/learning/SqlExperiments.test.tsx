@@ -192,3 +192,12 @@ it("renders IN subquery membership with SQL NULL truth",async()=>{
   expect(screen.getByRole("status")).toHaveTextContent("Prediction matched. IN membership truth: TRUE");
   expect(screen.getByRole("region",{name:"Trace IN subquery membership"})).toBeTruthy();
 });
+
+
+it("renders the derived table and its outer filter",async()=>{
+  render(<ConceptExperiment skill="sql.subqueries" lessonId="kinetic.sql.extension.060.v3"/>);
+  fireEvent.change(await screen.findByLabelText("Predict groups kept by the outer query"),{target:{value:"2"}});
+  fireEvent.click(screen.getByRole("button",{name:"Build and compare trace"}));
+  expect(screen.getByRole("status")).toHaveTextContent("Prediction matched. Groups kept by the outer query: 2");
+  expect(screen.getByRole("region",{name:"Filter a derived department table"})).toBeTruthy();
+});

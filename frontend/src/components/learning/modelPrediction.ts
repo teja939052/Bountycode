@@ -1,7 +1,7 @@
 /** Public formative predictions compare the actual computed outcome, not a
  * JavaScript object stringification or a hidden assessment key. */
 export type PredictionValue = number|string|boolean|null|(number|string|boolean|null)[];
-export type PredictionProjection = "promoted-and-stored"|"break-even-units"|"last-iterator-request"|"acyclic"|"group-keys"|"stored-row-count"|"composite-join-keys"|"join-row-count"|"self-join-reporting-ids"|"scalar-subquery-result"|"in-subquery-truth";
+export type PredictionProjection = "promoted-and-stored"|"break-even-units"|"last-iterator-request"|"acyclic"|"group-keys"|"stored-row-count"|"composite-join-keys"|"join-row-count"|"self-join-reporting-ids"|"scalar-subquery-result"|"in-subquery-truth"|"derived-table-group-count";
 type ModelOutcome={result:unknown;rows?:unknown};
 const scalar=(x:unknown):x is number|string|boolean|null => x===null||typeof x==="string"||typeof x==="boolean"||(typeof x==="number"&&Number.isFinite(x));
 export function projectPrediction(run:ModelOutcome,projection?:PredictionProjection):PredictionValue {
@@ -20,6 +20,7 @@ export function projectPrediction(run:ModelOutcome,projection?:PredictionProject
   case "self-join-reporting-ids":value=Array.isArray(result)?result.filter(row=>Array.isArray(row)&&row[1]!==null&&Array.isArray(row[0])).map(row=>row[0][0]):undefined;break;
   case "scalar-subquery-result":value=result;break;
   case "in-subquery-truth":value=result;break;
+  case "derived-table-group-count":value=result;break;
  }
  if(scalar(value))return value;
  if(Array.isArray(value)&&value.every(scalar))return value;
