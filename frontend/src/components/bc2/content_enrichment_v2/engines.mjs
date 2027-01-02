@@ -1,6 +1,7 @@
 import {advanced} from './advanced.mjs';
 import {backtracking} from './backtracking.mjs';
 import {sqlModels} from './sqlModels.mjs';
+import {sqlProjectionModels} from './sqlProjectionModels.mjs';
 import {representation} from './representation.mjs';
 import {oopModels} from './oopModels.mjs';
 import {dbmsModels} from './dbmsModels.mjs';
@@ -562,6 +563,7 @@ E.bfs=v=>E.graphTraversal(v,false);E.dfs=v=>E.graphTraversal(v,true);E.lcs=v=>E.
 Object.assign(E,advanced);
 Object.assign(E,backtracking);
 Object.assign(E,sqlModels);
+Object.assign(E,sqlProjectionModels);
 Object.assign(E,representation);
 Object.assign(E,oopModels);
 Object.assign(E,dbmsModels);
