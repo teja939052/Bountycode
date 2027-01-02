@@ -49,3 +49,12 @@ it("teaches ARP resolving the gateway MAC for a remote IP packet",async()=>{
  expect(screen.getByText("IP destination")).toBeInTheDocument();
  expect(screen.getByText("203.0.113.9")).toBeInTheDocument();
 });
+
+it("shows IPv6 group expansion and a normalized compressed address",async()=>{
+ render(<ConceptExperiment skill="networking.ip_addressing" lessonId="kinetic.cn.009.v2"/>);
+ fireEvent.change(await screen.findByLabelText("Predict IPv6 address width in bits"),{target:{value:"128"}});
+ fireEvent.click(screen.getByRole("button",{name:"Build and compare trace"}));
+ expect(screen.getByRole("status")).toHaveTextContent("Address width: 128");
+ fireEvent.click(screen.getByRole("button",{name:"Next"}));
+ expect(screen.getByText("2001:db8::1")).toBeInTheDocument();
+});
