@@ -191,3 +191,62 @@ async def test_window_runtime_restores_the_same_adapted_step(monkeypatch, releas
     async with factory.begin() as db:
         assert (await db.execute(select(func.count()).select_from(LearningAttempt))).scalar_one() == 0
         assert (await db.execute(select(func.count()).select_from(LearningEvidence))).scalar_one() == 0
+
+
+@pytest.mark.asyncio
+async def test_runtime_http_release_gate_cursor_and_owner(release_pg, monkeypatch):
+    """Exercise real runtime routes with a disposable database and test-only lesson."""
+    from fastapi import FastAPI, Request
+    from httpx import ASGITransport, AsyncClient
+    from app.middleware.auth import get_current_user
+    from app.routes import lesson_runtime as routes
+    from app.services import lesson_runtime as runtime_module
+
+    factory, uid = release_pg
+    other_id = uuid4()
+    slug = "fixture.runtime.journey"
+    lesson = {
+        "id": slug, "version": "1", "skill_id": "python.variables",
+        "trust_status": "UNVERIFIED", "publication_status": "UNPUBLISHED",
+        "steps": [
+            {"title": "First", "step_type": "explain", "content": "Test fixture first step."},
+            {"title": "Second", "step_type": "explain", "content": "Test fixture second step."},
+        ],
+    }
+    original_lookup = runtime_module.get_lesson_dict
+    monkeypatch.setattr(runtime_module, "get_lesson_dict",
+                        lambda key: lesson if key == slug else original_lookup(key))
+    monkeypatch.setattr(routes.LESSON_RUNTIME, "_session_factory", factory)
+    app = FastAPI()
+    app.include_router(routes.router)
+
+    async def identity(request: Request):
+        return {"id": request.headers.get("x-fixture-user", str(uid))}
+    app.dependency_overrides[get_current_user] = identity
+    async with AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as client:
+        start_url = "/api/v1/lesson-runtime/session"
+        denied = await client.post(start_url, json={"lesson_id": slug})
+        assert denied.status_code == 404
+        lesson.update(trust_status="TRUSTED", publication_status="PUBLISHED")
+        started = await client.post(start_url, json={"lesson_id": slug})
+        assert started.status_code == 200, started.text
+        session = started.json()
+        assert session["current_step_index"] == 0 and session["revision"] == 0
+        path = f"/api/v1/lesson-runtime/{session['session_id']}/interact"
+        action = {"action": "continue", "expected_step_index": 0, "expected_revision": 0,
+                  "submission_id": str(uuid4())}
+        foreign = await client.post(path, json=action, headers={"x-fixture-user": str(other_id)})
+        assert foreign.status_code == 403
+        response = await client.post(path, json=action)
+        assert response.status_code == 200, response.text
+        assert response.json()["current_step_index"] == 1
+        assert response.json()["revision"] == 1
+        retry = await client.post(path, json=action)
+        assert retry.status_code == 200 and retry.json() == response.json()
+        stale = await client.post(path, json={**action, "submission_id": str(uuid4())})
+        assert stale.status_code == 409
+        resumed = await client.post(start_url, json={"lesson_id": slug})
+        assert resumed.status_code == 200
+        assert resumed.json()["session_id"] == session["session_id"]
+        assert resumed.json()["current_step_index"] == 1
+        assert resumed.json()["revision"] == 1
