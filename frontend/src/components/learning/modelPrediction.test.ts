@@ -668,3 +668,17 @@ it("checks closure, dependency covers and normalization criteria",()=>{
  expect(runLab("fdNormalForm",{"relation":"ABC","fds":"AB->C,C->B","mode":"3nf"}).result).toBe("satisfied");
  expect(runLab("fdNormalForm",{"relation":"ABC","fds":"AB->C,C->B","mode":"bcnf"}).result).toBe("violated");
 });
+
+it("checks generic recovery, access paths and join algorithms",()=>{
+ expect(runLab("walOrdering",{"log":"2","page":"3"}).result).toBe("holds");
+ expect(runLab("walOrdering",{"log":"4","page":"3"}).result).toBe("violated");
+ expect(runLab("checkpointBoundary",{"start":"4","end":"10"}).result).toBe(7);
+ expect(runLab("logRecovery",{"mode":"redo","before":"10","after":"20"}).result).toBe(20);
+ expect(runLab("logRecovery",{"mode":"undo","before":"10","after":"20"}).result).toBe(10);
+ expect(runLab("indexAccess",{"mode":"cluster","keys":"300,100,200,150","low":"100","high":"200"}).result).toBe(3);
+ expect(runLab("secondaryLookup",{"rows":"30:a@example.org,10:b@example.org,20:a@example.org","email":"a@example.org"}).result).toBe(2);
+ expect(runLab("indexAccess",{"mode":"range","keys":"300,100,200,150","low":"100","high":"200"}).result).toBe(3);
+ expect(runLab("indexAccess",{"mode":"hash","keys":"300,100,200,150","low":"100","high":"200"}).result).toBe(1);
+ expect(runLab("joinStrategy",{"mode":"nested","parents":"1,2,3","children":"10:1,11:1,12:3,13:9"}).result).toBe(3);
+ expect(runLab("joinStrategy",{"mode":"hash","parents":"1,2,3","children":"10:1,11:1,12:3,13:9"}).result).toBe(3);
+});
