@@ -583,3 +583,22 @@ it("checks declared key minimality, key roles and nullable references",()=>{
  expect(runLab("sqlForeignKey",{"parents":"1,2","children":"10:1,11:3"}).result).toBe(1);
  expect(runLab("sqlForeignKey",{"parents":"1,2,3","children":"1:NULL,2:1,3:9"}).result).toBe(2);
 });
+
+it("checks cardinality, attribute and normalization examples",()=>{
+ expect(runLab("gradedEnrollment",{students:"1,2",courses:"10,20",enrollments:"1:10:80,1:20:92,2:10:85,1:10:95"}).rows).toEqual([{student:1,course:10,grade:80},{student:1,course:20,grade:92},{student:2,course:10,grade:85}]);
+ expect(runLab("relationshipRows",{"mode":"one-to-one","parents":"1,2","relationships":"1:profileA,1:profileB,2:profileA,2:profileC"}).result).toBe(2);
+ expect(runLab("relationshipRows",{"mode":"one-to-many","parents":"1,2","relationships":"1:e1,1:e2,2:e2,2:e3"}).result).toBe(3);
+ expect(runLab("conceptualEnrollment",{"students":"1,2","courses":"10,20","enrollments":"1:10,1:20,2:10"}).result).toBe(3);
+ expect(runLab("relationshipRows",{"mode":"required","parents":"1,2","relationships":"1:orderA,NULL:orderB,9:orderC"}).result).toBe(1);
+ expect(runLab("relationshipRows",{"mode":"weak","parents":"1,2","relationships":"1:1,1:2,2:1,1:1"}).result).toBe(3);
+ expect(runLab("relationshipRows",{"mode":"phones","parents":"1,2","relationships":"1:55501,1:55502,2:55501,1:55501"}).result).toBe(3);
+ expect(runLab("derivedAge",{"birth":"2000-08-10","reference":"2027-01-02"}).result).toBe(26);
+ expect(runLab("derivedAge",{"birth":"2000-08-10","reference":"2027-08-10"}).result).toBe(27);
+ expect(runLab("addressParts",{"street":"Main Street","city":"Kurnool","postcode":"518001"}).result).toBe("Kurnool");
+ expect(runLab("enrollmentAnomaly",{"design":"repeated","operation":"insert-course"}).result).toBe("blocked");
+ expect(runLab("enrollmentAnomaly",{"design":"normalized","operation":"insert-course"}).result).toBe("stored");
+ expect(runLab("enrollmentAnomaly",{"design":"repeated","operation":"delete-last"}).result).toBe("lost");
+ expect(runLab("enrollmentAnomaly",{"design":"normalized","operation":"delete-last"}).result).toBe("retained");
+ expect(runLab("departmentUpdate",{"design":"repeated","employees":"3","updated":"1"}).result).toBe("conflict");
+ expect(runLab("departmentUpdate",{"design":"normalized","employees":"3","updated":"1"}).result).toBe("consistent");
+});
