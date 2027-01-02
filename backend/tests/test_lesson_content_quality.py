@@ -447,6 +447,10 @@ def test_release_audit_declares_question_bank_out_of_scope():
     assert report["question_bank_reconciliation_status"] == "not_in_scope"
     assert report["question_bank_source_inventory"]["release_eligible_count"] is None
     assert report["question_bank_source_inventory"]["declared_banks"] > 0
+    inventory = report["question_bank_source_inventory"]
+    assert inventory["canonical_skill_count"] > 0
+    assert inventory["release_eligible_count"] is None
+    assert inventory["records_without_canonical_skill"] >= 0
 
 
 def test_bank_source_inventory_reports_missing_and_duplicate_ids(tmp_path, monkeypatch):
