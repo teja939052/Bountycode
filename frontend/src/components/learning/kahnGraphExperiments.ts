@@ -16,7 +16,7 @@ const baseFields=[
 export const kahnOrderProfile={
   engine:"topo",
   title:"Emit vertices as their indegree reaches zero",
-  predictionLabel:"Predict the next vertex the zero-indegree queue emits",
+  predictionLabel:"Predict the full emitted order; use NULL for a cycle",
   resultLabel:"Valid topological order",
   fields:baseFields,
 } satisfies TeachingCapabilityProfile;
@@ -24,8 +24,9 @@ export const kahnOrderProfile={
 export const kahnCycleProfile={
   engine:"topo",
   title:"Reject a directed graph that still has a cycle",
-  predictionLabel:"Predict whether Kahn's queue can emit every vertex",
-  resultLabel:"Topological order (null means a cycle remains)",
+  predictionLabel:"Can Kahn's queue emit every vertex? Enter yes or no.",
+  predictionProjection:"acyclic",
+  resultLabel:"All vertices emitted",
   fields:[
     {...baseFields[0],initial:"2"},
     {key:"edges",label:"Directed cycle",initial:"0:1,1:0",help:"A directed cycle keeps both vertices at positive indegree, so neither can enter the initial queue."},

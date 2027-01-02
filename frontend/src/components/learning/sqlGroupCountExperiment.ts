@@ -9,7 +9,8 @@ export const sqlGroupCountLessonId="kinetic.sql.extension.042.v3" as const;
 export const sqlGroupCountProfile={
   engine:"sqlGroup",
   title:"Filter groups by their row count",
-  predictionLabel:"Predict which groups pass HAVING COUNT(*)",
+  predictionLabel:"Predict surviving group IDs in input order (e.g. [1, 3])",
+  predictionProjection:"group-keys",
   resultLabel:"Groups that pass the count condition",
   fields:[
     {

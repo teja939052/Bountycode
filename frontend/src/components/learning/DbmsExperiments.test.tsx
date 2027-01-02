@@ -8,7 +8,7 @@ it.each([
   ["kinetic.dbms.014.v1","Predict what T2 reads","100","T2 observed balance: 100"],
   ["kinetic.dbms.extension.014.v3","Predict final schema column count","2","Schema columns: 2"],
   ["kinetic.dbms.extension.015.v3","Predict final tuple count","3","Current tuples: 3"],
-  ["kinetic.expansion01.sql.005.v1","Predict the stored signup row after both requests","1 row(s): 1 inserted, 1 conflict(s), 1 skipped, 0 updated.","Rows after conflict handling: 1 row(s): 1 inserted, 1 conflict(s), 1 skipped, 0 updated."],
+  ["kinetic.expansion01.sql.005.v1","Predict the number of stored rows after both requests","1","Stored rows: 1"],
 ])("binds %s to its own relational interaction",async(lessonId,label,prediction,result)=>{
   render(<ConceptExperiment skill="sql.constraints" lessonId={lessonId}/>);
   fireEvent.change(await screen.findByLabelText(label),{target:{value:prediction}});

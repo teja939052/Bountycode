@@ -1,3 +1,4 @@
+import type {PredictionProjection} from "./modelPrediction";
 import type {PracticeFrame} from "../../services/api/releasedPractice";
 import {backtrackingExperiments} from "./backtrackingExperiments";
 import {sqlExperiments} from "./sqlExperiments";
@@ -17,11 +18,12 @@ import {sqlGroupCountExperiments} from "./sqlGroupCountExperiment";
 import {pythonGeneratorExperiments} from "./pythonGeneratorExperiment";
 import {cIntegerPromotionsExperiments} from "./cIntegerPromotionsExperiment";
 import {breakEvenExperiments} from "./breakEvenExperiment";
+import {pythonReferenceExperiments,javaReferenceExperiments} from "./referenceSemanticsExperiments";
 
 /** Public semantic recipes composed by the existing notebook player. A recipe
  * declares what the learner can do; assessment and release policy stay server owned. */
 export type TeachingCapabilityProfile={
-  engine:string;title:string;predictionLabel?:string;resultLabel?:string;
+  engine:string;title:string;predictionLabel?:string;resultLabel?:string;predictionProjection?:PredictionProjection;
   fields:{key:string;label:string;initial:string;help:string}[];
 };
 export type TeachingCapabilityBinding={
@@ -32,7 +34,7 @@ const recipes:Readonly<Record<string,TeachingCapabilityProfile>>=Object.freeze({
   ...backtrackingExperiments,...sqlExperiments,...representationExperiments,
   ...oopExperiments,...dbmsExperiments,...weightedGrowthExperiments,
   ...translationUnitExperiments,...successivePercentageExperiments,...fixedWindowExperiments,
-  ...cppObjectLifetimeExperiments,...dnsResolutionExperiments,...cppRAIIExperiments,...dnsSiblingExperiments,...kahnGraphExperiments,...sqlGroupCountExperiments,...pythonGeneratorExperiments,...cIntegerPromotionsExperiments,...breakEvenExperiments,
+  ...cppObjectLifetimeExperiments,...dnsResolutionExperiments,...cppRAIIExperiments,...dnsSiblingExperiments,...kahnGraphExperiments,...sqlGroupCountExperiments,...pythonGeneratorExperiments,...cIntegerPromotionsExperiments,...breakEvenExperiments,...pythonReferenceExperiments,...javaReferenceExperiments,
 });
 const domains:Readonly<Record<string,string>>=Object.freeze({
   ...Object.fromEntries(Object.keys(backtrackingExperiments).map(id=>[id,"dsa"])),
@@ -53,6 +55,8 @@ const domains:Readonly<Record<string,string>>=Object.freeze({
   ...Object.fromEntries(Object.keys(pythonGeneratorExperiments).map(id=>[id,"python"])),
   ...Object.fromEntries(Object.keys(cIntegerPromotionsExperiments).map(id=>[id,"c"])),
   ...Object.fromEntries(Object.keys(breakEvenExperiments).map(id=>[id,"quant"])),
+  ...Object.fromEntries(Object.keys(pythonReferenceExperiments).map(id=>[id,"python"])),
+  ...Object.fromEntries(Object.keys(javaReferenceExperiments).map(id=>[id,"java"])),
 });
 export function capabilityProfile(lessonId:string){return recipes[lessonId];}
 export function capabilityBinding(lessonId:string):TeachingCapabilityBinding|undefined {
@@ -77,7 +81,7 @@ export function validateTeachingCapability(profile:TeachingCapabilityProfile,eng
 type TeachingSnapshot={
   title:string;detail:string;source_line?:number;visual?:PracticeFrame["visual"];
   cells:{label:string;value:string}[];headers?:string[];rows?:unknown[][];rowIds?:string[];stage?:string;
-  graph?:{n:number;edges:[number,number][];active:number;visited:number[]};coordinate?:{x:number;y:number};
+  graph?:{n:number;edges:[number,number][];active:number;visited:number[];directed?:boolean};coordinate?:{x:number;y:number};
 };
 function displayValue(value:unknown):string {
   if(value===null)return "NULL";
@@ -94,7 +98,7 @@ export function toTeachingFrames(frames:TeachingSnapshot[],label="Computed teach
     }
     if(frame.graph){
       const graph=frame.graph;
-      visuals.push({kind:"network",directed:false,edges:graph.edges.map(([from,to])=>({from:String(from),to:String(to)})),nodes:Array.from({length:graph.n},(_,index)=>{
+      visuals.push({kind:"network",directed:graph.directed===true,edges:graph.edges.map(([from,to])=>({from:String(from),to:String(to)})),nodes:Array.from({length:graph.n},(_,index)=>{
         const angle=-Math.PI/2+2*Math.PI*index/graph.n;
         const visited=graph.visited.includes(index);
         return {id:String(index),label:String(index),x:180+130*Math.cos(angle),y:105+78*Math.sin(angle),status:index===graph.active?"active":visited?"checked":"idle"};

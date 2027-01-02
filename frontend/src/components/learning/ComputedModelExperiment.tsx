@@ -2,13 +2,15 @@ import {useId,useState} from "react";
 import {runLab} from "../bc2/content_enrichment_v2/engines.mjs";
 import type {PracticeFrame,VisualGraphic} from "../../services/api/releasedPractice";
 import VisualReplay from "./VisualReplay";
+import {displayPrediction,predictionMatches,projectPrediction,type PredictionValue} from "./modelPrediction";
 import {toTeachingFrames,type TeachingCapabilityProfile} from "./teachingCapabilityRegistry";
 
 type ModelResult = {
   frames:{title:string;detail:string;source_line?:number;visual?:VisualGraphic;cells:{label:string;value:string}[];board?:{
     rows:string[][];active?:[number,number];path?:[number,number][];selected?:[number,number][];
-  };headers?:string[];rows?:unknown[][];rowIds?:string[];stage?:string;graph?:{n:number;edges:[number,number][];active:number;visited:number[]};coordinate?:{x:number;y:number}}[];
-  result:number|string|null;
+  };headers?:string[];rows?:unknown[][];rowIds?:string[];stage?:string;graph?:{n:number;edges:[number,number][];active:number;visited:number[];directed?:boolean};coordinate?:{x:number;y:number}}[];
+  result:unknown;
+  rows?:unknown;
   source?:string;
 };
 export default function ComputedModelExperiment({profile}:{profile:TeachingCapabilityProfile}) {
@@ -18,10 +20,10 @@ export default function ComputedModelExperiment({profile}:{profile:TeachingCapab
   const [prediction,setPrediction]=useState("");
   const [run,setRun]=useState<ModelResult|null>(null);
   const [error,setError]=useState("");
-  const [lastRun,setLastRun]=useState<{inputs:Record<string,string>;result:ModelResult["result"]}|null>(null);
+  const [lastRun,setLastRun]=useState<{inputs:Record<string,string>;result:PredictionValue}|null>(null);
   const [comparison,setComparison]=useState<typeof lastRun>(null);
-  const result=run?.result===null?"NULL":String(run?.result);
-  const matches=run?.result===null?prediction.trim().toUpperCase()==="NULL":typeof run?.result==="number"?Number(prediction)===run.result:prediction.trim()===run?.result;
+  const result=run&&lastRun?displayPrediction(lastRun.result):"";
+  const matches=run&&lastRun?predictionMatches(prediction,lastRun.result):false;
   function clear(){setRun(null);setError("")}
   function execute(){
     if(!prediction.trim())return;
@@ -29,7 +31,7 @@ export default function ComputedModelExperiment({profile}:{profile:TeachingCapab
     try {
       const next=runLab(profile.engine,inputs) as ModelResult;
       if(lastRun&&profile.fields.some(field=>lastRun.inputs[field.key]!==inputs[field.key]))setComparison(lastRun);
-      setLastRun({inputs:{...inputs},result:next.result});
+      setLastRun({inputs:{...inputs},result:projectPrediction(next,profile.predictionProjection)});
       setRun(next);
     }
     catch(reason){setError(reason instanceof Error?reason.message:"Unable to build this trace.")}
@@ -63,7 +65,7 @@ export default function ComputedModelExperiment({profile}:{profile:TeachingCapab
     </p>{comparison&&changes.length>0&&<section className="rounded-lg border border-emerald-200 bg-white p-4 text-sm" aria-label="Compare experiments">
       <h4 className="font-semibold">What changed?</h4>
       <dl className="mt-2 grid gap-2">{changes.map(field=><div key={field.key} className="min-w-0"><dt className="text-slate-600">{field.label}</dt><dd className="break-all font-mono">{comparison.inputs[field.key]||"(empty)"} → {inputs[field.key]||"(empty)"}</dd></div>)}
-      <div><dt className="text-slate-600">{profile.resultLabel??"Solutions found"}</dt><dd className="font-semibold">{comparison.result===null?"NULL":String(comparison.result)} → {result}</dd></div></dl>
+      <div><dt className="text-slate-600">{profile.resultLabel??"Solutions found"}</dt><dd className="font-semibold">{displayPrediction(comparison.result)} → {result}</dd></div></dl>
     </section>}<VisualReplay title={profile.title} frames={frames} source={run.source}/></>}
     <p className="text-xs text-slate-600">Computed teaching model with bounded inputs. Edit one input, predict again and inspect the state changes. Source highlighting illustrates the model; it is not an observed execution trace.</p>
   </div>;

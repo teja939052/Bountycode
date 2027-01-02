@@ -955,104 +955,39 @@ def _score_mcq(item: SubmitOAItem, qdef: dict, scheme: dict = None) -> float:
 
 
 async def _run_diagnosis_and_repair(user_id: str, sess: dict, section_avg: dict, scorecard: list) -> dict:
-    """Feed the verified OA scorecard into the EXISTING diagnosis + repair
-    loop (study_engine.diagnose_mock_oa + repair_service.create_repair_mission).
-    Hardened to produce skill-level evidence (topic/sub_topic), time-tier,
-    and concrete retest via verified questions. Best-effort."""
-    try:
-        from app.services.study_engine import diagnose_mock_oa
-        from app.services.repair_service import create_repair_mission
-    except Exception:
-        return {}
+    """Descriptive scorecard observations, not a misconception diagnosis.
 
-    sections: Dict[str, dict] = {}
-    skill_stats: Dict[str, dict] = {}
-    for pq in scorecard:
-        sec = pq.get("section", "other")
-        correct = 1 if pq.get("score", 0) >= 100 else 0
-        s = sections.setdefault(sec, {"correct": 0, "total": 0})
-        s["correct"] += correct
-        s["total"] += 1
-        # skill key = topic or topic/sub_topic
-        skill = pq.get("topic") or sec
-        sub = pq.get("sub_topic") or ""
-        key = f"{skill}/{sub}" if sub else skill
-        ss = skill_stats.setdefault(key, {"correct": 0, "total": 0, "times": [], "slow": 0})
-        ss["correct"] += correct
-        ss["total"] += 1
-        ss["times"].append(int(pq.get("time_taken", 0)))
-
-    responses = {
-        "score": sum(pq.get("score", 0) >= 100 for pq in scorecard),
-        "total_questions": len(scorecard),
-        "sections": sections,
-        "time_per_question": [int(pq.get("time_taken", 0)) for pq in scorecard],
-    }
-    try:
-        diagnosis = await diagnose_mock_oa(user_id, responses)
-    except Exception:
-        diagnosis = {}
-
-    # Skill-level weaknesses: <70% and at least 2 questions or single hard fail
-    avg_time = sum(int(pq.get("time_taken", 0)) for pq in scorecard) / max(len(scorecard), 1)
-    skill_weaknesses = []
-    for skill, st in skill_stats.items():
-        pct = (st["correct"] / st["total"] * 100) if st["total"] else 0
-        slow = sum(1 for t in st["times"] if t > avg_time * 1.5) if avg_time else 0
-        if pct < 70:
-            skill_weaknesses.append({
-                "skill": skill,
-                "correct": st["correct"],
-                "total": st["total"],
-                "pct": round(pct, 1),
-                "avg_time_s": round(sum(st["times"])/len(st["times"]), 1) if st["times"] else 0,
-                "slow_count": slow,
-            })
-    skill_weaknesses.sort(key=lambda x: x["pct"])
-    # enrich diagnosis with skill evidence
-    if skill_weaknesses:
-        diagnosis["skill_weaknesses"] = skill_weaknesses
-        diagnosis["primary_weakness"] = skill_weaknesses[0]["skill"]
-        # concrete repair chain
-        primary = skill_weaknesses[0]
-        diagnosis["repair_chain"] = [
-            f"Concept lesson: {primary['skill']}",
-            f"Guided problem: {primary['skill']}",
-            f"3 verified practice: {primary['skill']}",
-            "SRS review",
-        ]
-        diagnosis["retest_condition"] = ">=80% across 3 verified questions on primary weakness"
-
-    missions = []
-    # Prefer skill weaknesses over section weaknesses for repair
-    weakness_keys = [w["skill"] for w in skill_weaknesses[:2]] if skill_weaknesses else diagnosis.get("weaknesses", [])[:3]
-    for weakness in weakness_keys[:3]:
-        try:
-            mission = await create_repair_mission(user_id, [weakness], source="mock_oa")
-            # Attach verified retest question ids for this skill
-            retest_ids = []
-            try:
-                from app.services import question_store as qs
-                # best-effort: pull 3 verified for this skill topic
-                topic = weakness.split("/")[0]
-                rows = qs.find({"topic": topic}).only_verified().to_list(3)
-                retest_ids = [r.get("id") for r in rows]
-            except Exception:
-                pass
-            missions.append({
-                "skill": weakness,
-                "mission_title": mission.title,
-                "recommended_lessons": mission.recommended_lessons,
-                "recommended_exercises": mission.recommended_exercises,
-                "recommended_quizzes": mission.recommended_quizzes,
-                "retest_verified_ids": retest_ids,
-            })
-        except Exception:
+    This legacy OA completion does not produce the independently reviewed
+    family binding and accepted cognitive evidence required by the canonical
+    repair protocol. Do not call placeholder mission/evidence services or
+    attach arbitrary question IDs as a verified retest.
+    """
+    stats: Dict[tuple, dict] = {}
+    for row in scorecard:
+        topic = row.get("topic") or row.get("section")
+        subtopic = row.get("sub_topic")
+        if not isinstance(topic, str) or not topic.strip():
             continue
-
+        key = (topic, subtopic if isinstance(subtopic, str) else "")
+        state = stats.setdefault(key, {"correct": 0, "total": 0})
+        state["total"] += 1
+        state["correct"] += int(row.get("score", 0) >= 100)
+    observations = []
+    for (topic, subtopic), state in sorted(stats.items()):
+        rate = state["correct"] / state["total"] * 100
+        if rate < 70:
+            observations.append({"topic": topic, "sub_topic": subtopic, **state,
+                                 "pct": round(rate, 1), "limited_sample": state["total"] < 2})
+    observations.sort(key=lambda row: (row["pct"], -row["total"], row["topic"], row["sub_topic"]))
     return {
-        "diagnosis": diagnosis,
-        "repair_missions": missions,
+        "diagnosis": {
+            "status": "descriptive_only",
+            "topic_review_priorities": observations,
+            "repair_status": "unavailable_no_verified_binding",
+            "verified_retest_enabled": False,
+            "message": "Review these observed scorecard topics. A misconception diagnosis and fresh retest require separately verified independent evidence.",
+        },
+        "repair_missions": [],
     }
 
 
@@ -1744,7 +1679,7 @@ async def complete_oa(
     except Exception:
         pass
 
-    # Diagnosis -> persisted repair missions (existing loop, best-effort)
+    # Descriptive review only until an eligible canonical repair binding exists.
     try:
         diagnosis = await _run_diagnosis_and_repair(user["id"], sess, section_avg, per_question)
         if diagnosis:
@@ -2023,9 +1958,9 @@ def _next_missions(weak: List[tuple], topic_times: Dict[str, List[int]]):
             })
     if not missions:
         missions.append({
-            "title": "Take another OA to validate consistency",
-            "to": "/mock-oa",
-            "action": "retest",
+            "title": "Review today’s study plan",
+            "to": "/prepare?area=today",
+            "action": "review_plan",
         })
     return missions[:4]
 

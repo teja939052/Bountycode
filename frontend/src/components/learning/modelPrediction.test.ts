@@ -1,0 +1,32 @@
+import {expect,it} from "vitest";
+import {capabilityProfiles} from "./teachingCapabilityRegistry";
+import {runLab} from "../bc2/content_enrichment_v2/engines.mjs";
+import {displayPrediction,predictionMatches,projectPrediction} from "./modelPrediction";
+
+it("every existing registered profile has a meaningful initial prediction result",()=>{
+ for(const [id,profile] of Object.entries(capabilityProfiles())){
+  const model=runLab(profile.engine,Object.fromEntries(profile.fields.map(field=>[field.key,field.initial])));
+  const result=projectPrediction(model,profile.predictionProjection);
+  expect(displayPrediction(result),id).not.toContain("[object Object]");
+  expect(predictionMatches(displayPrediction(result),result),id).toBe(true);
+ }
+});
+it("compares lists by actual values, accepts whitespace, and rejects wrong shapes",()=>{
+ expect(predictionMatches("[260, 4]",[260,4])).toBe(true);
+ expect(predictionMatches("260,4",[260,4])).toBe(true);
+ expect(predictionMatches("4,260",[260,4])).toBe(false);
+ expect(predictionMatches("[]",[])).toBe(true);
+ expect(predictionMatches(" ",[])).toBe(false);
+ expect(predictionMatches("[null, 2]",[null,2])).toBe(true);
+ expect(predictionMatches("null",null)).toBe(true);
+});
+it("projects the exact structured results the student was asked to predict",()=>{
+ expect(projectPrediction({result:{sum:260,stored:4}},"promoted-and-stored")).toEqual([260,4]);
+ expect(projectPrediction({result:{plans:[{breakEvenUnits:30},{breakEvenUnits:null}]}},"break-even-units")).toEqual([30,null]);
+ expect(projectPrediction({result:{requested:0,yielded:[],stopIteration:false}},"last-iterator-request")).toBe("No requests");
+ expect(projectPrediction({result:{requested:2,yielded:[4,7],stopIteration:false}},"last-iterator-request")).toBe(7);
+ expect(projectPrediction({result:{requested:3,yielded:[4,7],stopIteration:true}},"last-iterator-request")).toBe("StopIteration");
+ expect(projectPrediction({result:[[3,3,22]]},"group-keys")).toEqual([3]);
+ expect(projectPrediction({result:null},"acyclic")).toBe("no");
+ expect(()=>projectPrediction({result:{unknown:true}})).toThrow(/supported prediction/);
+});

@@ -7,7 +7,8 @@ export const cIntegerPromotionsLessonId="kinetic.c.005.v1" as const;
 export const cIntegerPromotionsProfile={
   engine:"cIntegerPromotions",
   title:"Promote operands before narrowing the result",
-  predictionLabel:"Predict the promoted sum and stored value",
+  predictionLabel:"Predict promoted sum, then stored value (e.g. [sum, stored])",
+  predictionProjection:"promoted-and-stored",
   resultLabel:"Promoted arithmetic and destination value",
   fields:[
     {key:"a",label:"First unsigned char value (0–255)",initial:"250",help:"Enter the value stored in an 8-bit unsigned char before expression evaluation."},

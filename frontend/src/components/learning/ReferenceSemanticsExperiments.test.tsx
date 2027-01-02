@@ -1,0 +1,32 @@
+import {afterEach,expect,it} from "vitest";
+import {cleanup,fireEvent,render,screen} from "@testing-library/react";
+import ConceptExperiment from "./ConceptExperiment";
+afterEach(cleanup);
+it.each([
+ ["kinetic.python.018.v1","python.list_comprehensions","Predict the resulting list, such as [1,4]","[0, 4, 16]","Resulting list: [0,4,16]"],
+ ["kinetic.python.021.v1","python.mutable_immutable","Predict the last printed list, such as [1,2]","1,2","Last printed list: [1,2]"],
+ ["kinetic.java.011.v1","java.classes_objects_java","Predict x[0] after the method returns","9","Caller array element: 9"],
+])("shows the exact source-specific predictions and code replay for %s",async(id,skill,label,prediction,expected)=>{
+ render(<ConceptExperiment lessonId={id} skill={skill}/>);
+ const input=await screen.findByLabelText(label);
+ expect(screen.queryByLabelText("Authored source with current line highlighted")).toBeNull();
+ fireEvent.change(input,{target:{value:prediction}});
+ fireEvent.click(screen.getByRole("button",{name:"Build and compare trace"}));
+ expect(screen.getByRole("status")).toHaveTextContent("Prediction matched.");
+ expect(screen.getByRole("status")).toHaveTextContent(expected);
+ expect(screen.getByLabelText("Authored source with current line highlighted")).toBeInTheDocument();
+ fireEvent.click(screen.getByRole("button",{name:"Next"}));
+ expect(screen.getByText("Step 2 of", {exact:false})).toBeInTheDocument();
+});
+it("changing the default strategy produces a genuinely different result",async()=>{
+ render(<ConceptExperiment lessonId="kinetic.python.021.v1" skill="python.mutable_immutable"/>);
+ const prediction=await screen.findByLabelText("Predict the last printed list, such as [1,2]");
+ fireEvent.change(prediction,{target:{value:"[1,2]"}});
+ fireEvent.click(screen.getByRole("button",{name:"Build and compare trace"}));
+ fireEvent.change(screen.getByLabelText("Default argument strategy"),{target:{value:"fresh"}});
+ expect(screen.queryByRole("status")).toBeNull();
+ fireEvent.change(prediction,{target:{value:"[2]"}});
+ fireEvent.click(screen.getByRole("button",{name:"Build and compare trace"}));
+ expect(screen.getByRole("status")).toHaveTextContent("Prediction matched. Last printed list: [2]");
+ expect(screen.getByRole("region",{name:"Compare experiments"})).toHaveTextContent("[1,2] → [2]");
+});

@@ -19,9 +19,10 @@ import {sqlGroupCountExperiments} from "./sqlGroupCountExperiment";
 import {pythonGeneratorExperiments} from "./pythonGeneratorExperiment";
 import {cIntegerPromotionsExperiments} from "./cIntegerPromotionsExperiment";
 import {breakEvenExperiments} from "./breakEvenExperiment";
+import {pythonReferenceExperiments,javaReferenceExperiments} from "./referenceSemanticsExperiments";
 
 it("composes each exact domain profile through the existing registry with server-only assessment authority",()=>{
-  const sets=[backtrackingExperiments,sqlExperiments,representationExperiments,oopExperiments,dbmsExperiments,weightedGrowthExperiments,translationUnitExperiments,successivePercentageExperiments,fixedWindowExperiments,cppObjectLifetimeExperiments,dnsResolutionExperiments,cppRAIIExperiments,dnsSiblingExperiments,kahnGraphExperiments,sqlGroupCountExperiments,pythonGeneratorExperiments,cIntegerPromotionsExperiments,breakEvenExperiments];
+  const sets=[backtrackingExperiments,sqlExperiments,representationExperiments,oopExperiments,dbmsExperiments,weightedGrowthExperiments,translationUnitExperiments,successivePercentageExperiments,fixedWindowExperiments,cppObjectLifetimeExperiments,dnsResolutionExperiments,cppRAIIExperiments,dnsSiblingExperiments,kahnGraphExperiments,sqlGroupCountExperiments,pythonGeneratorExperiments,cIntegerPromotionsExperiments,breakEvenExperiments,pythonReferenceExperiments,javaReferenceExperiments];
   const expected=Object.keys(Object.assign({},...sets)).sort();
   expect(Object.keys(capabilityProfiles()).sort()).toEqual(expected);
   for(const [lessonId,profile] of Object.entries(capabilityProfiles())){
@@ -57,4 +58,9 @@ it("preserves tabular rows and graph state as accessible visual projections",()=
     ]},
     {kind:"coordinates",x:-2,y:3,extent:3},
   ]);
+});
+
+it("preserves directed topological edges rather than rendering an undirected graph",()=>{
+ const [frame]=toTeachingFrames([{title:"Emit vertex",detail:"Advance the queue.",cells:[],graph:{n:2,edges:[[0,1]],active:0,visited:[0],directed:true}}]);
+ expect(frame.visuals?.[0]).toMatchObject({kind:"network",directed:true,edges:[{from:"0",to:"1"}]});
 });

@@ -1,0 +1,79 @@
+// Bounded teaching models. Source lines are generated from the same validated
+// inputs and are independently tested against Python and Java. Frames are not
+// an observed AST trace and carry no mastery evidence.
+function integer(value,label,min,max){
+ if(typeof value==='string'&&!value.trim())throw Error('Enter '+label+'.');
+ const n=Number(value);
+ if(!Number.isSafeInteger(n)||n<min||n>max)throw Error(label+' must be a whole number from '+min+' to '+max+'.');
+ return n;
+}
+const frame=(title,detail,line,cells,headers,rows)=>({title,detail,source_line:line,cells:Object.entries(cells).map(([label,value])=>({label,value:String(value)})),headers,rows});
+const list=values=>'['+values.join(', ')+']';
+function comprehension(input){
+ const stop=integer(input.stop,'Exclusive stop',0,32),filter=String(input.filter);
+ if(!['even','odd','all'].includes(filter))throw Error('Choose even, odd, or all.');
+ const predicate=filter==='all'?'True':`x % 2 == ${filter==='even'?0:1}`;
+ const source=`result = [
+    x*x
+    for x in range(${stop})
+    if ${predicate}
+]
+print(result)`;
+ const result=[],frames=[frame('Start with an empty result','The comprehension evaluates one source value at a time.',1,{result:'[]'},['x','Filter','Result'],[])];
+ for(let x=0;x<stop;x++){
+  const keep=filter==='all'||x%2===(filter==='even'?0:1);
+  frames.push(frame('Visit '+x,'Test the filter before computing the square.',4,{x,condition:keep,result:list(result)},['x','Filter','Result'],[[x,keep?'keep':'skip',list(result)]]));
+  if(keep){
+   result.push(x*x);
+   frames.push(frame('Append '+x*x,'Only a retained input contributes its squared value.',2,{x,result:list(result)},['x','Square','Result'],[[x,x*x,list(result)]]));
+  }
+ }
+ frames.push(frame('Read the resulting list','Order is preserved; skipped inputs never appear in the result.',6,{result:list(result)},['Output'],[[list(result)]]));
+ return {source,frames,result};
+}
+function defaults(input){
+ const mode=String(input.mode);
+ if(!['shared','fresh'].includes(mode))throw Error('Choose shared or fresh.');
+ const raw=String(input.values).trim().split(',');
+ if(raw.length>8)throw Error('Use at most eight calls.');
+ const calls=raw.map(value=>integer(value,'Call value',-100,100));
+ const shared=mode==='shared';
+ const lines=shared?['def add(x, items=[]):','    items.append(x)','    return items']:['def add(x, items=None):','    if items is None:','        items = []','    items.append(x)','    return items'];
+ const beginCalls=lines.length+1;
+ calls.forEach(x=>lines.push(`print(add(${x}))`));
+ const frames=[frame('Define the function',shared?'The default list is created once when the function is defined.':'None is the default; a list is created inside each omitted-argument call.',1,{default:shared?'list A':'None'},['Name','Object'],[['default',shared?'A: []':'None']])];
+ let stored=[];
+ for(let i=0;i<calls.length;i++){
+  const id=shared?'A':String.fromCharCode(65+i);
+  if(!shared)stored=[];
+  frames.push(frame('Call '+(i+1),shared?'The omitted argument binds items to the existing default list.':'The guard creates a new list for this call.',shared?beginCalls+i:3,{x:calls[i],items:id},['Reference','List contents'],[['items → '+id,list(stored)]]));
+  stored.push(calls[i]);
+  frames.push(frame('Append '+calls[i],'The append mutates the referenced list object.',shared?2:4,{x:calls[i],items:id,contents:list(stored)},['Reference','List contents'],[['items → '+id,list(stored)]]));
+  frames.push(frame('Print call '+(i+1),'This is the list contents when print runs.',beginCalls+i,{output:list(stored)},['Output'],[[list(stored)]]));
+ }
+ return {source:lines.join('\n'),frames,result:[...stored]};
+}
+function javaPassByValue(input){
+ const initial=integer(input.initial,'Initial value',-1000,1000),mutation=integer(input.mutation,'Mutation',-1000,1000),replacement=integer(input.replacement,'Replacement',-1000,1000);
+ const source=`class Main {
+    static void change(int[] a) {
+        a[0] = ${mutation};
+        a = new int[]{${replacement}};
+    }
+    public static void main(String[] args) {
+        int[] x = {${initial}};
+        change(x);
+        System.out.println(x[0]);
+    }
+}`;
+ const headers=['Reference','Object','Value'];
+ const frames=[
+  frame('Create the caller array','The caller variable x stores a reference to array A.',7,{x:'A','A[0]':initial},headers,[['x','A',initial]]),
+  frame('Copy the reference into the parameter','Java passes the reference value by value. x and a refer to the same array.',8,{x:'A',a:'A','A[0]':initial},headers,[['x','A',initial],['a','A',initial]]),
+  frame('Mutate through the parameter','The original array changes because both references identify A.',3,{x:'A',a:'A','A[0]':mutation},headers,[['x','A',mutation],['a','A',mutation]]),
+  frame('Reassign only the local parameter','The new array B belongs to a; x still points to A.',4,{x:'A',a:'B','A[0]':mutation,'B[0]':replacement},headers,[['x','A',mutation],['a','B',replacement]]),
+  frame('Return to the caller','The parameter goes out of scope; x is unchanged as a reference. Its element retains the mutation.',9,{x:'A','A[0]':mutation,output:mutation},headers,[['x','A',mutation]]),
+ ];
+ return {source,frames,result:mutation};
+}
+export const referenceSemantics={pythonComprehension:comprehension,pythonDefaultList:defaults,javaPassByValue};

@@ -6,7 +6,8 @@ export const breakEvenLessonId="kinetic.expansion01.quant.022.v1" as const;
 export const breakEvenProfile={
   engine:"breakEven",
   title:"Compare break-even sales across two plans",
-  predictionLabel:"Predict how many units each plan needs to cover fixed cost",
+  predictionLabel:"Predict break-even units [Plan A, Plan B]; use null if impossible",
+  predictionProjection:"break-even-units",
   resultLabel:"Break-even units by plan",
   fields:[
     {key:"fixedA",label:"Plan A fixed cost",initial:"900",help:"Enter a nonnegative whole fixed cost. The authored worked example uses 900."},
