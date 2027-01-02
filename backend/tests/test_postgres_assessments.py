@@ -1202,3 +1202,53 @@ async def test_owned_interview_session_locked_lookup_serializes_turn_updates(iso
             await second.rollback()
         await first.close()
         await second.close()
+
+
+@pytest.mark.asyncio
+async def test_owned_interview_session_locked_lookup_serializes_turn_updates(isolated_pg_engine):
+    from sqlalchemy.ext.asyncio import async_sessionmaker
+    from sqlalchemy import update as sqlalchemy_update
+    from app.repositories.assessments import InterviewSessionRepository
+
+    factory = async_sessionmaker(isolated_pg_engine, expire_on_commit=False)
+    async with factory.begin() as db:
+        user = User(email=f"chat_lock_{uuid4().hex}@example.invalid", password_hash="fixture", name="Chat lock")
+        db.add(user)
+        await db.flush()
+        row = InterviewSession(
+            user_id=user.id, interview_type="service_chat", company="general",
+            role="Backend Engineer", difficulty="medium", status="active",
+            attempt_metadata={"turn_count": 0, "messages": []},
+        )
+        db.add(row)
+        await db.flush()
+        session_id, user_id = row.id, user.id
+
+    first, second = factory(), factory()
+    await first.begin()
+    await second.begin()
+    try:
+        locked = await InterviewSessionRepository(first).get_by_id_and_user(
+            session_id, user_id, lock=True
+        )
+        assert locked is not None and locked.status == "active"
+        waiting = asyncio.create_task(
+            InterviewSessionRepository(second).get_by_id_and_user(session_id, user_id, lock=True)
+        )
+        await asyncio.sleep(0.05)
+        assert not waiting.done(), "a concurrent turn or completion must wait for the session lock"
+        await first.execute(
+            sqlalchemy_update(InterviewSession)
+            .where(InterviewSession.id == session_id)
+            .values(status="completed", attempt_metadata={"turn_count": 1})
+        )
+        await first.commit()
+        second_read = await asyncio.wait_for(waiting, timeout=2)
+        assert second_read is not None and second_read.status == "completed"
+    finally:
+        if first.in_transaction():
+            await first.rollback()
+        if second.in_transaction():
+            await second.rollback()
+        await first.close()
+        await second.close()
