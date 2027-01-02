@@ -272,6 +272,17 @@ def test_email_transfer_preserves_request_and_marks_unsupported_status():
     assert "conditional Friday notice" in examples["Truthful acknowledgment"][1]["value"]
 
 
+def test_subject_verb_transfer_compares_head_and_nearest_noun():
+    package = _load("english.grammar.subject_verb.01")
+    assert package is not None
+    activity = package.activities[5]
+    frames = teaching_view(activity.parameters, reveal_reasoning_models=True)["evidence_frames"]
+    assert frames[-2]["cells"][0]["value"] == "folder (singular)"
+    assert frames[-2]["cells"][-1]["value"] == "The folder of scanned forms is ready."
+    assert frames[-1]["cells"][0]["value"] == "folders (plural)"
+    assert frames[-1]["cells"][-1]["value"] == "The folders of a form are ready."
+
+
 def test_percentage_existing_scene():
     view = teaching_view({"problem_type":"successive_percentage","base_value":100,"first_change":20,"second_change":-20})
     assert [n["value"] for n in view["nodes"]] == ["100","120","96"]
