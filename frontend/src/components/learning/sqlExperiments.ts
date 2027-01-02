@@ -21,7 +21,7 @@ export const sqlExperiments={
     engine:"sqlJoin",
     title:"Match the complete order-line key",
     predictionLabel:'Predict matched order/line keys (JSON list such as ["1:2","2:1"])',
-    predictionProjection:"composite-join-keys" as const,
+    predictionProjection:"composite-join-keys",
     resultLabel:"Composite order-line matches",
     fields:[
       {key:"left",label:"Order ID and line number in table A",initial:"1:1,1:2,2:1",help:"Enter order-id:line-number keys separated by commas."},
@@ -35,7 +35,7 @@ export const sqlExperiments={
     engine:"sqlJoin",
     title:"Trace one-to-many join rows",
     predictionLabel:"Predict the number of joined rows",
-    predictionProjection:"join-row-count" as const,
+    predictionProjection:"join-row-count",
     resultLabel:"Joined row count",
     fields:[
       {key:"left",label:"Customer IDs in the parent table",initial:"1,2,3",help:"Enter one customer ID per parent row."},
@@ -48,7 +48,7 @@ export const sqlExperiments={
     engine:"sqlJoin",
     title:"Place scores in half-open bands",
     predictionLabel:"Predict scores that match a band (e.g. [50, 59, 60])",
-    predictionProjection:"group-keys" as const,
+    predictionProjection:"group-keys",
     resultLabel:"Scores matched to bands",
     fields:[
       {key:"left",label:"Scores to match",initial:"49,50,59,60,75",help:"Enter scores separated by commas. A score can match more than one overlapping range."},
@@ -62,7 +62,7 @@ export const sqlExperiments={
     engine:"sqlJoin",
     title:"Use the customer relationship predicate",
     predictionLabel:"Predict joined row count",
-    predictionProjection:"join-row-count" as const,
+    predictionProjection:"join-row-count",
     resultLabel:"Joined row count",
     fields:[
       {key:"left",label:"Customer IDs in customer table",initial:"1,2,3",help:"Enter one customer ID per customer row."},
@@ -75,7 +75,7 @@ export const sqlExperiments={
     engine:"sqlJoin",
     title:"Retain unmatched customers",
     predictionLabel:"Predict the number of customer rows retained",
-    predictionProjection:"join-row-count" as const,
+    predictionProjection:"join-row-count",
     resultLabel:"Customer rows retained",
     fields:[
       {key:"left",label:"Customer IDs in the customer table",initial:"1,2,3",help:"Enter every customer ID; LEFT JOIN keeps all of these rows."},
@@ -88,7 +88,7 @@ export const sqlExperiments={
     engine:"sqlJoin",
     title:"Filter order matches while retaining customers",
     predictionLabel:"Predict the number of customer rows retained",
-    predictionProjection:"join-row-count" as const,
+    predictionProjection:"join-row-count",
     resultLabel:"Customer rows retained",
     fields:[
       {key:"left",label:"Customer IDs",initial:"1,2,3,4",help:"Every customer row remains in a LEFT JOIN."},
@@ -103,7 +103,7 @@ export const sqlExperiments={
     engine:"sqlJoin",
     title:"See WHERE reject unmatched left rows",
     predictionLabel:"Predict customer rows after the WHERE filter",
-    predictionProjection:"join-row-count" as const,
+    predictionProjection:"join-row-count",
     resultLabel:"Customer rows after WHERE",
     fields:[
       {key:"left",label:"Customer IDs",initial:"1,2,3,4",help:"Start with every customer in a LEFT JOIN."},
@@ -114,11 +114,12 @@ export const sqlExperiments={
       {key:"mode",label:"Join type",initial:"LEFT",help:"LEFT first keeps every customer, then WHERE can remove unmatched rows."},
     ],
   },
+
   "kinetic.sql.extension.053.v3":{
     engine:"sqlJoin",
     title:"Find customers without orders",
     predictionLabel:"Predict customer IDs with no order (e.g. [3])",
-    predictionProjection:"group-keys" as const,
+    predictionProjection:"group-keys",
     resultLabel:"Customers without orders",
     fields:[
       {key:"left",label:"Customer IDs",initial:"1,2,3,4",help:"Every customer starts in the LEFT JOIN."},
@@ -133,7 +134,7 @@ export const sqlExperiments={
     engine:"sqlJoin",
     title:"Match employees with their managers",
     predictionLabel:"Predict employee IDs that have a manager (e.g. [2, 3])",
-    predictionProjection:"self-join-reporting-ids" as const,
+    predictionProjection:"self-join-reporting-ids",
     resultLabel:"Employees with a manager",
     fields:[
       {key:"employees",label:"Employee ID, manager ID and name",initial:"1:NULL:Asha,2:1:Ben,3:1:Chen,4:NULL:Dev",help:"Enter employee-id:manager-id-or-NULL:name rows. Manager IDs refer to employee IDs in this same table."},
@@ -145,7 +146,7 @@ export const sqlExperiments={
     engine:"sqlJoin",
     title:"Build the color and size catalog",
     predictionLabel:"Predict the number of color/size pairs",
-    predictionProjection:"join-row-count" as const,
+    predictionProjection:"join-row-count",
     resultLabel:"Catalog combinations",
     fields:[
       {key:"left",label:"Colors",initial:"red,blue,green",help:"Three colors, one per input row."},
@@ -154,11 +155,345 @@ export const sqlExperiments={
     ],
   },
 
+  "kinetic.sql.extension.084.v3":{
+    engine:"sqlExplainSemantics",
+    title:"Inspect a database execution plan",
+    predictionLabel:"Predict EXPLAIN behavior",
+    predictionProjection:"explain-mode",
+    resultLabel:"Plan inspection mode",
+    fields:[
+      {key:"command",label:"Plan inspection command",initial:"EXPLAIN",help:"EXPLAIN requests a plan; EXPLAIN ANALYZE executes the statement in supporting DBMSs. Actual plan details require a live DBMS and differ by dialect."},
+    ],
+  },
+
+  "kinetic.sql.extension.083.v3":{
+    engine:"sqlIndexMaintenance",
+    title:"Trace index storage and write work",
+    predictionLabel:"Predict secondary indexes maintained",
+    predictionProjection:"index-maintenance-count",
+    resultLabel:"Indexes maintained by this mutation",
+    fields:[
+      {key:"indexCount",label:"Secondary index count",initial:"3",help:"This counts structures, not bytes or query cost."},
+      {key:"operation",label:"Mutation scenario",initial:"INSERT",help:"INSERT/DELETE maintain all indexes; this example UPDATE changes one indexed column or a non-indexed column."},
+    ],
+  },
+
+  "kinetic.sql.extension.082.v3":{
+    engine:"sqlIndexPrefix",
+    title:"Trace a composite B-tree prefix",
+    predictionLabel:"Predict the usable leading key prefix length",
+    predictionProjection:"index-prefix-length",
+    resultLabel:"Structurally constrained key positions",
+    fields:[
+      {key:"keys",label:"Composite index key order",initial:"tenant_id,created_at"},
+      {key:"predicate",label:"Predicate shape",initial:"leading-and-next-range",help:"Compare leading equality plus next-key range, leading equality alone, or a predicate on only the second key."},
+    ],
+  },
+
+  "kinetic.sql.extension.081.v3":{
+    engine:"sqlTransactionDecision",
+    title:"Keep related writes atomic",
+    predictionLabel:"Predict the transaction decision",
+    predictionProjection:"transaction-decision",
+    resultLabel:"Transaction decision",
+    fields:[
+      {key:"accounts",label:"Account:balance rows",initial:"A:100,B:50"},
+      {key:"from",label:"Debit account",initial:"A"},
+      {key:"to",label:"Credit account",initial:"B"},
+      {key:"amount",label:"Transfer amount",initial:"20"},
+      {key:"decision",label:"Successful transaction decision",initial:"COMMIT",help:"Both debit and credit belong to one transaction."},
+      {key:"failAfterDebit",label:"Simulate credit write failure",initial:"false",help:"When true, the staged debit is rolled back so there is no partial committed transfer."},
+    ],
+  },
+
+  "kinetic.sql.extension.080.v3":{
+    engine:"sqlSavepoint",
+    title:"Undo only work after a savepoint",
+    predictionLabel:"Predict the savepoint outcome",
+    predictionProjection:"savepoint-result",
+    resultLabel:"Savepoint outcome",
+    fields:[
+      {key:"accounts",label:"Account:balance rows",initial:"A:100,B:50,C:20"},
+      {key:"firstFrom",label:"Earlier debit account",initial:"A"},
+      {key:"firstTo",label:"Earlier credit account",initial:"B"},
+      {key:"firstAmount",label:"Earlier transfer amount",initial:"10"},
+      {key:"optionalFrom",label:"Later debit account",initial:"B"},
+      {key:"optionalTo",label:"Later credit account",initial:"C"},
+      {key:"optionalAmount",label:"Later transfer amount",initial:"15"},
+    ],
+  },
+
+  "kinetic.sql.extension.079.v3":{
+    engine:"sqlTransactionDecision",
+    title:"Roll back an unsuccessful transfer",
+    predictionLabel:"Predict the transaction decision",
+    predictionProjection:"transaction-decision",
+    resultLabel:"Transaction decision",
+    fields:[
+      {key:"accounts",label:"Account:balance rows",initial:"A:100,B:50"},
+      {key:"from",label:"Debit account",initial:"A"},
+      {key:"to",label:"Credit account",initial:"B"},
+      {key:"amount",label:"Transfer amount",initial:"20"},
+      {key:"decision",label:"Transaction decision",initial:"ROLLBACK",help:"ROLLBACK discards the staged debit and credit; the opening balances remain in this teaching-state model."},
+    ],
+  },
+
+  "kinetic.sql.extension.078.v3":{
+    engine:"sqlTransactionDecision",
+    title:"Commit a completed transfer",
+    predictionLabel:"Predict the transaction decision",
+    predictionProjection:"transaction-decision",
+    resultLabel:"Transaction decision",
+    fields:[
+      {key:"accounts",label:"Account:balance rows",initial:"A:100,B:50"},
+      {key:"from",label:"Debit account",initial:"A"},
+      {key:"to",label:"Credit account",initial:"B"},
+      {key:"amount",label:"Transfer amount",initial:"20"},
+      {key:"decision",label:"Transaction decision",initial:"COMMIT",help:"COMMIT finalizes the successful debit and credit in this teaching-state model."},
+    ],
+  },
+
+  "kinetic.sql.extension.077.v3":{
+    engine:"sqlCreateTable",
+    title:"Define an empty relation",
+    predictionLabel:"Predict rows immediately after CREATE TABLE",
+    predictionProjection:"created-table-row-count",
+    resultLabel:"Rows in the new table",
+    fields:[
+      {key:"tableName",label:"Table name",initial:"items"},
+      {key:"columns",label:"Column:type:constraint declarations",initial:"id:INTEGER:PRIMARY KEY,name:VARCHAR(50):NOT NULL",help:"Declare each column's type and constraint. CREATE TABLE defines schema but inserts no rows."},
+    ],
+  },
+
+  "kinetic.sql.extension.076.v3":{
+    engine:"sqlDelete",
+    title:"Delete rows selected by WHERE",
+    predictionLabel:"Predict rows removed by DELETE",
+    predictionProjection:"deleted-row-count",
+    resultLabel:"Rows removed",
+    fields:[
+      {key:"rows",label:"Current ID:value rows",initial:"1:expired,2:active,3:cancelled"},
+      {key:"whereId",label:"WHERE ID (or ALL for no WHERE)",initial:"1",help:"A numeric ID targets matching rows; ALL represents a DELETE with no WHERE and removes every row."},
+    ],
+  },
+
+  "kinetic.sql.extension.075.v3":{
+    engine:"sqlUpdate",
+    title:"Update rows selected by WHERE",
+    predictionLabel:"Predict rows changed by UPDATE",
+    predictionProjection:"updated-row-count",
+    resultLabel:"Rows changed",
+    fields:[
+      {key:"rows",label:"Current ID:price rows",initial:"1:10,2:15,3:20"},
+      {key:"whereId",label:"WHERE ID (or ALL for no WHERE)",initial:"1",help:"A numeric ID targets matching rows; ALL represents an UPDATE with no WHERE and targets every row."},
+      {key:"newPrice",label:"New price",initial:"25"},
+    ],
+  },
+
+  "kinetic.sql.extension.074.v3":{
+    engine:"sqlInsertExplicit",
+    title:"Map INSERT values to explicit columns",
+    predictionLabel:"Predict inserted row count",
+    predictionProjection:"insert-row-count",
+    resultLabel:"Rows inserted by the teaching model",
+    fields:[
+      {key:"schemaColumns",label:"Table column order",initial:"id,name,price",help:"Change table order to see that the explicit INSERT column list still controls value mapping."},
+      {key:"columns",label:"Explicit INSERT columns",initial:"name,id,price",help:"The VALUES list follows this named column list, not the table's physical column order."},
+      {key:"values",label:"VALUES in explicit column order",initial:"Pen,1,4"},
+    ],
+  },
+
+  "kinetic.sql.extension.073.v3":{
+    engine:"sqlCheckConstraint",
+    title:"Check the price domain",
+    predictionLabel:"Predict accepted rows under CHECK",
+    predictionProjection:"check-accepted-count",
+    resultLabel:"Accepted CHECK rows",
+    fields:[
+      {key:"rows",label:"Row ID:price values",initial:"a:-1,b:0,c:5,d:NULL",help:"CHECK(price >= 0) rejects negative prices. A NULL comparison is UNKNOWN."},
+      {key:"mode",label:"Constraint",initial:"CHECK",help:"CHECK accepts UNKNOWN; add NOT NULL to reject NULL prices."},
+    ],
+  },
+
+  "kinetic.sql.extension.072.v3":{
+    engine:"sqlUniqueConstraint",
+    title:"Enforce alternate key uniqueness",
+    predictionLabel:"Predict accepted rows under UNIQUE",
+    predictionProjection:"unique-accepted-count",
+    resultLabel:"Accepted UNIQUE rows",
+    fields:[
+      {key:"rows",label:"Row ID:unique value attempts",initial:"a:a@x,b:b@x,c:a@x,d:NULL,e:NULL",help:"Duplicate non-NULL values are rejected. Choose a NULL policy because implementations differ."},
+      {key:"nullPolicy",label:"NULL uniqueness policy",initial:"NULLS DISTINCT",help:"NULLS DISTINCT permits multiple NULLs; NULLS NOT DISTINCT treats NULLs as duplicates. This is a semantics comparison, not a dialect execution claim."},
+    ],
+  },
+
+  "kinetic.sql.extension.071.v3":{
+    engine:"sqlForeignKey",
+    title:"Validate child references",
+    predictionLabel:"Predict accepted child rows",
+    predictionProjection:"foreign-key-accepted-count",
+    resultLabel:"Accepted child rows",
+    fields:[
+      {key:"parents",label:"Existing parent primary keys",initial:"1,2,3",help:"Referenced parent keys are unique and non-NULL."},
+      {key:"children",label:"Child ID:parent key rows",initial:"a:1,b:NULL,c:4,d:2",help:"A NULL foreign key requires no parent match; every non-NULL key must exist in the parent set."},
+    ],
+  },
+
+  "kinetic.sql.extension.070.v3":{
+    engine:"sqlPrimaryKey",
+    title:"Enforce primary key identity",
+    predictionLabel:"Predict accepted rows under the primary key",
+    predictionProjection:"primary-key-accepted-count",
+    resultLabel:"Accepted primary-key rows",
+    fields:[
+      {key:"rows",label:"Key:value insert attempts",initial:"1:orderA,2:orderB,2:duplicate,NULL:missing,3:orderC",help:"Each row is a separate insert attempt. Primary keys must be non-NULL and unique."},
+    ],
+  },
+
+  "kinetic.sql.extension.069.v3":{
+    engine:"sqlSetUnion",
+    title:"Keep rows found only on the left",
+    predictionLabel:"Predict the number of EXCEPT rows",
+    predictionProjection:"union-row-count",
+    resultLabel:"Distinct left-only rows",
+    fields:[
+      {key:"left",label:"First query values",initial:"1,2,2,NULL,4"},
+      {key:"right",label:"Second query values",initial:"2,3,NULL"},
+      {key:"mode",label:"Set operation",initial:"EXCEPT",help:"EXCEPT removes every distinct left value present on the right and removes duplicates from the output."},
+    ],
+  },
+
+  "kinetic.sql.extension.068.v3":{
+    engine:"sqlSetUnion",
+    title:"Find shared distinct result rows",
+    predictionLabel:"Predict the number of distinct shared rows",
+    predictionProjection:"union-row-count",
+    resultLabel:"Shared INTERSECT rows",
+    fields:[
+      {key:"left",label:"First query values",initial:"1,2,2,NULL"},
+      {key:"right",label:"Second query values",initial:"2,3,2,NULL,NULL"},
+      {key:"mode",label:"Set operation",initial:"INTERSECT",help:"INTERSECT returns distinct values present in both compatible results. Output order is not guaranteed without ORDER BY."},
+    ],
+  },
+
+  "kinetic.sql.extension.067.v3":{
+    engine:"sqlSetUnion",
+    title:"Append set rows and preserve duplicates",
+    predictionLabel:"Predict the number of rows after UNION ALL",
+    predictionProjection:"union-row-count",
+    resultLabel:"Rows preserved by UNION ALL",
+    fields:[
+      {key:"left",label:"First query values",initial:"1,2,2"},
+      {key:"right",label:"Second query values",initial:"2,3"},
+      {key:"mode",label:"Set operation",initial:"UNION ALL",help:"UNION ALL appends every row, including duplicates across either input."},
+    ],
+  },
+
+  "kinetic.sql.extension.066.v3":{
+    engine:"sqlSetUnion",
+    title:"Combine sets and remove duplicates",
+    predictionLabel:"Predict the number of rows after UNION",
+    predictionProjection:"union-row-count",
+    resultLabel:"Distinct UNION rows",
+    fields:[
+      {key:"left",label:"First query values",initial:"1,2,2,4"},
+      {key:"right",label:"Second query values",initial:"2,3,3,4"},
+      {key:"mode",label:"Set operation",initial:"UNION",help:"UNION removes duplicate result rows; it does not promise a display order without ORDER BY."},
+    ],
+  },
+
+  "kinetic.sql.extension.065.v3":{
+    engine:"sqlAll",
+    title:"Compare a value with ALL subquery values",
+    predictionLabel:"Predict the ALL comparison (TRUE, FALSE, or UNKNOWN)",
+    predictionProjection:"all-comparison-truth",
+    resultLabel:"ALL comparison truth",
+    fields:[
+      {key:"candidate",label:"Candidate value",initial:"10",help:"The comparison is candidate > ALL (subquery values). Use an integer or NULL."},
+      {key:"values",label:"Values returned by the subquery",initial:"2,5,9",help:"Use comma-separated integers and/or NULL, or leave empty to model an empty subquery."},
+    ],
+  },
+
+  "kinetic.sql.extension.064.v3":{
+    engine:"sqlCorrelatedMean",
+    title:"Compare each employee with their department mean",
+    predictionLabel:"Predict employee IDs above their own department mean",
+    predictionProjection:"correlated-mean-ids",
+    resultLabel:"Employees above department mean",
+    fields:[
+      {key:"employees",label:"Employee:department:salary rows",initial:"e1:A:100,e2:A:200,e3:B:50,e4:B:150,e5:C:NULL,e6:C:NULL",help:"Each employee is compared with AVG(salary) from that employee's department. NULL salaries are ignored by AVG; an all-NULL department produces NULL."},
+    ],
+  },
+
+  "kinetic.sql.extension.063.v3":{
+    engine:"sqlExists",
+    title:"Find customers with no paid order",
+    predictionLabel:"Predict customer IDs with no paid order",
+    predictionProjection:"exists-customer-ids",
+    resultLabel:"Customers with no paid order",
+    fields:[
+      {key:"customers",label:"Customer IDs",initial:"1,2,3,4",help:"The outer query returns each customer for whom the correlated subquery has no paid row."},
+      {key:"orders",label:"Order ID:customer ID:amount:status rows",initial:"10:1:80:paid,11:1:NULL:pending,12:2:20:paid,13:4:80:paid,14:NULL:10:paid",help:"Use order-id:customer-id-or-NULL:amount-or-NULL:status. A NULL customer ID cannot equal an outer customer ID."},
+      {key:"selectValue",label:"Subquery select-list expression",initial:"1",help:"NOT EXISTS checks only whether the correlated query returns rows."},
+      {key:"mode",label:"Existence test",initial:"NOT EXISTS",help:"NOT EXISTS is true only when this customer has no matching paid order."},
+    ],
+  },
+
+  "kinetic.sql.extension.062.v3":{
+    engine:"sqlExists",
+    title:"Keep customers with a paid order",
+    predictionLabel:"Predict customer IDs with a paid order",
+    predictionProjection:"exists-customer-ids",
+    resultLabel:"Customers with a paid order",
+    fields:[
+      {key:"customers",label:"Customer IDs",initial:"1,2,3,4",help:"The outer query returns each qualifying customer at most once."},
+      {key:"orders",label:"Order ID:customer ID:amount:status rows",initial:"10:1:80:paid,11:1:NULL:pending,12:2:20:paid,13:4:80:paid",help:"Use order-id:customer-id:amount-or-NULL:status rows. EXISTS checks qualifying row presence, not the projected value."},
+      {key:"selectValue",label:"Subquery select-list expression",initial:"1",help:"Try 1, NULL, or amount. EXISTS returns the same Boolean result for the same rows."},
+    ],
+  },
+
+  "kinetic.sql.extension.061.v3":{
+    engine:"sqlNamedCte",
+    title:"Name and read grouped totals",
+    predictionLabel:"Predict rows in the named totals relation",
+    predictionProjection:"cte-row-count",
+    resultLabel:"Rows selected from the CTE",
+    fields:[
+      {key:"rows",label:"Customer:amount order rows",initial:"1:120,2:40,1:30,3:80",help:"The WITH query groups orders by customer and sums amounts into a named totals relation."},
+      {key:"name",label:"CTE name",initial:"totals",help:"The outer SELECT reads this statement-scoped name."},
+    ],
+  },
+
+  "kinetic.sql.extension.060.v3":{
+    engine:"sqlDerivedTable",
+    title:"Filter a derived department table",
+    predictionLabel:"Predict groups kept by the outer query",
+    predictionProjection:"derived-table-group-count",
+    resultLabel:"Groups kept by the outer query",
+    fields:[
+      {key:"rows",label:"Department:employee rows",initial:"East:e1,East:e2,West:w1,North:n1,North:n2,North:n3",help:"The inner GROUP BY counts employees per department before the outer filter runs."},
+      {key:"alias",label:"Derived table alias",initial:"d",help:"The parenthesized FROM query is named d for the outer query."},
+      {key:"minCount",label:"Minimum count in outer WHERE",initial:"2",help:"Keep derived rows where d.n is at least this count."},
+    ],
+  },
+
+  "kinetic.sql.extension.059.v3":{
+    engine:"sqlInSubquery",
+    title:"Trace IN subquery membership",
+    predictionLabel:"Predict the IN result (TRUE, FALSE, or UNKNOWN)",
+    predictionProjection:"in-subquery-truth",
+    resultLabel:"IN membership truth",
+    fields:[
+      {key:"candidate",label:"Candidate department ID",initial:"7",help:"Use an integer or NULL."},
+      {key:"values",label:"IDs returned by the subquery",initial:"2,7,NULL",help:"Use comma-separated integer IDs, NULL, or no values. A nonmatch with a NULL result is UNKNOWN, so WHERE does not keep it."},
+    ],
+  },
+
   "kinetic.sql.extension.058.v3":{
     engine:"sqlScalarSubquery",
     title:"Check scalar subquery cardinality",
     predictionLabel:"Predict the scalar result (number, NULL, or ERROR)",
-    predictionProjection:"scalar-subquery-result" as const,
+    predictionProjection:"scalar-subquery-result",
     resultLabel:"Scalar subquery result",
     fields:[
       {key:"values",label:"One-column subquery result rows",initial:"42",help:"Use zero, one, or multiple comma-separated values to inspect scalar cardinality. An ungrouped AVG still returns one row, whose value is NULL when its input is empty."},
@@ -169,7 +504,7 @@ export const sqlExperiments={
     engine:"sqlJoin",
     title:"Keep every customer",
     predictionLabel:"Predict rows after keeping all customers",
-    predictionProjection:"join-row-count" as const,
+    predictionProjection:"join-row-count",
     resultLabel:"Right-preserved order/customer rows",
     fields:[
       {key:"left",label:"Order customer IDs",initial:"1,1,3",help:"Two orders match customer 1, one matches customer 3; order 5 has no customer in this input."},
@@ -182,140 +517,12 @@ export const sqlExperiments={
     engine:"sqlJoin",
     title:"Reconcile both catalogs",
     predictionLabel:"Predict rows in the full reconciliation",
-    predictionProjection:"join-row-count" as const,
+    predictionProjection:"join-row-count",
     resultLabel:"Reconciliation rows",
     fields:[
       {key:"left",label:"Inventory item IDs",initial:"A,B,C",help:"Every item appears in the FULL OUTER result."},
       {key:"right",label:"Shipment item IDs",initial:"B,C,D",help:"Matched item IDs appear once; unmatched shipment IDs remain too."},
       {key:"mode",label:"Join type",initial:"FULL",help:"FULL preserves matched rows and unmatched rows from both sides; the missing side is NULL."},
-    ],
-  },
-  "kinetic.sql.extension.064.v3":{
-    engine:"sqlCorrelatedMean",
-    title:"Compare each employee with their department mean",
-    predictionLabel:"Predict employee IDs above their own department mean",
-    predictionProjection:"correlated-mean-ids" as const,
-    resultLabel:"Employees above department mean",
-    fields:[
-      {key:"employees",label:"Employee:department:salary rows",initial:"e1:A:100,e2:A:200,e3:B:50,e4:B:150,e5:C:NULL,e6:C:NULL",help:"Each employee is compared with AVG(salary) from that employee's department. NULL salaries are ignored by AVG; an all-NULL department produces NULL."},
-    ],
-  },
-  "kinetic.sql.extension.063.v3":{
-    engine:"sqlExists",
-    title:"Find customers with no paid order",
-    predictionLabel:"Predict customer IDs with no paid order",
-    predictionProjection:"exists-customer-ids" as const,
-    resultLabel:"Customers with no paid order",
-    fields:[
-      {key:"customers",label:"Customer IDs",initial:"1,2,3,4",help:"The outer query returns each customer for whom the correlated subquery has no paid row."},
-      {key:"orders",label:"Order ID:customer ID:amount:status rows",initial:"10:1:80:paid,11:1:NULL:pending,12:2:20:paid,13:4:80:paid,14:NULL:10:paid",help:"Use order-id:customer-id-or-NULL:amount-or-NULL:status. A NULL customer ID cannot equal an outer customer ID."},
-      {key:"selectValue",label:"Subquery select-list expression",initial:"1",help:"NOT EXISTS checks only whether the correlated query returns rows."},
-      {key:"mode",label:"Existence test",initial:"NOT EXISTS",help:"NOT EXISTS is true only when this customer has no matching paid order."},
-    ],
-  },
-  "kinetic.sql.extension.062.v3":{
-    engine:"sqlExists",
-    title:"Keep customers with a paid order",
-    predictionLabel:"Predict customer IDs with a paid order",
-    predictionProjection:"exists-customer-ids" as const,
-    resultLabel:"Customers with a paid order",
-    fields:[
-      {key:"customers",label:"Customer IDs",initial:"1,2,3,4",help:"The outer query returns each qualifying customer at most once."},
-      {key:"orders",label:"Order ID:customer ID:amount:status rows",initial:"10:1:80:paid,11:1:NULL:pending,12:2:20:paid,13:4:80:paid",help:"Use order-id:customer-id:amount-or-NULL:status rows. EXISTS checks qualifying row presence, not the projected value."},
-      {key:"selectValue",label:"Subquery select-list expression",initial:"1",help:"Try 1, NULL, or amount. EXISTS returns the same Boolean result for the same rows."},
-    ],
-  },
-  "kinetic.sql.extension.061.v3":{
-    engine:"sqlNamedCte",
-    title:"Name and read grouped totals",
-    predictionLabel:"Predict rows in the named totals relation",
-    predictionProjection:"cte-row-count" as const,
-    resultLabel:"Rows selected from the CTE",
-    fields:[
-      {key:"rows",label:"Customer:amount order rows",initial:"1:120,2:40,1:30,3:80",help:"The WITH query groups orders by customer and sums amounts into a named totals relation."},
-      {key:"name",label:"CTE name",initial:"totals",help:"The outer SELECT reads this statement-scoped name."},
-    ],
-  },
-  "kinetic.sql.extension.060.v3":{
-    engine:"sqlDerivedTable",
-    title:"Filter a derived department table",
-    predictionLabel:"Predict groups kept by the outer query",
-    predictionProjection:"derived-table-group-count" as const,
-    resultLabel:"Groups kept by the outer query",
-    fields:[
-      {key:"rows",label:"Department:employee rows",initial:"East:e1,East:e2,West:w1,North:n1,North:n2,North:n3",help:"The inner GROUP BY counts employees per department before the outer filter runs."},
-      {key:"alias",label:"Derived table alias",initial:"d",help:"The parenthesized FROM query is named d for the outer query."},
-      {key:"minCount",label:"Minimum count in outer WHERE",initial:"2",help:"Keep derived rows where d.n is at least this count."},
-    ],
-  },
-  "kinetic.sql.extension.059.v3":{
-    engine:"sqlInSubquery",
-    title:"Trace IN subquery membership",
-    predictionLabel:"Predict the IN result (TRUE, FALSE, or UNKNOWN)",
-    predictionProjection:"in-subquery-truth" as const,
-    resultLabel:"IN membership truth",
-    fields:[
-      {key:"candidate",label:"Candidate department ID",initial:"7",help:"Use an integer or NULL."},
-      {key:"values",label:"IDs returned by the subquery",initial:"2,7,NULL",help:"Use comma-separated integer IDs, NULL, or no values. A nonmatch with a NULL result is UNKNOWN, so WHERE does not keep it."},
-    ],
-  },
-  "kinetic.sql.extension.066.v3":{
-    engine:"sqlSetUnion",
-    title:"Combine sets and remove duplicates",
-    predictionLabel:"Predict the number of rows after UNION",
-    predictionProjection:"union-row-count" as const,
-    resultLabel:"Distinct UNION rows",
-    fields:[
-      {key:"left",label:"First query values",help:"Enter comma-separated values from the first query. Duplicate values and NULL are removed by UNION.",initial:"1,2,2,4"},
-      {key:"right",label:"Second query values",help:"Enter comma-separated values from the second query. Values already present on the left are not repeated by UNION.",initial:"2,3,3,4"},
-      {key:"mode",label:"Set operation",initial:"UNION",help:"UNION removes duplicate result rows; it does not promise a display order without ORDER BY."},
-    ],
-  },
-  "kinetic.sql.extension.065.v3":{
-    engine:"sqlAll",
-    title:"Compare a value with ALL subquery values",
-    predictionLabel:"Predict the ALL comparison (TRUE, FALSE, or UNKNOWN)",
-    predictionProjection:"all-comparison-truth" as const,
-    resultLabel:"ALL comparison truth",
-    fields:[
-      {key:"candidate",label:"Candidate value",initial:"10",help:"The comparison is candidate > ALL (subquery values). Use an integer or NULL."},
-      {key:"values",label:"Values returned by the subquery",initial:"2,5,9",help:"Use comma-separated integers and/or NULL, or leave empty to model an empty subquery."},
-    ],
-  },
-  "kinetic.sql.extension.068.v3":{
-    engine:"sqlSetUnion",
-    title:"Find shared distinct result rows",
-    predictionLabel:"Predict the number of distinct shared rows",
-    predictionProjection:"union-row-count" as const,
-    resultLabel:"Shared INTERSECT rows",
-    fields:[
-      {key:"left",label:"First query values",help:"Enter values from the first query. INTERSECT keeps values that also occur on the right.",initial:"1,2,2,NULL"},
-      {key:"right",label:"Second query values",help:"Enter values from the second query. Duplicate copies do not duplicate INTERSECT output.",initial:"2,3,2,NULL,NULL"},
-      {key:"mode",label:"Set operation",initial:"INTERSECT",help:"INTERSECT returns distinct values present in both compatible results. Output order is not guaranteed without ORDER BY."},
-    ],
-  },
-  "kinetic.sql.extension.067.v3":{
-    engine:"sqlSetUnion",
-    title:"Append set rows and preserve duplicates",
-    predictionLabel:"Predict the number of rows after UNION ALL",
-    predictionProjection:"union-row-count" as const,
-    resultLabel:"Rows preserved by UNION ALL",
-    fields:[
-      {key:"left",label:"First query values",help:"Enter comma-separated values from the first query. Every duplicate row is preserved.",initial:"1,2,2"},
-      {key:"right",label:"Second query values",help:"Enter comma-separated values from the second query. UNION ALL appends every row, including duplicates.",initial:"2,3"},
-      {key:"mode",label:"Set operation",initial:"UNION ALL",help:"UNION ALL appends every row, including duplicates across either input."},
-    ],
-  },
-  "kinetic.sql.extension.069.v3":{
-    engine:"sqlSetUnion",
-    title:"Keep rows found only on the left",
-    predictionLabel:"Predict the number of EXCEPT rows",
-    predictionProjection:"union-row-count" as const,
-    resultLabel:"Distinct left-only rows",
-    fields:[
-      {key:"left",label:"First query values",help:"Enter values from the left query. EXCEPT removes any value that appears on the right.",initial:"1,2,2,NULL,4"},
-      {key:"right",label:"Second query values",help:"Enter values from the right query. Matching values are removed from the distinct left-side output.",initial:"2,3,NULL"},
-      {key:"mode",label:"Set operation",initial:"EXCEPT",help:"EXCEPT removes every distinct left value present on the right and removes duplicates from the output."},
     ],
   },
 };

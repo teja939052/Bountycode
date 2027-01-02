@@ -195,6 +195,7 @@ it("renders IN subquery membership with SQL NULL truth",async()=>{
   expect(screen.getByRole("region",{name:"Trace IN subquery membership"})).toBeTruthy();
 });
 
+
 it("renders the derived table and its outer filter",async()=>{
   render(<ConceptExperiment skill="sql.subqueries" lessonId="kinetic.sql.extension.060.v3"/>);
   fireEvent.change(await screen.findByLabelText("Predict groups kept by the outer query"),{target:{value:"2"}});
@@ -202,6 +203,7 @@ it("renders the derived table and its outer filter",async()=>{
   expect(screen.getByRole("status")).toHaveTextContent("Prediction matched. Groups kept by the outer query: 2");
   expect(screen.getByRole("region",{name:"Filter a derived department table"})).toBeTruthy();
 });
+
 
 it("renders grouped totals from a named CTE",async()=>{
   render(<ConceptExperiment skill="sql.subqueries" lessonId="kinetic.sql.extension.061.v3"/>);
@@ -211,15 +213,17 @@ it("renders grouped totals from a named CTE",async()=>{
   expect(screen.getByRole("region",{name:"Name and read grouped totals"})).toBeTruthy();
 });
 
+
 it("renders EXISTS as one result per customer, independent of projection",async()=>{
   render(<ConceptExperiment skill="sql.exists_clause" lessonId="kinetic.sql.extension.062.v3"/>);
   fireEvent.change(await screen.findByLabelText("Predict customer IDs with a paid order"),{target:{value:"[1,2,4]"}});
   fireEvent.change(screen.getByLabelText("Subquery select-list expression"),{target:{value:"NULL"}});
-  fireEvent.change(screen.getByLabelText("Predict customer IDs with a paid order"),{target:{value:"[1,2,4]"} });
+  fireEvent.change(screen.getByLabelText("Predict customer IDs with a paid order"),{target:{value:"[1,2,4]"}});
   fireEvent.click(screen.getByRole("button",{name:"Build and compare trace"}));
   expect(screen.getByRole("status")).toHaveTextContent("Prediction matched. Customers with a paid order: [1,2,4]");
   expect(screen.getByRole("region",{name:"Keep customers with a paid order"})).toBeTruthy();
 });
+
 
 it("renders correlated NOT EXISTS with a NULL child key",async()=>{
   render(<ConceptExperiment skill="sql.exists_clause" lessonId="kinetic.sql.extension.063.v3"/>);
@@ -229,6 +233,7 @@ it("renders correlated NOT EXISTS with a NULL child key",async()=>{
   expect(screen.getByRole("region",{name:"Find customers with no paid order"})).toBeTruthy();
 });
 
+
 it("renders the per-row correlated department mean",async()=>{
   render(<ConceptExperiment skill="sql.exists_clause" lessonId="kinetic.sql.extension.064.v3"/>);
   fireEvent.change(await screen.findByLabelText("Predict employee IDs above their own department mean"),{target:{value:'["e2","e4"]'}});
@@ -236,6 +241,7 @@ it("renders the per-row correlated department mean",async()=>{
   expect(screen.getByRole("status")).toHaveTextContent('Prediction matched. Employees above department mean: ["e2","e4"]');
   expect(screen.getByRole("region",{name:"Compare each employee with their department mean"})).toBeTruthy();
 });
+
 
 it("renders quantified ALL comparison truth",async()=>{
   render(<ConceptExperiment skill="sql.exists_clause" lessonId="kinetic.sql.extension.065.v3"/>);
@@ -245,6 +251,7 @@ it("renders quantified ALL comparison truth",async()=>{
   expect(screen.getByRole("region",{name:"Compare a value with ALL subquery values"})).toBeTruthy();
 });
 
+
 it("renders duplicate removal across UNION inputs",async()=>{
   render(<ConceptExperiment skill="sql.union_operations" lessonId="kinetic.sql.extension.066.v3"/>);
   fireEvent.change(await screen.findByLabelText("Predict the number of rows after UNION"),{target:{value:"4"}});
@@ -252,6 +259,7 @@ it("renders duplicate removal across UNION inputs",async()=>{
   expect(screen.getByRole("status")).toHaveTextContent("Prediction matched. Distinct UNION rows: 4");
   expect(screen.getByRole("region",{name:"Combine sets and remove duplicates"})).toBeTruthy();
 });
+
 
 it("renders UNION ALL with duplicate rows intact",async()=>{
   render(<ConceptExperiment skill="sql.union_operations" lessonId="kinetic.sql.extension.067.v3"/>);
@@ -261,6 +269,7 @@ it("renders UNION ALL with duplicate rows intact",async()=>{
   expect(screen.getByRole("region",{name:"Append set rows and preserve duplicates"})).toBeTruthy();
 });
 
+
 it("renders distinct rows shared by INTERSECT inputs",async()=>{
   render(<ConceptExperiment skill="sql.union_operations" lessonId="kinetic.sql.extension.068.v3"/>);
   fireEvent.change(await screen.findByLabelText("Predict the number of distinct shared rows"),{target:{value:"2"}});
@@ -269,10 +278,146 @@ it("renders distinct rows shared by INTERSECT inputs",async()=>{
   expect(screen.getByRole("region",{name:"Find shared distinct result rows"})).toBeTruthy();
 });
 
+
 it("renders distinct rows remaining after EXCEPT",async()=>{
   render(<ConceptExperiment skill="sql.union_operations" lessonId="kinetic.sql.extension.069.v3"/>);
   fireEvent.change(await screen.findByLabelText("Predict the number of EXCEPT rows"),{target:{value:"2"}});
   fireEvent.click(screen.getByRole("button",{name:"Build and compare trace"}));
   expect(screen.getByRole("status")).toHaveTextContent("Prediction matched. Distinct left-only rows: 2");
   expect(screen.getByRole("region",{name:"Keep rows found only on the left"})).toBeTruthy();
+});
+
+
+it("renders primary key acceptance and rejection attempts",async()=>{
+  render(<ConceptExperiment skill="sql.constraints" lessonId="kinetic.sql.extension.070.v3"/>);
+  fireEvent.change(await screen.findByLabelText("Predict accepted rows under the primary key"),{target:{value:"3"}});
+  fireEvent.click(screen.getByRole("button",{name:"Build and compare trace"}));
+  expect(screen.getByRole("status")).toHaveTextContent("Prediction matched. Accepted primary-key rows: 3");
+  expect(screen.getByRole("region",{name:"Enforce primary key identity"})).toBeTruthy();
+});
+
+
+it("renders parent reference checks and nullable foreign keys",async()=>{
+  render(<ConceptExperiment skill="sql.constraints" lessonId="kinetic.sql.extension.071.v3"/>);
+  fireEvent.change(await screen.findByLabelText("Predict accepted child rows"),{target:{value:"3"}});
+  fireEvent.click(screen.getByRole("button",{name:"Build and compare trace"}));
+  expect(screen.getByRole("status")).toHaveTextContent("Prediction matched. Accepted child rows: 3");
+  expect(screen.getByRole("region",{name:"Validate child references"})).toBeTruthy();
+});
+
+
+it("renders UNIQUE duplicate checks with explicit NULL policy",async()=>{
+  render(<ConceptExperiment skill="sql.constraints" lessonId="kinetic.sql.extension.072.v3"/>);
+  fireEvent.change(await screen.findByLabelText("Predict accepted rows under UNIQUE"),{target:{value:"4"}});
+  fireEvent.click(screen.getByRole("button",{name:"Build and compare trace"}));
+  expect(screen.getByRole("status")).toHaveTextContent("Prediction matched. Accepted UNIQUE rows: 4");
+  expect(screen.getByRole("region",{name:"Enforce alternate key uniqueness"})).toBeTruthy();
+});
+
+
+it("renders CHECK and NULL constraint behavior",async()=>{
+  render(<ConceptExperiment skill="sql.constraints" lessonId="kinetic.sql.extension.073.v3"/>);
+  fireEvent.change(await screen.findByLabelText("Predict accepted rows under CHECK"),{target:{value:"3"}});
+  fireEvent.click(screen.getByRole("button",{name:"Build and compare trace"}));
+  expect(screen.getByRole("status")).toHaveTextContent("Prediction matched. Accepted CHECK rows: 3");
+  expect(screen.getByRole("region",{name:"Check the price domain"})).toBeTruthy();
+});
+
+
+it("renders explicit INSERT column mapping",async()=>{
+  render(<ConceptExperiment skill="sql.queries" lessonId="kinetic.sql.extension.074.v3"/>);
+  fireEvent.change(await screen.findByLabelText("Predict inserted row count"),{target:{value:"1"}});
+  fireEvent.click(screen.getByRole("button",{name:"Build and compare trace"}));
+  expect(screen.getByRole("status")).toHaveTextContent("Prediction matched. Rows inserted by the teaching model: 1");
+  expect(screen.getByRole("region",{name:"Map INSERT values to explicit columns"})).toBeTruthy();
+});
+
+
+it("renders targeted UPDATE behavior",async()=>{
+  render(<ConceptExperiment skill="sql.queries" lessonId="kinetic.sql.extension.075.v3"/>);
+  fireEvent.change(await screen.findByLabelText("Predict rows changed by UPDATE"),{target:{value:"1"}});
+  fireEvent.click(screen.getByRole("button",{name:"Build and compare trace"}));
+  expect(screen.getByRole("status")).toHaveTextContent("Prediction matched. Rows changed: 1");
+  expect(screen.getByRole("region",{name:"Update rows selected by WHERE"})).toBeTruthy();
+});
+
+
+it("renders targeted DELETE behavior",async()=>{
+  render(<ConceptExperiment skill="sql.queries" lessonId="kinetic.sql.extension.076.v3"/>);
+  fireEvent.change(await screen.findByLabelText("Predict rows removed by DELETE"),{target:{value:"1"}});
+  fireEvent.click(screen.getByRole("button",{name:"Build and compare trace"}));
+  expect(screen.getByRole("status")).toHaveTextContent("Prediction matched. Rows removed: 1");
+  expect(screen.getByRole("region",{name:"Delete rows selected by WHERE"})).toBeTruthy();
+});
+
+
+it("renders CREATE TABLE as schema definition without row data",async()=>{
+  render(<ConceptExperiment skill="sql.queries" lessonId="kinetic.sql.extension.077.v3"/>);
+  fireEvent.change(await screen.findByLabelText("Predict rows immediately after CREATE TABLE"),{target:{value:"0"}});
+  fireEvent.click(screen.getByRole("button",{name:"Build and compare trace"}));
+  expect(screen.getByRole("status")).toHaveTextContent("Prediction matched. Rows in the new table: 0");
+  expect(screen.getByRole("region",{name:"Define an empty relation"})).toBeTruthy();
+});
+
+
+it("renders commit after both transfer writes are staged",async()=>{
+  render(<ConceptExperiment skill="sql.acid_transactions" lessonId="kinetic.sql.extension.078.v3"/>);
+  fireEvent.change(await screen.findByLabelText("Predict the transaction decision"),{target:{value:"COMMIT"}});
+  fireEvent.click(screen.getByRole("button",{name:"Build and compare trace"}));
+  expect(screen.getByRole("status")).toHaveTextContent("Prediction matched. Transaction decision: COMMIT");
+  expect(screen.getByRole("region",{name:"Commit a completed transfer"})).toBeTruthy();
+});
+
+
+it("renders rollback restoring the opening transfer balances",async()=>{
+  render(<ConceptExperiment skill="sql.acid_transactions" lessonId="kinetic.sql.extension.079.v3"/>);
+  fireEvent.change(await screen.findByLabelText("Predict the transaction decision"),{target:{value:"ROLLBACK"}});
+  fireEvent.click(screen.getByRole("button",{name:"Build and compare trace"}));
+  expect(screen.getByRole("status")).toHaveTextContent("Prediction matched. Transaction decision: ROLLBACK");
+  expect(screen.getByRole("region",{name:"Roll back an unsuccessful transfer"})).toBeTruthy();
+});
+
+
+it("renders partial rollback to a savepoint",async()=>{
+  render(<ConceptExperiment skill="sql.acid_transactions" lessonId="kinetic.sql.extension.080.v3"/>);
+  fireEvent.change(await screen.findByLabelText("Predict the savepoint outcome"),{target:{value:"ROLLED BACK TO SAVEPOINT"}});
+  fireEvent.click(screen.getByRole("button",{name:"Build and compare trace"}));
+  expect(screen.getByRole("status")).toHaveTextContent("Prediction matched. Savepoint outcome: ROLLED BACK TO SAVEPOINT");
+  expect(screen.getByRole("region",{name:"Undo only work after a savepoint"})).toBeTruthy();
+});
+
+
+it("renders an atomic multi-write transaction",async()=>{
+  render(<ConceptExperiment skill="sql.acid_transactions" lessonId="kinetic.sql.extension.081.v3"/>);
+  fireEvent.change(await screen.findByLabelText("Predict the transaction decision"),{target:{value:"COMMIT"}});
+  fireEvent.click(screen.getByRole("button",{name:"Build and compare trace"}));
+  expect(screen.getByRole("status")).toHaveTextContent("Prediction matched. Transaction decision: COMMIT");
+  expect(screen.getByRole("region",{name:"Keep related writes atomic"})).toBeTruthy();
+});
+
+
+it("renders leading-key prefix reasoning for a composite index",async()=>{
+  render(<ConceptExperiment skill="sql.indexes" lessonId="kinetic.sql.extension.082.v3"/>);
+  fireEvent.change(await screen.findByLabelText("Predict the usable leading key prefix length"),{target:{value:"2"}});
+  fireEvent.click(screen.getByRole("button",{name:"Build and compare trace"}));
+  expect(screen.getByRole("status")).toHaveTextContent("Prediction matched. Structurally constrained key positions: 2");
+  expect(screen.getByRole("region",{name:"Trace a composite B-tree prefix"})).toBeTruthy();
+});
+
+
+it("renders additional index maintenance for writes",async()=>{
+  render(<ConceptExperiment skill="sql.indexes" lessonId="kinetic.sql.extension.083.v3"/>);
+  fireEvent.change(await screen.findByLabelText("Predict secondary indexes maintained"),{target:{value:"3"}});
+  fireEvent.click(screen.getByRole("button",{name:"Build and compare trace"}));
+  expect(screen.getByRole("status")).toHaveTextContent("Prediction matched. Indexes maintained by this mutation: 3");
+  expect(screen.getByRole("region",{name:"Trace index storage and write work"})).toBeTruthy();
+});
+
+
+it("renders EXPLAIN without claiming a real plan",async()=>{
+  render(<ConceptExperiment skill="sql.indexes" lessonId="kinetic.sql.extension.084.v3"/>);
+  fireEvent.change(await screen.findByLabelText("Predict EXPLAIN behavior"),{target:{value:"PLANNED STRATEGY ONLY"}});
+  fireEvent.click(screen.getByRole("button",{name:"Build and compare trace"}));
+  expect(screen.getByRole("status")).toHaveTextContent("Prediction matched. Plan inspection mode: PLANNED STRATEGY ONLY");
+  expect(screen.getByRole("region",{name:"Inspect a database execution plan"})).toBeTruthy();
 });

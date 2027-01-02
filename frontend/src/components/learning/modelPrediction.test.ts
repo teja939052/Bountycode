@@ -199,6 +199,7 @@ it("models SQL IN subquery TRUE, FALSE, and UNKNOWN including NULL",()=>{
  expect(()=>run("7",Array(13).fill("1").join(","))).toThrow("Use at most 12 subquery result rows.");
 });
 
+
 it("builds a grouped derived table before applying the outer query",()=>{
  const model=runLab("sqlDerivedTable",{rows:"East:e1,East:e2,West:w1,North:n1,North:n2,North:n3",alias:"d",minCount:"2"});
  expect(model.rows.map(({department,n})=>[department,n])).toEqual([["East",2],["West",1],["North",3]]);
@@ -208,6 +209,7 @@ it("builds a grouped derived table before applying the outer query",()=>{
  expect(()=>runLab("sqlDerivedTable",{rows:"East:e1",alias:"d; DROP TABLE x",minCount:"1"})).toThrow("simple SQL table alias");
 });
 
+
 it("names grouped totals in a CTE and reads the logical rows",()=>{
  const model=runLab("sqlNamedCte",{rows:"1:120,2:40,1:30,3:80",name:"totals"});
  expect(model.rows.map(({customer,sum,orders})=>[customer,sum,orders])).toEqual([[1,150,2],[2,40,1],[3,80,1]]);
@@ -215,6 +217,7 @@ it("names grouped totals in a CTE and reads the logical rows",()=>{
  expect(model.frames[0].detail).toContain("may inline or materialize");
  expect(()=>runLab("sqlNamedCte",{rows:"1:2",name:"x;drop"})).toThrow("simple SQL CTE name");
 });
+
 
 it("keeps each customer once when any paid order exists regardless of select list",()=>{
  const input={customers:"1,2,3,4",orders:"10:1:80:paid,11:1:NULL:pending,12:2:20:paid,13:4:80:paid"};
@@ -228,6 +231,7 @@ it("keeps each customer once when any paid order exists regardless of select lis
  expect(selectOne.frames.at(-1).detail).toContain("appears at most once under EXISTS");
 });
 
+
 it("finds customers with no correlated paid order and ignores NULL child keys",()=>{
  const model=runLab("sqlExists",{customers:"1,2,3,4",orders:"10:1:80:paid,11:1:NULL:pending,12:2:20:paid,13:4:80:paid,14:NULL:10:paid",selectValue:"1",mode:"NOT EXISTS"});
  expect(model.result).toEqual([3]);
@@ -235,6 +239,7 @@ it("finds customers with no correlated paid order and ignores NULL child keys",(
  const allNoMatch=runLab("sqlExists",{customers:"2,3",orders:"10:NULL:80:paid",selectValue:"NULL",mode:"NOT EXISTS"});
  expect(allNoMatch.result).toEqual([2,3]);
 });
+
 
 it("compares employees to their own department mean with SQL NULL behavior",()=>{
  const model=runLab("sqlCorrelatedMean",{employees:"e1:A:100,e2:A:200,e3:B:50,e4:B:150,e5:C:NULL,e6:C:NULL"});
@@ -244,6 +249,7 @@ it("compares employees to their own department mean with SQL NULL behavior",()=>
  ]);
  expect(projectPrediction(model,"correlated-mean-ids")).toEqual(["e2","e4"]);
 });
+
 
 it("models SQL > ALL truth across empty, NULL, true, and false cases",()=>{
  const run=(candidate,values)=>runLab("sqlAll",{candidate,values});
@@ -256,6 +262,7 @@ it("models SQL > ALL truth across empty, NULL, true, and false cases",()=>{
  expect(projectPrediction(run("10","11,NULL"),"all-comparison-truth")).toBe("FALSE");
 });
 
+
 it("deduplicates UNION values across both inputs, including NULL",()=>{
  const model=runLab("sqlSetUnion",{left:"1,2,2,NULL",right:"2,3,3,NULL",mode:"UNION"});
  expect(model.result).toBe(4);
@@ -266,11 +273,13 @@ it("deduplicates UNION values across both inputs, including NULL",()=>{
  expect(all.rows.map(row=>row.value)).toEqual([1,1,null,1,null]);
 });
 
+
 it("preserves duplicate rows across UNION ALL inputs",()=>{
  const model=runLab("sqlSetUnion",{left:"1,2,2",right:"2,3",mode:"UNION ALL"});
  expect(model.rows.map(row=>row.value)).toEqual([1,2,2,2,3]);
  expect(projectPrediction(model,"union-row-count")).toBe(5);
 });
+
 
 it("returns distinct shared rows for INTERSECT while preserving prior set modes",()=>{
  const model=runLab("sqlSetUnion",{left:"1,2,2,NULL",right:"2,3,2,NULL,NULL",mode:"INTERSECT"});
@@ -281,9 +290,172 @@ it("returns distinct shared rows for INTERSECT while preserving prior set modes"
  expect(runLab("sqlSetUnion",{left:"1,1",right:"2",mode:"UNION ALL"}).result).toBe(3);
 });
 
+
 it("returns distinct left-only rows for EXCEPT, including NULL semantics",()=>{
  const model=runLab("sqlSetUnion",{left:"1,2,2,NULL,4",right:"2,3,NULL",mode:"EXCEPT"});
  expect(model.rows.map(row=>row.value)).toEqual([1,4]);
  expect(projectPrediction(model,"union-row-count")).toBe(2);
  expect(runLab("sqlSetUnion",{left:"NULL,NULL,1",right:"2",mode:"EXCEPT"}).rows.map(row=>row.value)).toEqual([null,1]);
+});
+
+
+it("rejects NULL and duplicate primary keys while accepting unique keys",()=>{
+ const model=runLab("sqlPrimaryKey",{rows:"1:orderA,2:orderB,2:duplicate,NULL:missing,3:orderC"});
+ expect(model.result).toBe(3);
+ expect(model.rows.map(({key,value})=>[key,value])).toEqual([[1,"orderA"],[2,"orderB"],[3,"orderC"]]);
+ expect(model.frames[2].detail).toContain("duplicate primary key");
+ expect(model.frames[3].detail).toContain("cannot be NULL");
+ expect(projectPrediction(model,"primary-key-accepted-count")).toBe(3);
+});
+
+
+it("accepts nullable foreign keys and rejects missing parent references",()=>{
+ const model=runLab("sqlForeignKey",{parents:"1,2,3",children:"a:1,b:NULL,c:4,d:2"});
+ expect(model.result).toBe(3);
+ expect(model.rows.map(({child,parent})=>[child,parent])).toEqual([["a",1],["b","NULL"],["d",2]]);
+ expect(model.frames[2].detail).toContain("parent 4 is missing");
+ expect(projectPrediction(model,"foreign-key-accepted-count")).toBe(3);
+});
+
+
+it("enforces unique non-NULL values and exposes both NULL policies",()=>{
+ const rows="a:a@x,b:b@x,c:a@x,d:NULL,e:NULL";
+ const distinct=runLab("sqlUniqueConstraint",{rows,nullPolicy:"NULLS DISTINCT"});
+ const notDistinct=runLab("sqlUniqueConstraint",{rows,nullPolicy:"NULLS NOT DISTINCT"});
+ expect(distinct.result).toBe(4);
+ expect(notDistinct.result).toBe(3);
+ expect(distinct.rows.map(row=>row.row)).toEqual(["a","b","d","e"]);
+ expect(notDistinct.rows.map(row=>row.row)).toEqual(["a","b","d"]);
+ expect(projectPrediction(distinct,"unique-accepted-count")).toBe(4);
+});
+
+
+it("models CHECK UNKNOWN acceptance and separate NOT NULL rejection",()=>{
+ const rows="a:-1,b:0,c:5,d:NULL";
+ const check=runLab("sqlCheckConstraint",{rows,mode:"CHECK"});
+ const required=runLab("sqlCheckConstraint",{rows,mode:"CHECK + NOT NULL"});
+ expect(check.result).toBe(3);
+ expect(check.rows.map(row=>row.row)).toEqual(["b","c","d"]);
+ expect(required.result).toBe(2);
+ expect(required.rows.map(row=>row.row)).toEqual(["b","c"]);
+ expect(check.frames[3].detail).toContain("is UNKNOWN");
+});
+
+
+it("maps INSERT values by explicit columns independent of schema order",()=>{
+ const first=runLab("sqlInsertExplicit",{schemaColumns:"id,name,price",columns:"name,id,price",values:"Pen,1,4"});
+ const reordered=runLab("sqlInsertExplicit",{schemaColumns:"price,id,name",columns:"name,id,price",values:"Pen,1,4"});
+ expect(first.rows[0]).toEqual({id:1,name:"Pen",price:4});
+ expect(reordered.rows[0]).toEqual(first.rows[0]);
+ expect(projectPrediction(first,"insert-row-count")).toBe(1);
+ expect(()=>runLab("sqlInsertExplicit",{schemaColumns:"id,name,price",columns:"id,id",values:"1,2"})).toThrow("columns must be unique");
+ expect(()=>runLab("sqlInsertExplicit",{schemaColumns:"id,name,price",columns:"name,id",values:"Pen"})).toThrow("one value for each");
+});
+
+
+it("updates matching rows, reports zero matches, and shows no-WHERE targeting all",()=>{
+ const targeted=runLab("sqlUpdate",{rows:"1:10,2:15,3:20",whereId:"1",newPrice:"25"});
+ expect(targeted.result).toBe(1);
+ expect(targeted.rows.map(row=>row.price)).toEqual([25,15,20]);
+ const none=runLab("sqlUpdate",{rows:"1:10,2:15",whereId:"9",newPrice:"25"});
+ expect(none.result).toBe(0);
+ const all=runLab("sqlUpdate",{rows:"1:10,2:15",whereId:"ALL",newPrice:"25"});
+ expect(all.result).toBe(2);
+ expect(all.rows.map(row=>row.price)).toEqual([25,25]);
+ expect(all.frames[0].detail).toContain("No WHERE clause");
+});
+
+
+it("deletes targeted rows, reports zero matches, and shows no-WHERE deletion",()=>{
+ const targeted=runLab("sqlDelete",{rows:"1:expired,2:active,3:cancelled",whereId:"1"});
+ expect(targeted.result).toBe(1);
+ expect(targeted.deleted.map(row=>row.id)).toEqual([1]);
+ expect(targeted.rows.map(row=>row.id)).toEqual([2,3]);
+ const none=runLab("sqlDelete",{rows:"1:expired,2:active",whereId:"9"});
+ expect(none.result).toBe(0);
+ const all=runLab("sqlDelete",{rows:"1:expired,2:active",whereId:"ALL"});
+ expect(all.result).toBe(2);
+ expect(all.rows).toEqual([]);
+});
+
+
+it("creates a constrained schema with zero row data",()=>{
+ const model=runLab("sqlCreateTable",{tableName:"items",columns:"id:INTEGER:PRIMARY KEY,name:VARCHAR(50):NOT NULL"});
+ expect(model.result).toBe(0);
+ expect(model.rows).toEqual([]);
+ expect(model.schema.primaryKey).toBe("id");
+ expect(model.schema.columns.map(column=>column.name)).toEqual(["id","name"]);
+ expect(projectPrediction(model,"created-table-row-count")).toBe(0);
+ expect(()=>runLab("sqlCreateTable",{tableName:"items",columns:"id:INTEGER:NONE,id:TEXT:NONE"})).toThrow("Column names must be unique");
+});
+
+
+it("commits staged debit and credit together and preserves rollback option",()=>{
+ const committed=runLab("sqlTransactionDecision",{accounts:"A:100,B:50",from:"A",to:"B",amount:"20",decision:"COMMIT"});
+ expect(committed.result).toBe("COMMIT");
+ expect(committed.rows.map(row=>row.balance)).toEqual([80,70]);
+ const rolledBack=runLab("sqlTransactionDecision",{accounts:"A:100,B:50",from:"A",to:"B",amount:"20",decision:"ROLLBACK"});
+ expect(rolledBack.result).toBe("ROLLBACK");
+ expect(rolledBack.rows.map(row=>row.balance)).toEqual([100,50]);
+ expect(projectPrediction(committed,"transaction-decision")).toBe("COMMIT");
+});
+
+
+it("binds the rollback lesson to restored opening balances",()=>{
+ const model=runLab("sqlTransactionDecision",{accounts:"A:100,B:50",from:"A",to:"B",amount:"20",decision:"ROLLBACK"});
+ expect(model.result).toBe("ROLLBACK");
+ expect(model.rows.map(row=>row.balance)).toEqual([100,50]);
+ expect(projectPrediction(model,"transaction-decision")).toBe("ROLLBACK");
+});
+
+
+it("rolls back only changes after a savepoint and keeps earlier pending work",()=>{
+ const model=runLab("sqlSavepoint",{accounts:"A:100,B:50,C:20",firstFrom:"A",firstTo:"B",firstAmount:"10",optionalFrom:"B",optionalTo:"C",optionalAmount:"15"});
+ expect(model.result).toBe("ROLLED BACK TO SAVEPOINT");
+ expect(model.rows.map(row=>row.balance)).toEqual([90,60,20]);
+ expect(model.frames[2].cells.map(cell=>cell.value)).toContain("balance=45");
+ expect(model.frames.at(-1).detail).toContain("still open and uncommitted");
+ expect(projectPrediction(model,"savepoint-result")).toBe("ROLLED BACK TO SAVEPOINT");
+});
+
+
+it("keeps debit and credit atomic when the second write fails",()=>{
+ const committed=runLab("sqlTransactionDecision",{accounts:"A:100,B:50",from:"A",to:"B",amount:"20",decision:"COMMIT",failAfterDebit:"false"});
+ expect(committed.result).toBe("COMMIT");
+ expect(committed.rows.map(row=>row.balance)).toEqual([80,70]);
+ const failed=runLab("sqlTransactionDecision",{accounts:"A:100,B:50",from:"A",to:"B",amount:"20",decision:"COMMIT",failAfterDebit:"true"});
+ expect(failed.result).toBe("ROLLBACK");
+ expect(failed.rows.map(row=>row.balance)).toEqual([100,50]);
+ expect(failed.frames.at(-1).detail).toContain("no partial committed transfer");
+});
+
+
+it("models lexicographic composite-index prefixes without claiming a query plan",()=>{
+ const index=(predicate)=>runLab("sqlIndexPrefix",{keys:"tenant_id,created_at",predicate});
+ expect(index("leading-and-next-range").result).toBe(2);
+ expect(index("leading-only").result).toBe(1);
+ expect(index("second-only").result).toBe(0);
+ expect(index("second-only").frames.at(-1).detail).toContain("require a DBMS");
+});
+
+
+it("shows index maintenance tradeoffs without inventing performance cost",()=>{
+ const run=(operation,indexCount="3")=>runLab("sqlIndexMaintenance",{operation,indexCount});
+ expect(run("INSERT").result).toBe(3);
+ expect(run("DELETE").result).toBe(3);
+ expect(run("UPDATE INDEXED COLUMN").result).toBe(1);
+ expect(run("UPDATE NON-INDEXED COLUMN").result).toBe(0);
+ expect(run("INSERT","0").result).toBe(0);
+ expect(run("INSERT").frames.at(-1).detail).toContain("No actual query plan or runtime cost is predicted");
+});
+
+
+it("distinguishes planned strategy from execution without fabricating a plan",()=>{
+ const plan=runLab("sqlExplainSemantics",{command:"EXPLAIN"});
+ const analyze=runLab("sqlExplainSemantics",{command:"EXPLAIN ANALYZE"});
+ expect(plan.result).toBe("PLANNED STRATEGY ONLY");
+ expect(analyze.result).toBe("EXECUTES QUERY; REQUIRES LIVE DB");
+ expect(plan.frames.at(-1).detail).toContain("Actual operators");
+ expect(analyze.frames[1].detail).toContain("does not execute it");
+ expect(projectPrediction(plan,"explain-mode")).toBe("PLANNED STRATEGY ONLY");
 });
