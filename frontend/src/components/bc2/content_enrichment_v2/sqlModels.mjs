@@ -524,4 +524,17 @@ function sqlIndexPrefix(input){
   return {frames,result:usable,usablePrefixKeys:usable};
 }
 
-export const sqlModels={sqlLag,sqlWindowFrame,sqlTopN,sqlRecursiveNumbers,sqlScalarSubquery,sqlInSubquery,sqlDerivedTable,sqlNamedCte,sqlExists,sqlCorrelatedMean,sqlAll,sqlSetUnion,sqlPrimaryKey,sqlForeignKey,sqlUniqueConstraint,sqlCheckConstraint,sqlInsertExplicit,sqlUpdate,sqlDelete,sqlCreateTable,sqlTransactionDecision,sqlSavepoint,sqlIndexPrefix};
+function sqlIndexMaintenance(input){
+  const count=whole(input.indexCount,0,8),operation=String(input.operation??"");
+  if(!["INSERT","DELETE","UPDATE INDEXED COLUMN","UPDATE NON-INDEXED COLUMN"].includes(operation))throw Error("Choose an INSERT, DELETE, or indexed/non-indexed UPDATE.");
+  const maintained=operation==="INSERT"||operation==="DELETE"?count:operation==="UPDATE INDEXED COLUMN"?Math.min(1,count):0;
+  const structures=Array.from({length:count},(_,index)=>({id:index+1,index:`secondary-${index+1}`,storage:"additional structure",maintenance:index<maintained?"maintained":"not changed"}));
+  const frames=[
+    frame("Count secondary structures",`${count} secondary index structure(s) require storage. This count is not a byte or performance estimate.`,structures),
+    frame("Trace mutation maintenance",operation==="INSERT"||operation==="DELETE"?`${operation} adds or removes an entry in each secondary index.`:operation==="UPDATE INDEXED COLUMN"?`The scenario changes a column covered by one secondary index; other indexes are unchanged.`:`The scenario changes no indexed column, so secondary index entries are unchanged.`,structures),
+    frame("Read/write tradeoff","An index can help suitable reads, while adding storage and mutation work. No actual query plan or runtime cost is predicted.",structures),
+  ];
+  return {frames,result:maintained,rows:structures};
+}
+
+export const sqlModels={sqlLag,sqlWindowFrame,sqlTopN,sqlRecursiveNumbers,sqlScalarSubquery,sqlInSubquery,sqlDerivedTable,sqlNamedCte,sqlExists,sqlCorrelatedMean,sqlAll,sqlSetUnion,sqlPrimaryKey,sqlForeignKey,sqlUniqueConstraint,sqlCheckConstraint,sqlInsertExplicit,sqlUpdate,sqlDelete,sqlCreateTable,sqlTransactionDecision,sqlSavepoint,sqlIndexPrefix,sqlIndexMaintenance};

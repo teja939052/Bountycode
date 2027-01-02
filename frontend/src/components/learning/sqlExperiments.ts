@@ -155,6 +155,18 @@ export const sqlExperiments={
     ],
   },
 
+  "kinetic.sql.extension.083.v3":{
+    engine:"sqlIndexMaintenance",
+    title:"Trace index storage and write work",
+    predictionLabel:"Predict secondary indexes maintained",
+    predictionProjection:"index-maintenance-count",
+    resultLabel:"Indexes maintained by this mutation",
+    fields:[
+      {key:"indexCount",label:"Secondary index count",initial:"3",help:"This counts structures, not bytes or query cost."},
+      {key:"operation",label:"Mutation scenario",initial:"INSERT",help:"INSERT/DELETE maintain all indexes; this example UPDATE changes one indexed column or a non-indexed column."},
+    ],
+  },
+
   "kinetic.sql.extension.082.v3":{
     engine:"sqlIndexPrefix",
     title:"Trace a composite B-tree prefix",

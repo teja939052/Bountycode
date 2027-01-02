@@ -437,3 +437,14 @@ it("models lexicographic composite-index prefixes without claiming a query plan"
  expect(index("second-only").result).toBe(0);
  expect(index("second-only").frames.at(-1).detail).toContain("require a DBMS");
 });
+
+
+it("shows index maintenance tradeoffs without inventing performance cost",()=>{
+ const run=(operation,indexCount="3")=>runLab("sqlIndexMaintenance",{operation,indexCount});
+ expect(run("INSERT").result).toBe(3);
+ expect(run("DELETE").result).toBe(3);
+ expect(run("UPDATE INDEXED COLUMN").result).toBe(1);
+ expect(run("UPDATE NON-INDEXED COLUMN").result).toBe(0);
+ expect(run("INSERT","0").result).toBe(0);
+ expect(run("INSERT").frames.at(-1).detail).toContain("No actual query plan or runtime cost is predicted");
+});

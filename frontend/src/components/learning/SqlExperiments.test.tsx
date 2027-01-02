@@ -400,3 +400,12 @@ it("renders leading-key prefix reasoning for a composite index",async()=>{
   expect(screen.getByRole("status")).toHaveTextContent("Prediction matched. Structurally constrained key positions: 2");
   expect(screen.getByRole("region",{name:"Trace a composite B-tree prefix"})).toBeTruthy();
 });
+
+
+it("renders additional index maintenance for writes",async()=>{
+  render(<ConceptExperiment skill="sql.indexes" lessonId="kinetic.sql.extension.083.v3"/>);
+  fireEvent.change(await screen.findByLabelText("Predict secondary indexes maintained"),{target:{value:"3"}});
+  fireEvent.click(screen.getByRole("button",{name:"Build and compare trace"}));
+  expect(screen.getByRole("status")).toHaveTextContent("Prediction matched. Indexes maintained by this mutation: 3");
+  expect(screen.getByRole("region",{name:"Trace index storage and write work"})).toBeTruthy();
+});
