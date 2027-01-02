@@ -57,6 +57,19 @@ def test_probability_break_compares_the_two_authored_bag_compositions():
     assert [state["value"] for state in view["states"]] == ["3/5", "1/2", "3/10"]
     assert [state["value"] for state in view["contrast"]] == ["1/5", "0", "0"]
 
+def test_profit_loss_break_matches_signed_cost_denominator_contrast():
+    package = _load("aptitude.profit_loss.01")
+    assert package is not None
+    activity = package.activities[4]
+    prompt = activity.parameters["prompt"].lower()
+    assert "₹60 profit on ₹240 cost" in activity.parameters["prompt"]
+    assert "₹60 loss on ₹300 cost" in activity.parameters["prompt"]
+    assert "margin" not in prompt
+    view = teaching_view(activity.parameters, reveal_reasoning_models=True)
+    assert view["kind"] == "quantitative"
+    assert [state["value"] for state in view["states"]] == ["60", "240", "25"]
+    assert [state["value"] for state in view["contrast"]] == ["-60", "300", "-20"]
+
 def test_percentage_existing_scene():
     view = teaching_view({"problem_type":"successive_percentage","base_value":100,"first_change":20,"second_change":-20})
     assert [n["value"] for n in view["nodes"]] == ["100","120","96"]
