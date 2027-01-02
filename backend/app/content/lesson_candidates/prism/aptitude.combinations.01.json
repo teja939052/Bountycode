@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "lesson_id": "aptitude.combinations.01",
-  "content_version": 3,
+  "content_version": 4,
   "skill_id": "aptitude.permutations_combinations",
   "title": "Combinations nCr",
   "estimated_minutes": 20,
@@ -47,7 +47,8 @@
       ],
       "assessment_ref": null,
       "hints": [
-        "No replacement and no distinct roles; 0≤r≤n."
+        "A selection ignores order: choosing A then B is the same group as B then A.",
+        "Ask whether the task selects a group or assigns ordered positions."
       ],
       "misconception_ids": [],
       "completion_condition": "student_action_required",
@@ -87,7 +88,8 @@
       ],
       "assessment_ref": null,
       "hints": [
-        "No replacement and no distinct roles; 0≤r≤n."
+        "Count ordered pairs first, then recognize each two-person group appears twice.",
+        "Divide the ordered count by 2! to remove the ordering duplicates."
       ],
       "misconception_ids": [],
       "completion_condition": "student_action_required",
@@ -124,7 +126,8 @@
       ],
       "assessment_ref": null,
       "hints": [
-        "Identify the given facts and required result. Commit a prediction before revealing the model or using a rule hint."
+        "Choose r=2 members from n=5 without replacement.",
+        "Use nCr, not nPr, because the selection has no order."
       ],
       "misconception_ids": [],
       "completion_condition": "student_action_required",
@@ -164,7 +167,8 @@
       ],
       "assessment_ref": null,
       "hints": [
-        "No replacement and no distinct roles; 0≤r≤n."
+        "5×4 counts the two pick positions in order.",
+        "Divide by 2×1, giving 10 unordered selections."
       ],
       "misconception_ids": [],
       "completion_condition": "student_action_required",
@@ -208,7 +212,8 @@
       ],
       "assessment_ref": null,
       "hints": [
-        "No replacement and no distinct roles; 0≤r≤n."
+        "Choosing 2 from 5 gives 10 groups.",
+        "Choosing none gives exactly one empty group; no position is selected."
       ],
       "misconception_ids": [],
       "completion_condition": "student_action_required",
@@ -243,7 +248,8 @@
       ],
       "assessment_ref": null,
       "hints": [
-        "No replacement and no distinct roles; 0≤r≤n."
+        "Use n=8 and r=3 for an unordered committee.",
+        "Compute 8×7×6 and divide by 3×2×1."
       ],
       "misconception_ids": [],
       "completion_condition": "student_action_required",
@@ -280,7 +286,8 @@
       ],
       "assessment_ref": null,
       "hints": [
-        "No replacement and no distinct roles; 0≤r≤n."
+        "Use combinations for an unordered subset and permutations for ordered assignments.",
+        "The convention includes one way to choose zero items: nC0 = 1."
       ],
       "misconception_ids": [],
       "completion_condition": "student_action_required",
