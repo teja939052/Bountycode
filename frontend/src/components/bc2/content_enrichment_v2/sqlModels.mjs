@@ -510,4 +510,18 @@ function sqlSavepoint(input){
   return {frames,result:"ROLLED BACK TO SAVEPOINT",rows:restored};
 }
 
-export const sqlModels={sqlLag,sqlWindowFrame,sqlTopN,sqlRecursiveNumbers,sqlScalarSubquery,sqlInSubquery,sqlDerivedTable,sqlNamedCte,sqlExists,sqlCorrelatedMean,sqlAll,sqlSetUnion,sqlPrimaryKey,sqlForeignKey,sqlUniqueConstraint,sqlCheckConstraint,sqlInsertExplicit,sqlUpdate,sqlDelete,sqlCreateTable,sqlTransactionDecision,sqlSavepoint};
+function sqlIndexPrefix(input){
+  const keys=String(input.keys??"").split(",").map(value=>value.trim());
+  if(keys.length<2||keys.length>4||keys.some(key=>!/^[A-Za-z_][A-Za-z0-9_]{0,23}$/.test(key))||new Set(keys).size!==keys.length)throw Error("Use 2–4 distinct index column names.");
+  const shape=String(input.predicate??"");
+  if(!["leading-and-next-range","leading-only","second-only"].includes(shape))throw Error("Choose a supported predicate shape.");
+  const usable=shape==="leading-and-next-range"?2:shape==="leading-only"?1:0;
+  const frames=[
+    frame("Read composite index order",`B-tree key order is lexicographic: ${keys.join(" → ")}.`,keys.map((key,index)=>({id:index+1,position:index+1,key}))),
+    frame("Check leading prefix",shape==="leading-and-next-range"?`Equality on ${keys[0]} followed by a range on ${keys[1]} constrains the first two key positions structurally.`:shape==="leading-only"?`Equality on leading key ${keys[0]} constrains the first key position.`:`A predicate on ${keys[1]} without a condition on leading key ${keys[0]} does not form a leftmost prefix seek.`,[{id:1,shape,usablePrefixKeys:usable}]),
+    frame("Scope the conclusion","This is structural key-prefix reasoning only. The optimizer's actual plan and cost require a DBMS, statistics and EXPLAIN.",[{id:1,usablePrefixKeys:usable}]),
+  ];
+  return {frames,result:usable,usablePrefixKeys:usable};
+}
+
+export const sqlModels={sqlLag,sqlWindowFrame,sqlTopN,sqlRecursiveNumbers,sqlScalarSubquery,sqlInSubquery,sqlDerivedTable,sqlNamedCte,sqlExists,sqlCorrelatedMean,sqlAll,sqlSetUnion,sqlPrimaryKey,sqlForeignKey,sqlUniqueConstraint,sqlCheckConstraint,sqlInsertExplicit,sqlUpdate,sqlDelete,sqlCreateTable,sqlTransactionDecision,sqlSavepoint,sqlIndexPrefix};

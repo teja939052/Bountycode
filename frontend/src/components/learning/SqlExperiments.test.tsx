@@ -391,3 +391,12 @@ it("renders an atomic multi-write transaction",async()=>{
   expect(screen.getByRole("status")).toHaveTextContent("Prediction matched. Transaction decision: COMMIT");
   expect(screen.getByRole("region",{name:"Keep related writes atomic"})).toBeTruthy();
 });
+
+
+it("renders leading-key prefix reasoning for a composite index",async()=>{
+  render(<ConceptExperiment skill="sql.indexes" lessonId="kinetic.sql.extension.082.v3"/>);
+  fireEvent.change(await screen.findByLabelText("Predict the usable leading key prefix length"),{target:{value:"2"}});
+  fireEvent.click(screen.getByRole("button",{name:"Build and compare trace"}));
+  expect(screen.getByRole("status")).toHaveTextContent("Prediction matched. Structurally constrained key positions: 2");
+  expect(screen.getByRole("region",{name:"Trace a composite B-tree prefix"})).toBeTruthy();
+});

@@ -428,3 +428,12 @@ it("keeps debit and credit atomic when the second write fails",()=>{
  expect(failed.rows.map(row=>row.balance)).toEqual([100,50]);
  expect(failed.frames.at(-1).detail).toContain("no partial committed transfer");
 });
+
+
+it("models lexicographic composite-index prefixes without claiming a query plan",()=>{
+ const index=(predicate)=>runLab("sqlIndexPrefix",{keys:"tenant_id,created_at",predicate});
+ expect(index("leading-and-next-range").result).toBe(2);
+ expect(index("leading-only").result).toBe(1);
+ expect(index("second-only").result).toBe(0);
+ expect(index("second-only").frames.at(-1).detail).toContain("require a DBMS");
+});

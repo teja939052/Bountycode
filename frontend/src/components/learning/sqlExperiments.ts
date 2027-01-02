@@ -155,6 +155,18 @@ export const sqlExperiments={
     ],
   },
 
+  "kinetic.sql.extension.082.v3":{
+    engine:"sqlIndexPrefix",
+    title:"Trace a composite B-tree prefix",
+    predictionLabel:"Predict the usable leading key prefix length",
+    predictionProjection:"index-prefix-length",
+    resultLabel:"Structurally constrained key positions",
+    fields:[
+      {key:"keys",label:"Composite index key order",initial:"tenant_id,created_at"},
+      {key:"predicate",label:"Predicate shape",initial:"leading-and-next-range",help:"Compare leading equality plus next-key range, leading equality alone, or a predicate on only the second key."},
+    ],
+  },
+
   "kinetic.sql.extension.081.v3":{
     engine:"sqlTransactionDecision",
     title:"Keep related writes atomic",
