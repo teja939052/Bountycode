@@ -432,9 +432,13 @@ class PostgresAssessmentService:
         self,
         session_id: UUID,
         user_id: UUID,
+        *,
+        lock: bool = False,
     ) -> Optional[InterviewSession]:
         """Get an interview session with ownership enforcement."""
-        return await self.interview_repo.get_by_id_and_user(session_id, user_id)
+        return await self.interview_repo.get_by_id_and_user(
+            session_id, user_id, lock=lock
+        )
 
     async def list_user_interviews(
         self,
