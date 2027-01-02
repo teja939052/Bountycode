@@ -50,7 +50,7 @@ def resolve_preview(slug):
             "canonical_skill": package.skill_id, "content_version": package.content_version,
             "estimated_minutes": package.estimated_minutes, "steps": steps, "diamonds": 0}
 
-def teaching_view(parameters, *, reveal_sequence_next=False):
+def teaching_view(parameters, *, reveal_sequence_next=False, reveal_membership_worlds=False):
     """Only called after a formative response is committed. No user-defined fixtures."""
     p = parameters
     model = p.get("model_inputs", {})
@@ -85,7 +85,9 @@ def teaching_view(parameters, *, reveal_sequence_next=False):
         if reveal_sequence_next:
             states.append({"label": "Next term under the stated constant-difference rule", "value": str(next_term)})
         return {"kind": "quantitative", "states": states}
-    return {"kind": "evidence", "evidence_frames": evidence_frames(p), "message": "Compare your reasoning with the authored hint. This response is not automatically graded."}
+    return {"kind": "evidence", "evidence_frames": evidence_frames(
+        p, reveal_membership_worlds=reveal_membership_worlds
+    ), "message": "Compare your reasoning with the authored hint. This response is not automatically graded."}
 
 def _percentage_prediction(step):
     p=step["simulation_parameters"]
@@ -156,7 +158,8 @@ def check_action(step, state, action, payload):
             return _percentage_commit(step,payload)
         reveal_sequence_next = step.get("title") not in {"Feel", "Discover"}
         return {"committed": True, "view": teaching_view(
-            step["simulation_parameters"], reveal_sequence_next=reveal_sequence_next
+            step["simulation_parameters"], reveal_sequence_next=reveal_sequence_next,
+            reveal_membership_worlds=reveal_sequence_next,
         )}, None
     if state and state.get("phase") in {"probe","retest"}:
         return _percentage_followup(state,action,payload) if action in {"prism_probe","prism_retest"} else (None,"prism_followup_required")
