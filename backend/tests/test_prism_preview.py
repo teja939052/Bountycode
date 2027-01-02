@@ -644,3 +644,22 @@ def test_multisource_memo_cross_references_readiness_and_tie_ambiguity():
 class TestMemoCrossReference(unittest.TestCase):
     def test_unknown_readiness_and_nonunique_break_are_preserved(self):
         test_multisource_memo_cross_references_readiness_and_tie_ambiguity()
+
+
+def test_unpublished_preview_requires_the_nonproduction_feature_flag():
+    from unittest.mock import patch
+
+    slug = "prism-preview.verbal.prism.memo.01"
+    with patch("app.content.lesson_access.preview_enabled", return_value=False):
+        assert resolve_preview(slug) is None
+    with patch("app.content.lesson_access.preview_enabled", return_value=True):
+        lesson = resolve_preview(slug)
+
+    assert lesson is not None
+    assert len(lesson["steps"]) == 7
+    assert all(not step.get("scored") and step.get("assessment_ref") is None for step in lesson["steps"])
+
+
+class TestPrismPreviewGate(unittest.TestCase):
+    def test_unpublished_candidate_is_feature_flag_gated_and_formative(self):
+        test_unpublished_preview_requires_the_nonproduction_feature_flag()
