@@ -114,3 +114,18 @@ it("shows a null-rejecting WHERE after LEFT JOIN and removes unmatched customers
  expect(on.result).toEqual([[1,[1,80,"paid"]],[2,null],[3,null],[4,[4,80,"paid"]]]);
  expect(projectPrediction(on,"join-row-count")).toBe(4);
 });
+
+
+it("selects only unmatched left rows with WHERE right-key IS NULL",()=>{
+ const model=runLab("sqlJoin",{
+  left:"1,2,3,4",
+  right:"1,1,2,4",
+  mode:"LEFT",
+  filterPlacement:"WHERE",
+  whereRightIsNull:"true",
+ });
+ expect(model.result).toEqual([[3,null]]);
+ expect(projectPrediction(model,"group-keys")).toEqual([3]);
+ expect(model.frames.at(-1).detail).toContain("non-null right key IS NULL");
+ expect(()=>runLab("sqlJoin",{left:"1",right:"1",mode:"LEFT",whereRightIsNull:"true"})).toThrow("Right-key IS NULL requires a WHERE filter");
+});

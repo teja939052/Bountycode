@@ -343,11 +343,14 @@ sqlJoin(v){
  const mode=String(v.mode);
  if(!['INNER','LEFT','RIGHT','FULL','CROSS'].includes(mode))throw Error('Choose join mode.');
  if(onFilter&&mode==='CROSS')throw Error('CROSS does not apply an ON relationship filter.');
- const placement=v.filterPlacement;
+ const placement=v.filterPlacement,rawNullFilter=v.whereRightIsNull;
  if(placement!==undefined&&(mode!=='LEFT'||!['ON','WHERE'].includes(placement)))throw Error('Choose ON or WHERE for the LEFT JOIN filter.');
+ if(rawNullFilter!==undefined&&!['true','false'].includes(String(rawNullFilter)))throw Error('Choose true or false for the right-key NULL filter.');
+ const whereRightIsNull=String(rawNullFilter??'false')==='true';
+ if(whereRightIsNull&&(placement!=='WHERE'||onFilter))throw Error('Right-key IS NULL requires a WHERE filter without order status/amount filters.');
  if((composite||predicate==='range')&&placement!==undefined)throw Error('Composite-key and range joins do not use the scalar right-key filter.');
  if(onFilter&&placement!==undefined&&!['ON','WHERE'].includes(placement))throw Error('Choose ON or WHERE for the status and amount conditions.');
- const minimum=placement===undefined||onFilter?0:num(v.minimumRightKey,-10000,10000);
+ const minimum=placement===undefined||onFilter||whereRightIsNull?0:num(v.minimumRightKey,-10000,10000);
  const rightValues=onFilter?rightRecords.map(record=>[record.customer,record.amount,record.status]):right;
  const frames=[],usedRight=new Set();
  let joined=[];
@@ -383,8 +386,8 @@ sqlJoin(v){
  if(['RIGHT','FULL'].includes(mode))right.forEach((_,index)=>{if(!usedRight.has(index))emit(null,index)});
  if(placement==='WHERE'){
   const before=joined.length;
-  joined=joined.filter(({values:[,rightValue]})=>onFilter?rightValue!==null&&rightValue[2]===onStatus&&rightValue[1]!==null&&rightValue[1]>=minimumRightAmount:rightValue!==null&&rightValue>=minimum);
-  const explanation=onFilter?'Remove rows without a paid order of at least '+minimumRightAmount+'. Unmatched left rows and NULL amounts are not TRUE.':'Remove '+(before-joined.length)+' row(s). WHERE keeps only TRUE. Comparing NULL to '+minimum+' yields UNKNOWN.';
+  joined=joined.filter(({values:[,rightValue]})=>whereRightIsNull?rightValue===null:onFilter?rightValue!==null&&rightValue[2]===onStatus&&rightValue[1]!==null&&rightValue[1]>=minimumRightAmount:rightValue!==null&&rightValue>=minimum);
+  const explanation=whereRightIsNull?'Keep only rows where the non-null right key IS NULL; matched rows are discarded.':onFilter?'Remove rows without a paid order of at least '+minimumRightAmount+'. Unmatched left rows and NULL amounts are not TRUE.':'Remove '+(before-joined.length)+' row(s). WHERE keeps only TRUE. Comparing NULL to '+minimum+' yields UNKNOWN.';
   frames.push(frame('Apply WHERE',explanation,'filter'));
  }
  frames.push(frame('Join result',joined.length+' row(s).','result'));

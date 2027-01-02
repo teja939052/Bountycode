@@ -130,3 +130,11 @@ it("shows WHERE removing NULL-extended rows after a LEFT JOIN",async()=>{
   fireEvent.click(screen.getByRole("button",{name:"Build and compare trace"}));
   expect(screen.getByRole("status")).toHaveTextContent("Prediction matched. Customer rows after WHERE: 2");
 });
+
+
+it("reveals only customers with no matching order in an anti-join",async()=>{
+  render(<ConceptExperiment skill="sql.left_join" lessonId="kinetic.sql.extension.053.v3"/>);
+  fireEvent.change(await screen.findByLabelText("Predict customer IDs with no order (e.g. [3])"),{target:{value:"[3]"}});
+  fireEvent.click(screen.getByRole("button",{name:"Build and compare trace"}));
+  expect(screen.getByRole("status")).toHaveTextContent("Prediction matched. Customers without orders: [3]");
+});

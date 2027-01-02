@@ -114,5 +114,20 @@ export const sqlExperiments={
       {key:"mode",label:"Join type",initial:"LEFT",help:"LEFT first keeps every customer, then WHERE can remove unmatched rows."},
     ],
   },
+
+  "kinetic.sql.extension.053.v3":{
+    engine:"sqlJoin",
+    title:"Find customers without orders",
+    predictionLabel:"Predict customer IDs with no order (e.g. [3])",
+    predictionProjection:"group-keys",
+    resultLabel:"Customers without orders",
+    fields:[
+      {key:"left",label:"Customer IDs",initial:"1,2,3,4",help:"Every customer starts in the LEFT JOIN."},
+      {key:"right",label:"Customer IDs in order rows",initial:"1,1,2,4",help:"Enter the non-null customer key from each order row."},
+      {key:"mode",label:"Join type",initial:"LEFT",help:"LEFT JOIN creates a NULL right key for customers with no matching order."},
+      {key:"filterPlacement",label:"Filter placement",initial:"WHERE",help:"Apply the anti-join condition after the LEFT JOIN."},
+      {key:"whereRightIsNull",label:"Keep unmatched rows",initial:"true",help:"WHERE right-key IS NULL keeps only rows with no order match."},
+    ],
+  },
 };
 export function sqlProfile(lessonId:string){return sqlExperiments[lessonId as keyof typeof sqlExperiments]}
