@@ -4,6 +4,15 @@ const balances=[
   {key:"amount",label:"Deposit amount",initial:"5",help:"A whole number from 0 to 1000."},
 ];
 export const oopExperiments={
+  "kinetic.oop.extension.020.v3":{engine:"getterExposure",title:"Read a balance without a setter",predictionLabel:"Predict the account balance",resultLabel:"Account balance",fields:[
+    {key:"mode",label:"Getter mode",initial:"value",help:"Value represents a numeric getter with no setter."},
+    {key:"initial",label:"Initial balance",initial:"50",help:"The private numeric balance."},
+    {key:"change",label:"Amount added to caller's variable",initial:"10",help:"Changing a copied number does not change the account."}]},
+  "kinetic.oop.extension.021.v3":{engine:"getterExposure",title:"Protect a mutable list",predictionLabel:"Predict the internal list size",resultLabel:"Internal list size",fields:[
+    {key:"mode",label:"Getter mode",initial:"copy",help:"Compare copy with alias. This models adding elements, not mutating shared elements."},
+    {key:"initial",label:"Initial list size",initial:"2",help:"Number of elements stored inside the object."},
+    {key:"change",label:"Elements added by caller",initial:"1",help:"A defensive copy keeps additions separate from the internal list."}]},
+
   "kinetic.oop.extension.019.v3":{engine:"guardedWithdrawal",title:"Guard the account invariant",predictionLabel:"Predict the final balance",resultLabel:"Final balance",fields:[
     {key:"balance",label:"Initial balance",initial:"50",help:"Use a nonnegative whole number."},
     {key:"amount",label:"Withdrawal amount",initial:"70",help:"An excessive or negative withdrawal is rejected before mutation."},
