@@ -63,3 +63,28 @@ async def test_system_design_invalid_evaluator_output_never_records_reward(monke
         )
     assert error.value.status_code == 502
     assert rewards == []
+
+
+@pytest.mark.asyncio
+async def test_system_design_reward_key_is_repeat_stable_and_answer_content_is_not_stored(monkeypatch):
+    keys = []
+
+    async def chat_completion(**kwargs):
+        return "evaluation"
+
+    async def record_practice(user_id, activity, score, **kwargs):
+        keys.append(kwargs["idempotency_key"])
+        assert "answer" not in kwargs["metadata"]
+
+    monkeypatch.setattr(system_design_tests, "chat_completion", chat_completion)
+    monkeypatch.setattr(system_design_tests, "parse_json", lambda _raw: {"score": 5})
+    monkeypatch.setattr(system_design_tests, "record_practice", record_practice)
+
+    for answer in ("trade-offs", "trade-offs", "revised trade-offs"):
+        await system_design_tests.evaluate_design(
+            system_design_tests.TestResult(question_id="fixture", answer=answer, time_taken=60),
+            user={"id": "learner-fixture"},
+        )
+
+    assert keys[0] == keys[1]
+    assert keys[1] != keys[2]
