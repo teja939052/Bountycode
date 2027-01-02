@@ -519,3 +519,16 @@ it("models public and private Java getter access from another class",()=>{
  expect(runLab("javaAccessBoundary",{visibility:"public",balance:"50"}).result).toBe("allowed");
  expect(runLab("javaAccessBoundary",{visibility:"private",balance:"50"}).result).toBe("blocked");
 });
+
+it.each([
+ ["private","same package","blocked"],
+ ["private","declaring class","allowed"],
+ ["protected","same package","allowed"],
+ ["protected","outside subclass","allowed"],
+ ["protected","outside unrelated","blocked"],
+ ["package","same package","allowed"],
+ ["package","outside subclass","blocked"],
+ ["public","outside unrelated","allowed"],
+])("checks Java %s access from %s",(modifier,context,expected)=>{
+ expect(runLab("javaMemberAccess",{modifier,context}).result).toBe(expected);
+});
