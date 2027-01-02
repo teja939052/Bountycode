@@ -8,7 +8,7 @@ from app.services.released_assessment import _lock_user, _seen, family_conflict,
 from app.services.question_store import cognitive_protocol_items, get_grading_question
 from app.services.cognitive_protocol import (PROTOCOL_VERSION, protocol_item, protocol_binding, current_matches,
     history_item_matches, validate_history, select_item, next_stage, diagnostic_state, reviewed_distractor)
-from app.services.cognitive_evidence import observed_families, record_exposure
+from app.services.cognitive_evidence import observed_exposure_keys, record_exposure
 from app.services.released_practice import choice_verdict
 from app.services.postgres_learning import PostgresLearningService
 
@@ -113,7 +113,7 @@ async def advance(session,uid,mission_id,*,compiler_hypotheses=()):
     states=(await session.execute(select(LearningSession.simulation_states).where(
         LearningSession.user_id==uid))).scalars().all()
     seen=await _seen(session,uid)
-    families=observed_families(states)
+    families=observed_exposure_keys(states)
     preferred=await _preferred_discriminator(session,uid,mission_id,skill) if not history else None
     items = [item for item in await cognitive_protocol_items(session,skill) if protocol_binding(item)]
     q=select_item(items,history,seen,families,preferred=preferred,compiler_hypotheses=compiler_hypotheses)
@@ -212,7 +212,7 @@ async def available_repair_steps(session,uid):
     states=(await session.execute(select(LearningSession.simulation_states).where(
         LearningSession.user_id==uid))).scalars().all()
     seen=await _seen(session,uid)
-    families=observed_families(states)
+    families=observed_exposure_keys(states)
     inventory={}
     result=[]
     for mission,skill in pairs:

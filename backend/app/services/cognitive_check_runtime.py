@@ -3,7 +3,7 @@ from datetime import datetime, timezone
 from sqlalchemy import select
 from app.models.learning import LearningSession, LearningAttempt, QuestionEncounter
 from app.services.cognitive_checks import history_records, revalidate
-from app.services.cognitive_evidence import observed_families
+from app.services.cognitive_evidence import observed_exposure_keys
 
 
 async def history(session, uid, skill_id=None):
@@ -49,7 +49,7 @@ async def verified_check(session, uid, skill_uuid, q, assessment_session_id,
     states = (await session.execute(select(LearningSession.simulation_states).where(
         LearningSession.user_id == uid, LearningSession.id != row.id))).scalars().all()
     proof = revalidate(q, state.get("cognitive_check_basis"),
-        await history(session, uid, skill_uuid), observed_families(states))
+        await history(session, uid, skill_uuid), observed_exposure_keys(states))
     if proof is None:
         return None
     # Reservation timestamp cannot lie in the future.

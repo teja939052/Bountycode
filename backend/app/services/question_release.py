@@ -241,8 +241,11 @@ def family_publication_blocker(candidate, published=()):
         if other.get("id") == candidate.get("id"):
             continue
         existing = mapping_snapshot(other)
-        if exact and exact == exact_choice_family(other) and (other.get("assessment_only") is True) != reserved:
-            return "Exact choice family overlaps reserved and formative release"
+        if exact and exact == exact_choice_family(other):
+            if (other.get("assessment_only") is True) != reserved:
+                return "Exact choice family overlaps reserved and formative release"
+            if reserved and (not existing or not mapping or existing["family"] != mapping["family"]):
+                return "Exact reserved choice aliases must share one reviewed family"
         if mapping and existing and existing["family"] == mapping["family"]:
             if (other.get("assessment_only") is True) != reserved:
                 return "Reviewed family overlaps reserved and formative release"

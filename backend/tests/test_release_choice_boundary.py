@@ -65,3 +65,30 @@ class ChoiceBoundaryTests(TestCase):
         self.assertNotEqual(base, exact_choice_family({**raw, "question": "Consider:\n x = 1"}))
         self.assertNotEqual(base, exact_choice_family({**raw, "question": "Consider:\n  X = 1"}))
         self.assertNotEqual(base, exact_choice_family({**raw, "options": ["3", "Four"]}))
+
+    def test_reserved_exact_aliases_cannot_claim_different_or_missing_families(self):
+        mapping = {"review_status": "HUMAN_REVIEWED", "family": "first", "version": "fixture-v1",
+                   "components": ["coding.variables.assignment"]}
+        reserved = item(assessment_only=True, skill_id="coding.variables", cognitive_mapping=mapping)
+        other = {**reserved, "id": "other", "options": list(reversed(reserved["options"]))}
+        self.assertIsNone(family_publication_blocker(reserved, [other]))
+        other["cognitive_mapping"] = {**mapping, "family": "alias"}
+        self.assertIn("one reviewed family", family_publication_blocker(reserved, [other]))
+        other.pop("cognitive_mapping")
+        self.assertIn("one reviewed family", family_publication_blocker(reserved, [other]))
+
+    def test_exact_exposure_survives_new_release_identity_and_later_activity(self):
+        from app.services.cognitive_evidence import (record_exposure, observed_exposure_keys,
+            observed_families, family_available)
+        mapping = {"review_status": "HUMAN_REVIEWED", "family": "first", "version": "fixture-v1",
+                   "components": ["coding.variables.assignment"]}
+        exposed = item(skill_id="coding.variables", cognitive_mapping=mapping)
+        alias = {**exposed, "id": "new-id", "options": list(reversed(exposed["options"])),
+                 "cognitive_mapping": {**mapping, "family": "different-label"}}
+        state = record_exposure({}, exposed)
+        state = record_exposure(state, item(question="Different question?"))
+        self.assertEqual(observed_families([state]), {"first"})
+        self.assertFalse(family_available(alias, observed_exposure_keys([state])))
+        self.assertTrue(family_available({**alias, "question": "Unseen variant?"}, observed_exposure_keys([state])))
+        self.assertNotIn(exposed["question"], str(state))
+        self.assertNotIn("correct_index", str(state))

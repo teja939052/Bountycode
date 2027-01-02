@@ -4,7 +4,7 @@ Pure, deterministic policy. A correct check demonstrates performance on that
 specific task, not certainty of memory or generalized competence.
 """
 from datetime import datetime, timedelta
-from .cognitive_evidence import mapping_snapshot
+from .cognitive_evidence import mapping_snapshot, family_available
 
 VERSION = "cognitive-check-v1"
 DELAYS = (7, 21, 45)
@@ -71,7 +71,7 @@ def reservation(q, history, seen_families, now):
     Previously attempted milestone/context is not re-served for the same basis.
     """
     m = check_mapping(q)
-    if not m or now.utcoffset() is None or m["family"] in seen_families:
+    if not m or now.utcoffset() is None or not family_available(q, seen_families):
         return None
     basis = {"mapping":m, "reserved_at":now.isoformat(), "anchors":[]}
     source_context = m["context"] if m["kind"] == "acquisition" else m["source_context"]

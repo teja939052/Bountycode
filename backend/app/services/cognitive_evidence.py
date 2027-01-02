@@ -2,6 +2,8 @@
 from collections import defaultdict
 from datetime import datetime, timedelta
 from .cognitive_models import Observation, chronological
+from .question_release import exact_choice_family
+import re
 
 
 def mapping_snapshot(question):
@@ -91,6 +93,11 @@ def record_exposure(state, question):
     snapshot=mapping_snapshot(question)
     state=dict(state or {})
     families=observed_families([state])
+    fingerprints=observed_choice_fingerprints([state])
+    if fingerprint := exact_choice_family(question):
+        fingerprints.add(fingerprint)
+    # Store only SHA-256 fingerprints; do not expose prompts or choices.
+    state["seen_choice_fingerprints"]=sorted(fingerprints)
     if snapshot is None:
         state.pop("cognitive_mapping",None)
         state["seen_cognitive_families"]=sorted(families)
@@ -113,9 +120,33 @@ def observed_families(states):
     return families
 
 
-def family_available(question, seen):
+def observed_choice_fingerprints(states):
+    fingerprints=set()
+    for state in states:
+        if not isinstance(state,dict):
+            continue
+        values=state.get("seen_choice_fingerprints")
+        if isinstance(values,list):
+            fingerprints.update(v for v in values if isinstance(v,str) and re.fullmatch(r"[0-9a-f]{64}",v))
+    return fingerprints
+
+
+def observed_exposure_keys(states):
+    """Reviewed family strings plus independently namespaced exact-choice keys."""
+    states=list(states)
+    return observed_families(states) | {("exact-choice",f) for f in observed_choice_fingerprints(states)}
+
+
+def exposure_keys(question):
     mapping=mapping_snapshot(question)
-    return mapping is None or mapping["family"] not in seen
+    keys={mapping["family"]} if mapping else set()
+    if fingerprint := exact_choice_family(question):
+        keys.add(("exact-choice",fingerprint))
+    return keys
+
+
+def family_available(question, seen):
+    return not exposure_keys(question).intersection(seen)
 
 
 def repair_events(row):
