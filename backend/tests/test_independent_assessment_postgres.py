@@ -230,6 +230,20 @@ async def test_independent_assessment_roundtrip(monkeypatch):
                     assert verdict["result"]["correct"] is True
                     assert verdict["result"]["mastery_level"]=="level_1"
                     assert await checks.answer(db,user.id,sid,op,"0","v1")==verdict
+                    # Same prompt and ordered choices under a new ID/family must
+                    # remain unavailable after the learner has seen the original.
+                    alias={**fixtures["fixture-0"],"id":"fixture-alias",
+                           "cognitive_mapping":{"review_status":"HUMAN_REVIEWED","version":"fixture-v1",
+                                                "family":"fixture-alias-family",
+                                                "components":[skill.name+".fixture_assignment"]}}
+                    fixtures[alias["id"]]=alias
+                    db.add(QuestionMetadata(question_id=alias["id"],topic=alias["topic"],difficulty=alias["difficulty"],
+                        trust_status="TRUSTED",serving_status="PUBLISHED",is_active=True,content_bank="fixture",
+                        content_version="v1",content_hash=digest(alias),canonical_skill_id=skill.name,estimated_minutes=2))
+                    await db.flush()
+                    remaining=await checks.catalog(db,user.id,skill.name)
+                    assert all(item["id"]!="fixture-alias" for item in remaining)
+                    assert sum(item["available"] for item in remaining)==2
                     card = (await db.execute(select(ReviewCard))).scalar_one()
                     initial_schedule = (card.next_review, card.interval, card.repetitions, card.ease_factor)
                     second=await checks.start(db,user.id,skill.name)

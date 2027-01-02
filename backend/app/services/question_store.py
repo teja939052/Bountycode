@@ -179,8 +179,8 @@ async def find(query=None, *, session=None):
     return result
 
 
-async def reserved_assessment_items(session, skill_id=None):
-    """Internal inventory of deliberately reserved and released MCQs."""
+async def reserved_assessment_items(session, skill_id=None, seen_families=None):
+    """Internal inventory of reserved MCQs not already exposed to this learner."""
     stmt = _release_query().order_by(QuestionMetadata.question_id)
     if skill_id is not None:
         stmt = stmt.where(QuestionMetadata.canonical_skill_id == skill_id)
@@ -189,6 +189,10 @@ async def reserved_assessment_items(session, skill_id=None):
     for row in rows:
         q = _resolve(row)
         if q and "cognitive_protocol" not in q and q.get("assessment_only") is True and q.get("format") == "single" and not lesson_choice_exposure_blocker(q):
+            if seen_families:
+                from app.services.cognitive_evidence import family_available
+                if not family_available(q, seen_families):
+                    continue
             if "cognitive_check" in q:
                 from app.services.cognitive_checks import check_mapping
                 if not check_mapping(q):
