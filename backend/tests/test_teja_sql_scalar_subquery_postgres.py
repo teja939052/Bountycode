@@ -286,3 +286,96 @@ async def test_correlated_department_average_matches_postgres_and_lesson_model()
     finally:
         await connection.execute(f"DROP SCHEMA IF EXISTS {schema} CASCADE")
         await connection.close()
+
+
+@pytest.mark.asyncio
+async def test_all_quantifier_truth_matches_postgres_and_lesson_model():
+    url=os.environ.get("SUPABASE_DB_URL","")
+    parsed=urlsplit(url)
+    cluster=os.environ.get("BOUNTYCODE_TEST_CLUSTER_NAME","")
+    if (parsed.scheme!="postgresql+asyncpg" or parsed.hostname not in {"127.0.0.1","localhost"}
+            or parsed.path!="/bountycode_test" or parsed.username!="bountyops_test"
+            or not cluster.startswith("bountycode-release-") or parsed.query or parsed.fragment):
+        pytest.fail("Use the maintained disposable PostgreSQL release runner")
+    connection=await asyncpg.connect(url.replace("postgresql+asyncpg://","postgresql://",1),timeout=10)
+    schema="teja_all_quantifier_"+uuid4().hex
+    cases=[{"candidate":"10","values":"2,5,9"},{"candidate":"10","values":""},
+           {"candidate":"10","values":"2,NULL"},{"candidate":"10","values":"20,NULL"},
+           {"candidate":"NULL","values":""}]
+    try:
+        identity=await connection.fetchrow(
+            "SELECT current_database(), current_user, host(inet_server_addr()), current_setting('cluster_name')")
+        assert tuple(identity)==("bountycode_test","bountyops_test",
+                                 os.environ["BOUNTYCODE_TEST_SERVER_ADDRESS"],cluster)
+        await connection.execute(f"CREATE SCHEMA {schema}")
+        await connection.execute(f"SET search_path TO {schema}")
+        await connection.execute("SET statement_timeout='5s'")
+        await connection.execute("CREATE TABLE quantifier_values(value integer)")
+        observed=[]
+        for case in cases:
+            await connection.execute("DELETE FROM quantifier_values")
+            values=[] if not case["values"] else [None if v.strip().upper()=="NULL" else int(v) for v in case["values"].split(",")]
+            if values:
+                await connection.executemany("INSERT INTO quantifier_values VALUES ($1)",[(value,) for value in values])
+            result=await connection.fetchval(
+                "SELECT ($1::integer) > ALL (SELECT value FROM quantifier_values)",
+                None if case["candidate"]=="NULL" else int(case["candidate"]))
+            observed.append("UNKNOWN" if result is None else str(result).upper())
+        proc=subprocess.run([
+            "node","--input-type=module","--eval",
+            "import fs from 'node:fs';const {runLab}=await import(process.argv[1]);"
+            "const cases=JSON.parse(fs.readFileSync(0,'utf8'));"
+            "console.log(JSON.stringify(cases.map(input=>runLab('sqlAll',input).result)));",ENGINE.as_uri(),
+        ],input=json.dumps(cases),text=True,capture_output=True,check=True,timeout=15)
+        modeled=json.loads(proc.stdout)
+        assert observed==modeled==["TRUE","TRUE","UNKNOWN","FALSE","TRUE"]
+    finally:
+        await connection.execute(f"DROP SCHEMA IF EXISTS {schema} CASCADE")
+        await connection.close()
+
+
+@pytest.mark.asyncio
+async def test_union_and_union_all_duplicate_null_rows_match_postgres_and_model():
+    url=os.environ.get("SUPABASE_DB_URL","")
+    parsed=urlsplit(url)
+    cluster=os.environ.get("BOUNTYCODE_TEST_CLUSTER_NAME","")
+    if (parsed.scheme!="postgresql+asyncpg" or parsed.hostname not in {"127.0.0.1","localhost"}
+            or parsed.path!="/bountycode_test" or parsed.username!="bountyops_test"
+            or not cluster.startswith("bountycode-release-") or parsed.query or parsed.fragment):
+        pytest.fail("Use the maintained disposable PostgreSQL release runner")
+    connection=await asyncpg.connect(url.replace("postgresql+asyncpg://","postgresql://",1),timeout=10)
+    schema="teja_union_"+uuid4().hex
+    base={"left":"1,2,2,NULL","right":"2,3,NULL"}
+    cases=[{**base,"mode":"UNION"},{**base,"mode":"UNION ALL"}]
+    try:
+        identity=await connection.fetchrow(
+            "SELECT current_database(), current_user, host(inet_server_addr()), current_setting('cluster_name')")
+        assert tuple(identity)==("bountycode_test","bountyops_test",
+                                 os.environ["BOUNTYCODE_TEST_SERVER_ADDRESS"],cluster)
+        await connection.execute(f"CREATE SCHEMA {schema}")
+        await connection.execute(f"SET search_path TO {schema}")
+        await connection.execute("SET statement_timeout='5s'")
+        await connection.execute("CREATE TABLE first_values(value integer)")
+        await connection.execute("CREATE TABLE second_values(value integer)")
+        for table,raw in (("first_values",base["left"]),("second_values",base["right"])):
+            vals=[None if value.strip().upper()=="NULL" else int(value) for value in raw.split(",")]
+            await connection.executemany(f"INSERT INTO {table} VALUES ($1)",[(value,) for value in vals])
+        observed=[]
+        for case in cases:
+            op=case["mode"]
+            rows=await connection.fetch(
+                f"SELECT value FROM (SELECT value FROM first_values {op} SELECT value FROM second_values) AS combined ORDER BY value NULLS FIRST")
+            observed.append([row["value"] for row in rows])
+        proc=subprocess.run([
+            "node","--input-type=module","--eval",
+            "import fs from 'node:fs';const {runLab}=await import(process.argv[1]);"
+            "const cases=JSON.parse(fs.readFileSync(0,'utf8'));"
+            "console.log(JSON.stringify(cases.map(input=>runLab('sqlSetUnion',input).rows.map(row=>row.value))));",ENGINE.as_uri(),
+        ],input=json.dumps(cases),text=True,capture_output=True,check=True,timeout=15)
+        modeled=json.loads(proc.stdout)
+        order=lambda values:sorted(values,key=lambda value:(value is not None,0 if value is None else value))
+        assert [order(values) for values in observed]==[order(values) for values in modeled]
+        assert observed==[[None,1,2,3],[None,None,1,2,2,2,3]]
+    finally:
+        await connection.execute(f"DROP SCHEMA IF EXISTS {schema} CASCADE")
+        await connection.close()
