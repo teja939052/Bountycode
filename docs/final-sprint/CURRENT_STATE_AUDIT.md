@@ -78,3 +78,25 @@ Remote refs counted once; exclude the symbolic origin alias and the five BountyO
 6. Gate publication on full CI, real staging database, browser journey, accessibility, performance, security and independent approved content. Only then retire redundant code/branches.
 
 This document supersedes optimistic count-based progress reports, not the locked product vision or technical contracts. Update evidence and remaining gaps here after each coordinated integration; do not treat raw generation as completion.
+
+
+## Exact-head inventory and integration CI — 2027-01-02 IST
+
+Source: the read-only sprint inventory in [coverage run 53310789722](https://github.com/teja939052/Bountycode/actions/runs/53310789722), on commit `329642c4be2b18db13e3a240997ac13bd6c24b27`. Its coverage, release-boundary, focused-family, isolated-PostgreSQL and browser jobs passed. Full frontend and backend jobs were skipped by the workflow conditions; this run is not full-suite certification.
+
+| Measure | Observed | Meaning |
+|---|---:|---|
+| Canonical lesson registry slugs | 2,567 | Registered identities, not approved lessons |
+| Staged Kinetic records | 2,394 | Draft records; no release credit |
+| Connected-journey lesson projections | 2,517 | Projected rows; 50 rejected or missing; not persisted journey certification |
+| Independent assessments certified by source audit | 0 | Independent review and assessment evidence remain open |
+| End-to-end journeys certified by source audit | 0 | No source-audited complete student journey |
+| Lesson release manifest entries | 0 | No lesson eligible for publication |
+| Release candidates certified / production gates open | 0 / 0 | Release stays closed |
+| Lesson package files / unique parsed IDs | 548 / 541 | 7 schema-rejected; 534 pass structural and semantic checks; one semantic error and six warnings remain |
+| Question source records / distinct nonempty source IDs | 1,334 / 1,140 | 163 duplicate source IDs; 158 normalization passes; 0 published by this audit |
+| Configured unverified / pending company blueprints | 6 / 14 | All 20 company experiences remain unverified or pending |
+| Explicit prerequisite graph nodes / canonical skills | 248 / 504 | 256 skills lack explicit graph nodes |
+| Verified runtime mappings from design rows | 0 / 1,359 | All design rows remain `UNMAPPED_DESIGN`; source identity checks do not establish mapping or review |
+
+These are exact audit outputs for commit `329642c4`, not counts for later integration commits. Keep the ledger’s earlier baseline context intact until the same read-only audit is rerun against a newer exact head. No manifest, approval, question bank or learner state was changed.
