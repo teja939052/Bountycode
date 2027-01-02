@@ -1,6 +1,9 @@
 import type {TeachingCapabilityProfile} from "./teachingCapabilityRegistry";
 
 // These unreviewed sources use different algorithms and result contracts.
+export const oddWindowLessonId="kinetic.dsa.pattern.sliding-window.16.v5";
+export const requiredSymbolsLessonId="kinetic.dsa.pattern.sliding-window.17.v5";
+export const binaryFlipWindowLessonId="kinetic.dsa.pattern.sliding-window.18.v5";
 export const fixedWindowBoundsLessonId="kinetic.dsa.pattern.sliding-window.01.v3";
 export const longestUniqueWindowLessonId="kinetic.dsa.pattern.sliding-window.09.v3";
 export const replacementBudgetWindowLessonId="kinetic.dsa.pattern.sliding-window.10.v3";
@@ -10,8 +13,33 @@ export const frequencyWindowLessonId="kinetic.dsa.pattern.sliding-window.04.v3";
 export const frequencyWindowTransferLessonId="kinetic.dsa.pattern.sliding-window.14.v5";
 export const atMostDistinctLessonId="kinetic.dsa.pattern.sliding-window.05.v3";
 export const exactDistinctLessonId="kinetic.dsa.pattern.sliding-window.06.v3";
+export const monotonicFeasibilityLessonId="kinetic.dsa.pattern.sliding-window.11.v3";
 export const signedWindowLessonId="kinetic.dsa.pattern.sliding-window.12.v3";
 export const windowFrequencyExperiments:Readonly<Record<string,TeachingCapabilityProfile>>=Object.freeze({
+ [oddWindowLessonId]:{
+  engine:"oddWindowCounts",title:"Count at-most and exactly-k odd-number windows",
+  predictionLabel:"Predict at-most and exactly-k counts (comma-separated)",resultLabel:"At-most and exact counts",
+  fields:[
+   {key:"values",label:"Values in order",initial:"1,2,1",help:"Enter 1–32 signed whole numbers between -10000 and 10000."},
+   {key:"k",label:"Odd-number budget",initial:"1",help:"Choose a whole number from 0 to 32."},
+  ],
+ },
+ [requiredSymbolsLessonId]:{
+  engine:"requiredSymbolsWindow",title:"Track last positions of required symbols",
+  predictionLabel:"Predict the number of subarrays containing all required symbols",resultLabel:"Valid subarrays",
+  fields:[
+   {key:"values",label:"Symbols in order",initial:"0,1,2,0",help:"Enter 1–32 symbols from zero through the alphabet size minus one."},
+   {key:"size",label:"Alphabet size",initial:"3",help:"Choose 3 or 4 required symbols."},
+  ],
+ },
+ [binaryFlipWindowLessonId]:{
+  engine:"binaryFlipWindow",title:"Find the longest binary range within a flip budget",
+  predictionLabel:"Predict the longest feasible length",resultLabel:"Longest length",
+  fields:[
+   {key:"values",label:"Binary values",initial:"1,0,1,1,0,1",help:"Enter 1–32 binary values, 0 or 1."},
+   {key:"k",label:"Zero-flip budget",initial:"1",help:"Choose a whole number from 0 to 32."},
+  ],
+ },
  [fixedWindowBoundsLessonId]:{
   engine:"fixedWindowBounds",title:"List the valid fixed-width windows",
   predictionLabel:"Predict the number of valid nonempty windows",resultLabel:"Valid windows",
@@ -83,6 +111,17 @@ export const windowFrequencyExperiments:Readonly<Record<string,TeachingCapabilit
   fields:[
    {key:"values",label:"Values in order",initial:"1,2,1,2,3",help:"Enter 1–32 whole numbers between -10000 and 10000."},
    {key:"k",label:"Distinct-value count",initial:"2",help:"Choose a whole number from 0 to 32."},
+  ],
+ },
+ // Same verified behavior as the signed counterexample; start from the
+ // source's nonnegative example and let a learner change its sign assumptions.
+ [monotonicFeasibilityLessonId]:{
+  engine:"signedWindowComparison",title:"Test why monotonic window feasibility matters",
+  predictionLabel:"Predict both longest lengths: shrinking rule, exhaustive search",
+  resultLabel:"Rule and exhaustive lengths",
+  fields:[
+   {key:"values",label:"Values in order",initial:"2,3,1",help:"Enter 1–32 whole numbers between -10000 and 10000. Try 5,-4 with limit 2 to break the nonnegative assumption."},
+   {key:"k",label:"Maximum allowed sum",initial:"5",help:"Enter a whole-number limit from -100000 to 100000."},
   ],
  },
  [signedWindowLessonId]:{

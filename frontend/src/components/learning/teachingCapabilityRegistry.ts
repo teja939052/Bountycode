@@ -1,6 +1,8 @@
 import type {PredictionProjection} from "./modelPrediction";
 import type {PracticeFrame} from "../../services/api/releasedPractice";
 import {backtrackingExperiments} from "./backtrackingExperiments";
+import {dsaSearchExperiments} from "./dsaSearchExperiments";
+import {dsaPrefixExperiments} from "./dsaPrefixExperiments";
 import {sqlExperiments} from "./sqlExperiments";
 import {representationExperiments} from "./representationExperiments";
 import {oopExperiments} from "./oopExperiments";
@@ -33,13 +35,15 @@ export type TeachingCapabilityBinding={
   provenance:"bounded-computed-model";assessmentAuthority:"server-only";
 };
 const recipes:Readonly<Record<string,TeachingCapabilityProfile>>=Object.freeze({
-  ...backtrackingExperiments,...sqlExperiments,...representationExperiments,
+  ...backtrackingExperiments,...dsaSearchExperiments,...dsaPrefixExperiments,...sqlExperiments,...representationExperiments,
   ...oopExperiments,...dbmsExperiments,...weightedGrowthExperiments,
   ...translationUnitExperiments,...successivePercentageExperiments,...fixedWindowExperiments,...variableWindowExperiments,...windowFrequencyExperiments,
   ...cppObjectLifetimeExperiments,...dnsResolutionExperiments,...cppRAIIExperiments,...dnsSiblingExperiments,...kahnGraphExperiments,...sqlGroupCountExperiments,...pythonGeneratorExperiments,...cIntegerPromotionsExperiments,...breakEvenExperiments,...pythonReferenceExperiments,...javaReferenceExperiments,...computationalThinkingExperiments,...cStringExperiments,...tcpAckExperiments,...directionExperiments,
 });
 const domains:Readonly<Record<string,string>>=Object.freeze({
   ...Object.fromEntries(Object.keys(backtrackingExperiments).map(id=>[id,"dsa"])),
+  ...Object.fromEntries(Object.keys(dsaSearchExperiments).map(id=>[id,"dsa"])),
+  ...Object.fromEntries(Object.keys(dsaPrefixExperiments).map(id=>[id,"dsa"])),
   ...Object.fromEntries(Object.keys(sqlExperiments).map(id=>[id,"sql"])),
   ...Object.fromEntries(Object.keys(representationExperiments).map(id=>[id,"programming"])),
   ...Object.fromEntries(Object.keys(oopExperiments).map(id=>[id,"oop"])),

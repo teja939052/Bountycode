@@ -52,6 +52,7 @@ function Graphic({visual}: {visual: VisualGraphic}) {
     <circle cx={180+visual.x/visual.extent*150} cy={105-visual.y/visual.extent*90} r="7" fill="#0f766e"/>
     <text x="22" y="20" fill="#334155">Point ({visual.x}, {visual.y})</text>
   </svg>;
+  if (visual.kind === "analytical_growth") return <AnalyticalGrowth visual={visual}/>;
   return <svg className="vr-svg" viewBox="0 0 220 220" role="img" aria-label={`Clock hands at ${visual.hour} and ${visual.minute} degrees`}>
     <circle cx="110" cy="110" r="96" fill="#fff" stroke="#64748b" strokeWidth="2"/>
     {Array.from({length:12},(_,i)=><text key={i} x={110+78*Math.sin(i*Math.PI/6)} y={110-78*Math.cos(i*Math.PI/6)} textAnchor="middle" dominantBaseline="central" fill="#334155">{i||12}</text>)}
@@ -59,6 +60,36 @@ function Graphic({visual}: {visual: VisualGraphic}) {
     <path d="M110 110 V35" stroke="#0f766e" strokeWidth="3" strokeLinecap="round" transform={`rotate(${visual.minute} 110 110)`}/>
     <circle cx="110" cy="110" r="4" fill="#0f766e"/>
   </svg>;
+}
+
+function AnalyticalGrowth({visual}:{visual:Extract<VisualGraphic,{kind:"analytical_growth"}>}){
+  const {series,focus,label,unit}=visual;
+  const points=series.flatMap(s=>s.points);
+  const xmax=Math.max(1,...points.map(p=>p.n)),ymax=Math.max(1,...points.map(p=>p.value));
+  const x=(n:number)=>48+286*n/xmax,y=(value:number)=>170-140*value/ymax;
+  const colors=["#0f766e","#9a3412","#1d4ed8","#7e22ce"];
+  return <figure className="vr-growth" aria-label={label}>
+    <figcaption>{label} <span>Analytical model · not measured time</span></figcaption>
+    <svg className="vr-svg" viewBox="0 0 360 207" role="img" aria-label={`${label}; horizontal input size n, vertical ${unit}. See exact values below.`}>
+      <path d="M48 30 V170 H334" fill="none" stroke="#64748b" strokeWidth="1.5"/>
+      {[0,0.5,1].map(f=><g key={f}><line x1="48" x2="334" y1={y(ymax*f)} y2={y(ymax*f)} stroke="#cbd5e1" strokeDasharray="3 3"/><text x="42" y={y(ymax*f)+4} textAnchor="end" fontSize="10" fill="#334155">{Number((ymax*f).toFixed(1))}</text></g>)}
+      {[0,0.5,1].map(f=><text key={f} x={x(xmax*f)} y="185" fontSize="10" textAnchor="middle" fill="#334155">{Number((xmax*f).toFixed(1))}</text>)}
+      <text x="191" y="201" textAnchor="middle" fontSize="11" fill="#334155">Input size n</text>
+      <text x="48" y="19" fontSize="10" fill="#334155">{unit}</text>
+      {focus>=0&&focus<=xmax&&<line x1={x(focus)} x2={x(focus)} y1="30" y2="170" stroke="#64748b" strokeDasharray="2 3"/>}
+      {series.map((s,i)=><g key={s.name}>
+        <polyline points={s.points.map(p=>`${x(p.n)},${y(p.value)}`).join(" ")} fill="none" stroke={colors[i%colors.length]} strokeWidth="2.5" strokeDasharray={i%2?"6 3":undefined}/>
+        {s.points.filter(p=>p.n===focus).map(p=><circle key={p.n} cx={x(p.n)} cy={y(p.value)} r="4" fill={colors[i%colors.length]} stroke="white" strokeWidth="1"/>)}
+      </g>)}
+    </svg>
+    <dl className="vr-growth-legend">{series.map((s,i)=><div key={s.name}>
+      <dt><span style={{backgroundColor:colors[i%colors.length]}} aria-hidden="true"/>{s.name}</dt>
+      <dd>{s.formula}; at n = {focus}: {s.points.find(p=>p.n===focus)?.value??"—"} {unit.toLowerCase()}</dd>
+    </div>)}</dl>
+    <details><summary>Exact curve values</summary><div className="vr-table-scroll"><table className="vr-data-table" aria-label={`${label}: exact mathematical values`}><thead><tr><th scope="col">n</th>{series.map(s=><th key={s.name} scope="col">{s.name}</th>)}</tr></thead><tbody>
+      {[...new Set(points.map(p=>p.n))].sort((a,b)=>a-b).map(n=><tr key={n}><th scope="row">{n}</th>{series.map(s=><td key={s.name}>{s.points.find(p=>p.n===n)?.value??"—"}</td>)}</tr>)}
+    </tbody></table></div></details>
+  </figure>;
 }
 
 type Props={frames:PracticeFrame[];title:string;source?:string;extra?:(PracticeFrame[]|null)[];extraLabels?:string[]};

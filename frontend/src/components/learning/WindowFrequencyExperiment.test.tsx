@@ -92,3 +92,30 @@ it("opens the fixed-window boundary source and predicts the number of ranges",as
  fireEvent.click(screen.getByRole("button",{name:"Build and compare trace"}));
  expect(screen.getByText(/Prediction matched.*Valid windows: 3/)).toBeTruthy();
 });
+
+it("opens monotonic feasibility and reuses the signed model after changing the assumption",async()=>{
+ render(<ConceptExperiment skill="dsa.sliding_window" lessonId="kinetic.dsa.pattern.sliding-window.11.v3"/>);
+ const prediction=await screen.findByLabelText("Predict both longest lengths: shrinking rule, exhaustive search");
+ fireEvent.change(prediction,{target:{value:"2,2"}});
+ fireEvent.click(screen.getByRole("button",{name:"Build and compare trace"}));
+ expect(screen.getByText(/Prediction matched.*Rule and exhaustive lengths: \[2,2\]/)).toBeTruthy();
+ fireEvent.change(screen.getByLabelText("Values in order"),{target:{value:"5,-4"}});
+ fireEvent.change(screen.getByLabelText("Maximum allowed sum"),{target:{value:"2"}});
+ fireEvent.change(prediction,{target:{value:"1,2"}});
+ fireEvent.click(screen.getByRole("button",{name:"Build and compare trace"}));
+ expect(screen.getByText(/Prediction matched.*Rule and exhaustive lengths: \[1,2\]/)).toBeTruthy();
+ expect(screen.getByRole("region",{name:"Compare experiments"})).toBeTruthy();
+});
+
+it.each([
+ ["kinetic.dsa.pattern.sliding-window.15.v5","dsa.fixed_sliding_window","Predict the minimum window start and sum (comma-separated)","1,3","Start and sum: [1,3]"],
+ ["kinetic.dsa.pattern.sliding-window.16.v5","dsa.variable_sliding_window","Predict at-most and exactly-k counts (comma-separated)","5,4","At-most and exact counts: [5,4]"],
+ ["kinetic.dsa.pattern.sliding-window.17.v5","dsa.variable_sliding_window","Predict the number of subarrays containing all required symbols","3","Valid subarrays: 3"],
+ ["kinetic.dsa.pattern.sliding-window.18.v5","dsa.variable_sliding_window","Predict the longest feasible length","4","Longest length: 4"],
+])("binds v5 source %s through prediction and replay",async(id,skill,label,value,result)=>{
+ render(<ConceptExperiment skill={skill} lessonId={id}/>);
+ const prediction=await screen.findByLabelText(label);
+ fireEvent.change(prediction,{target:{value}});
+ fireEvent.click(screen.getByRole("button",{name:"Build and compare trace"}));
+ expect(screen.getByText(text=>text.includes("Prediction matched.")&&text.includes(result))).toBeTruthy();
+});

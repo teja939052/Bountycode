@@ -2,6 +2,8 @@ import {expect,it} from "vitest";
 import {engineNames} from "../bc2/content_enrichment_v2/engines.mjs";
 import {capabilityBinding,capabilityProfiles,validateTeachingCapability,toTeachingFrames} from "./teachingCapabilityRegistry";
 import {backtrackingExperiments} from "./backtrackingExperiments";
+import {dsaSearchExperiments} from "./dsaSearchExperiments";
+import {dsaPrefixExperiments} from "./dsaPrefixExperiments";
 import {sqlExperiments} from "./sqlExperiments";
 import {representationExperiments} from "./representationExperiments";
 import {oopExperiments} from "./oopExperiments";
@@ -24,7 +26,7 @@ import {breakEvenExperiments} from "./breakEvenExperiment";
 import {pythonReferenceExperiments,javaReferenceExperiments,computationalThinkingExperiments,cStringExperiments,tcpAckExperiments,directionExperiments} from "./referenceSemanticsExperiments";
 
 it("composes each exact domain profile through the existing registry with server-only assessment authority",()=>{
-  const sets=[backtrackingExperiments,sqlExperiments,representationExperiments,oopExperiments,dbmsExperiments,weightedGrowthExperiments,translationUnitExperiments,successivePercentageExperiments,fixedWindowExperiments,variableWindowExperiments,windowFrequencyExperiments,cppObjectLifetimeExperiments,dnsResolutionExperiments,cppRAIIExperiments,dnsSiblingExperiments,kahnGraphExperiments,sqlGroupCountExperiments,pythonGeneratorExperiments,cIntegerPromotionsExperiments,breakEvenExperiments,pythonReferenceExperiments,javaReferenceExperiments,computationalThinkingExperiments,cStringExperiments,tcpAckExperiments,directionExperiments];
+  const sets=[backtrackingExperiments,dsaSearchExperiments,dsaPrefixExperiments,sqlExperiments,representationExperiments,oopExperiments,dbmsExperiments,weightedGrowthExperiments,translationUnitExperiments,successivePercentageExperiments,fixedWindowExperiments,variableWindowExperiments,windowFrequencyExperiments,cppObjectLifetimeExperiments,dnsResolutionExperiments,cppRAIIExperiments,dnsSiblingExperiments,kahnGraphExperiments,sqlGroupCountExperiments,pythonGeneratorExperiments,cIntegerPromotionsExperiments,breakEvenExperiments,pythonReferenceExperiments,javaReferenceExperiments,computationalThinkingExperiments,cStringExperiments,tcpAckExperiments,directionExperiments];
   const expected=Object.keys(Object.assign({},...sets)).sort();
   expect(Object.keys(capabilityProfiles()).sort()).toEqual(expected);
   for(const [lessonId,profile] of Object.entries(capabilityProfiles())){
