@@ -15,7 +15,7 @@ import re
 
 from app.services.question_release import digest
 
-SERVICE_VERSION = "question-independent-verifier.v2-exact"
+SERVICE_VERSION = "question-independent-verifier.v3-exact"
 NUM = r"[-+]?\d{1,9}(?:\.\d{1,6})?"
 PLACEHOLDER = re.compile(r"\s*(?:option|choice)\s*\d+\s*", re.I)
 
@@ -204,6 +204,11 @@ def exact_oracle(prompt: object) -> Oracle | None:
                       "Binary search halves the remaining sorted search interval each iteration, so its worst-case time is O(log n).",
                       ("Each comparison rules out roughly half the remaining positions.",
                        "Count how many times n can be halved before one position remains."))
+    if _match(r"which data structure is most suitable for implementing a stack\?", text):
+        return Oracle("stack_array_implementation", "Array", ("Queue", "Graph", "Tree"), "",
+                      "Among the listed choices, an array can implement the stack's last-in, first-out push and pop operations. A linked list is another valid implementation, but it is not one of these choices.",
+                      ("A stack removes the most recently added item.",
+                       "Choose the listed structure that can expose one end for both push and pop."))
     m = _match(rf"a car covers ({NUM}) km in ({NUM}) hours?\. speed\?", text)
     if m:
         distance, hours = map(_number, m.groups())
@@ -302,6 +307,10 @@ def _option_value(text: object, oracle: Oracle):
         canonical = {"o(1)": "O(1)", "o(logn)": "O(log n)",
                      "o(n)": "O(n)", "o(nlogn)": "O(n log n)"}
         return canonical.get(normalized)
+    if oracle.kind == "stack_array_implementation":
+        normalized = text.casefold()
+        canonical = {"array": "Array", "queue": "Queue", "graph": "Graph", "tree": "Tree"}
+        return canonical.get(normalized)
     if isinstance(oracle.answer, str):
         if oracle.kind == "net_direction":
             direction = text.casefold().replace("-", "").replace(" ", "")
@@ -337,6 +346,9 @@ def verify_payload(candidate_id: str, payload: dict) -> dict:
     parsed = [_option_value(o, oracle) for o in options]
     if any(value is None for value in parsed) or len(set(parsed)) != len(parsed):
         return {**result, "blocked_reason": "unparseable_or_equivalent_choices"}
+    if (oracle.kind == "stack_array_implementation"
+            and {value.casefold() for value in parsed} != {"array", "queue", "graph", "tree"}):
+        return {**result, "blocked_reason": "stack_implementation_choice_set_required"}
     declared = payload.get("correct_answer")
     if declared is not None and (not isinstance(declared, str)
                                  or _option_value(declared, oracle) != parsed[index]):
@@ -389,3 +401,4 @@ def propose_placeholder_patch(raw: dict) -> dict | None:
     if evidence["status"] != "passed":
         return None
     return patch
+
