@@ -256,3 +256,12 @@ it("renders duplicate removal across UNION inputs",async()=>{
   expect(screen.getByRole("status")).toHaveTextContent("Prediction matched. Distinct UNION rows: 4");
   expect(screen.getByRole("region",{name:"Combine sets and remove duplicates"})).toBeTruthy();
 });
+
+
+it("renders UNION ALL with duplicate rows intact",async()=>{
+  render(<ConceptExperiment skill="sql.union_operations" lessonId="kinetic.sql.extension.067.v3"/>);
+  fireEvent.change(await screen.findByLabelText("Predict the number of rows after UNION ALL"),{target:{value:"5"}});
+  fireEvent.click(screen.getByRole("button",{name:"Build and compare trace"}));
+  expect(screen.getByRole("status")).toHaveTextContent("Prediction matched. Rows preserved by UNION ALL: 5");
+  expect(screen.getByRole("region",{name:"Append set rows and preserve duplicates"})).toBeTruthy();
+});

@@ -155,6 +155,19 @@ export const sqlExperiments={
     ],
   },
 
+  "kinetic.sql.extension.067.v3":{
+    engine:"sqlSetUnion",
+    title:"Append set rows and preserve duplicates",
+    predictionLabel:"Predict the number of rows after UNION ALL",
+    predictionProjection:"union-row-count",
+    resultLabel:"Rows preserved by UNION ALL",
+    fields:[
+      {key:"left",label:"First query values",initial:"1,2,2"},
+      {key:"right",label:"Second query values",initial:"2,3"},
+      {key:"mode",label:"Set operation",initial:"UNION ALL",help:"UNION ALL appends every row, including duplicates across either input."},
+    ],
+  },
+
   "kinetic.sql.extension.066.v3":{
     engine:"sqlSetUnion",
     title:"Combine sets and remove duplicates",
