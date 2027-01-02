@@ -1,4 +1,4 @@
-﻿import { useState } from "react";
+import { useState } from "react";
 import api from "../services/api";
 
 export default function PercentagesAcademy() {
@@ -7,26 +7,38 @@ export default function PercentagesAcademy() {
   const [questions, setQuestions] = useState<any[]>([]);
   const [answers, setAnswers] = useState<Record<string, string>>({});
   const [report, setReport] = useState<any>(null);
+  const [error, setError] = useState<string | null>(null);
 
   const startTest = async () => {
-    const r = await (api as any).exam.start({ topic: "percentages", count: 5, duration_minutes: 10 });
-    setAttemptId(r.attempt_id);
-    setQuestions(r.questions);
-    setStep("test");
+    setError(null);
+    try {
+      const r = await (api as any).exam.start({ topic: "percentages", count: 5, duration_minutes: 10 });
+      setAttemptId(r.attempt_id);
+      setQuestions(r.questions);
+      setStep("test");
+    } catch {
+      setError("This assessment is temporarily unavailable. No attempt was started.");
+    }
   };
   const submit = async () => {
     if (!attemptId) return;
-    for (const q of questions) {
-      if (answers[q.id]) {
-        await (api as any).exam.answer({ attempt_id: attemptId, question_id: q.id, answer: answers[q.id] });
+    setError(null);
+    try {
+      for (const q of questions) {
+        if (answers[q.id]) {
+          await (api as any).exam.answer({ attempt_id: attemptId, question_id: q.id, answer: answers[q.id] });
+        }
       }
+      const r = await (api as any).exam.complete(attemptId);
+      setReport(r);
+      setStep("result");
+    } catch {
+      setError("This assessment could not be submitted. No result was recorded.");
     }
-    const r = await (api as any).exam.complete(attemptId);
-    setReport(r);
-    setStep("result");
   };
   return (
     <div className="max-w-3xl mx-auto p-6 space-y-6">
+      {error && <div role="alert" className="rounded-xl border border-amber-300 bg-amber-50 p-4 text-amber-950">{error}</div>}
       <h1 className="text-2xl font-bold">Percentages Academy</h1>
       {step === "learn" && (
         <div className="space-y-4">
