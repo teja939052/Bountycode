@@ -1,5 +1,12 @@
 # Teja frontend continuation
 
+## Next source-objective mapping batch — 2027-01-02 IST
+
+Remote base `4c544c6b940b827cb6446aa248b052d6edc3c89b`. Mapped the three existing Python exception lessons to `coding.exceptions` (catching, bare except, propagation and explicit raise), Python file reading to `coding.files`, and sequential pseudocode input/assignment/output tracing to `pseudocode.tracing`. Fixed the bubble-sort for-loop prerequisite to the canonical `coding.for_loops`. Incremented all six content versions and synchronized five matching generator definitions. The raise module still has a lesson-ID prerequisite targeting the same competency; leave it blocked pending the actual within-skill sequencing contract. No activity or assessment content, keys or approvals changed; exact non-metadata content comparison passed for all six packages.
+
+Recomputed using the same validator and taxonomy on base and current: 548 files, 544 parsed, structural clean 478→483, structural plus no semantic warnings/errors 471→476, structural plus no semantic errors 477→482. Invalid skill count 15→10, invalid prerequisite count 52→51; four schema rejects remain. Focused package, generation and cohort tests passed 133. This is metadata alignment, not evidence that the legacy placeholder simulations actually teach exceptions or that assessment references have independent supply. No production deployment or learner DB changes. Continue with remaining source-backed mappings, distinct reviewed question families and the depth/recipe/connected journey gates. Revert the batch to roll back.
+
+
 ## Assessment exposure isolation, shared choreography and journey handoff — 2027-01-02 IST
 
 Remote base `8581f9eaa4fc77a96f411069117dc2e11a328106`. Three focused implementation batches:

@@ -541,7 +541,7 @@ LESSONS += [
                       {}, ["run_tests", "submit"], assessment_ref="python.oop.inheritance.01.assess"),
         ], prerequisites=["python.oop_classes"]),
     _lesson(
-        "python.exceptions.01", PY, "Exception Handling", "repair_revision", 9,
+        "python.exceptions.01", "coding.exceptions", "Exception Handling", "repair_revision", 9,
         [
             _activity("debug", "debug", "execution_stepper", False, "Find the unhandled exception",
                       {"language": "python", "code": "result = 10 / 0"}, ["inspect", "reset"]),
@@ -549,7 +549,7 @@ LESSONS += [
                       {}, ["run_tests", "submit"], assessment_ref="python.exceptions.01.assess"),
         ]),
     _lesson(
-        "python.file_io.01", PY, "File Reading and Writing", "practice_arena", 9,
+        "python.file_io.01", "coding.files", "File Reading and Writing", "practice_arena", 9,
         [
             _activity("construct", "construct", "code_sandbox", True, "Read lines from a file",
                       {}, ["run_tests", "submit"], assessment_ref="python.file_io.01.assess"),
@@ -861,7 +861,7 @@ LESSONS += [
 # ───────── Pseudocode and debugging ─────────
 LESSONS += [
     _lesson(
-        "pseudocode.sequential.01", "pseudocode.foundations", "Sequential Pseudocode", "discovery_lab", 7,
+        "pseudocode.sequential.01", "pseudocode.tracing", "Sequential Pseudocode", "discovery_lab", 7,
         [
             _activity("explore", "discover", "numerical_entry", False, "Read sequential steps",
                       {"steps": ["input x", "compute y = x*2", "output y"], "mode": "sequential"}, ["step_forward", "reset"]),
