@@ -36,3 +36,16 @@ it.each([
  expect(screen.getByRole("status")).toHaveTextContent("Prediction matched.");
  expect(screen.getByRole("status")).toHaveTextContent(result);
 });
+
+it("teaches ARP resolving the gateway MAC for a remote IP packet",async()=>{
+ render(<ConceptExperiment skill="networking.ip_addressing" lessonId="kinetic.cn.005.v2"/>);
+ fireEvent.change(await screen.findByLabelText("Predict resolved next-hop MAC"),{target:{value:"02:00:00:00:00:01"}});
+ fireEvent.click(screen.getByRole("button",{name:"Build and compare trace"}));
+ expect(screen.getByRole("status")).toHaveTextContent("Resolved MAC: 02:00:00:00:00:01");
+ fireEvent.click(screen.getByRole("button",{name:"Next"}));
+ expect(screen.getByText(/resolve the gateway's local interface/)).toBeInTheDocument();
+ fireEvent.click(screen.getByRole("button",{name:"Next"}));
+ fireEvent.click(screen.getByRole("button",{name:"Next"}));
+ expect(screen.getByText("IP destination")).toBeInTheDocument();
+ expect(screen.getByText("203.0.113.9")).toBeInTheDocument();
+});
