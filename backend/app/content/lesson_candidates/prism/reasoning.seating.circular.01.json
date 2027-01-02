@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "lesson_id": "reasoning.seating.circular.01",
-  "content_version": 2,
+  "content_version": 3,
   "skill_id": "reasoning.seating_arrangements",
   "title": "Circular arrangement with opposite seats",
   "estimated_minutes": 20,
@@ -365,7 +365,36 @@
             }
           ],
           "model_name": "Circular arrangement with opposite seats",
-          "presentation_recipe": "constraint_board"
+          "presentation_recipe": "constraint_board",
+          "contrast_cases": [
+            {
+              "label": "Remove the clockwise-next clue",
+              "entities": [
+                "A",
+                "B",
+                "C",
+                "D"
+              ],
+              "seats": [
+                0,
+                1,
+                2,
+                3
+              ],
+              "constraints": [
+                {
+                  "kind": "fixed",
+                  "entity": "A",
+                  "seat": 0
+                },
+                {
+                  "kind": "opposite",
+                  "left": "A",
+                  "right": "C"
+                }
+              ]
+            }
+          ]
         },
         "presentation_recipe": "constraint_board",
         "response_mode": "arrange_and_explain",
@@ -397,35 +426,7 @@
             "left": "B",
             "right": "C"
           }
-        ],
-        "contrast_inputs": {
-          "entities": [
-            "A",
-            "B",
-            "C",
-            "D"
-          ],
-          "seats": [
-            0,
-            1,
-            2,
-            3
-          ],
-          "constraints": [
-            {
-              "kind": "fixed",
-              "entity": "A",
-              "seat": 0
-            },
-            {
-              "kind": "opposite",
-              "left": "A",
-              "right": "C"
-            }
-          ],
-          "model_name": "Circular arrangement with opposite seats",
-          "presentation_recipe": "constraint_board"
-        }
+        ]
       },
       "allowed_actions": [
         "assign",
@@ -587,7 +588,7 @@
       "prd_section": "H3.3/I3.3/J1",
       "named_model": "Circular arrangement with opposite seats",
       "proposed_canonical_skill": "reasoning.seating_arrangements",
-      "previous_version": 1,
+      "previous_version": 2,
       "existing_skill_preserved": true,
       "source_provenance": "Original formative teaching design aligned to pinned PRD; pattern relevant only; no employer attribution.",
       "learning_mode": "formative_only",
