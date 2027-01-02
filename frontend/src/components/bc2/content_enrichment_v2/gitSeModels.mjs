@@ -7,6 +7,11 @@ const subjects={a:'init',b:'validate',c:'tests'};
 const step=(title,detail,values)=>({title,detail,cells:Object.entries(values).map(([label,value])=>({label,value:String(value)}))});
 const trace=(title,before,detail,after,result)=>({frames:[step(title,'Inspect the bounded fixture before the operation.',before),step('Observe outcome',detail,after)],result});
 export const gitSeModels={
+ gitSe005(input){
+  const history=choice(input.history,['linear','diverged']);
+  const diverged=history==='diverged';
+  return {frames:[step('Inspect branch ancestry',diverged?'Main and feature each contain a commit absent from the other branch.':'Main is an ancestor of feature.',{Main:diverged?'B':'A',Feature:'C',Common:'A'}),step('Integrate feature',diverged?'A successful non-fast-forward merge creates a commit with both tips as parents.':'A fast-forward can move main to C without creating a merge commit.',{Main:diverged?'M':'C',Parents:diverged?'B, C':'A',Feature:'C'})],result:diverged?'merge commit':'fast-forward'};
+ },
  gitSe004(input){
   const action=choice(input.action,['create','commit']);
   const frames=[step('Start from shared history','Both branch names initially refer to the same existing commit; no file history is copied.',{main:'A',feature:'A'}),step(action==='commit'?'Commit on feature':'Create feature branch',action==='commit'?'The checked-out feature branch advances to B, whose parent is A. Main still points to A.':'The new feature name points to the same commit as main.',{main:'A',feature:action==='commit'?'B':'A',parent:action==='commit'?'A':'unchanged'})];
