@@ -60,3 +60,41 @@ async def test_user_progress_uses_owned_gamification_projection(monkeypatch):
     assert result["xp_earned_today"] == 40
     assert result["total_xp"] == 250
     assert result["badges"] == ["first-pass"]
+
+
+@pytest.mark.asyncio
+async def test_user_progress_uses_unpaginated_completed_count(monkeypatch):
+    user_id = UUID("00000000-0000-0000-0000-000000000018")
+
+    class ProgressRepository:
+        def __init__(self, session):
+            pass
+
+        async def count_completed_modules_by_user(self, requested_user_id):
+            assert requested_user_id == user_id
+            return 137
+
+    class ModuleRepository:
+        def __init__(self, session):
+            pass
+
+        async def count(self, *, filters):
+            return 200
+
+    class Session:
+        async def get(self, model, requested_user_id):
+            return None
+
+        async def execute(self, statement):
+            return type("Result", (), {"scalar_one": lambda self: 0})()
+
+    monkeypatch.setattr(learning_modules, "UserLearningProgressRepository", ProgressRepository)
+    monkeypatch.setattr(learning_modules, "LearningModuleRepository", ModuleRepository)
+
+    result = await learning_modules.get_user_progress(
+        user={"id": str(user_id)},
+        session=Session(),
+    )
+
+    assert result["completed_modules"] == 137
+    assert result["overall_progress_pct"] == 68.5
