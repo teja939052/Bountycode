@@ -155,6 +155,18 @@ export const sqlExperiments={
     ],
   },
 
+  "kinetic.sql.extension.076.v3":{
+    engine:"sqlDelete",
+    title:"Delete rows selected by WHERE",
+    predictionLabel:"Predict rows removed by DELETE",
+    predictionProjection:"deleted-row-count",
+    resultLabel:"Rows removed",
+    fields:[
+      {key:"rows",label:"Current ID:value rows",initial:"1:expired,2:active,3:cancelled"},
+      {key:"whereId",label:"WHERE ID (or ALL for no WHERE)",initial:"1",help:"A numeric ID targets matching rows; ALL represents a DELETE with no WHERE and removes every row."},
+    ],
+  },
+
   "kinetic.sql.extension.075.v3":{
     engine:"sqlUpdate",
     title:"Update rows selected by WHERE",

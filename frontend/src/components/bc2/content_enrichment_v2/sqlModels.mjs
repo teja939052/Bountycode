@@ -405,4 +405,23 @@ function sqlUpdate(input){
   return {frames,result:affected.length,rows:updated};
 }
 
-export const sqlModels={sqlLag,sqlWindowFrame,sqlTopN,sqlRecursiveNumbers,sqlScalarSubquery,sqlInSubquery,sqlDerivedTable,sqlNamedCte,sqlExists,sqlCorrelatedMean,sqlAll,sqlSetUnion,sqlPrimaryKey,sqlForeignKey,sqlUniqueConstraint,sqlCheckConstraint,sqlInsertExplicit,sqlUpdate};
+function sqlDelete(input){
+  const raw=String(input.rows??"").trim(),entries=raw?raw.split(","):[];
+  if(!entries.length||entries.length>32)throw Error("Use 1–32 id:value rows.");
+  const rows=entries.map((entry,index)=>{
+    const fields=entry.trim().split(":");
+    if(fields.length!==2||!/^[A-Za-z0-9_-]{1,24}$/.test(fields[1].trim()))throw Error("Use id:value rows.");
+    return {id:whole(fields[0],-100000,100000),value:fields[1].trim(),order:index+1};
+  });
+  if(new Set(rows.map(row=>row.id)).size!==rows.length)throw Error("Row IDs must be unique.");
+  const target=String(input.whereId??"").trim(),all=target.toUpperCase()==="ALL",targetId=all?null:whole(target,-100000,100000);
+  const deleted=rows.filter(row=>all||row.id===targetId),remaining=rows.filter(row=>!all&&row.id!==targetId);
+  const statement=all?"No WHERE clause; every row is targeted.":`WHERE id = ${targetId}; only matching rows are targeted.`;
+  const frames=[
+    frame("Choose DELETE targets",statement,rows.map(row=>({id:row.order,rowId:row.id,value:row.value,action:deleted.includes(row)?"delete":"keep"}))),
+    frame("Apply DELETE",deleted.length?`Remove ${deleted.length} matching row(s).`:"No row matches the WHERE condition; zero rows are removed.",remaining.map(row=>({id:row.order,rowId:row.id,value:row.value}))),
+  ];
+  return {frames,result:deleted.length,rows:remaining,deleted};
+}
+
+export const sqlModels={sqlLag,sqlWindowFrame,sqlTopN,sqlRecursiveNumbers,sqlScalarSubquery,sqlInSubquery,sqlDerivedTable,sqlNamedCte,sqlExists,sqlCorrelatedMean,sqlAll,sqlSetUnion,sqlPrimaryKey,sqlForeignKey,sqlUniqueConstraint,sqlCheckConstraint,sqlInsertExplicit,sqlUpdate,sqlDelete};

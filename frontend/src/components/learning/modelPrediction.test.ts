@@ -364,3 +364,16 @@ it("updates matching rows, reports zero matches, and shows no-WHERE targeting al
  expect(all.rows.map(row=>row.price)).toEqual([25,25]);
  expect(all.frames[0].detail).toContain("No WHERE clause");
 });
+
+
+it("deletes targeted rows, reports zero matches, and shows no-WHERE deletion",()=>{
+ const targeted=runLab("sqlDelete",{rows:"1:expired,2:active,3:cancelled",whereId:"1"});
+ expect(targeted.result).toBe(1);
+ expect(targeted.deleted.map(row=>row.id)).toEqual([1]);
+ expect(targeted.rows.map(row=>row.id)).toEqual([2,3]);
+ const none=runLab("sqlDelete",{rows:"1:expired,2:active",whereId:"9"});
+ expect(none.result).toBe(0);
+ const all=runLab("sqlDelete",{rows:"1:expired,2:active",whereId:"ALL"});
+ expect(all.result).toBe(2);
+ expect(all.rows).toEqual([]);
+});

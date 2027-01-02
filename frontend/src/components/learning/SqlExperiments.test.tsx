@@ -337,3 +337,12 @@ it("renders targeted UPDATE behavior",async()=>{
   expect(screen.getByRole("status")).toHaveTextContent("Prediction matched. Rows changed: 1");
   expect(screen.getByRole("region",{name:"Update rows selected by WHERE"})).toBeTruthy();
 });
+
+
+it("renders targeted DELETE behavior",async()=>{
+  render(<ConceptExperiment skill="sql.queries" lessonId="kinetic.sql.extension.076.v3"/>);
+  fireEvent.change(await screen.findByLabelText("Predict rows removed by DELETE"),{target:{value:"1"}});
+  fireEvent.click(screen.getByRole("button",{name:"Build and compare trace"}));
+  expect(screen.getByRole("status")).toHaveTextContent("Prediction matched. Rows removed: 1");
+  expect(screen.getByRole("region",{name:"Delete rows selected by WHERE"})).toBeTruthy();
+});
