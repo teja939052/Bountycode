@@ -115,6 +115,27 @@ def test_cross_join_teaching_trace_matches_actual_sql_pairs():
     assert [tuple(row) for row in model]==actual
     assert len(actual)==12
 
+def test_full_outer_join_trace_matches_actual_sql_reconciliation():
+    inventory=[("A",),("B",),("C",)]
+    shipments=[("B",),("C",),("D",)]
+    with sqlite3.connect(":memory:") as db:
+        db.execute("CREATE TABLE inventory(item_id TEXT NOT NULL)")
+        db.execute("CREATE TABLE shipments(item_id TEXT NOT NULL)")
+        db.executemany("INSERT INTO inventory VALUES (?)",inventory)
+        db.executemany("INSERT INTO shipments VALUES (?)",shipments)
+        actual=db.execute("SELECT i.item_id,s.item_id FROM inventory i FULL OUTER JOIN shipments s ON i.item_id=s.item_id ORDER BY COALESCE(i.item_id,s.item_id)").fetchall()
+    root=Path(__file__).resolve().parents[2]
+    engine=(root/"frontend/src/components/bc2/content_enrichment_v2/engines.mjs").as_uri()
+    proc=subprocess.run([
+        "node","--input-type=module","--eval",
+        "import fs from 'node:fs';const {runLab}=await import(process.argv[1]);"
+        "const values=JSON.parse(fs.readFileSync(0,'utf8'));"
+        "console.log(JSON.stringify(runLab('sqlJoin',values).result));",engine,
+    ],input=json.dumps({"left":"A,B,C","right":"B,C,D","mode":"FULL"}),
+       text=True,capture_output=True,check=True,timeout=15)
+    model=json.loads(proc.stdout)
+    assert [tuple(row) for row in model]==actual==[("A",None),("B","B"),("C","C"),(None,"D")]
+
 def test_reject_unknown_dialect_and_invalid_fixture():
     lab=deepcopy(next(iter(CANDIDATES["cs_sql_basics"]["formative_sql_labs"])))
     lab["sql_dialect"]="postgres"
