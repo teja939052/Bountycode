@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "lesson_id": "english.email_etiquette.01",
-  "content_version": 3,
+  "content_version": 4,
   "skill_id": "verbal.email_etiquette",
   "title": "Professional email purpose",
   "estimated_minutes": 20,
@@ -292,7 +292,29 @@
       "objective": "Reply to 'Share the budget by Monday; flag missing figures by Friday.'",
       "parameters": {
         "prompt": "Reply to 'Share the budget by Monday; flag missing figures by Friday.'",
-        "model_inputs": {},
+        "model_inputs": {
+          "message": "Share the budget by Monday; flag missing figures by Friday.",
+          "audience": "project teammate",
+          "constraints": [
+            "budget",
+            "Monday deadline",
+            "flag missing figures by Friday"
+          ],
+          "model_name": "Professional email transfer",
+          "presentation_recipe": "language_evidence",
+          "response_examples": [
+            {
+              "label": "Truthful acknowledgment",
+              "text": "I’ll check the figures and share the budget by Monday. If any are missing, I’ll flag them by Friday.",
+              "review": "Preserves the requested budget, Monday deadline, and conditional Friday notice without claiming the budget is already complete."
+            },
+            {
+              "label": "Unsupported status claim",
+              "text": "The budget is complete and no figures are missing. I’ll send it Monday.",
+              "review": "The request does not say the budget is complete or that every figure is present; those status claims are unsupported."
+            }
+          ]
+        },
         "presentation_recipe": "language_evidence",
         "response_mode": "explain",
         "mode": "sentence_construction",
