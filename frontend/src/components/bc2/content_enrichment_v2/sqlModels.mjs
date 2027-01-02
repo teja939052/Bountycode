@@ -386,4 +386,23 @@ function sqlInsertExplicit(input){
   return {frames,result:1,rows:[row]};
 }
 
-export const sqlModels={sqlLag,sqlWindowFrame,sqlTopN,sqlRecursiveNumbers,sqlScalarSubquery,sqlInSubquery,sqlDerivedTable,sqlNamedCte,sqlExists,sqlCorrelatedMean,sqlAll,sqlSetUnion,sqlPrimaryKey,sqlForeignKey,sqlUniqueConstraint,sqlCheckConstraint,sqlInsertExplicit};
+function sqlUpdate(input){
+  const raw=String(input.rows??"").trim(),entries=raw?raw.split(","):[];
+  if(!entries.length||entries.length>32)throw Error("Use 1–32 id:price rows.");
+  const rows=entries.map((entry,index)=>{
+    const fields=entry.trim().split(":");
+    if(fields.length!==2)throw Error("Use id:price rows.");
+    return {id:whole(fields[0],-100000,100000),price:whole(fields[1],-100000,100000),order:index+1};
+  });
+  if(new Set(rows.map(row=>row.id)).size!==rows.length)throw Error("Row IDs must be unique.");
+  const target=String(input.whereId??"").trim(),all=target.toUpperCase()==="ALL",targetId=all?null:whole(target,-100000,100000),nextPrice=whole(input.newPrice,-100000,100000);
+  const updated=rows.map(row=>({...row,updated:all||row.id===targetId,previousPrice:row.price,price:all||row.id===targetId?nextPrice:row.price}));
+  const affected=updated.filter(row=>row.updated),statement=all?"No WHERE clause; every row is targeted.":`WHERE id = ${targetId}; only matching rows are targeted.`;
+  const frames=[
+    frame("Choose UPDATE targets",statement,updated.map(row=>({id:row.order,rowId:row.id,oldPrice:row.previousPrice,target:row.updated?"yes":"no"}))),
+    frame("Apply SET price",affected.length?`Set price to ${nextPrice} on ${affected.length} matching row(s).`:"No row matches the WHERE condition; zero rows change.",updated.map(row=>({id:row.order,rowId:row.id,price:row.price,changed:row.updated?"yes":"no"}))),
+  ];
+  return {frames,result:affected.length,rows:updated};
+}
+
+export const sqlModels={sqlLag,sqlWindowFrame,sqlTopN,sqlRecursiveNumbers,sqlScalarSubquery,sqlInSubquery,sqlDerivedTable,sqlNamedCte,sqlExists,sqlCorrelatedMean,sqlAll,sqlSetUnion,sqlPrimaryKey,sqlForeignKey,sqlUniqueConstraint,sqlCheckConstraint,sqlInsertExplicit,sqlUpdate};

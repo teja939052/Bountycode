@@ -155,6 +155,19 @@ export const sqlExperiments={
     ],
   },
 
+  "kinetic.sql.extension.075.v3":{
+    engine:"sqlUpdate",
+    title:"Update rows selected by WHERE",
+    predictionLabel:"Predict rows changed by UPDATE",
+    predictionProjection:"updated-row-count",
+    resultLabel:"Rows changed",
+    fields:[
+      {key:"rows",label:"Current ID:price rows",initial:"1:10,2:15,3:20"},
+      {key:"whereId",label:"WHERE ID (or ALL for no WHERE)",initial:"1",help:"A numeric ID targets matching rows; ALL represents an UPDATE with no WHERE and targets every row."},
+      {key:"newPrice",label:"New price",initial:"25"},
+    ],
+  },
+
   "kinetic.sql.extension.074.v3":{
     engine:"sqlInsertExplicit",
     title:"Map INSERT values to explicit columns",

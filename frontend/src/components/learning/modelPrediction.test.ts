@@ -351,3 +351,16 @@ it("maps INSERT values by explicit columns independent of schema order",()=>{
  expect(()=>runLab("sqlInsertExplicit",{schemaColumns:"id,name,price",columns:"id,id",values:"1,2"})).toThrow("columns must be unique");
  expect(()=>runLab("sqlInsertExplicit",{schemaColumns:"id,name,price",columns:"name,id",values:"Pen"})).toThrow("one value for each");
 });
+
+
+it("updates matching rows, reports zero matches, and shows no-WHERE targeting all",()=>{
+ const targeted=runLab("sqlUpdate",{rows:"1:10,2:15,3:20",whereId:"1",newPrice:"25"});
+ expect(targeted.result).toBe(1);
+ expect(targeted.rows.map(row=>row.price)).toEqual([25,15,20]);
+ const none=runLab("sqlUpdate",{rows:"1:10,2:15",whereId:"9",newPrice:"25"});
+ expect(none.result).toBe(0);
+ const all=runLab("sqlUpdate",{rows:"1:10,2:15",whereId:"ALL",newPrice:"25"});
+ expect(all.result).toBe(2);
+ expect(all.rows.map(row=>row.price)).toEqual([25,25]);
+ expect(all.frames[0].detail).toContain("No WHERE clause");
+});

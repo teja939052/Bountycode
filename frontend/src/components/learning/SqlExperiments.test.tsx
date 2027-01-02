@@ -328,3 +328,12 @@ it("renders explicit INSERT column mapping",async()=>{
   expect(screen.getByRole("status")).toHaveTextContent("Prediction matched. Rows inserted by the teaching model: 1");
   expect(screen.getByRole("region",{name:"Map INSERT values to explicit columns"})).toBeTruthy();
 });
+
+
+it("renders targeted UPDATE behavior",async()=>{
+  render(<ConceptExperiment skill="sql.queries" lessonId="kinetic.sql.extension.075.v3"/>);
+  fireEvent.change(await screen.findByLabelText("Predict rows changed by UPDATE"),{target:{value:"1"}});
+  fireEvent.click(screen.getByRole("button",{name:"Build and compare trace"}));
+  expect(screen.getByRole("status")).toHaveTextContent("Prediction matched. Rows changed: 1");
+  expect(screen.getByRole("region",{name:"Update rows selected by WHERE"})).toBeTruthy();
+});
