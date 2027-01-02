@@ -602,3 +602,25 @@ it("checks cardinality, attribute and normalization examples",()=>{
  expect(runLab("departmentUpdate",{"design":"repeated","employees":"3","updated":"1"}).result).toBe("conflict");
  expect(runLab("departmentUpdate",{"design":"normalized","employees":"3","updated":"1"}).result).toBe("consistent");
 });
+
+it("checks closure, dependency covers and normalization criteria",()=>{
+ expect(runLab("fdClosure",{"relation":"ABC","fds":"A->B,B->C","start":"A","target":"C","mode":"closure"}).result).toBe("ABC");
+ expect(runLab("fdClosure",{"relation":"ABC","fds":"","start":"AB","target":"A","mode":"implied"}).result).toBe("implied");
+ expect(runLab("fdClosure",{"relation":"ABC","fds":"A->B","start":"AC","target":"BC","mode":"implied"}).result).toBe("implied");
+ expect(runLab("fdClosure",{"relation":"ABC","fds":"A->B","start":"B","target":"A","mode":"implied"}).result).toBe("not implied");
+ expect(runLab("fdClosure",{"relation":"SCG","fds":"SC->G","start":"SC","target":"G","mode":"full"}).result).toBe("full");
+ expect(runLab("fdClosure",{"relation":"SCG","fds":"S->G","start":"SC","target":"G","mode":"full"}).result).toBe("partial");
+ expect(runLab("fdNormalForm",{"relation":"SCN","fds":"S->N","mode":"2nf"}).result).toBe("violated");
+ expect(runLab("fdNormalForm",{"relation":"EDN","fds":"E->D,D->N","mode":"3nf"}).result).toBe("violated");
+ expect(runLab("fdCover",{"relation":"ABC","fds":"A->BC","mode":"split"}).result).toBe("A->B,A->C");
+ expect(runLab("fdCover",{"relation":"ABC","fds":"A->C,AB->C","mode":"remove-attribute","index":"2","attribute":"B"}).result).toBe("A->C,A->C");
+ expect(runLab("fdCover",{"relation":"ABC","fds":"AB->C","mode":"remove-attribute","index":"1","attribute":"B"}).result).toBe("AB->C");
+ expect(runLab("fdCover",{"relation":"ABC","fds":"A->B,B->C,A->C","mode":"remove-fd","index":"3"}).result).toBe("A->B,B->C");
+ expect(runLab("fdDecomposition",{"relation":"ABC","fds":"A->B","left":"AB","right":"AC","mode":"lossless"}).result).toBe("lossless");
+ expect(runLab("fdDecomposition",{"relation":"ABC","fds":"","left":"AB","right":"AC","mode":"lossless"}).result).toBe("lossy");
+ expect(runLab("spuriousJoin",{"rows":"a:b1:c1,a:b2:c2"}).result).toBe(2);
+ expect(runLab("fdDecomposition",{"relation":"ABC","fds":"A->B,B->C","left":"AB","right":"BC","mode":"preserved"}).result).toBe("preserved");
+ expect(runLab("fdDecomposition",{"relation":"ABC","fds":"AB->C,C->B","left":"AC","right":"BC","mode":"preserved"}).result).toBe("not preserved");
+ expect(runLab("fdNormalForm",{"relation":"ABC","fds":"AB->C,C->B","mode":"3nf"}).result).toBe("satisfied");
+ expect(runLab("fdNormalForm",{"relation":"ABC","fds":"AB->C,C->B","mode":"bcnf"}).result).toBe("violated");
+});
