@@ -1423,3 +1423,11 @@ def test_percentage_preview_respects_environment_and_quarantine(monkeypatch):
     assert lesson_access.preview_enabled() is True
     monkeypatch.setattr(curriculum_quarantine, "is_servable", lambda _lesson_id: False)
     assert resolve_preview("prism-preview.aptitude.successive_percentage.01") is None
+
+
+def test_mixture_equal_concentration_exception_to_unequal_weights():
+    package = _load("aptitude.mixtures.alligation.01")
+    assert package is not None
+    states = quantitative_model("mixture", {"volumes": [2, 7], "concentrations": [30, 30], "volume_unit": "L"})
+    assert next(state["value"] for state in states if state["label"] == "Combined concentration (percent)") == "30"
+    assert "both concentrations are equal" in package.activities[6].hints[1]
