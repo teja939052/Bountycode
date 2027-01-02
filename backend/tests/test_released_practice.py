@@ -103,3 +103,24 @@ async def test_revoked_release_is_not_returned(monkeypatch,state):
     with pytest.raises(HTTPException) as exc:
         await practice._owned(session,user,row.id)
     assert exc.value.status_code==404
+
+
+def test_recovered_hint_guard_and_persisted_answer_visual_gate(state):
+    row, q, _, _ = state
+    q.update(assessment_only=False, trust_status="TRUSTED", serving_status="PUBLISHED")
+    q["hints"] = ["2", "Check divisibility.", "Correct answer: A.", "Divide by two."]
+    frames = [{"layout": "relation", "caption": f"Frame {i}",
+               "cells": [{"label": "Step", "value": str(i)}]} for i in range(4)]
+    q["practice_visuals"] = {"version": "practice-visual-v2", "review_status": "HUMAN_REVIEWED",
+                             "neutral": [frames[0]], "hints": [[f] for f in frames],
+                             "solution": None, "solution_sequence": [frames[0]]}
+    row.hints_used = {"count": 1}
+    row.step_results = {"verdict": {"status": "accepted", "correct": True}}
+    view = practice._view(row, q)
+    assert view["hints"] == ["Check divisibility."]
+    assert view["hints_remaining"] == 1
+    assert view["visuals"]["hints"] == [frames[1]]
+    assert "solution_sequence" not in view["visuals"]
+    row.completed = True
+    row.step_results["submission"] = {"operation_id": "op", "option_id": "0"}
+    assert practice._view(row, q)["visuals"]["solution_sequence"] == [frames[0]]

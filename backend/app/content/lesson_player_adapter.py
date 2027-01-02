@@ -7,6 +7,7 @@ from copy import deepcopy
 from typing import Any
 from app.content.lesson_access import lesson_skill_id
 from app.content.lesson_example_visual import example_visual
+from app.services.formative_hints import formative_hint_ladder
 
 
 DSA_LANGUAGES = ("c", "cpp", "python", "java")
@@ -42,7 +43,7 @@ def project_language_lenses(lenses: Any) -> dict[str, Any]:
                             "teaching_cases": [{k: case[k] for k in keys} for case in cases]}
     return result
 
-def _choice(item: dict, number: int, prefix: str) -> dict:
+def _choice(item: dict, number: int, prefix: str, *, guard_hints=False) -> dict:
     options = item.get("options")
     key = item.get("correct_index")
     if not isinstance(options, list) or len(options) < 2 or type(key) is not int or not 0 <= key < len(options):
@@ -55,7 +56,7 @@ def _choice(item: dict, number: int, prefix: str) -> dict:
         "step_number": number, "step_type": "practice", "title": prompt,
         "prompt": prompt, "options": ["None" if x is None else str(x) for x in options],
         "correct_index": key, "explanation": item.get("explanation") or "",
-        "hints": [x for x in item.get("hints", []) if isinstance(x, str)],
+        "hints": formative_hint_ladder(item) if guard_hints else [x for x in item.get("hints", []) if isinstance(x, str)],
     }
 
 def project_sql_labs(raw: Any, lesson_id: str, start: int) -> list[dict]:
@@ -138,7 +139,7 @@ def adapt_for_lesson_player(raw: dict[str, Any], slug: str) -> dict[str, Any]:
             raise ValueError("Reference teaching cases must match their language lens")
         steps[-1]["language_lenses"] = lenses
     for item in raw.get("interactive_practice", []):
-        steps.append(_choice(item, len(steps)+1, "practice"))
+        steps.append(_choice(item, len(steps)+1, "practice", guard_hints=True))
     steps.extend(project_sql_labs(raw.get("formative_sql_labs"), lesson_id, len(steps)+1))
     if raw.get("planning_id"):
         transfer = raw.get("transfer_task")
