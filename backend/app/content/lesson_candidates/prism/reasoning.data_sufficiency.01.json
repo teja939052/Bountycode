@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "lesson_id": "reasoning.data_sufficiency.01",
-  "content_version": 3,
+  "content_version": 4,
   "skill_id": "reasoning.data_sufficiency",
   "title": "Data sufficiency with separate statements",
   "estimated_minutes": 20,
@@ -28,7 +28,28 @@
             "y=4"
           ],
           "model_name": "Data sufficiency with separate statements",
-          "presentation_recipe": "reasoning_evidence"
+          "presentation_recipe": "reasoning_evidence",
+          "sufficiency_model": {
+            "domain": "positive_integers",
+            "variables": [
+              "x",
+              "y"
+            ],
+            "query": "x",
+            "statements": [
+              {
+                "kind": "sum_equals",
+                "left": "x",
+                "right": "y",
+                "total": 10
+              },
+              {
+                "kind": "equals",
+                "variable": "y",
+                "value": 4
+              }
+            ]
+          }
         },
         "presentation_recipe": "reasoning_evidence",
         "response_mode": "select_and_explain",
@@ -83,7 +104,28 @@
             "y=4"
           ],
           "model_name": "Data sufficiency with separate statements",
-          "presentation_recipe": "reasoning_evidence"
+          "presentation_recipe": "reasoning_evidence",
+          "sufficiency_model": {
+            "domain": "positive_integers",
+            "variables": [
+              "x",
+              "y"
+            ],
+            "query": "x",
+            "statements": [
+              {
+                "kind": "sum_equals",
+                "left": "x",
+                "right": "y",
+                "total": 10
+              },
+              {
+                "kind": "equals",
+                "variable": "y",
+                "value": 4
+              }
+            ]
+          }
         },
         "presentation_recipe": "reasoning_evidence",
         "response_mode": "explain",
@@ -126,7 +168,28 @@
             "y=4"
           ],
           "model_name": "Data sufficiency with separate statements",
-          "presentation_recipe": "reasoning_evidence"
+          "presentation_recipe": "reasoning_evidence",
+          "sufficiency_model": {
+            "domain": "positive_integers",
+            "variables": [
+              "x",
+              "y"
+            ],
+            "query": "x",
+            "statements": [
+              {
+                "kind": "sum_equals",
+                "left": "x",
+                "right": "y",
+                "total": 10
+              },
+              {
+                "kind": "equals",
+                "variable": "y",
+                "value": 4
+              }
+            ]
+          }
         },
         "presentation_recipe": "reasoning_evidence",
         "response_mode": "explain",
@@ -169,7 +232,28 @@
             "y=4"
           ],
           "model_name": "Data sufficiency with separate statements",
-          "presentation_recipe": "reasoning_evidence"
+          "presentation_recipe": "reasoning_evidence",
+          "sufficiency_model": {
+            "domain": "positive_integers",
+            "variables": [
+              "x",
+              "y"
+            ],
+            "query": "x",
+            "statements": [
+              {
+                "kind": "sum_equals",
+                "left": "x",
+                "right": "y",
+                "total": 10
+              },
+              {
+                "kind": "equals",
+                "variable": "y",
+                "value": 4
+              }
+            ]
+          }
         },
         "presentation_recipe": "reasoning_evidence",
         "response_mode": "explain",
@@ -212,7 +296,28 @@
             "y=4"
           ],
           "model_name": "Data sufficiency with separate statements",
-          "presentation_recipe": "reasoning_evidence"
+          "presentation_recipe": "reasoning_evidence",
+          "sufficiency_model": {
+            "domain": "positive_integers",
+            "variables": [
+              "x",
+              "y"
+            ],
+            "query": "x",
+            "statements": [
+              {
+                "kind": "sum_equals",
+                "left": "x",
+                "right": "y",
+                "total": 10
+              },
+              {
+                "kind": "equals",
+                "variable": "y",
+                "value": 4
+              }
+            ]
+          }
         },
         "presentation_recipe": "reasoning_evidence",
         "response_mode": "explain",
@@ -243,7 +348,41 @@
       "objective": "Positive integers m,n: statement 1 m+n=12; statement 2 m=7. Which determines m?",
       "parameters": {
         "prompt": "Positive integers m,n: statement 1 m+n=12; statement 2 m=7. Which determines m?",
-        "model_inputs": {},
+        "model_inputs": {
+          "domain": "positive integers",
+          "variables": [
+            "m",
+            "n"
+          ],
+          "query": "m",
+          "statements": [
+            "m+n=12",
+            "m=7"
+          ],
+          "model_name": "Separate versus combined sufficiency",
+          "presentation_recipe": "reasoning_evidence",
+          "sufficiency_model": {
+            "domain": "positive_integers",
+            "variables": [
+              "m",
+              "n"
+            ],
+            "query": "m",
+            "statements": [
+              {
+                "kind": "sum_equals",
+                "left": "m",
+                "right": "n",
+                "total": 12
+              },
+              {
+                "kind": "equals",
+                "variable": "m",
+                "value": 7
+              }
+            ]
+          }
+        },
         "presentation_recipe": "reasoning_evidence",
         "response_mode": "explain",
         "mode": "sentence_construction",
@@ -286,7 +425,28 @@
             "y=4"
           ],
           "model_name": "Data sufficiency with separate statements",
-          "presentation_recipe": "reasoning_evidence"
+          "presentation_recipe": "reasoning_evidence",
+          "sufficiency_model": {
+            "domain": "positive_integers",
+            "variables": [
+              "x",
+              "y"
+            ],
+            "query": "x",
+            "statements": [
+              {
+                "kind": "sum_equals",
+                "left": "x",
+                "right": "y",
+                "total": 10
+              },
+              {
+                "kind": "equals",
+                "variable": "y",
+                "value": 4
+              }
+            ]
+          }
         },
         "presentation_recipe": "reasoning_evidence",
         "response_mode": "explain",
@@ -324,7 +484,7 @@
       "prd_section": "H3.3/I3.3/J1",
       "named_model": "Data sufficiency with separate statements",
       "proposed_canonical_skill": "reasoning.data_sufficiency",
-      "previous_version": 2,
+      "previous_version": 3,
       "existing_skill_preserved": true,
       "source_provenance": "Original formative teaching design aligned to pinned PRD; pattern relevant only; no employer attribution.",
       "learning_mode": "formative_only",

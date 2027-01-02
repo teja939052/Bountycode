@@ -229,15 +229,36 @@ class TestDataSufficiencyReveal(unittest.TestCase):
         test_data_sufficiency_separates_statements_and_combination()
 
 
-def test_syllogism_transfer_prompt_matches_its_membership_model():
-    package = _load("reasoning.syllogisms.01")
+def test_causal_candidate_shows_alternative_graphs_after_prediction():
+    package = _load("reasoning.prism.causal.01")
     assert package is not None
-    predict = next(a for a in package.activities if a.personalization_metadata.get("golden_stage") == "Predict")
-    assert predict.objective == "All A are B, and some B are C. Must some A be C?"
-    transfer = next(a for a in package.activities if a.personalization_metadata.get("golden_stage") == "Transfer")
-    expected = "All reviewers are staff; some staff are external. Must some reviewers be external?"
-    model = transfer.parameters["model_inputs"]
-    assert transfer.objective == expected
-    assert transfer.parameters["prompt"] == expected
-    assert model["premises"] == ["All reviewers are staff", "Some staff are external"]
-    assert model["query"] == "Some reviewers are external"
+    feel = package.activities[0]
+    feel_step = {"id": "prism-preview.causal_feel", "title": "Feel",
+                 "simulation_parameters": feel.parameters}
+    state, error = check_action(feel_step, None, "prism_commit", {
+        "prism_step_id": feel_step["id"], "prism_response": "Association is not enough",
+        "selected_option_id": "no",
+    })
+    assert error is None
+    assert all("visual" not in frame for frame in state["view"]["evidence_frames"])
+
+    predict = package.activities[2]
+    predict_step = {"id": "prism-preview.causal_predict", "title": "Predict",
+                    "simulation_parameters": predict.parameters}
+    state, error = check_action(predict_step, None, "prism_commit", {
+        "prism_step_id": predict_step["id"], "prism_response": "Experience may explain both",
+    })
+    assert error is None
+    graphs = [frame["visual"] for frame in state["view"]["evidence_frames"] if frame.get("visual")]
+    assert [graph["kind"] for graph in graphs] == ["network", "network"]
+    first_edges = {(edge["from"], edge["to"]) for edge in graphs[0]["edges"]}
+    second_edges = {(edge["from"], edge["to"]) for edge in graphs[1]["edges"]}
+    assert ("confounder", "treatment") in first_edges & second_edges
+    assert ("confounder", "outcome") in first_edges & second_edges
+    assert ("treatment", "outcome") in first_edges
+    assert ("treatment", "outcome") not in second_edges
+
+
+class TestCausalReasoningReveal(unittest.TestCase):
+    def test_causal_alternatives_are_visualized_after_prediction(self):
+        test_causal_candidate_shows_alternative_graphs_after_prediction()

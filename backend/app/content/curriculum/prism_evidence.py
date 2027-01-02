@@ -175,7 +175,31 @@ def evidence_frames(parameters, *, reveal_reasoning_models=False):
             displacement=root if root*root==squared else f"sqrt({squared})"
             return out+[frame("Compare accumulated travel and straight-line distance.",[("Travel",f"{distance} {unit}"),("Displacement",f"{displacement} {unit}")],"flow")]
         if "observations" in model:
-            return [frame("Keep observed facts separate from proposed cause.",[(f"Observation {i+1}",x) for i,x in enumerate(model["observations"])],"relation"),frame("Evaluate the causal interpretation and competing explanations.",[("Claim",model["claim"])],"relation")]
+            facts = frame("Keep observed facts separate from the proposed cause.",
+                          [(f"Observation {i+1}",x) for i,x in enumerate(model["observations"])] +
+                          [("Claim to evaluate",model["claim"])], "relation")
+            variables = model.get("causal_variables")
+            if not isinstance(variables, dict) or set(variables) != {"treatment", "confounder", "outcome"}:
+                return [facts, frame("Compare the claim with plausible alternative explanations.",[("Reminder","Association alone does not identify a causal effect.")],"relation")]
+            if not reveal_reasoning_models:
+                return [facts]
+            labels = [variables[key] for key in ("treatment", "confounder", "outcome")]
+            if any(not isinstance(label,str) or not label.strip() or len(label)>80 for label in labels):
+                return [facts]
+            nodes = [
+                {"id":"treatment","label":labels[0],"x":55,"y":105},
+                {"id":"confounder","label":labels[1],"x":180,"y":40},
+                {"id":"outcome","label":labels[2],"x":305,"y":105},
+            ]
+            first_edges = [{"from":"confounder","to":"treatment"},{"from":"confounder","to":"outcome"},{"from":"treatment","to":"outcome"}]
+            second_edges = first_edges[:2]
+            return [facts,
+                frame("One compatible explanation includes a treatment effect and a confounder.",
+                    [("Relationships",f"{labels[1]} is associated with {labels[0]} and {labels[2]}; {labels[0]} may also affect {labels[2]}.")],
+                    "relation",{"kind":"network","label":"Possible direct effect plus confounding","nodes":nodes,"edges":first_edges,"directed":True}),
+                frame("An alternative has experience explain the association without a direct treatment effect.",
+                    [("Relationships",f"{labels[1]} is associated with {labels[0]} and {labels[2]}; no {labels[0]} → {labels[2]} edge is asserted.")],
+                    "relation",{"kind":"network","label":"Confounding-only alternative","nodes":nodes,"edges":second_edges,"directed":True})]
         if "premises" in model:
             frames = [frame("Treat each premise as a constraint, not a claim of existence.",[(f"Premise {i+1}",x) for i,x in enumerate(model["premises"])],"relation"),frame("Commit whether the premises force the query before exploring example worlds.",[("Query",model["query"]),("Assumption",model["universe_note"])],"relation")]
             syllogism = model.get("membership_model")

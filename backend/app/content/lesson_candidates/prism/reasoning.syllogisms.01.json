@@ -141,9 +141,9 @@
       "widget_id": "language_lab",
       "simulation_engine_id": null,
       "scored": false,
-      "objective": "All A are B, and some B are C. Must some A be C?",
+      "objective": "From all A are B and no B are C, determine whether any A may be C.",
       "parameters": {
-        "prompt": "All A are B, and some B are C. Must some A be C?",
+        "prompt": "From all A are B and no B are C, determine whether any A may be C.",
         "model_inputs": {
           "premises": [
             "All A are B",
@@ -315,9 +315,9 @@
       "widget_id": "language_lab",
       "simulation_engine_id": null,
       "scored": false,
-      "objective": "All reviewers are staff; some staff are external. Must some reviewers be external?",
+      "objective": "All reviewers are staff; no staff are external. Can a reviewer be external?",
       "parameters": {
-        "prompt": "All reviewers are staff; some staff are external. Must some reviewers be external?",
+        "prompt": "All reviewers are staff; no staff are external. Can a reviewer be external?",
         "model_inputs": {
           "premises": [
             "All reviewers are staff",
@@ -349,7 +349,7 @@
         "response_mode": "explain",
         "mode": "sentence_construction",
         "title": "All/some/no syllogism",
-        "stimulus": "All reviewers are staff; some staff are external. Must some reviewers be external?"
+        "stimulus": "All reviewers are staff; no staff are external. Can a reviewer be external?"
       },
       "allowed_actions": [
         "submit",
@@ -440,7 +440,7 @@
       "prd_section": "H3.3/I3.3/J1",
       "named_model": "All/some/no syllogism",
       "proposed_canonical_skill": "reasoning.syllogisms",
-      "previous_version": 2,
+      "previous_version": 3,
       "existing_skill_preserved": true,
       "source_provenance": "Original formative teaching design aligned to pinned PRD; pattern relevant only; no employer attribution.",
       "learning_mode": "formative_only",
