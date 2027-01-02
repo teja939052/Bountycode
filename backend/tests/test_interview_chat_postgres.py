@@ -113,8 +113,10 @@ async def test_interview_chat_completion_retry_returns_saved_report_and_one_rewa
 
     monkeypatch.setattr(interview_chat, "chat_completion", evaluate_reply)
     monkeypatch.setattr(interview_chat, "parse_json", lambda _raw: {
-        "overall_score": 80, "breakdown": {}, "strengths": ["clear"],
-        "improvements": [], "verdict": "Good reasoning.",
+        "overall_score": 80,
+        "breakdown": {"communication": 80, "technical_depth": 80,
+                      "problem_solving": 80, "pace_and_precision": 80},
+        "strengths": ["clear"], "improvements": [], "verdict": "Good reasoning.",
     })
     async with factory.begin() as session:
         first = await interview_chat.end_session(
