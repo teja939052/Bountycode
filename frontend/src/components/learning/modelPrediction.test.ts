@@ -708,3 +708,17 @@ it("checks safe allocation, wait graph and memory replacement boundaries",()=>{
  expect(runLab("pageVictim",{mode:"second",entries:"1:1,2:1"}).result).toBe(1);
  expect(runLab("pageResidency",{mode:"fifo",capacity:"2",sequence:"1,2,3,1,2,3"}).result).toBe(6);
 });
+
+it("checks mutex-protected state, IPC, file names and isolation boundaries",()=>{
+ expect(runLab("counterUpdate",{start:"5",mode:"split"}).result).toBe(6);
+ expect(runLab("counterUpdate",{start:"5",mode:"atomic"}).result).toBe(7);
+ expect(runLab("protectedQueue",{mode:"split",initial:"2"}).result).toBe("inconsistent");
+ expect(runLab("predicateWait",{items:"0",producer:"no",wake:"spurious"}).result).toBe("wait");
+ expect(runLab("barrierArrival",{workers:"4",arrived:"4"}).result).toBe("released");
+ expect(runLab("readWriteLock",{readers:"2",writer:"no",request:"read"}).result).toBe("allowed");
+ expect(runLab("ipcTransfer",{mode:"stream",data:"ab|cde"}).result).toBe(5);
+ expect(runLab("ipcTransfer",{mode:"messages",data:"ab|cde"}).result).toBe(2);
+ expect(runLab("sharedMapping",{initial:"10",write:"20",mode:"private"}).result).toBe(10);
+ expect(runLab("fileNames",{mode:"symbolic",remove:"yes"}).result).toBe("dangling");
+ expect(runLab("journalReplay",{committed:"no",applied:"no"}).result).toBe("skip");
+});
