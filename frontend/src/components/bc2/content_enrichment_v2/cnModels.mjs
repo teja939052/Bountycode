@@ -90,7 +90,14 @@ function ttlHops(input){
 function localNextHop(input){
  const local=ipv4(input.local),destination=ipv4(input.destination),prefix=whole(input.prefix,0,32),gateway=ipv4(input.gateway);
  const same=ipBlock(local,prefix).network===ipBlock(destination,prefix).network;
- return {frames:[step("Compare subnet prefixes","The fixture uses one connected subnet and one gateway for remote destinations.",{Local:ipText(local),Destination:ipText(destination),Prefix:prefix}),step("Resolve local link target",same?"Resolve the destination IP to its link-layer address.":"Resolve the gateway IP to its link-layer address; the end-to-end IP destination remains remote.",{"Link target IP":ipText(same?destination:gateway)})],result:ipText(same?destination:gateway)};
+ const target=ipText(same?destination:gateway);
+ if(input.mode==="arp"){
+  const peerMac=String(input.peerMac??"").trim().toLowerCase(),gatewayMac=String(input.gatewayMac??"").trim().toLowerCase(),validMac=v=>/^(?:[0-9a-f]{2}:){5}[0-9a-f]{2}$/.test(v);
+  if(!validMac(peerMac)||!validMac(gatewayMac))throw Error("Use fixture MAC addresses in six-octet hexadecimal form.");
+  const mac=same?peerMac:gatewayMac;
+  return {frames:[step("Compare the destination subnet","ARP resolves an IPv4 address on the local link; remote destinations use the local gateway as the link target.",{Local:ipText(local),Destination:ipText(destination),Prefix:prefix,"Same subnet":same?"yes":"no"}),step("Select the next-hop IPv4 address",same?"The destination is local, so resolve that peer address.":"The destination is remote, so resolve the gateway's local interface, not the remote host.",{"ARP target IP":target}),step("Exchange ARP request and reply","This is a bounded fixture trace, not a live ARP request.",{"Who has":target,"Reply MAC":mac}),step("Build the local Ethernet frame","The frame addresses one local hop; the IP packet retains the end-to-end destination.",{"Destination MAC":mac,"IP destination":ipText(destination)})],result:mac};
+ }
+ return {frames:[step("Compare subnet prefixes","The fixture uses one connected subnet and one gateway for remote destinations.",{Local:ipText(local),Destination:ipText(destination),Prefix:prefix}),step("Resolve local link target",same?"Resolve the destination IP to its link-layer address.":"Resolve the gateway IP to its link-layer address; the end-to-end IP destination remains remote.",{"Link target IP":target})],result:target};
 }
 function switchForward(input){
  const mode=choice(input.mode,["learn","flood","vlan"]),incoming=whole(input.incoming,1,8),ports=String(input.ports).trim().split(",").map(v=>whole(v,1,8));
