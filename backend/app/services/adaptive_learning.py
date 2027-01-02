@@ -252,7 +252,7 @@ async def get_open_repairs(user_id: str) -> List[dict]:
             return []
 
         repo = RepairMissionRepository(session)
-        missions = await repo.get_by_user(user.id, status="open")
+        missions = await repo.get_active_by_user(user.id)
         return [
             {
                 "id": str(mission.id),
