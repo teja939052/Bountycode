@@ -76,7 +76,10 @@ async def complexity(question_id: Optional[str] = None, user=Depends(get_current
 @router.get("/report")
 async def report(role: str = Query("sde"), company: Optional[str] = None,
                  user=Depends(get_current_user)):
-    return await agg.prep_report(user["id"], role, company)
+    # The canonical evidence projection does not yet support a company/role
+    # report. Return an explicit unavailable response until it does; never
+    # substitute an invented readiness estimate.
+    raise HTTPException(status_code=503, detail="Preparation report is not available yet")
 
 
 @router.get("/my-performance")
