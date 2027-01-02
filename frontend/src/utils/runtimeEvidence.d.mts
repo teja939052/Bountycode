@@ -9,3 +9,4 @@ export type BrowserDiagnostic={kind:string;hint:string;line:number|null;location
 export function diagnoseObservation(result:unknown,language:string,code:string):BrowserDiagnostic|null;
 export const MAX_RUNTIME_EVENTS:number;
 export function normalizeRuntimeTrace(value:unknown,sourceCode?:string):import("../services/compilerVisualization").CompilerRuntimeTrace|undefined;
+export function traceForActiveDraft(value:unknown,sourceCode:string,submittedRevision:number,activeRevision:number):import("../services/compilerVisualization").CompilerRuntimeTrace|undefined;

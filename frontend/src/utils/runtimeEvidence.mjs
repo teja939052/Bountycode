@@ -111,3 +111,10 @@ export function normalizeRuntimeTrace(value, sourceCode) {
  return {version:"bountyforge-runtime-v1",evidence:"runtime-trace",complete:raw.complete&&!truncated,
   truncated,executionMs:raw.executionMs,events};
 }
+
+/** A trace belongs to the submitted draft revision, not just equal text.
+ * A later edit (including edit-and-revert) invalidates replay attachment. */
+export function traceForActiveDraft(result, sourceCode, submittedRevision, activeRevision) {
+ if(!Number.isSafeInteger(submittedRevision)||submittedRevision<0||submittedRevision!==activeRevision)return undefined;
+ return normalizeRuntimeTrace(result,sourceCode);
+}

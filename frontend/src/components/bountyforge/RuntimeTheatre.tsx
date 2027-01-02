@@ -5,6 +5,7 @@ import {DEFAULT_SCENE_SPEED, SCENE_SPEEDS, useScenePlayback} from "../learning/u
 
 type RuntimeTheatreProps = {
   trace: CompilerRuntimeTrace;
+  source?: string;
 };
 
 type TheatreScene = {
@@ -21,7 +22,7 @@ function sceneAt(events: VisualEvent[], index: number): TheatreScene {
   const allocations: number[] = [];
   const calls: string[] = [];
   let reads = 0;
-  let outputs: string[] = [];
+  const outputs: string[] = [];
   let operations = 0;
   events.slice(0, index + 1).forEach((item) => {
     if (item.kind === "variable-write" && typeof item.payload?.name === "string") {
@@ -29,12 +30,12 @@ function sceneAt(events: VisualEvent[], index: number): TheatreScene {
       if (typeof value === "string" || typeof value === "number") variables.set(item.payload.name, value);
     }
     if (item.kind === "allocation") {
-      const size = item.payload?.size;
+      const size = item.payload?.size ?? item.payload?.length;
       if (typeof size === "number") allocations.push(size);
     }
     if (item.kind === "call") calls.push(item.label.replace(/^Observed\s+/i, ""));
     if (item.kind === "memory-read") reads += 1;
-    if (item.kind === "output" && item.payload?.value !== undefined) outputs = [...outputs, String(item.payload.value)].slice(-8);
+    if (item.kind === "output" && item.payload?.value !== undefined) outputs.push(String(item.payload.value));
     if (item.kind === "operation") operations += 1;
   });
   return { variables: [...variables.entries()], allocations, calls, reads, outputs, operations };
@@ -73,15 +74,17 @@ function EventLens({ event, playing }: { event: VisualEvent; playing: boolean })
   );
 }
 
-export default function RuntimeTheatre({ trace }: RuntimeTheatreProps) {
+export default function RuntimeTheatre({ trace, source }: RuntimeTheatreProps) {
   // Content replacement must cancel the old clock even for equal-length traces.
-  return <RuntimePlayback key={JSON.stringify(trace)} trace={trace} />;
+  return <RuntimePlayback key={JSON.stringify([trace, source])} trace={trace} source={source} />;
 }
 
-function RuntimePlayback({ trace }: RuntimeTheatreProps) {
+function RuntimePlayback({ trace, source }: RuntimeTheatreProps) {
   const [speed, setSpeed] = useState(DEFAULT_SCENE_SPEED);
   const {index, playing, seek, toggle, reset} = useScenePlayback(trace.events.length, speed);
   const event = trace.events[index];
+  const sourceLines = useMemo(() => source?.split(/\r\n|\r|\n/), [source]);
+  const sourceLine = event?.line && sourceLines ? sourceLines[event.line - 1] : undefined;
   const scene = useMemo(() => sceneAt(trace.events, index), [trace.events, index]);
   const diagnostics = useMemo(() => trace.events.filter((item) => item.kind === "diagnostic"), [trace.events]);
 
@@ -105,6 +108,11 @@ function RuntimePlayback({ trace }: RuntimeTheatreProps) {
         </div>
         <span className="rounded-full border border-[#b9d9c3] bg-[#f4fbf5] px-2.5 py-1 text-[10px] font-black text-[#1f7a5c]">{trace.evidence}</span>
       </div>
+      {sourceLines && <div className="mt-3 rounded-xl border border-[#dbe9df] bg-[#fbfdfb] p-3">
+        <p className="text-xs font-bold text-[#526158]">Recorded source location</p>
+        {sourceLine !== undefined ? <pre aria-label="Recorded source line" className="mt-2 overflow-x-auto whitespace-pre-wrap rounded-lg bg-[#17211b] p-3 font-mono text-xs text-[#e7f4ea]">{event.line}: {sourceLine}</pre>
+          : <p className="mt-2 text-xs text-[#526158]">No source coordinate was emitted for this event.</p>}
+      </div>}
       <div className="mt-4 grid gap-3 sm:grid-cols-2">
         <EventLens event={event} playing={playing} />
         <div className="rounded-2xl border border-[#dbe9df] bg-[#fbfdfb] p-4" aria-label="Runtime scene summary">
@@ -126,7 +134,7 @@ function RuntimePlayback({ trace }: RuntimeTheatreProps) {
           {scene.calls.length > 0 && <div className="mt-4"><p className="text-[10px] font-black uppercase tracking-[0.14em] text-[#718077]">Observed call history</p><div className="mt-2 space-y-1">{scene.calls.slice(-8).map((call, callIndex) => <div key={`${call}-${callIndex}`} className="rounded-lg border border-[#ddcfee] bg-[#fbf7ff] px-2.5 py-2 font-mono text-xs text-[#6a4c93]">{Math.max(0, scene.calls.length - 8) + callIndex + 1}. {call}</div>)}</div></div>}
         </div>
         <div className="rounded-2xl border border-[#dbe9df] bg-[#fbfdfb] p-4">
-          <p className="text-[11px] font-black uppercase tracking-[0.16em] text-[#718077]">Output stream</p>
+          <p className="text-[11px] font-black uppercase tracking-[0.16em] text-[#718077]">Captured output events</p>
           <pre className="mt-3 min-h-16 whitespace-pre-wrap rounded-xl bg-[#17211b] p-3 font-mono text-xs text-[#e7f4ea]">{scene.outputs.join("") || "Waiting for output…"}</pre>
         </div>
       </div>

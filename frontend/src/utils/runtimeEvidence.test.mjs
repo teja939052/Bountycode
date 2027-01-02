@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {normalizeBrowserObservation,canCompareObservation,normalizeRuntimePhase,runtimeProfile,runIdentity,diagnoseObservation,MAX_OUTPUT,normalizeRuntimeTrace,MAX_RUNTIME_EVENTS} from "./runtimeEvidence.mjs";
+import {normalizeBrowserObservation,canCompareObservation,normalizeRuntimePhase,runtimeProfile,runIdentity,diagnoseObservation,MAX_OUTPUT,normalizeRuntimeTrace,MAX_RUNTIME_EVENTS,traceForActiveDraft} from "./runtimeEvidence.mjs";
 import {normalizeTrace} from "./tracePresentation.mjs";
 const sample={success:true,stdout:"42",stderr:"",exit_code:0,execution_time:.1};
 test("bounds output and strips untrusted verdicts",()=>{
@@ -85,4 +85,14 @@ test("runtime projection retains safe payload values and marks any discarded dat
  assert.equal(result.complete,false);
  assert.equal(result.truncated,true);
  assert.equal({}.polluted,undefined);
+});
+
+test("execution replay attaches only to its exact active draft revision",()=>{
+ const result=traceEnvelope([observedEvent("recorded",2)]);
+ assert.equal(traceForActiveDraft(result,"a\nb",5,5).events[0].line,2);
+ assert.equal(traceForActiveDraft(result,"a\nb",5,6),undefined);
+ assert.equal(traceForActiveDraft(result,"a\nb",5,7),undefined);
+ assert.equal(traceForActiveDraft(result,"a",5,5),undefined);
+ assert.equal(traceForActiveDraft(result,"a\nb",NaN,NaN),undefined);
+ assert.equal(traceForActiveDraft(sample,"a\nb",5,5),undefined);
 });

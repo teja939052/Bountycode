@@ -440,3 +440,44 @@ describe("public compiler execution lifecycle", () => {
     expect(screen.getByText("fresh output")).toBeInTheDocument();
   });
 });
+
+describe("authenticated execution studio",()=>{
+  beforeEach(()=>{runMock.mockReset();useAuthStore.setState({user:{id:"trace-student"} as AuthUser,loading:false});});
+  afterEach(()=>{cleanup();useAuthStore.setState({user:null,loading:false});localStorage.clear();vi.clearAllMocks();});
+  const traced: PracticeResult={...result("2"),trace:{version:"bountyforge-runtime-v1",evidence:"runtime-trace",complete:true,truncated:false,executionMs:2,events:[
+    {id:"write",kind:"variable-write",line:1,label:"Observed write",evidence:"runtime-trace",payload:{name:"x",value:2}},
+    {id:"output",kind:"output",line:2,label:"Observed output",evidence:"runtime-trace",payload:{value:"2"}},
+  ]}};
+  it("uses the same Full run with explicit trace intent and synchronizes actual source",async()=>{
+    runMock.mockResolvedValue(traced);
+    workspace();
+    fireEvent.change(screen.getByRole("textbox",{name:"Source code"}),{target:{value:"x = 2\nprint(x)"}});
+    await act(async()=>fireEvent.click(screen.getByRole("button",{name:"Run with trace"})));
+    expect(runMock.mock.calls[0][8]).toBe(false);
+    expect(runMock.mock.calls[0][9]).toBe(true);
+    expect(await screen.findByText("1: x = 2")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button",{name:"Next runtime event"}));
+    expect(screen.getByText("2: print(x)")).toBeInTheDocument();
+    fireEvent.change(screen.getByRole("textbox",{name:"Standard input"}),{target:{value:"new"}});
+    expect(screen.queryByRole("region",{name:"Execution Studio"})).not.toBeInTheDocument();
+  });
+  it("shows output and explicitly unavailable evidence instead of a fabricated trace",async()=>{
+    runMock.mockResolvedValue(result("actual"));
+    workspace();
+    await act(async()=>fireEvent.click(screen.getByRole("button",{name:"Run with trace"})));
+    expect(screen.getByText(/Observed trace is unavailable for this run/)).toBeInTheDocument();
+    expect(screen.getByText("actual")).toBeInTheDocument();
+    expect(screen.queryByRole("region",{name:"BountyForge runtime theatre"})).not.toBeInTheDocument();
+  });
+  it("does not attach a late trace after a draft edit, even if exact bytes are restored",async()=>{
+    const pending=deferred();runMock.mockReturnValue(pending.promise);
+    workspace();
+    const source=screen.getByRole("textbox",{name:"Source code"});
+    const original=(source as HTMLTextAreaElement).value;
+    fireEvent.click(screen.getByRole("button",{name:"Run with trace"}));
+    fireEvent.change(source,{target:{value:"print(3)"}});
+    fireEvent.change(source,{target:{value:original}});
+    await act(async()=>pending.resolve(traced));
+    expect(screen.queryByRole("region",{name:"Execution Studio"})).not.toBeInTheDocument();
+  });
+});

@@ -103,3 +103,17 @@ describe("BountyForge Runtime Theatre", () => {
     expect(screen.queryByText("2. g")).not.toBeInTheDocument();
   });
 });
+
+it("ties source replay to the current observed coordinate and preserves captured output events", () => {
+  const outputTrace: CompilerRuntimeTrace = {...trace, events:Array.from({length:9},(_,index)=>({
+    id:"output-"+index,kind:"output",label:"Observed output",line:index+1,
+    evidence:"runtime-trace",payload:{value:String(index)},
+  }))};
+  const source=Array.from({length:9},(_,index)=>"print("+index+")").join("\n");
+  render(<RuntimeTheatre trace={outputTrace} source={source}/>);
+  const region=screen.getByRole("region",{name:"BountyForge runtime theatre"});
+  expect(screen.getByLabelText("Recorded source line")).toHaveTextContent("1: print(0)");
+  fireEvent.keyDown(region,{key:"End"});
+  expect(screen.getByLabelText("Recorded source line")).toHaveTextContent("9: print(8)");
+  expect(screen.getByText("012345678",{selector:"pre"})).toBeInTheDocument();
+});
