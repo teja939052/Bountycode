@@ -82,3 +82,12 @@ it("shows every child match in a one-to-many SQL join",async()=>{
   expect(screen.getByRole("status")).toHaveTextContent("Prediction matched. Joined row count: 4");
   expect(screen.getByRole("region",{name:"Trace one-to-many join rows"})).toBeTruthy();
 });
+
+
+it("teaches half-open range joins at both interval boundaries",async()=>{
+  render(<ConceptExperiment skill="sql.inner_join" lessonId="kinetic.sql.extension.048.v3"/>);
+  fireEvent.change(await screen.findByLabelText("Predict scores that match a band (e.g. [50, 59, 60])"),{target:{value:"[50,59,60]"}});
+  fireEvent.click(screen.getByRole("button",{name:"Build and compare trace"}));
+  expect(screen.getByRole("status")).toHaveTextContent("Prediction matched. Scores matched to bands: [50,59,60]");
+  expect(screen.getByRole("region",{name:"Place scores in half-open bands"})).toBeTruthy();
+});

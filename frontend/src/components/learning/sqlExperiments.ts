@@ -43,5 +43,19 @@ export const sqlExperiments={
       {key:"mode",label:"Join type",initial:"INNER",help:"Use INNER to show one result for every matching parent/child pair."},
     ],
   },
+
+  "kinetic.sql.extension.048.v3":{
+    engine:"sqlJoin",
+    title:"Place scores in half-open bands",
+    predictionLabel:"Predict scores that match a band (e.g. [50, 59, 60])",
+    predictionProjection:"group-keys",
+    resultLabel:"Scores matched to bands",
+    fields:[
+      {key:"left",label:"Scores to match",initial:"49,50,59,60,75",help:"Enter scores separated by commas. A score can match more than one overlapping range."},
+      {key:"right",label:"Band lower and upper bounds",initial:"50:60,60:75",help:"Enter low:high bands. Each band includes low and excludes high."},
+      {key:"predicate",label:"Match condition",initial:"range",help:"Use low <= score < high for each band."},
+      {key:"mode",label:"Join type",initial:"INNER",help:"Use INNER to show only scores that match a band."},
+    ],
+  },
 };
 export function sqlProfile(lessonId:string){return sqlExperiments[lessonId as keyof typeof sqlExperiments]}

@@ -41,3 +41,16 @@ it("keeps every matching child row in a one-to-many join",()=>{
  expect(oracle).toEqual([[1,1],[1,1],[1,1],[2,2]]);
  expect(projectPrediction(model,"join-row-count")).toBe(4);
 });
+
+
+it("assigns scores to half-open join ranges with unmatched boundaries excluded",()=>{
+ const model=runLab("sqlJoin",{
+  left:"49,50,59,60,75",
+  right:"50:60,60:75",
+  predicate:"range",
+  mode:"INNER",
+ });
+ expect(model.result).toEqual([[50,[50,60]],[59,[50,60]],[60,[60,75]]]);
+ expect(projectPrediction(model,"group-keys")).toEqual([50,59,60]);
+ expect(model.frames[1].detail).toContain("score >= low and < high");
+});
