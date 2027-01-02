@@ -63,3 +63,44 @@ it("preserves a query input error for correction without showing stale rows",asy
   fireEvent.click(screen.getByRole("button",{name:"Build and compare trace"}));
   expect(screen.getByRole("status")).toHaveTextContent("Prediction matched. Selected people: 2");
 });
+
+
+it("matches composite SQL join keys as complete order-line pairs",async()=>{
+  render(<ConceptExperiment skill="sql.inner_join" lessonId="kinetic.sql.extension.046.v3"/>);
+  const prediction=await screen.findByLabelText('Predict matched order/line keys (JSON list such as ["1:2","2:1"])');
+  fireEvent.change(prediction,{target:{value:'["1:2","2:1"]'}});
+  fireEvent.click(screen.getByRole("button",{name:"Build and compare trace"}));
+  expect(screen.getByRole("status")).toHaveTextContent("Prediction matched.");
+  expect(screen.getByRole("region",{name:"Match the complete order-line key"})).toBeTruthy();
+});
+
+
+it("shows every child match in a one-to-many SQL join",async()=>{
+  render(<ConceptExperiment skill="sql.inner_join" lessonId="kinetic.sql.extension.047.v3"/>);
+  fireEvent.change(await screen.findByLabelText("Predict the number of joined rows"),{target:{value:"4"}});
+  fireEvent.click(screen.getByRole("button",{name:"Build and compare trace"}));
+  expect(screen.getByRole("status")).toHaveTextContent("Prediction matched. Joined row count: 4");
+  expect(screen.getByRole("region",{name:"Trace one-to-many join rows"})).toBeTruthy();
+});
+
+
+it("teaches half-open range joins at both interval boundaries",async()=>{
+  render(<ConceptExperiment skill="sql.inner_join" lessonId="kinetic.sql.extension.048.v3"/>);
+  fireEvent.change(await screen.findByLabelText("Predict scores that match a band (e.g. [50, 59, 60])"),{target:{value:"[50,59,60]"}});
+  fireEvent.click(screen.getByRole("button",{name:"Build and compare trace"}));
+  expect(screen.getByRole("status")).toHaveTextContent("Prediction matched. Scores matched to bands: [50,59,60]");
+  expect(screen.getByRole("region",{name:"Place scores in half-open bands"})).toBeTruthy();
+});
+
+
+it("contrasts a relationship join with the accidental Cartesian product",async()=>{
+  render(<ConceptExperiment skill="sql.inner_join" lessonId="kinetic.sql.extension.049.v3"/>);
+  const prediction=await screen.findByLabelText("Predict joined row count");
+  fireEvent.change(prediction,{target:{value:"3"}});
+  fireEvent.click(screen.getByRole("button",{name:"Build and compare trace"}));
+  expect(screen.getByRole("status")).toHaveTextContent("Prediction matched. Joined row count: 3");
+  fireEvent.change(screen.getByLabelText("Join type"),{target:{value:"CROSS"}});
+  fireEvent.change(screen.getByLabelText("Predict joined row count"),{target:{value:"12"}});
+  fireEvent.click(screen.getByRole("button",{name:"Build and compare trace"}));
+  expect(screen.getByRole("status")).toHaveTextContent("Prediction matched. Joined row count: 12");
+});

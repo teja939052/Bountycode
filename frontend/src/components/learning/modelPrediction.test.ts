@@ -27,6 +27,43 @@ it("projects the exact structured results the student was asked to predict",()=>
  expect(projectPrediction({result:{requested:2,yielded:[4,7],stopIteration:false}},"last-iterator-request")).toBe(7);
  expect(projectPrediction({result:{requested:3,yielded:[4,7],stopIteration:true}},"last-iterator-request")).toBe("StopIteration");
  expect(projectPrediction({result:[[3,3,22]]},"group-keys")).toEqual([3]);
+ expect(projectPrediction({result:[[[1,2],[1,2]],[[2,1],[2,1]]]},"composite-join-keys")).toEqual(["1:2","2:1"]);
  expect(projectPrediction({result:null},"acyclic")).toBe("no");
  expect(()=>projectPrediction({result:{unknown:true}})).toThrow(/supported prediction/);
+});
+
+
+it("keeps every matching child row in a one-to-many join",()=>{
+ const left=[1,2,3],right=[1,1,1,2];
+ const model=runLab("sqlJoin",{left:left.join(","),right:right.join(","),mode:"INNER"});
+ const oracle=left.flatMap(parent=>right.filter(child=>child===parent).map(child=>[parent,child]));
+ expect(model.result).toEqual(oracle);
+ expect(oracle).toEqual([[1,1],[1,1],[1,1],[2,2]]);
+ expect(projectPrediction(model,"join-row-count")).toBe(4);
+});
+
+
+it("assigns scores to half-open join ranges with unmatched boundaries excluded",()=>{
+ const model=runLab("sqlJoin",{
+  left:"49,50,59,60,75",
+  right:"50:60,60:75",
+  predicate:"range",
+  mode:"INNER",
+ });
+ expect(model.result).toEqual([[50,[50,60]],[59,[50,60]],[60,[60,75]]]);
+ expect(projectPrediction(model,"group-keys")).toEqual([50,59,60]);
+ expect(model.frames[1].detail).toContain("score >= low and < high");
+});
+
+
+it("compares relationship matching with the larger Cartesian product",()=>{
+ const values={left:"1,2,3",right:"1,1,3,4"};
+ const inner=runLab("sqlJoin",{...values,mode:"INNER"});
+ const cross=runLab("sqlJoin",{...values,mode:"CROSS"});
+ const oracle=values.left.split(",").map(Number).flatMap(customer=>
+  values.right.split(",").map(Number).filter(orderCustomer=>orderCustomer===customer).map(orderCustomer=>[customer,orderCustomer]));
+ expect(inner.result).toEqual(oracle);
+ expect(projectPrediction(inner,"join-row-count")).toBe(3);
+ expect(cross.result).toHaveLength(12);
+ expect(projectPrediction(cross,"join-row-count")).toBe(12);
 });

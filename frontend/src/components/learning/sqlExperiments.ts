@@ -16,5 +16,59 @@ export const sqlExperiments={
     engine:"sqlRecursiveNumbers",title:"Stop the recursive member",predictionLabel:"Predict the number of emitted rows",resultLabel:"Emitted rows",
     fields:[{key:"start",label:"Anchor value",initial:"1",help:"Choose a whole number from −32 to 32."},{key:"limit",label:"Recursive upper limit",initial:"4",help:"Each row with n < limit emits n + 1. The anchor always appears once. Choose −32 to 32."}],
   },
+
+  "kinetic.sql.extension.046.v3":{
+    engine:"sqlJoin",
+    title:"Match the complete order-line key",
+    predictionLabel:'Predict matched order/line keys (JSON list such as ["1:2","2:1"])',
+    predictionProjection:"composite-join-keys",
+    resultLabel:"Composite order-line matches",
+    fields:[
+      {key:"left",label:"Order ID and line number in table A",initial:"1:1,1:2,2:1",help:"Enter order-id:line-number keys separated by commas."},
+      {key:"right",label:"Order ID and line number in table B",initial:"1:2,1:3,2:1",help:"Enter order-id:line-number keys separated by commas."},
+      {key:"keyMode",label:"Join key",initial:"composite",help:"Match both order ID and line number. A partial order-ID match is not a complete key match."},
+      {key:"mode",label:"Join type",initial:"INNER",help:"Use INNER, LEFT, RIGHT, FULL or CROSS."},
+    ],
+  },
+
+  "kinetic.sql.extension.047.v3":{
+    engine:"sqlJoin",
+    title:"Trace one-to-many join rows",
+    predictionLabel:"Predict the number of joined rows",
+    predictionProjection:"join-row-count",
+    resultLabel:"Joined row count",
+    fields:[
+      {key:"left",label:"Customer IDs in the parent table",initial:"1,2,3",help:"Enter one customer ID per parent row."},
+      {key:"right",label:"Customer IDs in order rows",initial:"1,1,1,2",help:"Enter one customer ID per order row. Duplicate IDs are separate child rows."},
+      {key:"mode",label:"Join type",initial:"INNER",help:"Use INNER to show one result for every matching parent/child pair."},
+    ],
+  },
+
+  "kinetic.sql.extension.048.v3":{
+    engine:"sqlJoin",
+    title:"Place scores in half-open bands",
+    predictionLabel:"Predict scores that match a band (e.g. [50, 59, 60])",
+    predictionProjection:"group-keys",
+    resultLabel:"Scores matched to bands",
+    fields:[
+      {key:"left",label:"Scores to match",initial:"49,50,59,60,75",help:"Enter scores separated by commas. A score can match more than one overlapping range."},
+      {key:"right",label:"Band lower and upper bounds",initial:"50:60,60:75",help:"Enter low:high bands. Each band includes low and excludes high."},
+      {key:"predicate",label:"Match condition",initial:"range",help:"Use low <= score < high for each band."},
+      {key:"mode",label:"Join type",initial:"INNER",help:"Use INNER to show only scores that match a band."},
+    ],
+  },
+
+  "kinetic.sql.extension.049.v3":{
+    engine:"sqlJoin",
+    title:"Use the customer relationship predicate",
+    predictionLabel:"Predict joined row count",
+    predictionProjection:"join-row-count",
+    resultLabel:"Joined row count",
+    fields:[
+      {key:"left",label:"Customer IDs in customer table",initial:"1,2,3",help:"Enter one customer ID per customer row."},
+      {key:"right",label:"Customer IDs in order table",initial:"1,1,3,4",help:"Enter the customer ID for each order. Repeated IDs are separate orders."},
+      {key:"mode",label:"Join type",initial:"INNER",help:"INNER matches customer ID = order customer ID. CROSS pairs every customer with every order."},
+    ],
+  },
 };
 export function sqlProfile(lessonId:string){return sqlExperiments[lessonId as keyof typeof sqlExperiments]}

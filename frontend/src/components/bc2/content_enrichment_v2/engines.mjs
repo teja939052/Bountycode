@@ -52,123 +52,7 @@ function distinctWindowModel(v,exact){
  frames.push(fr('Exactly by subtraction',`At most ${k}: ${upper}; at most ${k-1}: ${lower}. Exactly ${k}: ${upper} − ${lower} = ${result}.`,a,[],{headers:['Count','Subarrays'],rows:[[`At most ${k}`,upper],[`At most ${k-1}`,lower],[`Exactly ${k}`,result]],stage:'Compare counts'}));
  return done(frames,result);
 }
-// Nonnegative predicate counts share the same expand/shrink invariant.
-function predicateWindow(a,limit,predicate,unit,frames,stage){
- let left=0,count=0,total=0,best=0,bestStart=0;
- const active=right=>Array.from({length:Math.max(0,right-left+1)},(_,i)=>left+i);
- const snapshot=(title,detail,right)=>frames.push(fr(title,detail,a,active(right),{
-  headers:['State','Value'],rows:[['Left',left],['Right',right],[unit,count],['Limit',limit],['Valid suffixes so far',total],['Best width',best]],stage,
- }));
- if(limit<0){snapshot('No qualifying nonempty ranges','A negative predicate budget admits no nonempty range.',-1);return {total,best,bestStart};}
- for(let right=0;right<a.length;right++){
-  count+=Number(predicate(a[right]));
-  snapshot('Expand right',`Add index ${right}; ${unit}: ${count}.`,right);
-  while(count>limit){
-   const removed=left;count-=Number(predicate(a[left++]));
-   snapshot('Shrink left',`Remove index ${removed}; ${unit}: ${count}. Restore count ≤ ${limit}.`,right);
-  }
-  const length=right-left+1;
-  total+=length;
-  if(length>best){best=length;bestStart=left;}
-  snapshot('Record feasible window',`All ${length} suffix(es) ending here meet the predicate budget; running count ${total}. Best feasible width ${best}.`,right);
- }
- return {total,best,bestStart};
-}
-// This is a mathematical curve, not collected timings. n is the number of
-// input elements, and the series share a precisely defined comparison unit.
-function analyticalGrowth(label,unit,focus,definitions){
- return {kind:'analytical_growth',label,unit,focus,series:definitions.map(([name,formula,evaluate])=>({name,formula,points:Array.from({length:MAX+1},(_,n)=>({n,value:evaluate(n)}))}))};
-}
-const firstSearchGrowth=n=>analyticalGrowth('Worst-case value comparisons','Value comparisons',n,[
- ['Forward scan','n',x=>x],
- ['Lower bound + final equality','⌊log₂ n⌋ + 2 for n > 0',x=>x===0?0:Math.floor(Math.log2(x))+2],
-]);
-const scanCaseGrowth=n=>{
- const chart=analyticalGrowth('Successful forward search: cases','Value comparisons',n,[
-  ['Best','1',()=>1],['Uniform target position','(n+1)/2',x=>(x+1)/2],['Worst','n',x=>x],
- ]);
- // A successful search is impossible for empty input.
- chart.series.forEach(s=>{s.points=s.points.slice(1)});
- return chart;
-};
-const recursiveSearchGrowth=n=>analyticalGrowth('Worst-case active call depth','Active search frames',n,[
- ['Iterative search','1',()=>1],
- ['Recursive search without tail-call elimination','n + 1 (missing target)',x=>x+1],
-]);
 const E={
-firstOccurrenceComparison(v){
- const a=sorted(csv(v.values,{empty:true})),target=num(v.target),frames=[];
- let linear=-1,linearCount=0,binaryCount=0;
- for(let i=0;i<a.length;i++){
-  linearCount++;
-  frames.push(fr(`Forward scan: inspect ${i}`,`Compare ${a[i]} with ${target}. ${a[i]===target?'Stop at the first match.':'Continue right.'}`,a,[i],{headers:['Method','Value comparisons'],rows:[['Forward scan',linearCount]],stage:'Brute force'}));
-  if(a[i]===target){linear=i;break;}
- }
- let left=0,right=a.length;
- while(left<right){
-  const mid=left+Math.floor((right-left)/2),oldLeft=left,oldRight=right;
-  binaryCount++;
-  if(a[mid]<target)left=mid+1;else right=mid;
-  frames.push(fr(`Lower bound: midpoint ${mid}`,`Before [${oldLeft}, ${oldRight}); after [${left}, ${right}). Values below left are strictly smaller; at and above right they are at least the target. Equality keeps the left side eligible.`,a,Array.from({length:right-left},(_,i)=>left+i),{headers:['Boundary','Value'],rows:[['Left',left],['Right (exclusive)',right],['Midpoint compared',mid],['Value comparisons',binaryCount]],stage:'Optimized: half-open invariant'}));
- }
- if(left<a.length)binaryCount++;
- const result=left<a.length&&a[left]===target?left:-1;
- frames.push(fr('Compare answers and operations',`Both methods return the first matching index, or −1. Forward scan: ${linearCount} equality checks. Lower bound: ${binaryCount} value comparisons including the final equality when in bounds. Both use O(1) auxiliary algorithm storage; sortedness is required only for the lower-bound method.`,a,result<0?[]:[result],{headers:['Method','Result','Value comparisons'],rows:[['Forward scan',linear,linearCount],['Lower bound',result,binaryCount]],stage:'Counted model operations, not timings'}));
- frames.push(fr('Scale the same comparison contract','Analytical worst-case comparisons, not measured timings. A successful scan on uniformly distributed distinct target positions averages (n+1)/2 comparisons; its best successful case is one. Lower bound repeatedly halves candidates, even on equality. Sorting an unsorted input incurs additional work not included here.',a,[],{visual:firstSearchGrowth(a.length)}));
- frames.push(fr('Compare successful search cases','For distinct values with a target uniformly drawn from the array: best is a first-element match, worst is a last-element match, and average is (n+1)/2. This expected count does not apply to arbitrary distributions, duplicate-heavy inputs or unsuccessful searches.',a,[],{visual:scanCaseGrowth(a.length)}));
- return done(frames,result);
-},
-recursiveSearchComparison(v){
- const a=csv(v.values,{empty:true}),target=num(v.target),frames=[];
- let index=0,count=0,result=-1;
- const stack=[];
- // Explicit simulated calls, not native execution or a VM stack capture.
- for(;;index++){
-  stack.push(index);
-  if(index<a.length)count++;
-  const matched=index<a.length&&a[index]===target;
-  frames.push(fr(`Call search(${index})`,index===a.length?'Empty suffix: return −1.':matched?'Equal: return this first index.':`Not equal; recurse on suffix beginning at ${index+1}.`,a,index<a.length?[index]:[],{headers:['Active frame','Index'],rows:stack.map((i,j)=>[j+1,i]),stage:`Call depth ${stack.length}` }));
-  if(index===a.length||matched){result=matched?index:-1;break;}
- }
- const peak=stack.length;
- while(stack.length){
-  const returning=stack.pop();
-  frames.push(fr(`Return from search(${returning})`,`Propagate ${result}; remaining active calls: ${stack.length}.`,a,result<0?[]:[result],{headers:['Active frame','Index'],rows:stack.map((i,j)=>[j+1,i]),stage:'Unwind'}));
- }
- frames.push(fr('Compare iterative and recursive search',`Both inspect the same prefix and return ${result}. Both perform ${count} element equality checks. Iteration needs one active search frame; recursion reaches ${peak} active frames in this model without tail-call elimination.`,a,result<0?[]:[result],{headers:['Method','Value comparisons','Peak search frames'],rows:[['Iterative',count,1],['Recursive',count,peak]],stage:'Modeled counts, not VM measurements'}));
- frames.push(fr('Scale auxiliary call depth','For a missing target, recursive linear search also invokes the empty-suffix base case: n+1 active frames. The loop keeps one frame. This is analytical auxiliary storage in logical frames, not bytes or measured stack memory; tail-call elimination is not assumed.',a,[],{visual:recursiveSearchGrowth(a.length)}));
- return done(frames,result);
-},
-oddWindowCounts(v){
- const a=csv(v.values),k=num(v.k,0,32),frames=[],odd=x=>Math.abs(x)%2===1;
- const upper=predicateWindow(a,k,odd,'Odd count',frames,`At most ${k} odds`).total;
- const lower=predicateWindow(a,k-1,odd,'Odd count',frames,`At most ${k-1} odds`).total;
- frames.push(fr('Exactly by subtraction',`Every nonempty range counted by at most ${k} but not at most ${k-1} has exactly ${k} odd values.`,a,[],{headers:['Count','Subarrays'],rows:[['At most',upper],['Exactly',upper-lower]],stage:'Compare counts'}));
- return done(frames,[upper,upper-lower]);
-},
-binaryFlipWindow(v){
- const a=csv(v.values,{min:0,max:1}),k=num(v.k,0,32),frames=[];
- const {best,bestStart}=predicateWindow(a,k,x=>x===0,'Zero count',frames,'Flip budget');
- const range=Array.from({length:best},(_,i)=>bestStart+i),flips=range.filter(i=>a[i]===0);
- frames.push(fr('Earliest best range',best===0?'No nonempty window is feasible.':`Range ${bestStart}..${bestStart+best-1} has length ${best}; flip precisely the zero indices shown. Ties keep the earliest range.`,a,range,{
-  headers:['Measure','Value'],rows:[['Length',best],['Flip indices',flips.length?flips.join(', '):'None']],stage:'Transfer: recover indices'
- }));
- return done(frames,best);
-},
-requiredSymbolsWindow(v){
- const size=num(v.size,3,4),a=csv(v.values,{min:0,max:size-1}),last=Array(size).fill(-1),frames=[];
- let total=0;
- for(let right=0;right<a.length;right++){
-  const x=a[right];last[x]=right;
-  const earliestLast=Math.min(...last),contribution=earliestLast+1;
-  total+=contribution;
-  const active=contribution?Array.from({length:right-earliestLast+1},(_,i)=>earliestLast+i):[];
-  frames.push(fr(`Record last position of ${x}`,contribution?`All symbols appeared. Starts 0..${earliestLast} cover every required symbol through index ${right}; add ${contribution}, total ${total}.`:'At least one required symbol has not appeared; no valid start yet.',a,active,{
-   headers:['Symbol','Last index'],rows:last.map((index,symbol)=>[symbol,index===-1?'Not seen':index]),stage:`Required symbols: ${size}; count ${total}`
-  }));
- }
- return done(frames,total);
-},
 atMostDistinct(v){return distinctWindowModel(v,false)},
 exactDistinct(v){return distinctWindowModel(v,true)},
 scan(v){const a=csv(v.values),target=num(v.target),f=[];for(let i=0;i<a.length;i++){f.push(fr(`Inspect index ${i}`,`${a[i]} ${a[i]===target?'matches':'does not match'} ${target}.`,a,[i]));if(a[i]===target)return done(f,i)}return done(f,-1)},
@@ -177,10 +61,8 @@ prefix(v){const a=csv(v.values),p=[0],f=[fr('Start with sentinel','P[0] = 0.',p)
 difference(v){const n=num(v.n,1,MAX),d=Array(n+1).fill(0),f=[fr('Initialize','Difference array includes a sentinel.',[...d])];const updates=String(v.updates).trim()?String(v.updates).split(','):[];if(updates.length>16)throw Error('Use at most 16 updates.');for(const s of updates){const q=s.split(':');if(q.length!==3)throw Error('Use left:right:delta.');const l=num(q[0],0,n-1),r=num(q[1],l,n-1),x=num(q[2],-1000,1000);d[l]+=x;d[r+1]-=x;f.push(fr(`Range ${l}..${r}`,`Add ${x} at ${l}; subtract it at ${r+1}.`,[...d],[l,r+1]))}let sum=0;const a=[];for(let i=0;i<n;i++){sum+=d[i];a.push(sum);f.push(fr(`Reconstruct ${i}`,`Running sum = ${sum}.`,[...a],[i]))}return done(f,a)},
 twoSum(v){const a=csv(v.values),target=num(v.target),f=[],m=new Map();for(let i=0;i<a.length;i++){const need=target-a[i];f.push(fr(`Find complement ${need}`,m.has(need)?'Complement already seen.':'Store current value after lookup.',a,[i],{headers:['Seen','Index'],rows:[...m]}));if(m.has(need))return done(f,[m.get(need),i]);if(!m.has(a[i]))m.set(a[i],i)}return done(f,null)},
 twoPointers(v){const a=sorted(csv(v.values)),target=num(v.target),f=[];let l=0,r=a.length-1;while(l<r){const s=a[l]+a[r];f.push(fr(`Compare ${l} and ${r}`,`${a[l]} + ${a[r]} = ${s}. ${s===target?'Found.':s<target?'Move left rightward.':'Move right leftward.'}`,a,[l,r]));if(s===target)return done(f,[l,r]);s<target?l++:r--}return done(f,null)},
-fixedWindow(v,minimum=false){
+fixedWindow(v){
  const a=csv(v.values),k=num(v.k,1,a.length),f=[];
- const tie=minimum?String(v.tie):'earliest';
- if(!['earliest','latest'].includes(tie))throw Error('Choose earliest or latest.');
  let sum=a.slice(0,k).reduce((total,value)=>total+value,0),best=sum,bestStart=0;
  f.push(fr(`Window 0..${k-1}`,`First complete window: sum ${sum}; best ${best}.`,a,Array.from({length:k},(_,j)=>j)));
  for(let i=k;i<a.length;i++){
@@ -189,17 +71,12 @@ fixedWindow(v,minimum=false){
   f.push(fr(`Remove index ${outgoing}`,`Remove ${a[outgoing]}: ${previous} - (${a[outgoing]}) = ${sum}. The window is incomplete; best remains ${best}.`,a,Array.from({length:k-1},(_,j)=>outgoing+1+j)));
   const remaining=sum;
   sum+=a[i];
-  if(minimum?(sum<best||(tie==='latest'&&sum===best)):sum>best){best=sum;bestStart=outgoing+1;}
+  if(sum>best){best=sum;bestStart=outgoing+1;}
   f.push(fr(`Add index ${i}`,`Add ${a[i]}: ${remaining} + (${a[i]}) = ${sum}. The window is complete; best is ${best}.`,a,Array.from({length:k},(_,j)=>outgoing+1+j)));
- }
- if(minimum){
-  f.at(-1).detail+=` The ${tie} minimum-sum window is ${bestStart}..${bestStart+k-1}, with sum ${best}. ${tie==='earliest'?'Only strictly smaller sums replace the best.':'Equal sums also replace the best.'}`;
-  return done(f,[bestStart,best]);
  }
  f.at(-1).detail+=` The earliest maximum-sum window is ${bestStart}..${bestStart+k-1}. All windows have length ${k}, so the maximum average is exactly ${best}/${k}; compare sums before dividing.`;
  return done(f,best);
 },
-minimumFixedWindow(v){return E.fixedWindow(v,true)},
 frequencyWindow(v){
  const a=csv(v.values),k=num(v.k,1,a.length),counts=new Map(),output=[],frames=[];
  const active=(left,right)=>Array.from({length:Math.max(0,right-left+1)},(_,i)=>left+i);
@@ -221,26 +98,15 @@ frequencyWindow(v){
 },
 signedWindowComparison(v){
  const a=csv(v.values),limit=num(v.k,-100000,100000),frames=[];
- const nonnegative=a.every(x=>x>=0);
- let left=0,sum=0,fast=0,exhaustive=0,updates=0,suffixAdds=0;
- const snapshot=(title,detail,right)=>frames.push(fr(title,detail,a,Array.from({length:Math.max(0,right-left+1)},(_,i)=>left+i),{
-  headers:['Method','Best recorded length','Sum updates'],
-  rows:[['Nonnegative-only rule',fast,updates],['Exhaustive signed search',exhaustive,suffixAdds]],
-  stage:'Compare assumptions and counted sum updates',
- }));
+ let left=0,sum=0,fast=0,exhaustive=0;
  for(let right=0;right<a.length;right++){
-  const previous=sum;sum+=a[right];updates++;
-  snapshot('Expand right',`Add a[${right}] = ${a[right]}: ${previous} → ${sum}. ${a[right]<0?'Expansion decreased the sum: discarded starts may become feasible again.':'This expansion cannot decrease the sum.'}`,right);
-  while(left<=right&&sum>limit){
-   const removed=left,old=sum;sum-=a[left++];updates++;
-   snapshot('Discard left',`Sum ${old} exceeds limit ${limit}. Remove a[${removed}] = ${a[removed]}: sum becomes ${sum}. ${a[removed]<0?'Removing a negative value increases the sum.':nonnegative?'Nonnegative input makes this discard permanent for future right endpoints.':'This discard is not guaranteed safe for signed input.'}`,right);
-  }
+  sum+=a[right];
+  while(left<=right&&sum>limit){sum-=a[left];left++}
   fast=Math.max(fast,right-left+1);
   let candidate=0;
-  for(let start=right;start>=0;start--){candidate+=a[start];suffixAdds++;if(candidate<=limit)exhaustive=Math.max(exhaustive,right-start+1)}
-  snapshot(`Compare through index ${right}`,`Nonnegative-only rule: length ${fast}; exhaustive signed search: length ${exhaustive}. ${nonnegative?'The nonnegative assumption holds.':fast!==exhaustive?'A discarded start was needed: the rule has missed a valid range.':'Agreement on this prefix does not validate the rule for signed values.'}`,right);
+  for(let start=right;start>=0;start--){candidate+=a[start];if(candidate<=limit)exhaustive=Math.max(exhaustive,right-start+1)}
+  frames.push(fr(`Compare through index ${right}`,`Nonnegative-only rule: length ${fast}; exhaustive signed search: length ${exhaustive}. ${a.some(x=>x<0)?'Negative values can invalidate discarded starts.':'The input is nonnegative.'}`,a,Array.from({length:Math.max(0,right-left+1)},(_,i)=>left+i),{headers:['Method','Best length'],rows:[['Nonnegative-only rule',fast],['Exhaustive signed search',exhaustive]],stage:'Compare assumptions'}));
  }
- snapshot('Operation count and validity',`On this input the rule uses ${updates} additions/subtractions; exhaustive search uses ${suffixAdds} additions. These are counted model operations, not timings. For length n the rule takes n through 2n sum updates (O(n)); exhaustive search takes n(n+1)/2 (O(n²)). Both use O(1) auxiliary algorithm storage, excluding the input and recorded teaching trace. ${nonnegative?'Only the nonnegative assumption justifies the optimized result.':'Use the exhaustive answer for this signed input, even if the rule happens to agree.'}`,a.length-1);
  return done(frames,[fast,exhaustive]);
 },
 shortestPositiveWindow(v){
@@ -409,15 +275,64 @@ pythonGenerator(v){
 },
 aggregate(v){const a=csv(v.values),op=String(v.op),f=[];if(!['sum','product','count even','maximum'].includes(op))throw Error('Choose operation.');let total=op==='product'?1:op==='maximum'?-Infinity:0;for(let i=0;i<a.length;i++){const x=a[i];total=op==='product'?total*x:op==='maximum'?Math.max(total,x):op==='count even'?total+(x%2===0?1:0):total+x;if(!Number.isSafeInteger(total))throw Error('Use smaller numbers.');f.push(fr(`Process ${x}`,`Running ${op}: ${total}.`,a,[i],{headers:['Accumulator'],rows:[[total]]}))}return done(f,total)},
 sqlFilter(v){const a=pairs(v.rows,{min:-1000,max:100000}),threshold=num(v.threshold,-1000,100000),op=String(v.op);if(!['>','>=','='].includes(op))throw Error('Choose comparison.');const r=[],f=[];for(const [id,x] of a){const keep=op==='>'?x>threshold:op==='>='?x>=threshold:x===threshold;if(keep)r.push([id,x]);f.push(fr(`Row ${id}`,`${x} ${op} ${threshold}: ${keep?'TRUE; keep':'FALSE; discard'}.`,[],[],{headers:['ID','Value'],rows:r.map(x=>[...x])}))}return done(f,r)},
-sqlGroup(v){const a=pairs(v.rows,{min:-1000,max:100000}),m=new Map(),f=[],min=num(v.minCount,1,32);for(const [key,x] of a){const old=m.get(key)||[0,0];m.set(key,[old[0]+1,old[1]+x]);f.push(fr(`Group ${key}`,'Accumulate count and sum.',[],[],{headers:['Group','Count','Sum'],rows:[...m].map(([k,[n,s]])=>[k,n,s])}))}const r=[...m].filter(([,a])=>a[0]>=min).map(([k,[n,s]])=>[k,n,s]);f.push(fr('HAVING',`Keep groups with count at least ${min}.`,[],[],{headers:['Group','Count','Sum'],rows:r}));return done(f,r)},
+sqlGroup(v){
+ const bySum=v.sumThreshold!==undefined,byAverage=v.avgThreshold!==undefined,useWhere=v.whereStatus!==undefined;
+ if(bySum&&byAverage)throw Error('Choose one aggregate filter.');
+ let inputRows=[],frames=[];
+ if(useWhere){
+  const selected=String(v.whereStatus).trim().toLowerCase();
+  if(!['paid','unpaid'].includes(selected))throw Error('Choose paid or unpaid for the WHERE status.');
+  const raw=String(v.rows).trim();
+  if(!raw)throw Error('Enter at least one customer:amount:status row.');
+  const parts=raw.split(',');
+  if(parts.length>MAX)throw Error(`Use at most ${MAX} rows.`);
+  const records=parts.map(part=>{
+   const fields=part.split(':');
+   if(fields.length!==3)throw Error('Use customer:amount:paid or customer:amount:unpaid rows.');
+   const customer=num(fields[0],-10000,10000),amount=num(fields[1],-1000,100000),status=String(fields[2]).trim().toLowerCase();
+   if(!['paid','unpaid'].includes(status))throw Error('Each row status must be paid or unpaid.');
+   return {customer,amount,status};
+  });
+  inputRows=records.filter(row=>row.status===selected).map(row=>[row.customer,row.amount]);
+  frames.push(fr('WHERE',`Keep rows where status = '${selected}' before grouping.`,[],[],{
+   headers:['Customer','Amount','Status','WHERE'],
+   rows:records.map(row=>[row.customer,row.amount,row.status,row.status===selected?'keep':'filter out']),
+  }));
+ }else{
+  inputRows=pairs(v.rows,{min:-1000,max:100000}).map(([key,value])=>[key,value]);
+ }
+ const m=new Map(),f=frames,hasHaving=bySum||byAverage||v.minCount!==undefined;
+ const threshold=byAverage?decimal(v.avgThreshold,-1000,100000):bySum?num(v.sumThreshold,-32000,3200000):v.minCount!==undefined?num(v.minCount,1,32):undefined;
+ const headers=byAverage?['Group','Count','Sum','Average']:['Group','Count','Sum'];
+ const rows=()=>[...m].map(([key,[count,sum]])=>byAverage?[key,count,sum,sum/count]:[key,count,sum]);
+ for(const [key,value] of inputRows){
+  const old=m.get(key)||[0,0];
+  m.set(key,[old[0]+1,old[1]+value]);
+  f.push(fr(`Group ${key}`,'Accumulate count and sum after WHERE filtering.',[],[],{headers,rows:rows()}));
+ }
+ const result=[...m].filter(([,aggregate])=>!hasHaving?true:byAverage?aggregate[1]/aggregate[0]>=threshold:bySum?aggregate[1]>threshold:aggregate[0]>=threshold)
+  .map(([key,[count,sum]])=>byAverage?[key,count,sum,sum/count]:[key,count,sum]);
+ const rule=!hasHaving?'no HAVING filter; keep every nonempty group':byAverage?`average at least ${threshold}`:bySum?`sum greater than ${threshold}`:`count at least ${threshold}`;
+ f.push(fr('HAVING',`Keep groups with ${rule}.`,[],[],{headers,rows:result}));
+ return done(f,result)
+},
 sqlJoin(v){
- const left=csv(v.left,{empty:true,limit:12}),right=csv(v.right,{empty:true,limit:12}),mode=String(v.mode);
+ const composite=String(v.keyMode??'single')==='composite',predicate=String(v.predicate??'equality');
+ if(!['equality','range'].includes(predicate))throw Error('Choose equality or range matching.');
+ if(composite&&predicate==='range')throw Error('Choose either composite-key or range matching.');
+ const left=composite?pairs(v.left,{limit:12,min:-10000,max:10000}):csv(v.left,{empty:true,limit:12});
+ const right=composite||predicate==='range'?pairs(v.right,{limit:12,min:-10000,max:10000}):csv(v.right,{empty:true,limit:12});
+ if(predicate==='range'&&right.some(([low,high])=>low>=high))throw Error('Each range must have low < high.');
+ const mode=String(v.mode);
  if(!['INNER','LEFT','RIGHT','FULL','CROSS'].includes(mode))throw Error('Choose join mode.');
  const placement=v.filterPlacement;
  if(placement!==undefined&&(mode!=='LEFT'||!['ON','WHERE'].includes(placement)))throw Error('Choose ON or WHERE for the LEFT JOIN filter.');
+ if((composite||predicate==='range')&&placement!==undefined)throw Error('Composite-key and range joins do not use the scalar right-key filter.');
  const minimum=placement===undefined?0:num(v.minimumRightKey,-10000,10000);
  const frames=[],usedRight=new Set();
  let joined=[];
+ const matches=(leftKey,rightKey)=>composite?leftKey[0]===rightKey[0]&&leftKey[1]===rightKey[1]:predicate==='range'?leftKey>=rightKey[0]&&leftKey<rightKey[1]:leftKey===rightKey;
+ const keyLabel=key=>Array.isArray(key)?key.join(':'):key;
  const emit=(leftIndex,rightIndex)=>joined.push({
   id:`${leftIndex===null?'–':'L'+(leftIndex+1)} / ${rightIndex===null?'–':'R'+(rightIndex+1)}`,
   values:[leftIndex===null?null:left[leftIndex],rightIndex===null?null:right[rightIndex]],
@@ -428,7 +343,7 @@ sqlJoin(v){
  left.forEach((key,leftIndex)=>{
   const start=joined.length;
   right.forEach((rightKey,rightIndex)=>{
-   if((mode==='CROSS'||key===rightKey)&&(placement!=='ON'||rightKey>=minimum)){
+   if((mode==='CROSS'||matches(key,rightKey))&&(placement!=='ON'||rightKey>=minimum)){
     emit(leftIndex,rightIndex);
     usedRight.add(rightIndex);
    }
@@ -436,8 +351,8 @@ sqlJoin(v){
   const count=joined.length-start;
   const preserved=count===0&&['LEFT','FULL'].includes(mode);
   if(preserved)emit(leftIndex,null);
-  const detail=count>0?`Emit ${count} matching row(s).`:preserved?'No right row satisfies ON. Keep the left row with NULL on the right.':'No right match.';
-  frames.push(frame(`Process L${leftIndex+1} (key ${key})`,detail,'join'));
+  const detail=count>0?`Emit ${count} matching row(s)${predicate==='range'?'; keep score >= low and < high':''}.`:preserved?'No right row satisfies ON. Keep the left row with NULL on the right.':'No right match.';
+  frames.push(frame(`Process L${leftIndex+1} (key ${keyLabel(key)})`,detail,'join'));
  });
  if(['RIGHT','FULL'].includes(mode))right.forEach((_,index)=>{if(!usedRight.has(index))emit(null,index)});
  if(placement==='WHERE'){
