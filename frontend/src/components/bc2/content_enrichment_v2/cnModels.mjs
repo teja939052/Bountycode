@@ -3,6 +3,19 @@ function whole(v,min=0,max=1000){const n=Number(v);if(String(v).trim()===""||!Nu
 function choice(v,options){const s=String(v).trim().toLowerCase();if(!options.includes(s))throw Error("Choose "+options.join(" or ")+".");return s;}
 const step=(title,detail,values)=>({title,detail,cells:Object.entries(values).map(([label,value])=>({label,value:String(value)}))});
 function networkLayer(input){
+ if(input.mode==="ipv6"){
+  const raw=String(input.address??"").trim().toLowerCase();
+  if(!raw||raw.includes(".")||raw.split("::").length>2||raw.includes(":::"))throw Error("Enter a valid IPv6 address using hexadecimal groups and at most one ::.");
+  const compressed=raw.includes("::"),[leftRaw,rightRaw]=raw.split("::"),validGroups=text=>text?text.split(":"):[],left=validGroups(leftRaw),right=compressed?validGroups(rightRaw):[];
+  const groups=[...left,...right];
+  if(groups.some(group=>!/^[0-9a-f]{1,4}$/.test(group))||(compressed?groups.length>=8:groups.length!==8))throw Error("IPv6 needs eight 16-bit hexadecimal groups; :: may replace one or more zero groups.");
+  const zeros=compressed?8-groups.length:0,expanded=[...left,...Array(zeros).fill("0"),...right].map(group=>parseInt(group||"0",16).toString(16));
+  if(!compressed&&expanded.length!==8)throw Error("An uncompressed IPv6 address needs eight groups.");
+  let bestStart=-1,bestLength=1;
+  for(let i=0;i<expanded.length;){if(expanded[i]!=="0"){i++;continue;}let j=i;while(j<expanded.length&&expanded[j]==="0")j++;if(j-i>bestLength){bestStart=i;bestLength=j-i;}i=j;}
+  const normalized=bestStart<0?expanded.join(":"):expanded.slice(0,bestStart).join(":")+"::"+expanded.slice(bestStart+bestLength).join(":");
+  return {frames:[step("Read the IPv6 address","IPv6 has eight 16-bit groups for 128 total bits. Leading zeros in a group may be omitted.",{Input:raw,Groups:8,"Bits":128}),step("Expand and compress zero groups","A single :: replaces one consecutive run of one or more zero groups; the normalized fixture uses the longest run.",{Expanded:expanded.join(":"),Normalized:normalized,"Compressed groups":zeros})],result:128};
+ }
  if(input.mode==="encapsulation"){
   const transport=choice(input.transport,["tcp","udp"]),payload=String(input.payload??"").trim(),source=String(input.source??"").trim(),destination=String(input.destination??"").trim(),sourcePort=whole(input.sourcePort,1,65535),destinationPort=whole(input.destinationPort,1,65535);
   if(!payload||payload.length>80)throw Error("Use 1–80 characters of illustrative application data.");
