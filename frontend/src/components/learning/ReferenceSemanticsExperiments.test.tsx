@@ -91,3 +91,15 @@ it("separates report calculation from formatting",async()=>{
  expect(screen.getByRole("status")).toHaveTextContent("Prediction matched. Calculated total: 12");
  expect(screen.getByRole("region",{name:"Compare experiments"})).toHaveTextContent("12 → 12");
 });
+
+it("shows the invariant sum before the selected iteration",async()=>{
+ render(<ConceptExperiment lessonId="kinetic.ct.029.v1" skill="computational_thinking.algorithmic_thinking"/>);
+ const answer=await screen.findByLabelText("Predict total before the chosen position");
+ fireEvent.change(answer,{target:{value:"8"}});
+ fireEvent.click(screen.getByRole("button",{name:"Build and compare trace"}));
+ expect(screen.getByRole("status")).toHaveTextContent("Prediction matched. Total before position: 8");
+ fireEvent.change(screen.getByLabelText("Next position"),{target:{value:"1"}});
+ fireEvent.change(answer,{target:{value:"0"}});
+ fireEvent.click(screen.getByRole("button",{name:"Build and compare trace"}));
+ expect(screen.getByRole("status")).toHaveTextContent("Prediction matched. Total before position: 0");
+});

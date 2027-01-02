@@ -89,3 +89,14 @@ test('report decomposition validates inputs and keeps formatting independent fro
  assert.throws(()=>runLab('reportDecomposition',{values:'1,,3',style:'plain'}),/whole numbers/);
  assert.throws(()=>runLab('reportDecomposition',{values:'1001',style:'plain'}),/whole number/);
 });
+
+test('prefix invariant holds before every iteration, including negative and empty prefixes',()=>{
+ for(const values of [[3,5,2],[-4,7,-2],[0]]){
+  for(let next=1;next<=values.length+1;next++){
+   const r=runLab('prefixInvariant',{values:values.join(','),next});
+   assert.equal(r.result,values.slice(0,next-1).reduce((a,b)=>a+b,0));
+   assert.equal(Number(r.frames[next-1].cells.find(c=>c.label==='total').value),r.result);
+  }
+ }
+ assert.throws(()=>runLab('prefixInvariant',{values:'1,2',next:4}),/whole number/);
+});

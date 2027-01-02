@@ -52,6 +52,13 @@ export const javaReferenceExperiments={
 } satisfies Record<string,TeachingCapabilityProfile>;
 
 export const computationalThinkingExperiments={
+ "kinetic.ct.029.v1":{
+  engine:"prefixInvariant",title:"Track the sum of the processed prefix",predictionLabel:"Predict total before the chosen position",resultLabel:"Total before position",
+  fields:[
+   {key:"values",label:"Input values",initial:"3,5,2",help:"Enter one to eight comma-separated whole numbers between −1000 and 1000."},
+   {key:"next",label:"Next position",initial:"3",help:"Use 1 for before the first item, or length + 1 for after the last."},
+  ],
+ },
  "kinetic.ct.004.v1":{
   engine:"reportDecomposition",title:"Decompose a report into testable steps",predictionLabel:"Predict the total before formatting",resultLabel:"Calculated total",
   fields:[

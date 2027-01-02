@@ -147,4 +147,19 @@ function reportDecomposition(input){
  ];
  return {source,frames,result:total};
 }
-export const referenceSemantics={pythonComprehension:comprehension,pythonDefaultList:defaults,javaPassByValue,pythonNames,javaHashLookup,javaToolchain,reportDecomposition};
+function prefixInvariant(input){
+ const parts=String(input.values??'').split(',').map(v=>v.trim());
+ if(!parts.length||parts.length>8||parts.some(v=>!/^[-]?\d+$/.test(v)))throw Error('Enter one to eight comma-separated whole numbers.');
+ const values=parts.map(v=>integer(v,'Entry',-1000,1000));
+ const next=integer(input.next,'Next position',1,values.length+1);
+ const lines=[`values = [${values.join(', ')}]`,'total = 0','for value in values:','    total = total + value'];
+ let total=0;
+ const frames=[frame('Initialize total','Before the first iteration, the processed prefix is empty and its sum is zero.',2,{prefix:'[]',total},['Processed prefix','Total'],[['[]',total]])];
+ for(let i=0;i<values.length;i++){
+  const before=total;total+=values[i];
+  frames.push(frame(`Process position ${i+1}`,`The prefix sum ${before} plus ${values[i]} becomes ${total}.`,4,{value:values[i],prefix:list(values.slice(0,i+1)),total},['Processed prefix','Total'],[[list(values.slice(0,i+1)),total]]));
+ }
+ const result=values.slice(0,next-1).reduce((a,b)=>a+b,0);
+ return {source:lines.join('\n'),frames,result};
+}
+export const referenceSemantics={pythonComprehension:comprehension,pythonDefaultList:defaults,javaPassByValue,pythonNames,javaHashLookup,javaToolchain,reportDecomposition,prefixInvariant};
