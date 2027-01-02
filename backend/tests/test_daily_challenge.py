@@ -1,3 +1,4 @@
+from datetime import timedelta
 from uuid import uuid4
 
 import pytest
@@ -80,3 +81,42 @@ async def test_legacy_submit_rejects_missing_solution_fields():
             payload=None, user={"id": str(uuid4())}, session=object()
         )
     assert error.value.status_code == 422
+
+
+
+@pytest.mark.asyncio
+async def test_daily_leaderboard_uses_completed_utc_rows_and_omits_user_ids(monkeypatch):
+    first = type("Solved", (), {"user_id": uuid4(), "time_taken_seconds": 42, "score": 100})()
+    second = type("Solved", (), {"user_id": uuid4(), "time_taken_seconds": 51, "score": 90})()
+    calls = []
+
+    class Repo:
+        def __init__(self, session):
+            pass
+
+        async def list_for_daily_leaderboard(self, start_at, end_at, limit):
+            calls.append((start_at, end_at, limit))
+            return [first, second]
+
+    cache_values = {}
+
+    async def cache_get(namespace, key):
+        return None
+
+    async def cache_set(namespace, key, value, ttl):
+        cache_values[key] = value
+
+    monkeypatch.setattr(daily_challenge, "SolvedProblemRepository", Repo)
+    monkeypatch.setattr(daily_challenge.cache, "get", cache_get)
+    monkeypatch.setattr(daily_challenge.cache, "set", cache_set)
+
+    result = await daily_challenge._get_daily_leaderboard(object(), "Arrays:2027-01-02")
+
+    assert len(calls) == 1 and calls[0][2] == 10
+    assert calls[0][1] - calls[0][0] == timedelta(days=1)
+    assert result == [
+        {"rank": 1, "time_taken": 42, "score": 100},
+        {"rank": 2, "time_taken": 51, "score": 90},
+    ]
+    assert all("user_id" not in entry for entry in result)
+    assert cache_values["leaderboard:Arrays:2027-01-02"] == result
