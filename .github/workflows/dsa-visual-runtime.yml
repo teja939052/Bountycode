@@ -10,6 +10,9 @@ on:
       - "frontend/src/pages/CresnelLessonLab.tsx"
       - "frontend/src/pages/WindowRuntimeResume.test.tsx"
       - "frontend/src/pages/ReleasedPracticePage*.tsx"
+      - "frontend/tests/window-*.mjs"
+      - "frontend/tests/window-*.tsx"
+      - "frontend/tests/window-*.html"
   workflow_dispatch:
 permissions:
   contents: read
@@ -41,3 +44,40 @@ jobs:
         run: npm run test:unit -- --pool=forks --maxWorkers=1 src/components/learning/teachingCapabilityRegistry.test.ts src/components/learning/DsaSearchExperiments.test.tsx src/components/learning/DsaPrefixExperiments.test.tsx src/components/learning/WindowFrequencyExperiment.test.tsx src/components/learning/FixedWindowExperiment.test.tsx src/components/learning/VisualReplay.test.tsx src/components/learning/ComputedModelExperiment.test.ts src/components/learning/experimentDraft.test.ts src/pages/WindowRuntimeResume.test.tsx src/pages/ReleasedPracticePage.test.tsx
       - name: Typecheck frontend
         run: npm run typecheck
+  browser-journey:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: |
+            frontend/package-lock.json
+            compiler-browser/package-lock.json
+      - run: npm ci --prefix frontend
+      - run: npm ci --prefix compiler-browser
+      - name: Install the existing locked browser test tool
+        working-directory: compiler-browser
+        run: npx playwright install --with-deps chromium
+      - name: Real desktop and mobile viewport fixture journeys
+        working-directory: frontend
+        run: |
+          npm run dev -- --host 127.0.0.1 --port 5173 --strictPort > "$RUNNER_TEMP/window-vite.log" 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          for i in $(seq 1 60); do
+            if curl --fail --silent http://127.0.0.1:5173/tests/window-lab-preview.html >/dev/null; then break; fi
+            sleep 1
+          done
+          curl --fail --silent http://127.0.0.1:5173/tests/window-lab-preview.html >/dev/null
+          node tests/window-lab-browser.mjs
+          node tests/window-browser.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: window-fixture-browser-evidence
+          path: |
+            frontend/window-browser-*.png
+            ${{ runner.temp }}/window-vite.log
