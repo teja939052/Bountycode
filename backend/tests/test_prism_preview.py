@@ -472,6 +472,21 @@ def test_speed_and_train_hints_match_distance_time_traces():
     assert train_states == {"Clearance distance":"300","Seconds":"20"}
 
 
+def test_geometry_coordinate_and_progression_hints_match_exact_traces():
+    specs = {
+        "aptitude.prism.plane_geometry.01": ("Hypotenuse", "10", "5"),
+        "aptitude.prism.coordinate.01": ("Distance", "10", "8"),
+        "aptitude.prism.progression.01": ("Nth term", "28", "4")
+    }
+    for key, (label, primary, contrast) in specs.items():
+        package = _load(key)
+        assert package is not None
+        assert all(len(a.hints) >= 2 and len(set(a.hints)) == len(a.hints) for a in package.activities)
+        view = teaching_view(package.activities[4].parameters, reveal_reasoning_models=True)
+        assert next(x["value"] for x in view["states"] if x["label"] == label) == primary
+        assert next(x["value"] for x in view["contrast"] if x["label"] == label) == contrast
+
+
 def test_percentage_existing_scene():
     view = teaching_view({"problem_type":"successive_percentage","base_value":100,"first_change":20,"second_change":-20})
     assert [n["value"] for n in view["nodes"]] == ["100","120","96"]
