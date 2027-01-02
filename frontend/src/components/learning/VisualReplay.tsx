@@ -52,6 +52,30 @@ function Graphic({visual}: {visual: VisualGraphic}) {
     <circle cx={180+visual.x/visual.extent*150} cy={105-visual.y/visual.extent*90} r="7" fill="#0f766e"/>
     <text x="22" y="20" fill="#334155">Point ({visual.x}, {visual.y})</text>
   </svg>;
+  if (visual.kind === "proportion_bar") return <div className="vr-proportion" role="img"
+    aria-label={`${visual.label}: ${visual.percent}% of ${visual.base}`}>
+    <div className="vr-proportion-label"><span>{visual.label}</span><strong>{visual.percent}%</strong></div>
+    <div className="vr-proportion-track" aria-hidden="true"><span className="vr-proportion-fill" style={{width:`${visual.percent}%`}}/></div>
+    <p>Whole amount <strong>{visual.base}</strong></p>
+  </div>;
+  if (visual.kind === "number_line") {
+    const x=(value:number)=>30+(value-visual.min)/(visual.max-visual.min)*300;
+    return <svg className="vr-svg vr-number-line" viewBox="0 0 360 118" role="img"
+      aria-label={`${visual.label}: ${visual.points.map(point=>`${point.label} at ${point.value}`).join(", ")}`}>
+      <text x="30" y="18" fill="#334155">{visual.label}</text>
+      <path d="M30 70 H330 M30 65 V75 M330 65 V75" stroke="#64748b" strokeWidth="2"/>
+      <text x="30" y="98" textAnchor="middle" fill="#334155">{visual.min}</text>
+      <text x="330" y="98" textAnchor="middle" fill="#334155">{visual.max}</text>
+      {visual.points.map((point,index)=>{
+        const position=x(point.value), above=index%2===0, color=point.status==="focus"?"#0f766e":point.status==="comparison"?"#b45309":"#334155";
+        return <g key={point.label} data-status={point.status??"given"}>
+          <path d={`M${position} 63 V77`} stroke={color} strokeWidth="2"/>
+          <circle cx={position} cy="70" r="5" fill={color}/>
+          <text x={position} y={above?48:112} textAnchor="middle" fill={color}>{point.label}</text>
+        </g>;
+      })}
+    </svg>;
+  }
   return <svg className="vr-svg" viewBox="0 0 220 220" role="img" aria-label={`Clock hands at ${visual.hour} and ${visual.minute} degrees`}>
     <circle cx="110" cy="110" r="96" fill="#fff" stroke="#64748b" strokeWidth="2"/>
     {Array.from({length:12},(_,i)=><text key={i} x={110+78*Math.sin(i*Math.PI/6)} y={110-78*Math.cos(i*Math.PI/6)} textAnchor="middle" dominantBaseline="central" fill="#334155">{i||12}</text>)}

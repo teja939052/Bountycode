@@ -9,7 +9,7 @@ from app.content.curriculum.mission_rollout import MANIFESTS, validate_rollout
 from app.content.lesson_example_visual import example_visual, valid_example_visual
 from app.content.lesson_player_adapter import adapt_for_lesson_player
 from app.content.lesson_public import public_lesson_content
-from app.services.practice_visuals import practice_visuals
+from app.services.practice_visuals import frame, graphic, practice_visuals
 from app.services.practice_walkthrough import practice_review, validate_walkthrough
 from scripts.audit_visual_intake import audit
 
@@ -125,6 +125,31 @@ class VisualLearningIntegrationTest(unittest.TestCase):
             with self.subTest(state=state):
                 row.step_results = state
                 self.assertIsNone(practice_review(q, row))
+
+    def test_aptitude_visuals_are_bounded_declarative_and_round_trip(self):
+        proportion = {"kind": "proportion_bar", "label": "Share of the base", "base": 240, "percent": 15}
+        number_line = {"kind": "number_line", "label": "Compare values", "min": -1, "max": 1,
+                       "points": [{"value": 0, "label": "zero"},
+                                  {"value": 0.5, "label": "half", "status": "focus"}]}
+        self.assertEqual(graphic(proportion), proportion)
+        self.assertEqual(graphic(number_line), number_line)
+        self.assertIsNone(graphic({**proportion, "percent": 101}))
+        self.assertIsNone(graphic({**proportion, "answer": 36}))
+        self.assertIsNone(graphic({**number_line, "points": [number_line["points"][0],
+                                                              {"value": 0, "label": "duplicate"}]}))
+        self.assertIsNone(graphic({**number_line, "points": [{"value": 2, "label": "outside"}]}))
+
+    def test_practice_frame_accepts_shared_table_and_board_shapes(self):
+        table = {"kind": "table", "label": "Evidence", "headers": ["Case", "Value"],
+                 "rows": [["A", "2"], ["B", "5"]], "row_ids": ["a", "b"], "stage": "Given values"}
+        board = {"kind": "board", "label": "Seat order", "rows": [["A", "B"], ["C", "D"]],
+                 "active": [0, 1], "path": [[0, 0], [0, 1]], "selected": [[1, 0]]}
+        visual_frame = {"layout": "relation", "caption": "Compare the authored evidence.",
+                        "cells": [], "visuals": [table, board]}
+        self.assertEqual(frame(visual_frame), visual_frame)
+        self.assertIsNone(frame({**visual_frame, "visuals": [table, {**board, "active": [2, 0]}]}))
+        self.assertIsNone(frame({**visual_frame, "visuals": [{**table, "rows": [["ragged"]]}]}))
+        self.assertIsNone(frame({**visual_frame, "visuals": [{**table, "row_ids": None}]}))
 
     def test_checkpoint_preview_is_safe_and_release_gated(self):
         from app.content.curriculum.checkpoint_preview import checkpoint_preview

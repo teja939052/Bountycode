@@ -19,6 +19,63 @@ def graphic(raw):
     def number(x,low,high):
         return type(x) in (int,float) and low<=x<=high and math.isfinite(x)
     kind=raw.get("kind")
+    if kind=="proportion_bar" and set(raw)=={"kind","label","base","percent"}:
+        if (text(raw["label"],32) and number(raw["base"],0.000001,10**9)
+                and number(raw["percent"],0,100)):
+            return deepcopy(raw)
+    if kind=="number_line" and set(raw)=={"kind","label","min","max","points"}:
+        low,high,points=raw["min"],raw["max"],raw["points"]
+        if (text(raw["label"],32) and number(low,-10**6,10**6) and number(high,-10**6,10**6)
+                and low<high and isinstance(points,list) and 1<=len(points)<=8):
+            values=set()
+            for point in points:
+                if (not isinstance(point,dict) or set(point) not in ({"value","label"},{"value","label","status"})
+                        or not number(point["value"],low,high) or not text(point["label"],32)
+                        or point.get("status","given") not in ("given","focus","comparison")
+                        or point["value"] in values):return None
+                values.add(point["value"])
+            return deepcopy(raw)
+    if kind=="table" and set(raw) in (
+            {"kind","label","headers","rows"},
+            {"kind","label","headers","rows","row_ids"},
+            {"kind","label","headers","rows","stage"},
+            {"kind","label","headers","rows","row_ids","stage"}):
+        headers,rows=raw["headers"],raw["rows"]
+        if (text(raw["label"],32) and isinstance(headers,list) and 1<=len(headers)<=12
+                and all(text(header,80) for header in headers) and len(set(headers))==len(headers)
+                and isinstance(rows,list) and 1<=len(rows)<=40
+                and all(isinstance(row,list) and len(row)==len(headers)
+                        and all(text(value,180) for value in row) for row in rows)
+                and ("stage" not in raw or text(raw["stage"],80))):
+            ids=raw.get("row_ids")
+            if "row_ids" not in raw or (isinstance(ids,list) and len(ids)==len(rows) and all(text(value,80) for value in ids)):
+                return deepcopy(raw)
+    if kind=="board" and set(raw) in (
+            {"kind","label","rows"},
+            {"kind","label","rows","active"},
+            {"kind","label","rows","path"},
+            {"kind","label","rows","selected"},
+            {"kind","label","rows","active","path"},
+            {"kind","label","rows","active","selected"},
+            {"kind","label","rows","path","selected"},
+            {"kind","label","rows","active","path","selected"}):
+        rows=raw["rows"]
+        if (text(raw["label"],32) and isinstance(rows,list) and 1<=len(rows)<=12
+                and isinstance(rows[0],list) and 1<=len(rows[0])<=12
+                and all(isinstance(row,list) and len(row)==len(rows[0])
+                        and all(text(value,40) for value in row) for row in rows)):
+            height,width=len(rows),len(rows[0])
+            def position(value):
+                return (isinstance(value,(list,tuple)) and len(value)==2
+                        and type(value[0]) is int and type(value[1]) is int
+                        and 0<=value[0]<height and 0<=value[1]<width)
+            if "active" in raw and not position(raw["active"]):return None
+            for key in ("path","selected"):
+                cells=raw.get(key,[])
+                if (not isinstance(cells,list) or len(cells)>height*width
+                        or any(not position(value) for value in cells)
+                        or len({tuple(value) for value in cells})!=len(cells)):return None
+            return deepcopy(raw)
     if kind=="coordinates" and set(raw)=={"kind","x","y","extent"} and number(raw["extent"],1,10**9):
         e=raw["extent"]
         if number(raw["x"],-e,e) and number(raw["y"],-e,e):return deepcopy(raw)
@@ -53,14 +110,17 @@ def graphic(raw):
 
 def frame(raw):
     keys={"layout","cells","caption"}
-    if not isinstance(raw, dict) or set(raw) not in (keys,keys|{"visual"}):
+    if not isinstance(raw, dict) or set(raw) not in (keys,keys|{"visual"},keys|{"visuals"}):
         return None
     if "visual" in raw and graphic(raw["visual"]) is None:
+        return None
+    if "visuals" in raw and (not isinstance(raw["visuals"],list) or not 1<=len(raw["visuals"])<=4
+                              or any(graphic(value) is None for value in raw["visuals"])):
         return None
     if not isinstance(raw["layout"], str) or raw["layout"] not in LAYOUTS or not text(raw["caption"], 500):
         return None
     cells = raw["cells"]
-    if not isinstance(cells,list) or not 1 <= len(cells) <= 12:
+    if not isinstance(cells,list) or not 0 <= len(cells) <= 12 or (not cells and not ("visual" in raw or "visuals" in raw)):
         return None
     if any(not isinstance(c,dict) or set(c)!={"label","value"} or not text(c["label"],80)
            or not text(c["value"],180) for c in cells):

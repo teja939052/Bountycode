@@ -160,6 +160,18 @@ describe("VisualReplay",()=>{
     expect(within(table).getByText("NULL")).toBeTruthy();
     expect(within(table).getByText("7")).toBeTruthy();
   });
+  it("renders proportion bars and number lines with accessible numerical labels",()=>{
+    render(<VisualReplay title="Quantitative models" frames={[{layout:"relation",caption:"Compare a part with its base.",cells:[],
+      visual:{kind:"proportion_bar",label:"Requested share",base:240,percent:15},visuals:[{
+        kind:"number_line",label:"Locate the comparison values",min:0,max:1,
+        points:[{value:0,label:"zero"},{value:.5,label:"half",status:"focus"},{value:1,label:"whole",status:"comparison"}],
+      }]}]}/>);
+    expect(screen.getByRole("img",{name:"Requested share: 15% of 240"})).toBeTruthy();
+    expect(screen.getByText("Whole amount").parentElement).toHaveTextContent("240");
+    const line=screen.getByRole("img",{name:"Locate the comparison values: zero at 0, half at 0.5, whole at 1"});
+    expect(within(line).getByText("half")).toBeTruthy();
+    expect(line.querySelector('[data-status="focus"]')).toBeTruthy();
+  });
 });
 
 
