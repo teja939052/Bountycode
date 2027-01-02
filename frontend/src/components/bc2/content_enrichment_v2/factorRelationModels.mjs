@@ -7,6 +7,18 @@ function positive(raw,label,max) {
  return n;
 }
 const cell=(label,value,active=false)=>({label,value:String(value),active});
+// The shared Euclidean model emits numeric cell values and positional labels.
+// Preserve the exact algorithm trace, but adapt its display cells to the notebook
+// string contract, with meaningful quantities instead of positional indices.
+function replayGcdFrames(computed) {
+ return computed.frames.map(frame=>{
+  const names=frame.cells.length===3?['Dividend','Divisor','Remainder']:
+    frame.cells.length===2?['GCD','Remainder']:null;
+  return {...frame,cells:frame.cells.map((entry,i)=>({
+   ...entry,label:names&&entry.label===String(i)?names[i]:entry.label,value:String(entry.value),
+  }))};
+ });
+}
 function checkFrame(a,b,g,l) {
  return {title:'Verify the factor relationship',detail:`${g} × ${l} = ${a} × ${b}. For positive integers, gcd × lcm equals their product.`,cells:[],
   headers:['Values','Product'],rows:[['GCD × LCM',g*l],['First × second',a*b]],rowIds:['gcd-lcm','inputs']};
@@ -25,7 +37,7 @@ export function createFactorRelationModels(gcdOperation){
    cells:[cell('Next shared minute',l,true)],
    headers:['Period (minutes)','Intervals to next common ring','Shared time (minutes)'],rows:[[a,l/a,l],[b,l/b,l]],rowIds:['first','second'],
   };
-  return {frames:[...computed.frames,checkFrame(a,b,g,l),interpretation],result:kind==='grouping'?g:l};
+  return {frames:[...replayGcdFrames(computed),checkFrame(a,b,g,l),interpretation],result:kind==='grouping'?g:l};
  }
  function inverse(input){
    const a=positive(input.a,'known positive integer',100000),g=positive(input.gcd,'claimed GCD',100000),
@@ -45,7 +57,7 @@ export function createFactorRelationModels(gcdOperation){
    const b=Number(rawCandidate);
    const checked=gcdOperation({a,b});
    frames.push({title:'Compute the only possible second value',detail:`The product identity proposes ${b}, but it is necessary, not sufficient. Recompute both the GCD and LCM to verify.`,cells:[cell('Candidate',b,true)]},
-     ...checked.frames);
+     ...replayGcdFrames(checked));
    const valid=checked.result.gcd===g && checked.result.lcm===l;
    frames.push({title:'Check the original claims',detail:valid?`Both claims match the computed pair (${a}, ${b}).`:'At least one original claim fails. The product identity alone cannot certify this candidate.',cells:[],
      headers:['Property','Claimed','Computed','Agreement'],rows:[['GCD',g,checked.result.gcd,g===checked.result.gcd?'Match':'Mismatch'],['LCM',l,checked.result.lcm,l===checked.result.lcm?'Match':'Mismatch']],rowIds:['gcd','lcm']});

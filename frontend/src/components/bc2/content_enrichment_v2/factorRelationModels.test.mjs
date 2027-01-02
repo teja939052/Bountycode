@@ -39,3 +39,19 @@ test('necessary identity alone does not certify incorrect GCD/LCM; no integral c
  assert.throws(()=>models.equalSizeGrouping({a:0,b:2}));
  assert.throws(()=>models.simultaneousRecurrence({a:'2.5',b:3}));
 });
+test('inherited GCD trace adapts display types and labels without mutating canonical frames',()=>{
+ const input={a:42,b:56},base=runLab('gcd',input),before=structuredClone(base);
+ const adapted=createFactorRelationModels(()=>base).equalSizeGrouping(input);
+ assert.deepEqual(base,before);
+ for(const [index,frame] of base.frames.entries()){
+  const actual=adapted.frames[index];
+  assert.equal(actual.title,frame.title);
+  assert.equal(actual.detail,frame.detail);
+  assert.deepEqual(actual.cells.map(c=>c.value),frame.cells.map(c=>String(c.value)));
+  assert.deepEqual(actual.cells.map(c=>c.active),frame.cells.map(c=>c.active));
+ }
+ assert.deepEqual(adapted.frames[0].cells.map(c=>c.label),['Dividend','Divisor','Remainder']);
+ assert.deepEqual(adapted.frames[base.frames.length-1].cells.map(c=>c.label),['GCD','Remainder']);
+ const inverse=models.recoverFactorPartner({a:12,gcd:4,lcm:60});
+ assert.ok(inverse.frames.every(frame=>frame.cells.every(cell=>typeof cell.value==='string')));
+});
