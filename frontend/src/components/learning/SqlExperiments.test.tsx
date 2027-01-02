@@ -445,3 +445,12 @@ it("renders DENSE_RANK distinct levels without gaps",async()=>{
   expect(screen.getByRole("status")).toHaveTextContent("Prediction matched. Selected dense rank: 2");
   expect(screen.getByRole("region",{name:"Dense rank distinct order amounts"})).toBeTruthy();
 });
+
+
+it("renders deterministic row numbers with an ID tie-breaker",async()=>{
+  render(<ConceptExperiment skill="sql.queries" lessonId="kinetic.sql.extension.088.v3"/>);
+  fireEvent.change(await screen.findByLabelText("Predict ROW_NUMBER for the selected order ID"),{target:{value:"3"}});
+  fireEvent.click(screen.getByRole("button",{name:"Build and compare trace"}));
+  expect(screen.getByRole("status")).toHaveTextContent("Prediction matched. Selected row number: 3");
+  expect(screen.getByRole("region",{name:"Number tied orders deterministically"})).toBeTruthy();
+});
