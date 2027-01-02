@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "lesson_id": "reasoning.seating.circular.01",
-  "content_version": 3,
+  "content_version": 4,
   "skill_id": "reasoning.seating_arrangements",
   "title": "Circular arrangement with opposite seats",
   "estimated_minutes": 20,
@@ -72,7 +72,8 @@
       ],
       "assessment_ref": null,
       "hints": [
-        "Opposite requires even seat count; distinguish clockwise from facing-relative right."
+        "Rotate the whole table mentally: relative clockwise order does not change.",
+        "Choose an anchor so equivalent rotations are not counted as different solutions."
       ],
       "misconception_ids": [],
       "completion_condition": "student_action_required",
@@ -163,7 +164,8 @@
       ],
       "assessment_ref": null,
       "hints": [
-        "Opposite requires even seat count; distinguish clockwise from facing-relative right."
+        "Anchor P at seat 0 and place Q opposite at seat 3.",
+        "Move one seat clockwise from Q to place R at seat 4 under this model’s convention."
       ],
       "misconception_ids": [],
       "completion_condition": "student_action_required",
@@ -225,7 +227,8 @@
       ],
       "assessment_ref": null,
       "hints": [
-        "Identify the given facts and required result. Commit a prediction before revealing the model or using a rule hint."
+        "Use the six-seat circle’s opposite relation to locate Q.",
+        "Apply the immediate-clockwise clue from Q to get R’s seat."
       ],
       "misconception_ids": [],
       "completion_condition": "student_action_required",
@@ -316,7 +319,8 @@
       ],
       "assessment_ref": null,
       "hints": [
-        "Opposite requires even seat count; distinguish clockwise from facing-relative right."
+        "Reduce seats modulo 6 when moving clockwise around the table.",
+        "Place the remaining people only after the three named constraints are satisfied."
       ],
       "misconception_ids": [],
       "completion_condition": "student_action_required",
@@ -436,7 +440,8 @@
       ],
       "assessment_ref": null,
       "hints": [
-        "Opposite requires even seat count; distinguish clockwise from facing-relative right."
+        "Keep P fixed and Q opposite, then remove the clockwise-next clue.",
+        "Show two legal placements for R to prove the clue was needed for R’s queried seat."
       ],
       "misconception_ids": [],
       "completion_condition": "student_action_required",
@@ -501,7 +506,8 @@
       ],
       "assessment_ref": null,
       "hints": [
-        "Opposite requires even seat count; distinguish clockwise from facing-relative right."
+        "Anchor P at 0; the opposite seat on a six-seat circle is 3.",
+        "From Q at seat 3, move one clockwise seat to locate R."
       ],
       "misconception_ids": [],
       "completion_condition": "student_action_required",
@@ -563,7 +569,8 @@
       ],
       "assessment_ref": null,
       "hints": [
-        "Opposite requires even seat count; distinguish clockwise from facing-relative right."
+        "An anchor removes duplicate rotations, not real differences in relative order.",
+        "Count valid anchored boards and check whether the requested person’s seat is the same in each."
       ],
       "misconception_ids": [],
       "completion_condition": "student_action_required",
