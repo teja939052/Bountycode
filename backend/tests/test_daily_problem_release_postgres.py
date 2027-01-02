@@ -1,13 +1,17 @@
 """Daily challenge selection must pass the live PostgreSQL release boundary."""
 from copy import deepcopy
+import asyncio
 
 import pytest
+from sqlalchemy.ext.asyncio import async_sessionmaker
 
 from app.models.content import QuestionMetadata
+from app.models.identity import User
 from app.routes import daily_problem
 from app.services import question_store
 from app.services.question_release import digest
-from tests.pg_release_fixture import release_pg
+from app.repositories.assessments import SolvedProblemRepository
+from tests.pg_release_fixture import isolated_pg_engine, release_pg
 
 
 def _coding_question(question_id: str, topic: str = "Arrays") -> dict:
@@ -95,3 +99,31 @@ async def test_daily_picker_returns_unavailable_when_database_has_no_released_co
             {"topic": "Arrays", "difficulty": "medium"}, "2027-01-02", session,
         )
         assert selected is None
+
+
+@pytest.mark.asyncio
+async def test_daily_submit_user_lock_serializes_concurrent_duplicate_checks(isolated_pg_engine):
+    factory = async_sessionmaker(isolated_pg_engine, expire_on_commit=False)
+    async with factory.begin() as session:
+        user = User(email="daily-lock@example.invalid", name="Daily lock", password_hash="fixture")
+        session.add(user)
+        await session.flush()
+        user_id = user.id
+
+    first, second = factory(), factory()
+    await first.begin()
+    await second.begin()
+    try:
+        await SolvedProblemRepository(first).lock_user_submission(user_id)
+        waiting = asyncio.create_task(SolvedProblemRepository(second).lock_user_submission(user_id))
+        await asyncio.sleep(0.05)
+        assert not waiting.done(), "second daily submit check must wait for the first transaction"
+        await first.commit()
+        await asyncio.wait_for(waiting, timeout=2)
+    finally:
+        if first.in_transaction():
+            await first.rollback()
+        if second.in_transaction():
+            await second.rollback()
+        await first.close()
+        await second.close()
