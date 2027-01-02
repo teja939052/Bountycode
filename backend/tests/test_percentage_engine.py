@@ -59,3 +59,8 @@ def test_equal_up_then_down_shortcut_agrees_with_exact_trace():
             final = trace(case)[-1]
             net_decrease_percent = (Fraction(base) - final) * 100 / base
             assert net_decrease_percent == Fraction(rate * rate, 100)
+
+
+def test_full_decrease_loses_original_amount_information():
+    finals = [trace(scenario(base, 20, 100))[-1] for base in (50, 100, 500)]
+    assert finals == [0, 0, 0]
