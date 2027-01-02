@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "lesson_id": "english.grammar.subject_verb.01",
-  "content_version": 3,
+  "content_version": 4,
   "skill_id": "verbal.grammar",
   "title": "Agreement with intervening clause",
   "estimated_minutes": 20,
@@ -322,7 +322,35 @@
       "objective": "Choose is/are: The folder of scanned forms ___ ready.",
       "parameters": {
         "prompt": "Choose is/are: The folder of scanned forms ___ ready.",
-        "model_inputs": {},
+        "model_inputs": {
+          "sentence": "The folder of scanned forms ___ ready.",
+          "options": [
+            "is",
+            "are"
+          ],
+          "head": "folder",
+          "intervening": "of scanned forms",
+          "model_name": "Agreement follows the head noun",
+          "presentation_recipe": "language_evidence",
+          "agreement_model": {
+            "head": "folder",
+            "head_number": "singular",
+            "intervening_phrase": "of scanned forms",
+            "nearest_noun": "forms",
+            "correct_form": "is",
+            "competing_form": "are",
+            "predicate": "ready",
+            "contrast": {
+              "head": "folders",
+              "head_number": "plural",
+              "intervening_phrase": "of a form",
+              "nearest_noun": "form",
+              "correct_form": "are",
+              "competing_form": "is",
+              "predicate": "ready"
+            }
+          }
+        },
         "presentation_recipe": "language_evidence",
         "response_mode": "explain",
         "mode": "sentence_construction",
