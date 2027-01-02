@@ -24,3 +24,15 @@ it("traces TCP encapsulation from application data through an IP packet and link
  fireEvent.click(screen.getByRole("button",{name:"Next"}));
  expect(screen.getByText(/TCP provides a byte stream/)).toBeInTheDocument();
 });
+
+it.each([
+ ["kinetic.cn.006.v2","networking.ip_addressing","Predict IPv4 address width in bits","32","Address width: 32"],
+ ["kinetic.cn.007.v2","networking.subnetting","Predict total addresses in the block","64","Block size: 64"],
+ ["kinetic.cn.010.v2","networking.routing","Predict selected next hop","specific","Next hop: specific"],
+] as const)("binds foundation source %s to the exact calculation",async(lessonId,skill,label,prediction,result)=>{
+ render(<ConceptExperiment skill={skill} lessonId={lessonId}/>);
+ fireEvent.change(await screen.findByLabelText(label),{target:{value:prediction}});
+ fireEvent.click(screen.getByRole("button",{name:"Build and compare trace"}));
+ expect(screen.getByRole("status")).toHaveTextContent("Prediction matched.");
+ expect(screen.getByRole("status")).toHaveTextContent(result);
+});
