@@ -86,7 +86,16 @@ function quantumSlices(input){
  return {frames:[step("Divide CPU work into slices","With the fixed burst, the example needs one dispatch per slice; actual context switches depend on other runnable tasks.",{Burst:burst,Quantum:quantum}),step("Count slices","A shorter quantum increases slice count and may increase scheduling overhead.",{Slices:slices})],result:slices};
 }
 function schedulingMeasure(input){
- const mode=choice(input.mode,["response","throughput","utilization"]),a=whole(input.a),b=whole(input.b,1,1000);
+ const mode=choice(input.mode,["response","throughput","utilization","waiting","turnaround"]),a=whole(input.a),b=whole(input.b,1,1000);
+ if(mode==="waiting"||mode==="turnaround"){
+  if(b<a)throw Error("Completion cannot precede arrival.");
+  const turnaround=b-a;
+  if(mode==="turnaround")return {frames:[step("Measure the full job interval","Turnaround includes all elapsed time from arrival to completion, including ready waiting, CPU execution and blocking.",{Arrival:a,Completion:b}),step("Calculate turnaround","Completion minus arrival.",{Turnaround:turnaround})],result:turnaround};
+  const burst=whole(input.burst,0,1000),blocked=whole(input.blocked??0,0,1000);
+  if(burst+blocked>turnaround)throw Error("CPU burst plus blocked time cannot exceed turnaround.");
+  const waiting=turnaround-burst-blocked;
+  return {frames:[step("Separate job time","Turnaround includes CPU execution, ready-queue waiting and any blocked time.",{Arrival:a,Completion:b,Turnaround:turnaround,CPU:burst,Blocked:blocked}),step("Calculate ready-queue waiting","Subtract CPU burst and blocked time from turnaround.",{Waiting:waiting})],result:waiting};
+ }
  if(mode==="response"&&b<a)throw Error("First execution cannot precede arrival.");
  if(mode==="utilization"&&a>b)throw Error("Busy time cannot exceed duration.");
  const value=mode==="response"?b-a:mode==="throughput"?a/b:100*a/b;
