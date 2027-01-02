@@ -418,3 +418,46 @@ def test_python_aliasing_lesson_uses_supported_intent_and_keeps_answers_private(
         package, skill_ids=set(audit.all_canonical_ids()),
         prerequisite_skills=set(audit.all_canonical_ids()),
     )
+
+
+def test_semantic_diagnostics_are_bounded_and_survive_cache_hits(tmp_path):
+    directory = tmp_path / "packages"
+    directory.mkdir()
+    package = {
+        "schema_version": 1,
+        "lesson_id": "diagnostic.fixture",
+        "content_version": 1,
+        "skill_id": "code.variables",
+        "title": "Diagnostic fixture",
+        "estimated_minutes": 5,
+        "experience": "discovery_lab",
+        "activities": [{
+            "id": "discover",
+            "intent": "discover",
+            "widget_id": "memory_pointer",
+            "scored": False,
+            "objective": "Inspect an incomplete pointer scenario.",
+            "parameters": {},
+            "allowed_actions": ["inspect"],
+            "hints": [],
+            "completion_condition": None,
+        }],
+    }
+    (directory / "diagnostic.fixture.json").write_text(json.dumps(package), encoding="utf-8")
+    cache_dir = tmp_path.parent / f"{tmp_path.name}-semantic-cache"
+    cache = audit.MechanicalValidationCache(cache_dir, tmp_path, "semantic-context")
+
+    first = audit.package_inventory(directory, {"code.variables"}, cache)
+    second = audit.package_inventory(directory, {"code.variables"}, cache)
+
+    expected = first["semantic_diagnostics"]
+    assert expected == second["semantic_diagnostics"]
+    assert expected[0]["file"] == "diagnostic.fixture.json"
+    assert all(set(issue) == {"activity_id", "field_path", "severity"}
+               for issue in expected[0]["issues"])
+    assert {issue["field_path"] for issue in expected[0]["issues"]} >= {
+        "parameters.array_size", "parameters.element_size",
+        "parameters.base_address", "parameters.initial_values",
+    }
+    assert not any("message" in issue or "input" in issue for issue in expected[0]["issues"])
+    assert cache.hits == 1
