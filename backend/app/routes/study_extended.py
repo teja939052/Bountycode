@@ -1,21 +1,25 @@
-"""Study Engine extended endpoints."""
-from fastapi import APIRouter, Depends
+"""Retired study-engine placeholders; canonical planner and assessment own learner state."""
+from fastapi import APIRouter, Depends, HTTPException
 
 from app.middleware.auth import get_current_user
-from app.services.study_engine import generate_30_day_plan, diagnose_mock_oa
+
 
 router = APIRouter(prefix="/api/v1/study", tags=["study-engine"])
 
 
 @router.get("/30-day-plan")
 async def get_30_day_plan(role: str, company: str = "", user=Depends(get_current_user)):
-    """Generate a 30-day preparation plan for a role/company."""
-    plan = await generate_30_day_plan(user["id"], role, company)
-    return {"success": True, "plan": plan}
+    """A 30-day forecast is unavailable until backed by the canonical planner."""
+    raise HTTPException(
+        status_code=503,
+        detail="Use the canonical study horizon and weekly plan; a 30-day forecast is not connected",
+    )
 
 
 @router.post("/mock-oa/diagnose")
 async def post_mock_oa_diagnosis(responses: dict, user=Depends(get_current_user)):
-    """Analyze Mock OA results and generate diagnostic report."""
-    diagnosis = await diagnose_mock_oa(user["id"], responses)
-    return {"success": True, "diagnosis": diagnosis}
+    """Mock OA diagnosis is unavailable until connected to an owned assessment."""
+    raise HTTPException(
+        status_code=503,
+        detail="Mock OA diagnosis requires an owned server-graded assessment session",
+    )
