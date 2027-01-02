@@ -182,23 +182,35 @@ twoPointers(v){const a=sorted(csv(v.values)),target=num(v.target),f=[];let l=0,r
 fixedWindow(v,minimum=false){
  const a=csv(v.values),k=num(v.k,1,a.length),f=[];
  const tie=minimum?String(v.tie):'earliest';
+ const output=minimum?'sum':String(v.output??'sum'),transfer=output==='start-and-sum';
  if(!['earliest','latest'].includes(tie))throw Error('Choose earliest or latest.');
+ if(!['sum','start-and-sum'].includes(output))throw Error('Choose sum or start-and-sum.');
  let sum=a.slice(0,k).reduce((total,value)=>total+value,0),best=sum,bestStart=0;
- f.push(fr(`Window 0..${k-1}`,`First complete window: sum ${sum}; best ${best}.`,a,Array.from({length:k},(_,j)=>j)));
+ f.push(fr(`Window 0..${k-1}`,`First complete window: sum ${sum}; best ${best}.`,a,Array.from({length:k},(_,j)=>j),transfer?{source_line:4,headers:['Complete window','Sum','Best start','Best sum'],rows:[[0,sum,bestStart,best]]}:{}));
  for(let i=k;i<a.length;i++){
   const outgoing=i-k,previous=sum;
   sum-=a[outgoing];
-  f.push(fr(`Remove index ${outgoing}`,`Remove ${a[outgoing]}: ${previous} - (${a[outgoing]}) = ${sum}. The window is incomplete; best remains ${best}.`,a,Array.from({length:k-1},(_,j)=>outgoing+1+j)));
+  f.push(fr(`Remove index ${outgoing}`,`Remove ${a[outgoing]}: ${previous} - (${a[outgoing]}) = ${sum}. The window is incomplete; best remains ${best}.`,a,Array.from({length:k-1},(_,j)=>outgoing+1+j),transfer?{source_line:6,headers:['Partial sum','Best start','Best sum'],rows:[[sum,bestStart,best]]}:{}));
   const remaining=sum;
   sum+=a[i];
-  if(minimum?(sum<best||(tie==='latest'&&sum===best)):sum>best){best=sum;bestStart=outgoing+1;}
-  f.push(fr(`Add index ${i}`,`Add ${a[i]}: ${remaining} + (${a[i]}) = ${sum}. The window is complete; best is ${best}.`,a,Array.from({length:k},(_,j)=>outgoing+1+j)));
+  const oldBest=best,improved=minimum?(sum<best||(tie==='latest'&&sum===best)):sum>best;
+  if(improved){best=sum;bestStart=outgoing+1;}
+  f.push(fr(`Add index ${i}`,`Add ${a[i]}: ${remaining} + (${a[i]}) = ${sum}. The window is complete; best is ${best}.`+(transfer?(improved?' Strict improvement: replace the best start.':sum===oldBest?' Equal sum: keep the earlier start.':' Smaller sum: keep the previous maximum.'):'') ,a,Array.from({length:k},(_,j)=>outgoing+1+j),transfer?{source_line:improved?9:8,headers:['Complete window','Sum','Best start','Best sum'],rows:[[outgoing+1,sum,bestStart,best]]}:{}));
  }
  if(minimum){
   f.at(-1).detail+=` The ${tie} minimum-sum window is ${bestStart}..${bestStart+k-1}, with sum ${best}. ${tie==='earliest'?'Only strictly smaller sums replace the best.':'Equal sums also replace the best.'}`;
   return done(f,[bestStart,best]);
  }
  f.at(-1).detail+=` The earliest maximum-sum window is ${bestStart}..${bestStart+k-1}. All windows have length ${k}, so the maximum average is exactly ${best}/${k}; compare sums before dividing.`;
+ if(transfer){
+  const sums=Array.from({length:a.length-k+1},(_,start)=>a.slice(start,start+k).reduce((total,value)=>total+value,0));
+  const directBest=Math.max(...sums),directStart=sums.indexOf(directBest);
+  const ops={rollingArithmetic:k+2*(a.length-k),directArithmetic:k*sums.length,bestComparisons:a.length-k};
+  f.push(fr('Confirm the earliest complete window',`Enumerate every legal start using direct sums. Among equal maxima, the smallest start is ${directStart}. Starting best at 0 would not work for an all-negative array.`,a,Array.from({length:k},(_,j)=>bestStart+j),{source_line:10,headers:['Start','Direct sum','Earliest maximum'],rows:sums.map((value,i)=>[i,value,i===directStart?'yes':'—'])}));
+  f.push(fr('Compare arithmetic work',`Both methods compare ${ops.bestComparisons} complete candidates after initialization. Count arithmetic starting at zero: rolling uses k additions then two arithmetic operations per shift; direct computes k additions per complete range. O(n) versus O((n−k+1)k) time; O(1) auxiliary algorithm storage excluding replay, direct comparison table and input.`,[],[],{headers:['Method','Value additions/subtractions','Best comparisons'],rows:[['Rolling',ops.rollingArithmetic,ops.bestComparisons],['Direct',ops.directArithmetic,ops.bestComparisons]]}));
+  const source=[`a = [${a.join(', ')}]`,`k = ${k}`,'s = sum(a[i] for i in range(k))','best, start = s, 0','for i in range(k, len(a)):','    s -= a[i-k]','    s += a[i]','    if s > best:','        best, start = s, i-k+1','print(start, best)'].join('\n')+'\n';
+  return {...done(f,[bestStart,best]),source,operationCounts:ops,directResult:[directStart,directBest],provenance:'authored-conceptual'};
+ }
  return done(f,best);
 },
 minimumFixedWindow(v){return E.fixedWindow(v,true)},

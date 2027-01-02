@@ -23,9 +23,12 @@ export const rollingWindowLessonId="kinetic.dsa.pattern.sliding-window.02.v3" as
 export const rollingWindowProfile={
   ...fixedWindowProfile,
   title:"Trace a rolling sum and the earliest best window",
+  predictionLabel:"Predict the selected result: sum, or earliest start and sum",
+  resultLabel:"Rolling window result",
   fields:[
     {key:"values",label:"Values in order",initial:"2,5,1,7,3",help:"Enter up to 32 whole numbers separated by commas."},
     {key:"k",label:"Window length",initial:"3",help:"Choose a window length from 1 through the number of values."},
+    {key:"output",label:"Output contract",initial:"sum",help:"sum for the source example, or start-and-sum for the transfer task (predict index, sum). The earliest index wins ties."},
   ],
 } satisfies TeachingCapabilityProfile;
 export const minimumFixedWindowLessonId="kinetic.dsa.pattern.sliding-window.15.v5" as const;

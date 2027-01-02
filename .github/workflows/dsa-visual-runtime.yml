@@ -38,6 +38,6 @@ jobs:
       - name: Teaching model regression suite
         run: node --test src/components/bc2/content_enrichment_v2/*.test.mjs
       - name: Existing visual runtime and source-bound interactions
-        run: npm run test:unit -- --pool=forks --maxWorkers=1 src/components/learning/teachingCapabilityRegistry.test.ts src/components/learning/DsaSearchExperiments.test.tsx src/components/learning/DsaPrefixExperiments.test.tsx src/components/learning/WindowFrequencyExperiment.test.tsx src/components/learning/VisualReplay.test.tsx src/components/learning/ComputedModelExperiment.test.ts src/components/learning/experimentDraft.test.ts src/pages/WindowRuntimeResume.test.tsx src/pages/ReleasedPracticePage.test.tsx
+        run: npm run test:unit -- --pool=forks --maxWorkers=1 src/components/learning/teachingCapabilityRegistry.test.ts src/components/learning/DsaSearchExperiments.test.tsx src/components/learning/DsaPrefixExperiments.test.tsx src/components/learning/WindowFrequencyExperiment.test.tsx src/components/learning/FixedWindowExperiment.test.tsx src/components/learning/VisualReplay.test.tsx src/components/learning/ComputedModelExperiment.test.ts src/components/learning/experimentDraft.test.ts src/pages/WindowRuntimeResume.test.tsx src/pages/ReleasedPracticePage.test.tsx
       - name: Typecheck frontend
         run: npm run typecheck

@@ -21,7 +21,7 @@ it("restores the saved WINDOW teaching cursor after returning to the lab",async(
  const view=()=> <MemoryRouter initialEntries={["/lab/"+slug]}><Routes><Route path="/lab/:slug" element={<CresnelLessonLab/>}/></Routes></MemoryRouter>;
  const first=render(view());
  expect(await screen.findByRole("heading",{name:"Concept"})).toBeTruthy();
- expect(await screen.findByLabelText("Predict the maximum sum for the chosen window length")).toBeTruthy();
+ expect(await screen.findByLabelText("Predict the selected result: sum, or earliest start and sum")).toBeTruthy();
  fireEvent.click(screen.getByRole("button",{name:"Continue"}));
  await waitFor(()=>expect(screen.getByRole("heading",{name:"Worked example"})).toBeTruthy());
  expect(vi.mocked(api.lessonRuntime.submitInteraction)).toHaveBeenCalledWith("session","learner","continue",expect.objectContaining({expected_step_index:0,expected_revision:0}));
@@ -50,7 +50,7 @@ it("restores only the same authenticated tab's edited WINDOW experiment, compari
  vi.mocked(api.lessonRuntime.startSession).mockResolvedValue(start);
  const renderLab=()=>render(<MemoryRouter initialEntries={["/lab/"+slug]}><Routes><Route path="/lab/:slug" element={<CresnelLessonLab/>}/></Routes></MemoryRouter>);
  let mounted=renderLab();
- const predictionLabel="Predict the maximum sum for the chosen window length";
+ const predictionLabel="Predict the selected result: sum, or earliest start and sum";
  const predict=async(value:string)=>{
   fireEvent.change(await screen.findByLabelText(predictionLabel),{target:{value}});
   fireEvent.click(screen.getByRole("button",{name:"Build and compare trace"}));
@@ -59,7 +59,7 @@ it("restores only the same authenticated tab's edited WINDOW experiment, compari
  fireEvent.change(screen.getByLabelText("Values in order"),{target:{value:"3,1,2,4"}});
  fireEvent.change(screen.getByLabelText("Window length"),{target:{value:"2"}});
  await predict("6");
- expect(screen.getByText(/Prediction matched.*Maximum window sum: 6/)).toBeTruthy();
+ expect(screen.getByText(/Prediction matched.*Rolling window result: 6/)).toBeTruthy();
  expect(screen.getByRole("region",{name:"Compare experiments"})).toBeTruthy();
  fireEvent.change(screen.getByLabelText("Jump to illustration step"),{target:{value:"2"}});
  fireEvent.change(screen.getByLabelText("Speed"),{target:{value:"2"}});
@@ -81,7 +81,7 @@ it("restores only the same authenticated tab's edited WINDOW experiment, compari
  expect(await screen.findByText(/Exploration draft restored in this browser tab/)).toBeTruthy();
  expect((screen.getByLabelText(predictionLabel) as HTMLInputElement).value).toBe("10");
  expect(screen.queryByLabelText("Jump to illustration step")).toBeNull();
- expect(screen.queryByText(/Maximum window sum:/)).toBeNull();
+ expect(screen.queryByText(/Rolling window result:/)).toBeNull();
  expect(api.lessonRuntime.submitInteraction).not.toHaveBeenCalled();
  mounted.unmount();
  vi.mocked(api.lessonRuntime.startSession).mockResolvedValue({...start,session_id:"session-B",student_id:"learner-B"});
