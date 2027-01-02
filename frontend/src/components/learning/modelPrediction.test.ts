@@ -814,6 +814,18 @@ it("maps each conceptual OSI layer to its data unit without claiming exact proto
  expect(runLab(profile.engine,{layer:"physical",medium:"radio"}).frames[1].detail).toContain("radio signals");
 });
 
+it("encapsulates an HTTP request through the Internet stack without conflating ports and IPs",()=>{
+ const profile=capabilityProfiles()["kinetic.cn.002.v2"];
+ expect(profile.engine).toBe("networkLayer");
+ const values=Object.fromEntries(profile.fields.map(field=>[field.key,field.initial]));
+ const tcp=runLab(profile.engine,values);
+ expect(tcp.result).toBe("application data → segment → IP packet → link frame");
+ expect(tcp.frames[1].cells).toContainEqual({label:"Destination port",value:"443"});
+ expect(tcp.frames[2].cells).toContainEqual({label:"Destination",value:"198.51.100.20"});
+ expect(runLab(profile.engine,{...values,transport:"udp"}).result).toContain("datagram");
+ expect(()=>runLab(profile.engine,{...values,destination:"198.51.100.256"})).toThrow(/IPv4/);
+});
+
 it("checks network delivery, TCP and IPv4 forwarding boundaries",()=>{
  expect(runLab("byteAck",{start:"100",length:"50",gap:"yes"}).result).toBe(100);
  expect(runLab("retransmit",{delivered:"yes",acked:"yes"}).result).toBe(1);
