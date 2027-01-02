@@ -1,85 +1,47 @@
-"""Profile stats aggregation service — PostgreSQL-backed, no MongoDB."""
-
-from __future__ import annotations
-
-from datetime import datetime, timezone, timedelta
-from typing import Dict, Any, List, Optional
+"""Profile projections built from canonical skill and gamification records."""
 from collections import defaultdict
-
-from sqlalchemy import select, func
-from sqlalchemy.ext.asyncio import AsyncSession
+from typing import Any, Dict
+from uuid import UUID
 
 from app.database import get_session
-from app.middleware.auth import get_current_user
-from app.models.identity import User as UserModel
+from app.services.skill_assessment import get_user_skills
+from app.services.postgres_gamification import PostgresGamificationService
 
 
 async def get_profile_stats(user_id: str) -> Dict[str, Any]:
-    """Get profile statistics from PostgreSQL."""
+    """Return observed skill summaries; never synthesize absent scores."""
+    uid = UUID(str(user_id))
     async with get_session() as session:
-        # Get user profile
-        result = await session.execute(select(UserModel).where(UserModel.id == user_id))
-        user = result.scalar_one_or_none()
-        
-        if not user:
-            return {
-                "score": 0,
-                "dsa_score": 0,
-                "aptitude_score": 0,
-                "behavioral_score": 0,
-                "resume_score": 0,
-                "interview_score": 0,
-                "gamification": {
-                    "overall_score": 0,
-                    "level": 1,
-                    "diamonds": 0,
-                    "streak": 0,
-                },
-            }
-        
-        # Get skill graph data - simplified
-        # In production, this would query the skill_graphs table
-        categories = {}
-        
-        # Get interview count
-        interview_count = 0  # Would query interviews table
-        
-        # Calculate scores
-        dsa_score = 0  # Placeholder - would query from skill data
-        aptitude_score = 0
-        behavioral_score = 0
-        resume_score = 0  # Would query resume ATS score
-        interview_score = min(interview_count * 2, 20) if interview_count else 0
-        
-        # Resume ATS score
-        resume_ats = 0  # Placeholder
-        resume_comp = resume_ats * 0.1
-        
-        total = round(dsa_comp + aptitude_comp + interview_comp + behavioral_comp + resume_comp, 1) if False else 0
-        
-        # Get gamification from PostgreSQL
-        # Would query gamification_profile table
-        gam = {
-            "overall_score": 0,
-            "level": 1,
-            "diamonds": 0,
-            "streak": 0,
+        skills = await get_user_skills(str(uid), session=session)
+        gamification = await PostgresGamificationService(session).get_profile_dict(uid)
+
+    groups = defaultdict(list)
+    for skill in skills:
+        domain = skill.get("domain") or "unclassified"
+        if skill.get("status") != "insufficient_evidence":
+            probability = skill.get("mastery_probability")
+            if isinstance(probability, (int, float)) and not isinstance(probability, bool):
+                groups[domain].append(float(probability) * 10)
+
+    skill_projection = {
+        domain: {
+            "name": domain.replace("_", " ").title(),
+            "score": round(sum(values) / len(values), 1),
+            "assessed_skills": len(values),
         }
-    
-    score = total if False else 0
-    
+        for domain, values in groups.items()
+    }
+    observed = [value for values in groups.values() for value in values]
     return {
-        "score": score,
-        "dsa_score": dsa_score,
-        "aptitude_score": aptitude_score,
-        "behavioral_score": behavioral_score,
-        "resume_score": resume_comp,
-        "interview_score": interview_score,
-        "gamification": gam,
+        "score": round(sum(observed) / len(observed), 1) if observed else None,
+        "status": "assessed" if observed else "not_assessed",
+        "skills": skill_projection,
+        "level": gamification.get("level") if gamification else None,
+        "xp": gamification.get("xp") if gamification else None,
+        "gamification": gamification,
     }
 
 
 async def update_integrations(user_id: str, platform: str, username: str) -> Dict[str, Any]:
-    """Update platform integrations."""
-    # Implementation would connect to platform APIs
-    return {"success": True, "message": f"Integration {platform} updated"}
+    """External account verification and persistence are not connected."""
+    raise ValueError("Platform integration persistence is unavailable")
