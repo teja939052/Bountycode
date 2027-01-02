@@ -447,6 +447,19 @@ def test_algebra_counting_and_fraction_hints_match_exact_models():
         assert values[expected[0]] == expected[1]
 
 
+def test_mixture_and_hcf_lcm_hints_match_exact_weighted_factors():
+    mixture = _load("aptitude.mixtures.alligation.01")
+    factors = _load("aptitude.hcf_lcm.01")
+    assert mixture is not None and factors is not None
+    for package in (mixture, factors):
+        assert all(len(a.hints) >= 2 and len(set(a.hints)) == len(a.hints) for a in package.activities)
+    mixture_values = [x["value"] for x in teaching_view(mixture.activities[4].parameters, reveal_reasoning_models=True)["states"]]
+    assert mixture_values[-1] == "32"
+    factor_values = {x["label"]:x["value"] for x in teaching_view(factors.activities[4].parameters, reveal_reasoning_models=True)["states"]}
+    assert factor_values["Greatest common divisor"] == "6"
+    assert factor_values["Least common multiple"] == "36"
+
+
 def test_percentage_existing_scene():
     view = teaching_view({"problem_type":"successive_percentage","base_value":100,"first_change":20,"second_change":-20})
     assert [n["value"] for n in view["nodes"]] == ["100","120","96"]
