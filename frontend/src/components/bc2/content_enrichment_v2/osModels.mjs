@@ -56,6 +56,19 @@ function feedbackPriority(input){
  return {frames:[step("Observe CPU use","This simplified three-level feedback policy demotes a task that consumes its full quantum; a task that blocks early keeps its level.",{Level:level,Used:used,Quantum:quantum}),step("Return task to scheduling","The level stays within the three configured queues.",{"Next level":next})],result:next};
 }
 function quantumSlices(input){
+ if(input.jobs!==undefined){
+  const quantum=whole(input.quantum,1,1000),spec=String(input.jobs).split(",").map(part=>part.trim());
+  if(spec.length<2||spec.length>8)throw Error("Enter 2–8 runnable jobs as ID:burst pairs.");
+  const jobs=spec.map(part=>{const match=/^([A-Za-z][A-Za-z0-9_]*):(\d+)$/.exec(part);if(!match)throw Error("Use distinct job IDs and positive whole CPU bursts, such as A:5,B:3.");return {id:match[1],remaining:whole(match[2],1,1000)};});
+  if(new Set(jobs.map(job=>job.id)).size!==jobs.length)throw Error("Job IDs must be distinct.");
+  const queue=[...jobs],sequence=[],frames=[step("Load the ready queue","All jobs have arrived and are ready. Round robin starts in queue order.",{Queue:queue.map(job=>`${job.id}:${job.remaining}`).join(" → "),Quantum:quantum})];
+  while(queue.length){
+   const before=queue.map(job=>`${job.id}:${job.remaining}`).join(" → "),job=queue.shift(),ran=Math.min(quantum,job.remaining);job.remaining-=ran;sequence.push(`${job.id}(${ran})`);if(job.remaining)queue.push(job);
+   if(sequence.length>100)throw Error("Use inputs that finish within 100 time slices.");
+   frames.push(step(`Dispatch ${job.id}`,job.remaining?"Run for at most one quantum, then place the unfinished job at the queue tail.":"The job used its remaining burst and leaves the ready queue.",{"Ready before":before,Ran:ran,Remaining:job.remaining,"Ready after":queue.map(item=>`${item.id}:${item.remaining}`).join(" → ")||"empty"}));
+  }
+  return {frames,result:sequence.join(", ")};
+ }
  const burst=whole(input.burst,1,1000),quantum=whole(input.quantum,1,1000),slices=Math.ceil(burst/quantum);
  return {frames:[step("Divide CPU work into slices","With the fixed burst, the example needs one dispatch per slice; actual context switches depend on other runnable tasks.",{Burst:burst,Quantum:quantum}),step("Count slices","A shorter quantum increases slice count and may increase scheduling overhead.",{Slices:slices})],result:slices};
 }
