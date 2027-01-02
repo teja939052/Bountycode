@@ -5,6 +5,15 @@ import ConceptExperiment from "./ConceptExperiment";
 afterEach(cleanup);
 beforeAll(async()=>{await import("./ComputedModelExperiment")});
 
+it("shows fetch updating the remote-tracking branch without merging local main",async()=>{
+ render(<ConceptExperiment skill="software_engineering.git_version_control" lessonId="kinetic.git_se.008.v2"/>);
+ fireEvent.change(await screen.findByLabelText("Predict origin/main after the action"),{target:{value:"B"}});
+ fireEvent.click(screen.getByRole("button",{name:"Build and compare trace"}));
+ expect(screen.getByRole("status")).toHaveTextContent("origin/main: B");
+ fireEvent.click(screen.getByRole("button",{name:"Next"}));
+ expect(screen.getByText(/does not merge B into local main/)).toBeInTheDocument();
+});
+
 it("keeps an edited conflict unmerged until it is staged",async()=>{
  render(<ConceptExperiment skill="software_engineering.merge_rebase" lessonId="kinetic.git_se.007.v2"/>);
  const step=await screen.findByLabelText("Resolution step");
