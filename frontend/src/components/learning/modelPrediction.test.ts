@@ -859,6 +859,18 @@ it("expands and canonicalizes IPv6 zero groups while preserving the 128-bit widt
  expect(()=>runLab(profile.engine,{mode:"ipv6",address:"2001:db8::1:2:3:4:5:6:7"})).toThrow(/eight 16-bit/);
 });
 
+it("forwards a known unicast only to its recorded switch port",()=>{
+ const profile=capabilityProfiles()["kinetic.cn.011.v2"],values=Object.fromEntries(profile.fields.map(field=>[field.key,field.initial]));
+ expect(profile.engine).toBe("switchForward");
+ const model=runLab(profile.engine,values);
+ expect(model.result).toBe(3);
+ expect(model.frames[0].cells).toContainEqual({label:"Destination MAC",value:"B"});
+ expect(model.frames[1].cells).toContainEqual({label:"Egress port",value:"3"});
+ const flood=runLab(profile.engine,{...values,mode:"flood"});
+ expect(flood.frames[1].cells).toContainEqual({label:"Ports",value:"2,3,4"});
+ expect(()=>runLab(profile.engine,{...values,target:"1"})).toThrow(/known destination MAC/);
+});
+
 it("checks network delivery, TCP and IPv4 forwarding boundaries",()=>{
  expect(runLab("byteAck",{start:"100",length:"50",gap:"yes"}).result).toBe(100);
  expect(runLab("retransmit",{delivered:"yes",acked:"yes"}).result).toBe(1);
