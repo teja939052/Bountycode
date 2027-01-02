@@ -438,19 +438,19 @@ function CompilerWorkspace({ rawLanguage, draftOwner }: { rawLanguage?: string; 
     };
   }, [language, meta.name, examplesPage, javaRuntimeConfigured]);
 
-  // Compile a draft only after the runtime is ready. A code edit now cancels
-  // just this short compile and retains the prepared runtime frame.
+  // Compile a draft only after the runtime is ready. The Java bridge can
+  // cancel an obsolete compile worker without dropping immutable assets.
   useEffect(() => {
     precompileRef.current?.abort();
     clearTimeout(precompileTimerRef.current);
     precompileTimerRef.current = undefined;
     precompileRef.current = null;
-    // Only precompile an actual standalone native draft after runtime warmup.
+    // Only precompile actual standalone native/Java drafts after warmup.
     if (
       abortRef.current ||
       preparing ||
       examplesPage ||
-      (language !== "c" && language !== "cpp") ||
+      (language !== "c" && language !== "cpp" && !javaRuntimeConfigured) ||
       !browserCompilerEnabled(language) ||
       runtimeReadyLanguage !== language ||
       !isStandaloneProgram(language, code)
@@ -526,9 +526,9 @@ function CompilerWorkspace({ rawLanguage, draftOwner }: { rawLanguage?: string; 
       // compilation of the already submitted snapshot.
       if (joinedPrecompileRef.current !== controller) controller.abort();
     };
-  }, [code, language, preparing, examplesPage, runtimeReadyLanguage]);
-  // Java preparation loads the runtime only. Never run a user's draft
-  // speculatively: execution starts exclusively from Run or explicit trace.
+  }, [code, language, preparing, examplesPage, runtimeReadyLanguage, javaRuntimeConfigured]);
+  // Never run a user's draft speculatively: execution starts exclusively
+  // from Run or explicit trace.
   useEffect(() => {
     const suffix = examplesPage ? " Examples" : " — Free Online Compiler";
     const title = hasLanguage
@@ -573,7 +573,7 @@ function CompilerWorkspace({ rawLanguage, draftOwner }: { rawLanguage?: string; 
     clearTimeout(precompileTimerRef.current);
     precompileTimerRef.current = undefined;
     if (join) {
-      // Run queues behind the exact in-flight native compilation and then
+      // Run queues behind the exact in-flight draft compilation and then
       // consumes its cached program; do not throw away the warm frame.
       joinedPrecompileRef.current = started.controller;
       setPrepareMessage("Finishing draft compilation…");

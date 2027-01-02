@@ -1,0 +1,201 @@
+import assert from "node:assert/strict";
+import {readFileSync} from "node:fs";
+import {stripTypeScriptTypes} from "node:module";
+import {webcrypto} from "node:crypto";
+import vm from "node:vm";
+import test from "node:test";
+
+// Exercise the actual bridge with deterministic workers and timers. This
+// validates protocol/lifecycle, not the packaged JVM's execution speed.
+const code=stripTypeScriptTypes(readFileSync(new URL("./split-main.ts",import.meta.url),"utf8"))
+  .replace(/^import .*;\r?\n/gm,"");
+const origin="https://student.example";
+const source="public class Main { public static void main(String[] args) { System.out.println(42); } }";
+const changed=source.replace("42","43");
+const classBytes=[202,254,186,190,0,0,0,65,0,1];
+function setup({hidden=false,staticCompiler=null,loadRuntime}={}) {
+  const events=[],workers=[],messages=[],timers=new Map();
+  let timerId=0,clock=0,loads=0;
+  const parent={postMessage(message,target){messages.push({message,target});}};
+  class Worker {
+    constructor(url) {this.url=url;this.requests=[];workers.push(this);}
+    postMessage(data){this.requests.push(data);}
+    terminate(){this.terminated=true;}
+    emit(data){this.onmessage?.({data});}
+    last(){return this.requests.at(-1)?.request??this.requests.at(-1);}
+  }
+  const document={hidden};
+  const context={
+    __BOUNTYFORGE_PARENTS__:[origin],__BOUNTYFORGE_PARENT_SUFFIXES__:[],
+    __BOUNTYFORGE_FRESH_REACTOR__:false,__BOUNTYFORGE_SHARE_MODULES__:false,
+    __BOUNTYFORGE_PERSISTENT_ASSETS__:false,__BOUNTYFORGE_RESOURCE_LIMITS__:false,
+    __BOUNTYFORGE_STATIC_COMPILER__:staticCompiler,
+    Worker,parent,document,location:{href:"https://runtime.example/ristretto/bountyforge/"},
+    URL,TextEncoder,Uint8Array,crypto:webcrypto,WebAssembly,
+    addEventListener(name,fn){events.push([name,fn]);},
+    setTimeout(fn,ms){const id=++timerId;timers.set(id,{fn,ms});return id;},
+    clearTimeout(id){timers.delete(id);},
+    performance:{now:()=>++clock},
+    loadWorker:async()=>"/trusted-worker.js",
+    loadRuntime:async()=>{loads++;return loadRuntime?loadRuntime():[];},
+    instrumentSource:(_language,s)=>({source:s+"\n// instrumented",instrumented:true}),
+    instrumentedRuntimeTrace:()=>null,terminalRuntimeTrace:()=>({events:[]}),
+  };
+  vm.runInNewContext(code,context);
+  const dispatch=(data,sender=origin,owner=parent)=>events.find(([n])=>n==="message")[1]({data:{protocol:"bountyforge-v1",language:"java",...data},origin:sender,source:owner});
+  const received=(id,type)=>messages.filter(({message})=>message.id===id&&message.type===type).map(({message})=>message);
+  const request=(type,id,code=source,extra={})=>dispatch({type,id,code,stdin:"",prepareNext:true,...extra});
+  const compile=(worker,bytes=classBytes)=>{
+    const id=worker.last().id;
+    worker.emit({id,type:"phase",phase:"compiling"});
+    worker.emit({id,type:"class-files",classes:[[...bytes]]});
+    worker.emit({id,type:"done",exitCode:0});
+  };
+  const run=(worker,text)=>{
+    const id=worker.last().id;
+    worker.emit({id,type:"phase",phase:"running"});
+    worker.emit({id,type:"output",stream:"stdout",text});
+    worker.emit({id,type:"done",exitCode:0});
+  };
+  const event=name=>events.find(([n])=>n===name)[1]();
+  return {dispatch,request,received,compile,run,workers,messages,timers,document,event,loads:()=>loads};
+}
+
+test("Java warmup and idle draft never execute; exact cached classes go to fresh prewarmed guests with changed stdin",async()=>{
+  const h=setup();
+  assert.equal(h.messages[0].message.javaDraftPrecompile,true);
+  await h.request("prefetch","warm");
+  const compiler=h.workers[0];
+  assert.equal(compiler.last().action,"compile");
+  assert.notEqual(compiler.last().source,source);
+  h.compile(compiler);
+  assert.equal(h.received("warm","prefetch-ready").length,1);
+  assert.equal(h.workers.length,2);
+  const spare=h.workers[1];
+  assert.equal(spare.requests.length,0);
+  await h.request("precompile","draft",source,{trace:true,stdin:"not sent"});
+  assert.equal(compiler.last().action,"compile");
+  assert.equal(compiler.last().source,source);
+  assert.equal(compiler.last().stdin,"");
+  h.compile(compiler);
+  assert.equal(h.received("draft","precompiled").length,1);
+  assert.equal(spare.requests.length,0);
+  const compiledCount=compiler.requests.length;
+  await h.request("precompile","same-draft");
+  assert.equal(h.received("same-draft","precompiled").length,1);
+  assert.equal(compiler.requests.length,compiledCount);
+  await h.request("run","first",source,{stdin:"41"});
+  assert.equal(spare.last().action,"run");
+  assert.equal(spare.last().stdin,"41");
+  assert.deepEqual([...spare.last().classBytes[0]],classBytes);
+  spare.last().classBytes[0][0]=0; // guest cannot mutate the retained cache
+  h.run(spare,"42");
+  assert.equal(spare.terminated,true);
+  assert.equal(h.received("first","result")[0].result.stdout,"42");
+  const profile=h.received("first","runtime-profile").at(-1).phases;
+  assert.equal(profile.classCacheHit,1);
+  assert.equal(profile.guestPrimed,1);
+  await h.request("run","repeat",source,{stdin:"99"});
+  const second=h.workers[2];
+  assert.notEqual(second,spare);
+  assert.equal(second.last().stdin,"99");
+  assert.deepEqual([...second.last().classBytes[0]],classBytes);
+  h.run(second,"100");
+  assert.equal(second.terminated,true);
+  assert.equal(compiler.requests.length,compiledCount);
+  assert.equal(h.loads(),1);
+});
+
+test("obsolete Java draft cancellation preserves verified assets and rejects foreign/stale replies",async()=>{
+  const h=setup();
+  await h.request("precompile","obsolete");
+  const old=h.workers[0], id=old.last().id, stale=old.onmessage;
+  await h.dispatch({type:"cancel-precompile",id:"obsolete"},"https://foreign.example");
+  await h.dispatch({type:"cancel-precompile",id:"wrong"});
+  assert.equal(old.terminated,undefined);
+  await h.dispatch({type:"cancel-precompile",id:"obsolete"});
+  assert.equal(old.terminated,true);
+  assert.equal(h.received("obsolete","precompile-cancelled").length,1);
+  stale({data:{id,type:"class-files",classes:[[...classBytes]]}});
+  stale({data:{id,type:"done",exitCode:0}});
+  assert.equal(h.received("obsolete","precompiled").length,0);
+  await h.request("precompile","new",changed);
+  const fresh=h.workers[1];
+  assert.equal(fresh.last().source,changed);
+  h.compile(fresh);
+  assert.equal(h.received("new","precompiled").length,1);
+  assert.equal(h.loads(),1);
+  await h.request("run","old-source",source);
+  assert.equal(fresh.last().action,"compile");
+  assert.equal(fresh.last().source,source);
+});
+
+test("hidden/disposed spare and running timeout cannot retain student state",async()=>{
+  const h=setup({hidden:true});
+  await h.request("precompile","draft");
+  h.compile(h.workers[0]);
+  assert.equal(h.workers.length,1);
+  h.document.hidden=false;
+  await h.request("precompile","cached");
+  const spare=h.workers[1];
+  assert.equal(spare.requests.length,0);
+  h.document.hidden=true;h.event("visibilitychange");
+  assert.equal(spare.terminated,true);
+  h.document.hidden=false;
+  await h.request("run","loop");
+  const guest=h.workers[2];
+  const id=guest.last().id;
+  guest.emit({id,type:"phase",phase:"running"});
+  const deadline=[...h.timers.values()].find(t=>t.ms===10000);
+  assert.ok(deadline); deadline.fn();
+  assert.equal(guest.terminated,true);
+  assert.equal(h.received("loop","result")[0].result.exit_code,124);
+  await h.request("precompile","next",changed);
+  const next=h.workers.at(-1);
+  h.compile(next);
+  const unused=h.workers.at(-1);
+  assert.equal(unused.requests.length,0);
+  await h.dispatch({type:"dispose",id:"dispose"});
+  assert.equal(unused.terminated,true);
+});
+
+test("disposed loading cannot revive a worker or replace the current immutable assets",async()=>{
+  let rejectOld;
+  let calls=0;
+  const old=new Promise((_resolve,reject)=>{rejectOld=reject;});
+  const h=setup({loadRuntime:()=>++calls===1?old:[]});
+  const pending=h.request("precompile","old-load");
+  await h.dispatch({type:"dispose",id:"dispose"});
+  await h.request("precompile","current",changed);
+  const current=h.workers[0];
+  rejectOld(Error("old load failed"));
+  await pending;
+  assert.equal(h.workers.length,1);
+  assert.equal(h.received("old-load","unavailable").length,0);
+  h.compile(current);
+  await h.request("precompile","cached",changed);
+  assert.equal(h.loads(),2);
+});
+
+test("certified static compiler draft produces class-cache hits, not a second compile or a speculative guest",async()=>{
+  const h=setup({staticCompiler:"/trusted-static-compiler.js"});
+  await h.request("precompile","static-draft");
+  const compiler=h.workers[0], id=compiler.last().id;
+  assert.equal(typeof id,"string");
+  assert.equal(compiler.last().source,source);
+  assert.equal(compiler.last().reuse,true);
+  compiler.emit({id,type:"phase",name:"compile"});
+  compiler.emit({id,type:"class-files",files:[{name:"Main.class",bytes:Uint8Array.from(classBytes)}],elapsedMs:12,sessionReused:false});
+  assert.equal(h.received("static-draft","precompiled").length,1);
+  const spare=h.workers[1];
+  assert.equal(spare.requests.length,0);
+  await h.request("run","cache-hit",source,{stdin:"19"});
+  assert.equal(spare.last().action,"run");
+  assert.deepEqual([...spare.last().classBytes[0]],classBytes);
+  h.run(spare,"42");
+  assert.equal(compiler.requests.length,1);
+  assert.equal(h.received("cache-hit","runtime-profile").at(-1).phases.classCacheHit,1);
+  await h.request("run","trace",source,{trace:true});
+  assert.equal(compiler.requests.length,2);
+  assert.equal(compiler.last().source,source+"\n// instrumented");
+});

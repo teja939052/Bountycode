@@ -23,6 +23,13 @@ let busy = false;
 let compiler: Worker | undefined;
 let compilerRuns = 0;
 let executionWorker: Worker | undefined;
+// An unused execution worker may load trusted worker code while the editor
+// is open. It has no student source, class files, stdin or JVM instance.
+let spareExecution: Worker | undefined;
+let spareUrl: string | undefined;
+let spareExpiry: ReturnType<typeof setTimeout> | undefined;
+let cancelActive: (() => void) | undefined;
+let activeDraft: {id:string;origin:string;cancel:()=>void} | undefined;
 let nextId = 0;
 let idle: ReturnType<typeof setTimeout> | undefined;
 let retained: Promise<[string, Assets]> | undefined;
@@ -62,6 +69,31 @@ function rememberClassFiles(key: string, files: ClassFiles) {
 }
 function send(origin: string, message: object) { parent.postMessage({protocol, ...message}, origin); }
 function startWorker(url: string) { return new Worker(url, {type:"module"}); }
+function dropSpareExecution() {
+  clearTimeout(spareExpiry);
+  spareExecution?.terminate();
+  spareExecution=undefined;
+  spareUrl=undefined;
+}
+function primeExecution(url:string) {
+  if(persistentAssetWorker || document.hidden || spareExecution)return;
+  try {
+    const spare=startWorker(url);
+    spareExecution=spare;spareUrl=url;
+    const failed=()=>{if(spareExecution===spare)dropSpareExecution();};
+    spare.onerror=spare.onmessageerror=failed;
+    spareExpiry=setTimeout(failed,60000);
+  }catch{dropSpareExecution();}
+}
+function takeExecution(url:string) {
+  if(spareExecution&&spareUrl===url) {
+    const worker=spareExecution;
+    clearTimeout(spareExpiry);spareExecution=undefined;spareUrl=undefined;
+    return {worker,primed:true};
+  }
+  dropSpareExecution();
+  return {worker:startWorker(url),primed:false};
+}
 function post(worker: Worker, request: Request, assets?: Assets) {
   // Do not transfer the retained original. Each worker receives its own buffers,
   // and the execution worker cannot mutate the compiler's assets or filesystem.
@@ -77,22 +109,37 @@ function post(worker: Worker, request: Request, assets?: Assets) {
   }
   worker.postMessage({request, assets:copies}, transfers);
 }
-addEventListener("pagehide", () => { discardCompiler(); discardExecutionWorker(); retained=undefined; immutableModules.clear(); clearClassCache(); });
+function disposeRuntime() {
+  cancelActive?.();cancelActive=undefined;activeDraft=undefined;busy=false;
+  clearTimeout(idle);dropSpareExecution();discardCompiler();discardExecutionWorker();
+  retained=undefined;immutableModules.clear();clearClassCache();
+}
+addEventListener("pagehide",disposeRuntime);
+addEventListener("visibilitychange",()=>{if(document.hidden)dropSpareExecution();});
+const capabilities={type:"ready",javaSplitWorkers:true,javaDraftPrecompile:true,javaFreshReactor:freshReactor,javaSharedModules:shareModules,javaResourceLimits:resourceLimits,javaStaticCompiler:staticCompilerPath!==null};
 addEventListener("message", async (event: MessageEvent) => {
   const m=event.data;
   if (event.source!==parent || !isAllowed(event.origin) || m?.protocol!==protocol) return;
   const origin=event.origin;
-  if (m.type==="hello" && !busy) { send(origin,{type:"ready",javaSplitWorkers:true,javaFreshReactor:freshReactor,javaSharedModules:shareModules,javaResourceLimits:resourceLimits,javaStaticCompiler:staticCompilerPath!==null}); return; }
+  if(m.type==="dispose"){disposeRuntime();return;}
+  if(m.type==="cancel-precompile"){
+    if(activeDraft?.id===m.id&&activeDraft.origin===origin&&m.language==="java")activeDraft.cancel();
+    return;
+  }
+  if (m.type==="hello" && !busy) { send(origin,capabilities); return; }
   const prefetch=m.type==="prefetch";
-  if (m.language!=="java" || typeof m.id!=="string" || (!prefetch && (m.type!=="run" || typeof m.code!=="string" || typeof m.stdin!=="string" || m.code.length>120000 || m.stdin.length>50000))) return;
+  const precompile=m.type==="precompile";
+  if (m.language!=="java" || typeof m.id!=="string" || (!prefetch && ((!precompile&&m.type!=="run") || typeof m.code!=="string" || typeof m.stdin!=="string" || m.code.length>120000 || m.stdin.length>50000))) return;
   if(busy) { send(origin,{type:prefetch?"prefetch-failed":"unavailable",id:m.id}); return; }
   busy=true;
   clearTimeout(idle);
   let execution: Worker | undefined;
   let finished=false;
   let timer: ReturnType<typeof setTimeout>;
+  let executionUrl:string|undefined;
+  cancelActive=()=>{finished=true;clearTimeout(timer);execution?.terminate();};
   let stdout="", stderr="", outputTruncated=false;
-  const traceSource=!prefetch&&m.trace===true?instrumentSource("java",m.code):null;
+  const traceSource=!prefetch&&!precompile&&m.trace===true?instrumentSource("java",m.code):null;
   const actualSource=prefetch?"public class Main { public static void main(String[] args) {} }":traceSource?.source??m.code;
   let phase="loading";
   const started=performance.now();
@@ -105,9 +152,10 @@ addEventListener("message", async (event: MessageEvent) => {
     phaseAt=now; phase=next;
     if(publicPhase) { send(origin,{type:"phase",id:m.id,phase:publicPhase}); send(origin,{type:"runtime-profile",id:m.id,language:"java",phases:{...profile}}); }
   }
-  function finish(type: "result"|"unavailable", exit=1, diagnostic?: string, keep=false) {
+  function finish(type: "result"|"unavailable", exit=1, diagnostic?: string, keep=false, cancelled=false) {
     if(finished)return;
     finished=true;
+    cancelActive=undefined;activeDraft=undefined;
     clearTimeout(timer);
     if (!persistentAssetWorker || type !== "result" || exit !== 0) {
       execution?.terminate();
@@ -127,19 +175,25 @@ addEventListener("message", async (event: MessageEvent) => {
     }
     phaseChange("finished");
     busy=false;
-    idle=setTimeout(()=>{discardCompiler();discardExecutionWorker();retained=undefined;immutableModules.clear();clearClassCache();},60000);
+    idle=setTimeout(disposeRuntime,60000);
     send(origin,{type:"runtime-profile",id:m.id,language:"java",phases:profile});
     if(prefetch) send(origin,{type:type==="result"&&exit===0?"prefetch-ready":"prefetch-failed",id:m.id});
+    else if(precompile&&cancelled)send(origin,{type:"precompile-cancelled",id:m.id});
+    else if(precompile&&type==="result"&&exit===0&&!diagnostic)send(origin,{type:"precompiled",id:m.id,language:"java"});
     else {
       const executionMs=performance.now()-started;
-      const observedTrace=m.trace===true&&!diagnostic
+      const observedTrace=!precompile&&m.trace===true&&!diagnostic
         ? instrumentedRuntimeTrace({language:"java",stdout,stderr,exitCode:exit,executionMs,instrumented:traceSource?.instrumented===true,truncated:outputTruncated})
         : null;
       if (observedTrace) stderr=observedTrace.stderr;
       send(origin,{type,id:m.id,result:{success:type==="result"&&exit===0&&!diagnostic,stdout,stderr,exit_code:exit,...(outputTruncated?{output_truncated:true}:{}),compile_error:diagnostic,execution_time:executionMs/1000,class_cache_hit:profile.classCacheHit,class_cache_bytes:profile.classCacheBytes,
-        ...(m.trace===true&&!diagnostic?{trace:observedTrace?.trace || terminalRuntimeTrace({language:"java",stdout,stderr,exitCode:exit,executionMs})}: {})}});
+        ...(!precompile&&m.trace===true&&!diagnostic?{trace:observedTrace?.trace || terminalRuntimeTrace({language:"java",stdout,stderr,exitCode:exit,executionMs})}: {})}});
     }
+    if(type==="result"&&exit===0&&m.prepareNext===true&&executionUrl)primeExecution(executionUrl);
   }
+  // An edit may terminate only its compile worker. Keep verified immutable
+  // assets and exact-source cache entries, and never begin a guest.
+  if(precompile)activeDraft={id:m.id,origin,cancel:()=>finish("unavailable",1,undefined,false,true)};
   function deadline(ms: number, preparation=true) {
     clearTimeout(timer);
     timer=setTimeout(()=>{
@@ -228,10 +282,15 @@ addEventListener("message", async (event: MessageEvent) => {
     deadline(240000);
     if(freshReactor)discardCompiler();
     const reused=Boolean(compiler);
-    if(prefetch && reused && compilerRuns<20){profile.compilerReused=1;finish("result",0,undefined,true);return;}
-    if(!retained) retained=Promise.all([loadWorker(),loadRuntime(21,({loaded,total})=>{if(!finished)send(origin,{type:"runtime-progress",id:m.id,loaded,total});},"java")]).catch(e=>{retained=undefined;throw e;});
+    if(!retained) {
+      const loading=Promise.all([loadWorker(),loadRuntime(21,({loaded,total})=>{if(!finished)send(origin,{type:"runtime-progress",id:m.id,loaded,total});},"java")]);
+      retained=loading;
+      void loading.catch(()=>{if(retained===loading)retained=undefined;});
+    }
     const [url,assets]=await retained;
     if(finished)return;
+    executionUrl=url;
+    if(prefetch && reused && compilerRuns<20){profile.compilerReused=1;finish("result",0,undefined,true);return;}
     profile.immutableModuleCount=immutableModules.size;
     if(freshReactor&&prefetch){finish("result",0);return;}
     profile.assetsMs=Math.round(performance.now()-started);
@@ -251,7 +310,12 @@ addEventListener("message", async (event: MessageEvent) => {
       if (freshReactor) discardCompiler();
       phaseChange("executionLoading","initializing"); deadline(240000);
       const hadExecutionWorker = Boolean(executionWorker);
-      execution = persistentAssetWorker ? (executionWorker ??= startWorker(url)) : startWorker(url);
+      if(persistentAssetWorker)execution=executionWorker??=startWorker(url);
+      else {
+        const prepared=takeExecution(url);
+        execution=prepared.worker;
+        profile.guestPrimed=Number(prepared.primed);
+      }
       const runId=++nextId;
       let running=false;
       wire(execution,runId,r=>{
@@ -262,7 +326,11 @@ addEventListener("message", async (event: MessageEvent) => {
       });
       post(execution,{id:runId,action:"run",language:"java",javaVersion:21,className:"Main",source:"",stdin:m.stdin,classBytes:cloneClassFiles(classFiles)},hadExecutionWorker ? undefined : assets);
     };
-    if (cached) { profile.compilerReused=0; runExecution(cached.files); return; }
+    if (cached) {
+      profile.compilerReused=0;
+      if(precompile){finish("result",0,undefined,true);return;}
+      runExecution(cached.files);return;
+    }
     if(compilerRuns>=20)discardCompiler();
     const fresh=!compiler;
     profile.compilerReused=fresh?0:1;
@@ -288,7 +356,7 @@ addEventListener("message", async (event: MessageEvent) => {
         if(e.fatal||e.exitCode!==undefined&&e.exitCode!==0||!compiled){finish("unavailable");return;}
         compilerRuns++;
         if (cacheKey) rememberClassFiles(cacheKey, compiled);
-        if(prefetch){finish("result",0,undefined,true);return;}
+        if(prefetch||precompile){finish("result",0,undefined,true);return;}
         runExecution(compiled);
         compiled=undefined;
       }
@@ -298,4 +366,4 @@ addEventListener("message", async (event: MessageEvent) => {
     else post(compiler,{id:compileId,action:"compile",language:"java",javaVersion:21,className:"Main",source,stdin:"",emitClassFiles:true},fresh?assets:undefined);
   } catch(e) { if(!finished){stderr=String(e).slice(0,65536);finish("unavailable");} }
 });
-for(const origin of allowedParents)send(origin,{type:"ready",javaSplitWorkers:true,javaFreshReactor:freshReactor,javaSharedModules:shareModules,javaResourceLimits:resourceLimits,javaStaticCompiler:staticCompilerPath!==null});
+for(const origin of allowedParents)send(origin,capabilities);

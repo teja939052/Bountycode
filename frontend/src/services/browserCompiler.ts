@@ -317,13 +317,13 @@ function prepareBrowserRuntimeOnce(origin: string, language: BrowserLanguage, si
     if (signal?.aborted) finish(new Error("Run cancelled."));
   }));
 }
-// Compile the current native draft during an editor idle window. The runtime
-// stores only verified output bytes keyed by the exact source, so Run can skip
-// Clang/LLD when the student has paused editing. This is best-effort UX work:
-// An edit supersedes a draft. A posted compile must drain before we reuse
-// the frame, but a queued obsolete draft can be cancelled immediately.
+// Compile the current native or Java draft during an editor idle window.
+// Run can reuse exact-source Wasm or class files; no student code is executed.
+// Java can cancel only the obsolete compile worker while retaining its assets.
 export function precompileBrowserCode(language: string, code: string, signal?: AbortSignal, onProgress?: (progress: RuntimeProgress) => void): Promise<void> {
-  if ((language !== "c" && language !== "cpp") || !isStandaloneProgram(language, code)) return Promise.resolve();
+  const java = language === "java";
+  if ((language !== "c" && language !== "cpp" && !java) || !isStandaloneProgram(language, code)) return Promise.resolve();
+  if (java && (import.meta.env.VITE_BROWSER_JAVA_SPLIT_WORKERS !== "true" || import.meta.env.VITE_BROWSER_JAVA_PREWARM !== "true")) return Promise.resolve();
   if (signal?.aborted) return Promise.reject(new Error("Run cancelled."));
   if (code.length > 120000) return Promise.resolve();
   const origin = fullCompilerOrigin(location.origin);
@@ -332,6 +332,7 @@ export function precompileBrowserCode(language: string, code: string, signal?: A
   return acquireFrame(origin, language, true, signal).then(lease => new Promise<void>((resolve, reject) => {
     let settled = false;
     let sent = false;
+    let cancelling = false;
     let handshakeTimer: number | undefined;
     let helloRetry: number | undefined;
     const finish = (error?: Error, discard = Boolean(error)) => {
@@ -346,6 +347,17 @@ export function precompileBrowserCode(language: string, code: string, signal?: A
       else if (error) reject(error); else resolve();
     };
     const cancel = () => {
+      if (java && sent && !settled && !cancelling && signal?.reason === "draft-edited") {
+        // The Java bridge explicitly supports isolated compile cancellation.
+        // Wait for its terminal acknowledgment before granting the frame to
+        // another request. Fail closed if the host cannot acknowledge.
+        cancelling = true;
+        clearTimeout(handshakeTimer);
+        handshakeTimer = window.setTimeout(() => finish(new Error("Run cancelled.")), 2000);
+        try { lease.frame.contentWindow?.postMessage({protocol:"bountyforge-v1",type:"cancel-precompile",id,language},origin); }
+        catch { finish(new Error("Run cancelled.")); }
+        return;
+      }
       finish(new Error("Run cancelled."));
     };
     const hello = () => {
@@ -356,15 +368,22 @@ export function precompileBrowserCode(language: string, code: string, signal?: A
     const receive = (event: MessageEvent) => {
       if (event.origin !== origin || event.source !== lease.frame.contentWindow || event.data?.protocol !== "bountyforge-v1") return;
       if (event.data.type === "ready" && !sent) {
-        if (event.data.ccSplitWorkers !== true) { finish(new Error("Native compiler split workers are unavailable.")); return; }
+        if (java ? event.data.javaSplitWorkers !== true || event.data.javaDraftPrecompile !== true : event.data.ccSplitWorkers !== true) {
+          finish(new Error("Draft compilation is unavailable on this runtime."), false); return;
+        }
         sent = true;
         if (handshakeTimer !== undefined) clearTimeout(handshakeTimer);
         if (helloRetry !== undefined) clearInterval(helloRetry);
         handshakeTimer = window.setTimeout(() => finish(new Error("Draft compilation timed out.")), FRAME_QUEUE_DEADLINE_MS);
-        lease.frame.contentWindow?.postMessage({protocol:"bountyforge-v1", type:"precompile", id, language, code, stdin:""}, origin);
+        lease.frame.contentWindow?.postMessage({protocol:"bountyforge-v1", type:"precompile", id, language, code, stdin:"",
+          ...(java ? {prepareNext:canBackgroundCompile()} : {})}, origin);
         return;
       }
       if (!sent || event.data.id !== id) return;
+      if (cancelling) {
+        if (["precompile-cancelled","precompiled","unavailable","result"].includes(event.data.type)) finish(new Error("Run cancelled."), false);
+        return;
+      }
       if (event.data.type === "runtime-progress" &&
           Number.isInteger(event.data.loaded) && Number.isInteger(event.data.total) &&
           event.data.loaded >= 0 && event.data.loaded <= event.data.total) {

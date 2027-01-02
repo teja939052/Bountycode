@@ -85,6 +85,57 @@ it("cancels superseded draft compilation instead of blocking the next run", asyn
     vi.unstubAllEnvs();
   }
 });
+it("negotiates Java draft compilation and preserves the frame after an acknowledged edit cancellation", async () => {
+  const origin="https://java-draft.example.net";
+  vi.stubEnv("VITE_BROWSER_COMPILER_ORIGIN",origin);
+  vi.stubEnv("VITE_BROWSER_COMPILER_FULL_ORIGIN",origin);
+  vi.stubEnv("VITE_BROWSER_JAVA_SPLIT_WORKERS","true");
+  vi.stubEnv("VITE_BROWSER_JAVA_PREWARM","true");
+  const sandbox=Object.getOwnPropertyDescriptor(HTMLIFrameElement.prototype,"sandbox");
+  Object.defineProperty(HTMLIFrameElement.prototype,"sandbox",{configurable:true,value:{add:vi.fn()}});
+  const code="public class Main { public static void main(String[] a){System.out.print(42);} }";
+  try {
+    const obsolete=new AbortController();
+    const draft=precompileBrowserCode("java",code,obsolete.signal);
+    const rejected=expect(draft).rejects.toThrow("cancelled");
+    await Promise.resolve();
+    const frame=document.querySelector<HTMLIFrameElement>(`iframe[src^="${origin}"]`)!;
+    const owner=frame.contentWindow!;
+    const post=vi.spyOn(owner,"postMessage").mockImplementation(()=>{});
+    const emit=(type:string,extra={})=>window.dispatchEvent(new MessageEvent("message",{
+      origin,source:owner,data:{protocol:"bountyforge-v1",type,javaSplitWorkers:true,javaDraftPrecompile:true,...extra},
+    }));
+    emit("ready");
+    const first=post.mock.calls.at(-1)![0];
+    expect(first).toMatchObject({type:"precompile",language:"java",code,stdin:""});
+    obsolete.abort("draft-edited");
+    expect(post.mock.calls.at(-1)![0]).toMatchObject({type:"cancel-precompile",id:first.id});
+    expect(frame.isConnected).toBe(true);
+    const nextCode=code.replace("42","43");
+    const run=runBrowserCode("java",nextCode,"99");
+    emit("precompile-cancelled",{id:"stale"});
+    expect(post.mock.calls.at(-1)![0].type).toBe("cancel-precompile");
+    emit("precompile-cancelled",{id:first.id});
+    await rejected;
+    await Promise.resolve();
+    emit("ready");
+    const submitted=post.mock.calls.at(-1)![0];
+    expect(submitted).toMatchObject({type:"run",language:"java",code:nextCode,stdin:"99"});
+    emit("result",{id:submitted.id,result:{success:true,stdout:"43",stderr:"",execution_time:0.01,exit_code:0}});
+    await expect(run).resolves.toMatchObject({stdout:"43",verified:false});
+    expect(frame.isConnected).toBe(true);
+    const legacy=precompileBrowserCode("java",code);
+    const unsupported=expect(legacy).rejects.toThrow("unavailable");
+    await Promise.resolve();
+    emit("ready",{javaDraftPrecompile:false});
+    await unsupported;
+    expect(frame.isConnected).toBe(true);
+  } finally {
+    if(sandbox)Object.defineProperty(HTMLIFrameElement.prototype,"sandbox",sandbox);
+    else Reflect.deleteProperty(HTMLIFrameElement.prototype,"sandbox");
+    vi.restoreAllMocks();vi.unstubAllEnvs();
+  }
+});
 it("uses only the configured Full origin and retains an isolated Python frame across repeated runs", async () => {
   const origin = "https://full-only.example.net";
   vi.stubEnv("VITE_BROWSER_COMPILER_ORIGIN", "");

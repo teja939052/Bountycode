@@ -371,14 +371,26 @@ describe("public compiler execution lifecycle", () => {
     } finally { vi.useRealTimers(); }
   });
 
-  it("never executes Java automatically after editing", async () => {
+  it("precompiles Java only after warmup and idle, and executes only on Run", async () => {
     vi.useFakeTimers();
     try {
-      render(<MemoryRouter initialEntries={["/compiler/java"]}>
-        <Routes><Route path="/compiler/:language" element={<PublicCompiler />} /></Routes>
-      </MemoryRouter>);
-      await act(async () => { await vi.advanceTimersByTimeAsync(1500); });
+      vi.stubEnv("VITE_BROWSER_JAVA_SPLIT_WORKERS","true");
+      vi.stubEnv("VITE_BROWSER_JAVA_PREWARM","true");
+      vi.mocked(canBackgroundCompile).mockReturnValue(true);
+      vi.mocked(prepareBrowserRuntime).mockResolvedValue(undefined);
+      vi.mocked(precompileBrowserCode).mockResolvedValue(undefined);
+      await act(async()=>{workspace("java");});
+      const code="public class Main { public static void main(String[] a){System.out.print(43);} }";
+      fireEvent.change(screen.getByRole("textbox",{name:"Source code"}),{target:{value:code}});
+      await act(async () => { await vi.advanceTimersByTimeAsync(1199); });
+      expect(precompileBrowserCode).not.toHaveBeenCalled();
+      await act(async () => { await vi.advanceTimersByTimeAsync(1); });
+      expect(precompileBrowserCode).toHaveBeenCalledWith("java",code,expect.any(AbortSignal),expect.any(Function));
       expect(runMock).not.toHaveBeenCalled();
+      runMock.mockResolvedValue(result("43"));
+      await act(async()=>{fireEvent.click(screen.getByRole("button",{name:"Run code"}));});
+      expect(runMock.mock.calls[0].slice(0,2)).toEqual(["java",code]);
+      expect(screen.getByText("43")).toBeInTheDocument();
     } finally {
       vi.useRealTimers();
     }
