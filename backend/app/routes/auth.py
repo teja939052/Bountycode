@@ -278,58 +278,48 @@ async def get_user_state(user=Depends(get_current_user)):
         "weak_areas": [],
     }
 
-    # Readiness + per-category scores (async, fail-soft)
+    # Use the same independent evidence projection as the progress and journey APIs.
     try:
-        from app.services.skill_assessment import get_readiness_score, get_weak_areas
-        readiness = await get_readiness_score(uid)
-        if readiness:
-            state["readiness"] = readiness.get("overall")
-            cats = {}
-            for name, cat in (readiness.get("categories") or {}).items():
-                try:
-                    cats[name] = round(float(cat.get("score", 0)))
-                except (TypeError, ValueError):
-                    continue
-            state["categories"] = cats
-
-            # Derive a Next Best Action from the weakest available category
-            cat_map = readiness.get("categories") or {}
-            scored = []
-            for name, cat in cat_map.items():
-                try:
-                    scored.append((name, float(cat.get("score", 0))))
-                except (TypeError, ValueError):
-                    continue
-            if scored:
-                scored.sort(key=lambda kv: kv[1])
-                weakest = scored[0][0]
-                state["next_mission"] = _MISSION_BY_CATEGORY.get(weakest)
+        from app.services.skill_assessment import get_user_skills, project_readiness
+        skills = await get_user_skills(str(uid))
+        readiness = project_readiness(str(uid), skills)
+        state["readiness"] = readiness["overall_readiness"]
+        by_domain = {}
+        assessed = [s for s in skills if s.get("status") in {"mastered", "developing"}]
+        for skill in assessed:
+            domain = skill.get("domain") or skill.get("topic")
+            if domain:
+                by_domain.setdefault(domain, []).append(skill["mastery_probability"])
+        state["categories"] = {
+            domain: round(sum(values) / len(values) * 100)
+            for domain, values in by_domain.items()
+        }
+        state["weak_areas"] = [
+            {"category": skill.get("domain") or skill.get("topic") or "",
+             "skill": skill["name"], "score": round(skill["mastery_probability"] * 100, 1)}
+            for skill in sorted(assessed, key=lambda s: s["mastery_probability"])
+            if skill["mastery_probability"] < 0.60
+        ][:3]
     except Exception:
         pass
 
-    # Weak areas (top 3)
+    # Today's canonical planner selects the mission and respects the learner's schedule.
     try:
-        weak = await get_weak_areas(uid, top_n=3)
-        if weak:
-            state["weak_areas"] = [
-                {"category": w.get("category_name") or w.get("category", ""),
-                 "skill": w.get("skill", ""), "score": w.get("score", 0)}
-                for w in weak
-            ]
+        from datetime import datetime
+        from zoneinfo import ZoneInfo
+        from app.services.daily_planner import get_daily_plan
+        today = await get_daily_plan(str(uid), target_date=datetime.now(ZoneInfo("Asia/Kolkata")).date())
+        next_id = today.get("next_action_id")
+        mission = next((m for m in today.get("missions", []) if next_id and m.get("id") == next_id), None)
+        if mission and mission.get("to"):
+            state["next_mission"] = {
+                "label": mission["title"], "to": mission["to"],
+                "minutes": mission["estimated_minutes"],
+            }
     except Exception:
         pass
 
     return state
-
-
-_MISSION_BY_CATEGORY = {
-    "dsa": {"label": "Solve a DSA problem", "to": "/problems", "minutes": 12},
-    "cs_fundamentals": {"label": "CS Fundamentals drill", "to": "/coding", "minutes": 15},
-    "interview": {"label": "Book a mock interview", "to": "/interview-booking", "minutes": 30},
-    "resume": {"label": "Optimize your resume", "to": "/ats", "minutes": 10},
-    "coding": {"label": "Solve a coding challenge", "to": "/coding", "minutes": 20},
-    "aptitude": {"label": "Take an aptitude test", "to": "/aptitude", "minutes": 20},
-}
 
 
 @router.post("/update-profile")
