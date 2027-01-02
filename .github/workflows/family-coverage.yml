@@ -105,6 +105,7 @@ jobs:
             sleep 1
           done
           node tests/window-browser.mjs
+          node tests/window-lab-browser.mjs
       - name: Retain synthetic visual evidence
         if: always()
         uses: actions/upload-artifact@v4
