@@ -155,6 +155,19 @@ export const sqlExperiments={
     ],
   },
 
+  "kinetic.sql.extension.057.v3":{
+    engine:"sqlJoin",
+    title:"Keep every customer",
+    predictionLabel:"Predict rows after keeping all customers",
+    predictionProjection:"join-row-count",
+    resultLabel:"Right-preserved order/customer rows",
+    fields:[
+      {key:"left",label:"Order customer IDs",initial:"1,1,3",help:"Two orders match customer 1, one matches customer 3; order 5 has no customer in this input."},
+      {key:"right",label:"Customer IDs",initial:"1,2,3,4",help:"RIGHT preserves all four customer rows; customers 2 and 4 receive NULL on the order side."},
+      {key:"mode",label:"Join type",initial:"RIGHT",help:"Every right-side customer remains, with NULL on the left when no order matches. Without ORDER BY, SQL does not guarantee row order."},
+    ],
+  },
+
   "kinetic.sql.extension.056.v3":{
     engine:"sqlJoin",
     title:"Reconcile both catalogs",

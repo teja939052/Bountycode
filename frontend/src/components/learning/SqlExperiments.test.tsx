@@ -165,3 +165,12 @@ it("shows matched and either-side-only records in a FULL JOIN",async()=>{
   expect(screen.getByRole("status")).toHaveTextContent("Prediction matched. Reconciliation rows: 4");
   expect(screen.getByRole("region",{name:"Reconcile both catalogs"})).toBeTruthy();
 });
+
+
+it("shows unmatched customers retained by a RIGHT JOIN",async()=>{
+  render(<ConceptExperiment skill="sql.inner_join" lessonId="kinetic.sql.extension.057.v3"/>);
+  fireEvent.change(await screen.findByLabelText("Predict rows after keeping all customers"),{target:{value:"5"}});
+  fireEvent.click(screen.getByRole("button",{name:"Build and compare trace"}));
+  expect(screen.getByRole("status")).toHaveTextContent("Prediction matched. Right-preserved order/customer rows: 5");
+  expect(screen.getByRole("region",{name:"Keep every customer"})).toBeTruthy();
+});

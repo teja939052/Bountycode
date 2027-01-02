@@ -161,3 +161,12 @@ it("preserves matched and unmatched records from both sides of a FULL JOIN",()=>
  expect(model.result).toEqual([["A",null],["B","B"],["C","C"],[null,"D"]]);
  expect(projectPrediction(model,"join-row-count")).toBe(4);
 });
+
+
+it("preserves every right-side customer and null-extends missing orders",()=>{
+ const model=runLab("sqlJoin",{left:"1,1,3",right:"1,2,3,4",mode:"RIGHT"});
+ expect(model.result).toEqual([[1,1],[1,1],[3,3],[null,2],[null,4]]);
+ expect(projectPrediction(model,"join-row-count")).toBe(5);
+ expect(model.result.filter(([,customer])=>customer!==null).map(([,customer])=>customer)).toContain(2);
+ expect(model.result.filter(([order])=>order===null).map(([,customer])=>customer)).toEqual([2,4]);
+});
