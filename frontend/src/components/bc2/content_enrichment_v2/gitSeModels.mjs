@@ -7,6 +7,11 @@ const subjects={a:'init',b:'validate',c:'tests'};
 const step=(title,detail,values)=>({title,detail,cells:Object.entries(values).map(([label,value])=>({label,value:String(value)}))});
 const trace=(title,before,detail,after,result)=>({frames:[step(title,'Inspect the bounded fixture before the operation.',before),step('Observe outcome',detail,after)],result});
 export const gitSeModels={
+ gitSe004(input){
+  const action=choice(input.action,['create','commit']);
+  const frames=[step('Start from shared history','Both branch names initially refer to the same existing commit; no file history is copied.',{main:'A',feature:'A'}),step(action==='commit'?'Commit on feature':'Create feature branch',action==='commit'?'The checked-out feature branch advances to B, whose parent is A. Main still points to A.':'The new feature name points to the same commit as main.',{main:'A',feature:action==='commit'?'B':'A',parent:action==='commit'?'A':'unchanged'})];
+  return {frames,result:action==='commit'?'B':'A'};
+ },
  gitSe003(input){
   const first=String(input.first??'').trim(),second=String(input.second??'').trim();
   if(!first||!second||first===second||first.includes('\n')||second.includes('\n'))throw Error('Enter two distinct, nonempty single-line snapshots.');
