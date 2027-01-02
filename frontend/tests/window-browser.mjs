@@ -17,10 +17,17 @@ try{
    await page.getByLabel(item.label,{exact:true}).fill(item.prediction);
    await page.getByRole("button",{name:"Build and compare trace"}).click();
    await page.getByText("Prediction matched.",{exact:false}).waitFor();
-   await page.locator(".vr-cell[data-active=true]").first().waitFor();
    assert.ok(await page.getByLabel("Window strategy").count());
    assert.ok(await page.getByRole("button",{name:"Next",exact:true}).isEnabled());
-   await page.getByRole("button",{name:"Next",exact:true}).click();
+   if(item.id.endsWith(".12.v3")){
+    // The flawed rule has already discarded 5 in its first recorded frame.
+    assert.equal(await page.locator(".vr-cell[data-active=true]").count(),0);
+    await page.getByRole("button",{name:"Next",exact:true}).click();
+    await page.locator(".vr-cell[data-active=true]").first().waitFor();
+   }else{
+    await page.locator(".vr-cell[data-active=true]").first().waitFor();
+    await page.getByRole("button",{name:"Next",exact:true}).click();
+   }
    await page.getByRole("button",{name:"Previous",exact:true}).click();
    const widths=await page.evaluate(()=>({body:document.documentElement.scrollWidth,viewport:document.documentElement.clientWidth}));
    assert.ok(widths.body<=widths.viewport+1,`horizontal overflow for ${item.id} at ${viewport.name}: ${JSON.stringify(widths)}`);
