@@ -304,6 +304,18 @@ def test_reading_transfer_marks_unmeasured_errors_not_established():
     assert spans == ["Both classes completed assigned tasks sooner.", "The memo did not record error rates."]
 
 
+def test_qualifier_transfer_keeps_sample_scope_and_reason_evidence():
+    package = _load("verbal.prism.qualifier.01")
+    assert package is not None
+    activity = package.activities[5]
+    frames = teaching_view(activity.parameters, reveal_reasoning_models=True)["evidence_frames"]
+    statuses = [cell["value"] for frame in frames for cell in frame["cells"] if cell["label"] == "Evidence status"]
+    rationales = [cell["value"] for frame in frames for cell in frame["cells"] if cell["label"] == "Reasoning"]
+    assert statuses == ["Supported", "Contradicted", "Not established"]
+    assert "12 ÷ 30 = 0.4 = 40%" in rationales[0]
+    assert "no reason" in rationales[-1]
+
+
 def test_percentage_existing_scene():
     view = teaching_view({"problem_type":"successive_percentage","base_value":100,"first_change":20,"second_change":-20})
     assert [n["value"] for n in view["nodes"]] == ["100","120","96"]
