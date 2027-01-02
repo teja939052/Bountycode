@@ -23,6 +23,21 @@ async def create_repair_mission(user_id: str) -> dict:
     return {"user_id": user_id}
 
 
-def _find_quizzes_for_skills(skills: List[str]) -> List[dict]:
-    """Find quizzes for given skills."""
-    return []
+def _find_quizzes_for_skills(skills: List[str]) -> List[str]:
+    """Return role quizzes whose declared skill coverage intersects the target."""
+    from app.content.role_content import ALL_QUIZZES
+
+    wanted = {skill.strip() for skill in skills if isinstance(skill, str) and skill.strip()}
+    if not wanted:
+        return []
+    result = []
+    seen = set()
+    for quizzes in ALL_QUIZZES.values():
+        for quiz in quizzes:
+            quiz_id = getattr(quiz, "id", None)
+            covered = getattr(quiz, "skills_tested", ())
+            if (isinstance(quiz_id, str) and quiz_id not in seen
+                    and isinstance(covered, (list, tuple, set)) and wanted.intersection(covered)):
+                result.append(quiz_id)
+                seen.add(quiz_id)
+    return result
