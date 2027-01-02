@@ -1,0 +1,49 @@
+import {describe,expect,it} from "vitest";
+import {engineNames,runLab} from "../bc2/content_enrichment_v2/engines.mjs";
+import {capabilityBinding,validateTeachingCapability} from "./teachingCapabilityRegistry";
+import {frequencyWindowLessonId,signedWindowLessonId,windowFrequencyExperiments} from "./windowFrequencyCapability";
+
+describe("fixed frequency and signed-window teaching models",()=>{
+ it("binds exact source lessons through registered teaching engines",()=>{
+  for(const id of [frequencyWindowLessonId,signedWindowLessonId]){
+   const profile=windowFrequencyExperiments[id];
+   expect(capabilityBinding(id)?.recipeId).toBe(profile.engine);
+   expect(validateTeachingCapability(profile,engineNames)).toEqual([]);
+  }
+ });
+ it("matches source examples and shows zero counts leaving the table",()=>{
+  expect(runLab("frequencyWindow",{values:"1,1,2,3",k:"3"}).result).toEqual([2,3]);
+  expect(runLab("frequencyWindow",{values:"2,2,2",k:"2"}).result).toEqual([1,1]);
+  const run=runLab("frequencyWindow",{values:"1,2,3",k:"2"});
+  const removed=run.frames.find(frame=>frame.title==="Remove outgoing");
+  expect(removed?.rows).toEqual([[2,1]]);
+  expect(removed?.cells.filter(cell=>cell.active).map(cell=>cell.label)).toEqual(["1"]);
+ });
+ it("matches a brute-force distinct-count oracle for all short bounded arrays",()=>{
+  for(let n=1;n<=5;n++)for(let mask=0;mask<3**n;mask++){
+   let m=mask;const a=Array.from({length:n},()=>{const x=m%3;m=Math.floor(m/3);return x-1});
+   for(let k=1;k<=n;k++){
+    const expected=Array.from({length:n-k+1},(_,i)=>new Set(a.slice(i,i+k)).size);
+    expect(runLab("frequencyWindow",{values:a.join(","),k:String(k)}).result).toEqual(expected);
+   }
+  }
+ });
+ it("distinguishes the flawed shrinking rule from exhaustive signed search",()=>{
+  expect(runLab("signedWindowComparison",{values:"5,-4",k:"2"}).result).toEqual([1,2]);
+  expect(runLab("signedWindowComparison",{values:"2,1,3",k:"3"}).result).toEqual([2,2]);
+  for(let n=1;n<=5;n++)for(let mask=0;mask<3**n;mask++){
+   let m=mask;const a=Array.from({length:n},()=>{const x=m%3;m=Math.floor(m/3);return x-1});
+   for(let limit=-1;limit<=2;limit++){
+    let best=0;for(let i=0;i<n;i++)for(let j=i;j<n;j++)if(a.slice(i,j+1).reduce((x,y)=>x+y,0)<=limit)best=Math.max(best,j-i+1);
+    expect(runLab("signedWindowComparison",{values:a.join(","),k:String(limit)}).result[1]).toBe(best);
+   }
+  }
+ });
+ it("rejects empty, invalid and oversized inputs",()=>{
+  expect(()=>runLab("frequencyWindow",{values:"",k:"1"})).toThrow();
+  expect(()=>runLab("frequencyWindow",{values:"1,2",k:"3"})).toThrow();
+  expect(()=>runLab("frequencyWindow",{values:"1,2",k:"0"})).toThrow();
+  expect(()=>runLab("signedWindowComparison",{values:"1,no",k:"0"})).toThrow();
+  expect(()=>runLab("signedWindowComparison",{values:Array(33).fill(0).join(","),k:"0"})).toThrow();
+ });
+});

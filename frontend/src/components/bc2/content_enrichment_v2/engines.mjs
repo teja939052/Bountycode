@@ -45,6 +45,38 @@ fixedWindow(v){
  f.push(fr('Transfer: maximum average',`The earliest maximum-sum window is ${bestStart}..${bestStart+k-1}. All windows have length ${k}, so the maximum average is exactly ${best}/${k}; compare sums before dividing.`,a,Array.from({length:k},(_,j)=>bestStart+j)));
  return done(f,best);
 },
+frequencyWindow(v){
+ const a=csv(v.values),k=num(v.k,1,a.length),counts=new Map(),output=[],frames=[];
+ const active=(left,right)=>Array.from({length:Math.max(0,right-left+1)},(_,i)=>left+i);
+ const snap=(title,detail,left,right)=>frames.push(fr(title,detail,a,active(left,right),{headers:['Value','Count'],rows:[...counts].map(([value,count])=>[value,count]),stage:'Active window frequencies'}));
+ for(let i=0;i<a.length;i++){
+  if(i>=k){
+   const old=a[i-k],remaining=counts.get(old)-1;
+   if(remaining===0)counts.delete(old);else counts.set(old,remaining);
+   snap('Remove outgoing',`Remove index ${i-k}, value ${old}; ${remaining===0?'its count reaches zero, so remove the key':`its count becomes ${remaining}`}.`,i-k+1,i-1);
+  }
+  const value=a[i],before=counts.get(value)||0;counts.set(value,before+1);
+  snap('Add incoming',`Add index ${i}, value ${value}; count ${before} → ${before+1}.`,Math.max(0,i-k+1),i);
+  if(i>=k-1){
+   output.push(counts.size);
+   snap('Record complete window',`This window has ${counts.size} distinct value(s). Results so far: ${output.join(', ')}.`,i-k+1,i);
+  }
+ }
+ return done(frames,output);
+},
+signedWindowComparison(v){
+ const a=csv(v.values),limit=num(v.k,-100000,100000),frames=[];
+ let left=0,sum=0,fast=0,exhaustive=0;
+ for(let right=0;right<a.length;right++){
+  sum+=a[right];
+  while(left<=right&&sum>limit){sum-=a[left];left++}
+  fast=Math.max(fast,right-left+1);
+  let candidate=0;
+  for(let start=right;start>=0;start--){candidate+=a[start];if(candidate<=limit)exhaustive=Math.max(exhaustive,right-start+1)}
+  frames.push(fr(`Compare through index ${right}`,`Nonnegative-only rule: length ${fast}; exhaustive signed search: length ${exhaustive}. ${a.some(x=>x<0)?'Negative values can invalidate discarded starts.':'The input is nonnegative.'}`,a,Array.from({length:Math.max(0,right-left+1)},(_,i)=>left+i),{headers:['Method','Best length'],rows:[['Nonnegative-only rule',fast],['Exhaustive signed search',exhaustive]],stage:'Compare assumptions'}));
+ }
+ return done(frames,[fast,exhaustive]);
+},
 variableWindow(v){
  const a=csv(v.values,{min:0}),k=num(v.k,0,100000),f=[];
  let l=0,sum=0,best=0;

@@ -1,0 +1,18 @@
+import {afterEach,expect,it} from "vitest";
+import {cleanup,fireEvent,render,screen} from "@testing-library/react";
+import ConceptExperiment from "./ConceptExperiment";
+afterEach(cleanup);
+it("opens the exact frequency lesson and checks the predicted sequence",async()=>{
+ render(<ConceptExperiment skill="dsa.sliding_window" lessonId="kinetic.dsa.pattern.sliding-window.04.v3"/>);
+ const prediction=await screen.findByLabelText("Predict distinct counts for each complete window (comma-separated)");
+ fireEvent.change(prediction,{target:{value:"2,3"}});
+ fireEvent.click(screen.getByRole("button",{name:"Build and compare trace"}));
+ expect(screen.getByText(/Prediction matched.*Distinct counts: \[2,3\]/)).toBeTruthy();
+});
+it("opens the signed counterexample and compares both answers",async()=>{
+ render(<ConceptExperiment skill="dsa.sliding_window" lessonId="kinetic.dsa.pattern.sliding-window.12.v3"/>);
+ const prediction=await screen.findByLabelText("Predict the two best lengths: nonnegative-only rule, exhaustive search");
+ fireEvent.change(prediction,{target:{value:"1,2"}});
+ fireEvent.click(screen.getByRole("button",{name:"Build and compare trace"}));
+ expect(screen.getByText(/Prediction matched.*Rule and exhaustive lengths: \[1,2\]/)).toBeTruthy();
+});
