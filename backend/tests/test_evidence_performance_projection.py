@@ -26,3 +26,12 @@ async def test_performance_empty_evidence_is_not_a_score(monkeypatch):
     assert result["status"] == "insufficient_evidence"
     assert result["skills"] == []
     assert result["records"] is None
+
+
+@pytest.mark.asyncio
+async def test_unavailable_report_does_not_fabricate_readiness():
+    from fastapi import HTTPException
+    with pytest.raises(HTTPException) as raised:
+        await evidence.report(role="sde", company="example", user={"id": "owner"})
+    assert raised.value.status_code == 503
+    assert raised.value.detail == "Preparation report is not available yet"
