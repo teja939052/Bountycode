@@ -1,0 +1,102 @@
+"""Daily challenge uses released grading data without exposing hidden tests."""
+
+from uuid import uuid4
+
+import pytest
+from fastapi import HTTPException
+
+from app.routes import daily_problem
+
+
+def test_stdio_case_contract_fails_closed_on_malformed_hidden_case():
+    problem = {
+        "visible_test_cases": [{"input": "1", "expected": "1"}],
+        "hidden_test_cases": [{"input": 2, "expected": "2"}],
+    }
+    assert daily_problem._stdio_cases(problem, include_hidden=True) == ([], [])
+    assert daily_problem._stdio_cases({}, include_hidden=True) == ([], [])
+
+
+@pytest.mark.asyncio
+async def test_picker_uses_only_released_topic_matched_coding_questions(monkeypatch):
+    candidates = [
+        {"id": "wrong-topic", "type": "coding", "topic": "Strings"},
+        {"id": "array-1", "type": "coding", "topic": "Arrays & Hashing"},
+    ]
+    calls = {}
+
+    async def find(query, *, session):
+        calls["query"] = query
+        calls["session"] = session
+        return candidates
+
+    async def grading_question(question_id, *, session):
+        calls["question_id"] = question_id
+        return {"id": question_id, "type": "coding",
+                "visible_test_cases": [{"input": "1", "expected": "1"}]}
+
+    monkeypatch.setattr(daily_problem, "question_store_find", find)
+    monkeypatch.setattr(daily_problem, "get_grading_question", grading_question)
+    session = object()
+    result = await daily_problem._pick_problem(
+        {"topic": "Arrays", "difficulty": "medium"}, "2027-01-02", session)
+    assert result["id"] == "array-1"
+    assert calls["query"] == {"type": "coding", "difficulty": "medium"}
+    assert calls["question_id"] == "array-1" and calls["session"] is session
+
+
+@pytest.mark.asyncio
+async def test_today_projection_never_includes_hidden_test_payload(monkeypatch):
+    problem = {
+        "id": "released-code-1", "type": "coding", "topic": "Arrays",
+        "question": "Read a value and print it.", "difficulty": "medium",
+        "visible_test_cases": [{"input": "7", "expected": "7"}],
+        "hidden_test_cases": [{"input": "99", "expected": "99"}],
+        "solution": {"code": "print(input())"},
+    }
+
+    async def pick(*args, **kwargs):
+        return problem
+
+    class Repo:
+        def __init__(self, session):
+            pass
+
+        async def list_by_user(self, *args, **kwargs):
+            return []
+
+    monkeypatch.setattr(daily_problem, "_pick_problem", pick)
+    monkeypatch.setattr(daily_problem, "SolvedProblemRepository", Repo)
+    result = await daily_problem.get_today_problem(user={"id": str(uuid4())}, session=object())
+    public = result["problem"]
+    assert public["visible_test_cases"] == [{"input": "7", "expected": "7"}]
+    assert public["hidden_test_count"] == 1
+    assert "hidden_test_cases" not in public and "solution" not in public
+
+
+@pytest.mark.asyncio
+async def test_submit_rejects_problem_without_supported_tests_before_execution(monkeypatch):
+    problem = {"id": "released-code-1", "type": "coding", "topic": "Arrays",
+               "visible_test_cases": [], "hidden_test_cases": []}
+
+    async def grading_question(*args, **kwargs):
+        return problem
+
+    async def pick(*args, **kwargs):
+        return problem
+
+    class Repo:
+        def __init__(self, session):
+            pass
+
+        async def list_by_user(self, *args, **kwargs):
+            return []
+
+    monkeypatch.setattr(daily_problem, "get_grading_question", grading_question)
+    monkeypatch.setattr(daily_problem, "_pick_problem", pick)
+    monkeypatch.setattr(daily_problem, "SolvedProblemRepository", Repo)
+    with pytest.raises(HTTPException) as error:
+        await daily_problem.submit_daily_problem(
+            problem_id="released-code-1", code="print(1)", language="python",
+            user={"id": str(uuid4())}, session=object())
+    assert error.value.status_code == 422
