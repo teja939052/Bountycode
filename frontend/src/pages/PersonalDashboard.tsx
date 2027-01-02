@@ -454,7 +454,7 @@ export default function PersonalDashboard() {
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
           {[
             { label: "Solved", value: overview?.total_solved || pd?.total_solved || 0, icon: <CheckCircle size={18} />, color: "text-green-600", bg: "bg-green-500/10" },
-            { label: "Acceptance", value: `${overview?.acceptance_rate || 0}%`, icon: <Percent size={18} />, color: "text-blue-600", bg: "bg-blue-500/10" },
+            { label: "Acceptance", value: overview?.acceptance_rate == null ? "—" : `${overview.acceptance_rate}%`, icon: <Percent size={18} />, color: "text-blue-600", bg: "bg-blue-500/10" },
             { label: "Submissions", value: overview?.total_submissions || 0, icon: <Code2 size={18} />, color: "text-purple-600", bg: "bg-purple-500/10" },
             { label: "Badges", value: `${earnedBadgeCount}/${totalBadges}`, icon: <Award size={18} />, color: "text-orange-600", bg: "bg-orange-500/10" },
           ].map((stat, i) => (
@@ -552,7 +552,7 @@ export default function PersonalDashboard() {
                         {a.is_correct ? <CheckCircle size={14} /> : <FileText size={14} />}
                       </span>
                       <div className="flex-1 min-w-0">
-                        <div className="text-xs font-medium text-text-primary truncate">{a.question_title}</div>
+                        <div className="text-xs font-medium text-text-primary truncate">{a.question_title || a.question_id || "Learning attempt"}</div>
                         <div className="text-[10px] text-gray-500">{a.topic} · {formatDate(a.created_at)}</div>
                       </div>
                       <DiffChip difficulty={a.difficulty} />
