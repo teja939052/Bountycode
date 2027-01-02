@@ -129,30 +129,36 @@ async def get_streak(user=Depends(get_current_user), session: AsyncSession = Dep
 
 @router.get("/topic-progress")
 async def get_topic_progress(user=Depends(get_current_user)):
-    """Get progress by topic."""
+    """Get topic mastery using assessed skills only; preserve unassessed state."""
     uid = user.get("id") or user.get("_id")
     if not uid:
         raise HTTPException(status_code=401, detail="Unauthenticated")
 
     skills = await get_user_skills(str(uid))
-    topics: Dict[str, Dict[str, Any]] = {}
-    for s in skills:
-        topic = s.get("topic", "unknown")
+    topics = {}
+    for skill in skills:
+        topic = skill.get("topic", "unknown")
         if topic not in topics:
-            topics[topic] = {"skills": [], "avg_mastery": 0, "mastered": 0}
-        topics[topic]["skills"].append(s)
-        if s.get("mastery_probability", 0) >= 0.80:
+            topics[topic] = {"skills": [], "avg_mastery": None,
+                             "mastered": 0, "assessed_skills": 0, "not_assessed_skills": 0}
+        topics[topic]["skills"].append(skill)
+        if skill.get("status") == "insufficient_evidence":
+            topics[topic]["not_assessed_skills"] += 1
+            continue
+        topics[topic]["assessed_skills"] += 1
+        if skill.get("mastery_probability", 0) >= 0.80:
             topics[topic]["mastered"] += 1
 
-    for topic, data in topics.items():
-        probs = [sk.get("mastery_probability", 0) for sk in data["skills"]]
-        data["avg_mastery"] = round(sum(probs) / len(probs) * 100, 1) if probs else 0
+    for data in topics.values():
+        assessed = [skill["mastery_probability"] for skill in data["skills"]
+                    if skill.get("status") != "insufficient_evidence"]
+        if assessed:
+            data["avg_mastery"] = round(sum(assessed) / len(assessed) * 100, 1)
 
     return {
         "user_id": str(uid),
         "topics": topics,
     }
-
 
 @router.get("/weekly-goal")
 async def get_weekly_goal(user=Depends(get_current_user), session: AsyncSession = Depends(get_session)):
