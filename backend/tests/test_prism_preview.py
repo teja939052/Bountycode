@@ -178,6 +178,18 @@ def test_fraction_break_matches_both_authored_addition_traces():
     assert [state["value"] for state in view["states"]] == ["24", "16", "15", "31/24"]
     assert [state["value"] for state in view["contrast"]] == ["6", "3", "2", "5/6"]
 
+def test_successive_percentage_break_matches_current_base_changes():
+    package = _load("aptitude.successive_percentage.01")
+    assert package is not None
+    activity = package.activities[4]
+    prompt = activity.parameters["prompt"].lower()
+    assert "updated ₹360" in prompt
+    assert "+₹60" in activity.parameters["prompt"]
+    assert "−₹72" in activity.parameters["prompt"]
+    view = teaching_view(activity.parameters, reveal_reasoning_models=True)
+    assert [node["value"] for node in view["nodes"]] == ["300", "360", "288"]
+    assert [(edge["base"], edge["delta"]) for edge in view["edges"]] == [("300", "60"), ("360", "-72")]
+
 def test_percentage_existing_scene():
     view = teaching_view({"problem_type":"successive_percentage","base_value":100,"first_change":20,"second_change":-20})
     assert [n["value"] for n in view["nodes"]] == ["100","120","96"]
