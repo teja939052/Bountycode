@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildCompilerVisualTrace, buildSyntaxMap } from "./compilerVisualization";
+import { buildCompilerVisualTrace, buildSyntaxMap, frameForVisualEvent } from "./compilerVisualization";
 
 describe("BountyForge deterministic visual lens", () => {
   it("shows the array boundary without pretending it executed the program", () => {
@@ -59,9 +59,9 @@ for (int i = 0; i <= n; i++) {
     ["cpp", "int main() { std::vector<int> values; while (values.empty()) break; }", "cpp-v1"],
     ["python", "def total(items):\n    for item in items:\n        value = item\n    return value", "python-v1"],
     ["java", "class Main { static void main(String[] args) { int value = 1; if (value > 0) System.out.println(value); } }", "java-v1"],
-  ] as const)("uses the %s parser adapter with explicit confidence", (language, source, parser) => {
+  ] as const)("uses the %s bounded lexical adapter with explicit confidence", (language, source, parser) => {
     const nodes = buildSyntaxMap(source, language);
-    expect(nodes[0]).toMatchObject({ kind: "program", parser, confidence: "high" });
+    expect(nodes[0]).toMatchObject({ kind: "program", parser, confidence: "bounded" });
     expect(nodes.some((node) => node.kind === "declaration" || node.kind === "function")).toBe(true);
     expect(nodes.every((node) => node.parser === parser)).toBe(true);
   });
@@ -70,4 +70,80 @@ for (int i = 0; i <= n; i++) {
     const nodes = buildSyntaxMap("class Demo:\n    try:\n        return lambda x: x + 1\n    except Exception:\n        pass", "python");
     expect(nodes.some((node) => node.kind === "unsupported" && node.confidence === "bounded")).toBe(true);
   });
+});
+
+describe("static lens evidence limits", () => {
+  it.each([
+    ["cpp", '// int arr[] = {1}; for (int i=0; i<=1; i++) { cout << arr[i]; }\nint main(){ /* } / 0 */ return 0; }'],
+    ["java", 'class Main { String s = "while (true) { 5 / 0"; }'],
+    ["python", 'text = """while True:\n    print(4 / 0)\n"""\n# x = None\n# x.foo()'],
+    ["cpp", 'int main(){ const auto s = R"x( quote " } / 0 )x"; return 0; }'],
+  ] as const)("does not turn %s comments and literals into evidence", (language, source) => {
+    const trace = buildCompilerVisualTrace({language, source});
+    expect(trace.diagnostics).toEqual([]);
+    expect(trace.events.some(event => event.kind === "memory-read")).toBe(false);
+  });
+
+  it.each([
+    'int arr[] = {1, 2}; for(int i=0;i<n;i++){cout << arr[i];}',
+    'int arr[] = {1, 2}; for(int i=0;i<=2;i+=2){cout << arr[i];}',
+    'int arr[] = {1, x, 2}; for(int i=0;i<=2;i++){cout << arr[i];}',
+    'int arr[5] = {1, 2}; for(int i=0;i<=2;i++){cout << arr[i];}',
+    'int arr[] = {1, 2}; for(int i=0;i<=2;i++){if(i==1) break;cout << arr[i];}',
+    'int arr[] = {1, 2}; for(int i=0;i<=2;i++){arr[i]=9;cout << arr[i];}',
+    'int arr[] = {1, 2}; for(int i=0;i<=2;i++){} cout << arr[i];',
+    'int arr[] = {' + Array.from({length:21},()=>1).join(",") + '}; for(int i=0;i<=20;i++){cout << arr[i];}',
+  ])("declines an unproven traversal instead of fabricating state: %s", source => {
+    const trace = buildCompilerVisualTrace({language:"cpp", source});
+    expect(trace.events.some(event => event.kind === "allocation" || event.kind === "memory-read")).toBe(false);
+    expect(trace.suggestion).toBeUndefined();
+    expect(trace.complete).toBe(false);
+  });
+
+  it("only offers the exclusive bound when it repairs the recognized pattern", () => {
+    const exact = 'int a[] = {1,2};\nfor(int i=0;i/* <= ignore */<=2;++i){cout << a[i];}';
+    const trace = buildCompilerVisualTrace({language:"cpp", source:exact});
+    expect(trace.suggestion?.code).toContain('i/* <= ignore */<2');
+    expect(trace.frames.find(frame=>frame.kind==="error")?.line).toBe(2);
+    const wide = buildCompilerVisualTrace({language:"cpp",source:exact.replace('<=2','<4')});
+    expect(wide.frames.some(frame=>frame.kind==="error")).toBe(true);
+    expect(wide.suggestion).toBeUndefined();
+    const fixed = buildCompilerVisualTrace({language:"cpp",source:trace.suggestion!.code});
+    expect(fixed.diagnostics).toEqual([]);
+    expect(fixed.frames.at(-1)?.title).toBe("Modeled accesses stay in bounds");
+  });
+
+  it("does not assert that independent lexical risks establish a causal sequence", () => {
+    const trace = buildCompilerVisualTrace({language:"python",source:"x = 1 / 0\nwhile True:\n    pass"});
+    expect(trace.causalChain.length).toBe(2);
+    expect(trace.causalChain.every(link=>!link.dependsOn)).toBe(true);
+  });
+
+  it("keeps bounded recognized spans source-addressable and rejects oversized source", () => {
+    const source = "# comment\n  for x in items:\n    print(x)";
+    const nodes = buildSyntaxMap(source,"python");
+    expect(nodes[0].id).toBe("program");
+    expect(nodes.find(node=>node.kind==="loop")?.sourceSpan).toEqual({startLine:2,startColumn:3,endLine:2,endColumn:18});
+    const oversized = buildCompilerVisualTrace({language:"python",source:"x".repeat(120001)});
+    expect(oversized.complete).toBe(false);
+    expect(oversized.events).toEqual([]);
+  });
+});
+
+it("synchronizes repeated reads by event identity rather than their shared line", () => {
+  const trace = buildCompilerVisualTrace({language:"cpp",source:"int a[]={1,2}; for(int i=0;i<2;i++){cout << a[i];}"});
+  const reads = trace.events.filter(event=>event.kind==="memory-read");
+  expect(reads).toHaveLength(2);
+  expect(reads[0].line).toBe(reads[1].line);
+  expect(reads.map(event=>frameForVisualEvent(trace.frames,event)?.array?.activeIndex)).toEqual([0,1]);
+  expect(frameForVisualEvent(trace.frames,{...reads[0],id:"other"})).toBeUndefined();
+  expect(frameForVisualEvent(trace.frames,{...reads[0],evidence:"runtime-trace"})).toBeUndefined();
+});
+it.each([
+  ["c",'int a[]={1,2}; for(int i=0;i<2;i++){printf("%d",a[i]);}'],
+  ["java",'int a[]={1,2}; for(int i=0;i<2;i++){System.out.println(a[i]);}'],
+] as const)("recognizes the bounded %s direct-read teaching pattern", (language,source)=>{
+  const trace=buildCompilerVisualTrace({language,source});
+  expect(trace.evidence).toBe("static-analysis");
+  expect(trace.events.filter(event=>event.kind==="memory-read")).toHaveLength(2);
 });

@@ -30,6 +30,8 @@ export type SyntaxNode = {
   parentId: string;
   parser?: "python-v1" | "c-v1" | "cpp-v1" | "java-v1";
   confidence?: "high" | "bounded";
+  // 1-based UTF-16 coordinates, end-exclusive, for the recognized lexical line (not an AST span).
+  sourceSpan?: { startLine: number; startColumn: number; endLine: number; endColumn: number };
 };
 
 export type CausalLink = {
@@ -51,6 +53,13 @@ export type VisualFrame = {
   kind: "state" | "warning" | "error" | "complete";
   event?: VisualEvent;
 };
+
+/** Connect the rendered state to the exact event, not a shared source line.
+ * Iterations often execute the same line with different indices. */
+export function frameForVisualEvent(frames: VisualFrame[], event?: VisualEvent): VisualFrame | undefined {
+  if (!event || event.evidence === "runtime-trace") return undefined;
+  return frames.find(frame => frame.event?.id === event.id && frame.event.evidence === event.evidence);
+}
 
 export type VisualSuggestion = {
   title: string;
@@ -94,7 +103,7 @@ export function compilerVisualCodeHash(source: string): string {
 }
 
 function lineOf(source: string, index: number): number {
-  return source.slice(0, Math.max(0, index)).split("\n").length;
+  return source.slice(0, Math.max(0, index)).split(/\r\n|\r|\n/).length;
 }
 
 function frame(
@@ -122,27 +131,67 @@ function syntaxNode(
   parentId = "program",
 ): SyntaxNode {
   return {
-    id: `${kind}-${line}-${Math.abs(label.length)}`,
+    id: kind === "program" ? "program" : `${kind}-${line}-${Math.abs(label.length)}`,
     kind,
     label: label.slice(0, 72),
     line,
     parentId,
     parser: `${language}-v1`,
-    confidence: kind === "unsupported" ? "bounded" : "high",
+    confidence: "bounded",
   };
 }
 
-function maskedSourceLine(text: string): string {
-  return text
-    .replace(/"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'/g, (match) => " ".repeat(match.length))
-    .replace(/\/\/.*$/g, "")
-    .replace(/\/\*.*?\*\//g, "");
+/** Lexical exclusion only, not a parser. Keep source positions unchanged so a
+ * comment, string or text block cannot be interpreted as an executed statement. */
+function maskedSource(source: string, language: VisualLanguage): string {
+  const chars = source.split("");
+  const mask = (start: number, end: number) => {
+    for (let i = start; i < end; i += 1) if (chars[i] !== "\n" && chars[i] !== "\r") chars[i] = " ";
+  };
+  const lineEnd = (start: number) => {
+    let i = start;
+    while (i < source.length && !/[\r\n]/.test(source[i])) i += 1;
+    return i;
+  };
+  for (let i = 0; i < source.length;) {
+    if ((language === "python" && source[i] === "#") || (language !== "python" && source.startsWith("//", i))) {
+      const end = lineEnd(i); mask(i, end); i = end; continue;
+    }
+    if (language !== "python" && source.startsWith("/*", i)) {
+      const close = source.indexOf("*/", i + 2);
+      const end = close < 0 ? source.length : close + 2;
+      mask(i, end); i = end; continue;
+    }
+    if (language === "cpp" && source.startsWith('R"', i)) {
+      const delimiter = source.slice(i + 2, i + 19).match(/^([^\s()\\]{0,16})\(/);
+      if (delimiter) {
+        const marker = ")" + delimiter[1] + '"';
+        const close = source.indexOf(marker, i + 3 + delimiter[1].length);
+        const end = close < 0 ? source.length : close + marker.length;
+        mask(i, end); i = end; continue;
+      }
+    }
+    const quote = source[i];
+    if (quote === '"' || quote === "'") {
+      const triple = (language === "python" || language === "java") && source.startsWith(quote.repeat(3), i);
+      const marker = triple ? quote.repeat(3) : quote;
+      let end = i + marker.length;
+      while (end < source.length) {
+        if (source[end] === "\\") { end = Math.min(source.length, end + 2); continue; }
+        if (source.startsWith(marker, end)) { end += marker.length; break; }
+        end += 1;
+      }
+      mask(i, end); i = end; continue;
+    }
+    i += 1;
+  }
+  return chars.join("");
 }
 
 function parsePythonSyntax(source: string): SyntaxNode[] {
   const nodes: SyntaxNode[] = [syntaxNode("python", 1, "program", "PYTHON program")];
   const stack: Array<{ indent: number; id: string }> = [{ indent: -1, id: "program" }];
-  source.split("\n").forEach((text, index) => {
+  maskedSource(source, "python").split(/\r\n|\r|\n/).forEach((text, index) => {
     const line = index + 1;
     const trimmed = text.trim();
     if (!trimmed || trimmed.startsWith("#")) return;
@@ -151,6 +200,7 @@ function parsePythonSyntax(source: string): SyntaxNode[] {
     const parentId = stack.at(-1)!.id;
     const add = (kind: SyntaxNode["kind"], label: string, nest = false) => {
       const node = syntaxNode("python", line, kind, label, parentId);
+      node.sourceSpan = { startLine: line, startColumn: indent + 1, endLine: line, endColumn: text.trimEnd().length + 1 };
       nodes.push(node);
       if (nest) stack.push({ indent, id: node.id });
     };
@@ -166,14 +216,15 @@ function parsePythonSyntax(source: string): SyntaxNode[] {
 
 function parseCLikeSyntax(source: string, language: Exclude<VisualLanguage, "python">): SyntaxNode[] {
   const nodes: SyntaxNode[] = [syntaxNode(language, 1, "program", `${language.toUpperCase()} program`)];
-  const lines = source.split("\n");
+  const lines = maskedSource(source, language).split(/\r\n|\r|\n/);
   let parentId = "program";
   lines.forEach((text, index) => {
     const line = index + 1;
-    const trimmed = maskedSourceLine(text).trim();
+    const trimmed = text.trim();
     if (!trimmed || trimmed.startsWith("#")) return;
     const add = (kind: SyntaxNode["kind"], label: string) => {
       const node = syntaxNode(language, line, kind, label, parentId);
+      node.sourceSpan = { startLine: line, startColumn: text.length - text.trimStart().length + 1, endLine: line, endColumn: text.trimEnd().length + 1 };
       nodes.push(node);
       if (kind === "function") parentId = node.id;
     };
@@ -189,89 +240,110 @@ function parseCLikeSyntax(source: string, language: Exclude<VisualLanguage, "pyt
   return nodes.slice(0, PARSER_LIMIT);
 }
 
-/** Deterministic, language-specific bounded parser adapters. Unsupported
- * constructs are represented explicitly so the UI never implies a complete
- * AST when the adapter only recognized a safe subset. */
+/** A bounded lexical syntax overview, not an AST or syntax validator.
+ * Recognition does not prove that a program compiles or any branch executes. */
 export function buildSyntaxMap(source: string, language: VisualLanguage): SyntaxNode[] {
-  if (language === "python") return parsePythonSyntax(source);
-  return parseCLikeSyntax(source, language);
+  const bounded = source.slice(0, MAX_SOURCE);
+  if (language === "python") return parsePythonSyntax(bounded);
+  return parseCLikeSyntax(bounded, language);
 }
 
-function parseNumbers(value: string): number[] {
-  return value
-    .split(",")
-    .map((item) => Number(item.trim()))
-    .filter((item) => Number.isFinite(item))
-    .slice(0, 20);
+function parseNumbers(value: string): number[] | null {
+  // A safe, bounded integer teaching example only. Never drop expressions or
+  // truncate an initializer, which would change the inferred array length.
+  const parts = value.split(",").map(item => item.trim());
+  if (!parts.length || parts.length > 20 || parts.some(item => !/^-?(?:0|[1-9]\d*)$/.test(item))) return null;
+  const values = parts.map(Number);
+  return values.every(item => Number.isSafeInteger(item) && item >= -32767 && item <= 32767) ? values : null;
 }
 
 function detectUnbalancedBraces(source: string, language: VisualLanguage): VisualFrame | null {
   if (language === "python") return null;
-  const withoutStrings = source.replace(/"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'/g, "");
+  const code = maskedSource(source, language);
   let depth = 0;
-  for (let index = 0; index < withoutStrings.length; index += 1) {
-    if (withoutStrings[index] === "{") depth += 1;
-    if (withoutStrings[index] === "}") depth -= 1;
+  for (let index = 0; index < code.length; index += 1) {
+    if (code[index] === "{") depth += 1;
+    if (code[index] === "}") depth -= 1;
     if (depth < 0) {
-      return frame("unbalanced-brace", lineOf(source, index), "Unexpected closing brace", "The structure closes before an opening block is available.", {}, { kind: "error" });
+      return frame("unbalanced-brace", lineOf(source, index), "Unexpected closing brace", "The lexical lens found a closing brace without a matching opening brace. Compile for authoritative diagnostics.", {}, { kind: "error" });
     }
   }
   if (depth > 0) {
-    return frame("unbalanced-brace", undefined, "A block is still open", "Check the braces around the last function, loop or conditional.", {}, { kind: "warning" });
+    return frame("unbalanced-brace", undefined, "A block is still open", "The lexical lens found an unmatched opening brace. Compile for authoritative diagnostics.", {}, { kind: "warning" });
   }
   return null;
 }
 
 function buildArrayLoopTrace(request: CompilerVisualRequest, source: string, codeHash: string): CompilerVisualTrace | null {
-  const arrayMatch = source.match(/\b(?:int|long|short|float|double)\s+([A-Za-z_]\w*)\s*(?:\[[^\]]*\])?\s*=\s*\{([^{}]*)\}/m)
-    || source.match(/\b([A-Za-z_]\w*)\s*=\s*\[([^\[\]]*)\]/m);
-  if (!arrayMatch) return null;
-  const arrayName = arrayMatch[1];
-  const values = parseNumbers(arrayMatch[2]);
-  if (!values.length) return null;
+  if (request.language === "python") return null;
+  const code = maskedSource(source, request.language);
+  // Recognize a deliberately narrow teaching shape: integer array, optional
+  // literal bound declaration, monotonic +1 loop, one direct output read.
+  // It is a conditional static model, not a statement about runtime behavior.
+  const declaration = code.match(/\bint\s+([A-Za-z_]\w*)\s*\[\s*(\d*)\s*\]\s*=\s*\{([^{}]*)\}\s*;/);
+  if (!declaration) return null;
+  const values = parseNumbers(declaration[3]);
+  if (!values || (declaration[2] && (request.language === "java" || Number(declaration[2]) !== values.length))) return null;
+  const arrayName = declaration[1];
+  const afterDeclaration = (declaration.index ?? 0) + declaration[0].length;
+  const rest = code.slice(afterDeclaration);
+  const loop = rest.match(/^\s*(?:(?:int\s+([A-Za-z_]\w*)\s*=\s*(0|[1-9]\d*)\s*;)\s*)?(for\s*\(\s*int\s+([A-Za-z_]\w*)\s*=\s*(0|[1-9]\d*)\s*;\s*\4\s*(<=|<)\s*([A-Za-z_]\w*|0|[1-9]\d*)\s*;\s*(?:\4\s*\+\+|\+\+\s*\4|\4\s*\+=\s*1)\s*\))/);
+  if (!loop) return null;
+  const [, boundName, boundValue, header, indexName, initial, operator, boundToken] = loop;
+  if (arrayName === indexName || boundName === indexName || boundName === arrayName) return null;
+  const start = Number(initial);
+  const bound = /^\d+$/.test(boundToken) ? Number(boundToken) : (boundToken === boundName ? Number(boundValue) : NaN);
+  if (!Number.isSafeInteger(start) || !Number.isSafeInteger(bound) || start > 32767 || bound > 32767) return null;
 
-  const access = new RegExp(`\\b${arrayName.replace(/[.*+?^${}()|[\\]\\]/g, "\\$&")}\\s*\\[\\s*([A-Za-z_]\\w*)\\s*\\]`);
-  const accessMatch = source.match(access);
+  const bodyOffset = afterDeclaration + loop[0].length;
+  const body = code.slice(bodyOffset);
+  const access = arrayName + "\\s*\\[\\s*" + indexName + "\\s*\\]";
+  const statement = request.language === "cpp"
+    ? "(?:std::)?cout\\s*<<\\s*" + access + "(?:\\s*<<\\s*(?:std::)?endl)?\\s*;"
+    : request.language === "java"
+      ? "System\\.out\\.println\\s*\\(\\s*" + access + "\\s*\\)\\s*;"
+      : "printf\\s*\\(\\s*,\\s*" + access + "\\s*\\)\\s*;";
+  const bodyMatch = body.match(new RegExp("^\\s*(?:\\{\\s*(" + statement + ")\\s*\\}|(" + statement + "))"));
+  if (!bodyMatch) return null;
+  const accessMatch = bodyMatch[0].match(new RegExp(access));
   if (!accessMatch) return null;
-  const indexName = accessMatch[1];
-  const loopPattern = new RegExp(`for\\s*\\([^;]*\\b${indexName}\\s*=\\s*(\\d+)\\s*;\\s*${indexName}\\s*(<=|<)\\s*([A-Za-z_]\\w*|\\d+)`, "m");
-  const loopMatch = source.match(loopPattern);
-  if (!loopMatch) return null;
-  const start = Number(loopMatch[1]);
-  const operator = loopMatch[2];
-  const boundToken = loopMatch[3];
-  const boundMatch = source.match(new RegExp(`\\b(?:int|long|short|size_t)?\\s*${boundToken}\\s*=\\s*(\\d+)`));
-  const bound = /^\\d+$/.test(boundToken) ? Number(boundToken) : Number(boundMatch?.[1] ?? values.length);
-  const loopLine = lineOf(source, source.indexOf(loopMatch[0]));
-  const accessLine = lineOf(source, source.indexOf(accessMatch[0]));
+  const loopOffset = afterDeclaration + loop[0].indexOf(header);
+  const loopLine = lineOf(source, loopOffset);
+  const allocationLine = lineOf(source, declaration.index ?? 0);
+  const accessLine = lineOf(source, bodyOffset + (accessMatch.index ?? 0));
   const frames: VisualFrame[] = [
-    frame("array-declared", lineOf(source, arrayMatch.index ?? 0), "Memory allocated", `${arrayName} contains ${values.length} values. Valid indices are 0 through ${values.length - 1}.`, { [arrayName]: `${values.length} cells` }, { array: { name: arrayName, values }, event: event("array-declared", "allocation", lineOf(source, arrayMatch.index ?? 0), `Allocate ${arrayName}`, { cells: values.length }) }),
+    frame("array-declared", allocationLine, "Model allocation", "If this declaration is reached, the initializer contains " + values.length + " cells. This static teaching model assumes unchanged values and the displayed loop is entered.", { [arrayName]: values.length + " cells" }, { array: { name: arrayName, values }, event: event("array-declared", "allocation", allocationLine, "Model allocation", { cells: values.length }) }),
+    frame("loop-check", loopLine, "Model loop condition", "The modeled index begins at " + start + " and is checked with " + operator + " " + bound + ".", { [indexName]: start, bound }, { array: { name: arrayName, values }, event: event("loop-check", "loop-check", loopLine, "Model loop check", { [indexName]: start, bound }) }),
   ];
-  frames.push(frame("loop-check", loopLine, "Loop condition evaluated", `${indexName} starts at ${start} and is checked with ${operator} ${bound}.`, { [indexName]: start, bound }, { array: { name: arrayName, values }, event: event("loop-check", "loop-check", loopLine, `Check ${indexName} ${operator} ${bound}`, { [indexName]: start, bound }) }));
-  const limit = Math.min(MAX_FRAMES - 3, Math.max(0, bound - start + (operator === "<=" ? 1 : 0)));
-  for (let offset = 0; offset < limit; offset += 1) {
-    const index = start + offset;
+  let invalidIndex: number | undefined;
+  for (let index = start; operator === "<=" ? index <= bound : index < bound; index += 1) {
     if (index >= values.length) {
-      frames.push(frame(`array-oob-${index}`, accessLine, "Memory boundary crossed", `${indexName} = ${index} satisfies the loop condition, but ${arrayName}[${index}] is outside the ${values.length}-cell array.`, { [indexName]: index, [arrayName]: "out of bounds" }, { array: { name: arrayName, values, activeIndex: index }, kind: "error", event: event(`array-oob-${index}`, "diagnostic", accessLine, `Reject ${arrayName}[${index}]`, { [indexName]: index }) }));
+      invalidIndex = index;
+      frames.push(frame("array-oob-" + index, accessLine, "Modeled memory boundary crossed", indexName + " = " + index + " satisfies the loop condition, but " + arrayName + "[" + index + "] lies outside the modeled " + values.length + "-cell array.", { [indexName]: index, [arrayName]: "out of bounds" }, { array: { name: arrayName, values, activeIndex: index }, kind: "error", event: event("array-oob-" + index, "diagnostic", accessLine, "Model detects invalid index", { [indexName]: index }) }));
       break;
     }
-    frames.push(frame(`array-read-${index}`, accessLine, `Read ${arrayName}[${index}]`, `The program reads the value ${values[index]} from cell ${index}.`, { [indexName]: index, value: values[index] }, { array: { name: arrayName, values, activeIndex: index }, event: event(`array-read-${index}`, "memory-read", accessLine, `Read ${arrayName}[${index}]`, { [indexName]: index, value: values[index] }) }));
+    frames.push(frame("array-read-" + index, accessLine, "Model read " + arrayName + "[" + index + "]", "Under the stated assumptions this cell contains " + values[index] + ".", { [indexName]: index, value: values[index] }, { array: { name: arrayName, values, activeIndex: index }, event: event("array-read-" + index, "memory-read", accessLine, "Model read", { [indexName]: index, value: values[index] }) }));
   }
-  const hasBoundaryRisk = operator === "<=" && bound >= values.length;
-  const suggestion = hasBoundaryRisk
-    ? { title: "Use the exclusive upper bound", detail: `An array of length ${values.length} stops at index ${values.length - 1}.`, code: source.replace(loopMatch[0], loopMatch[0].replace(`${indexName} <=`, `${indexName} <`)) }
+  // Changing <= to < is a repair only when the upper bound is exactly the
+  // extent. Replace the exact comparison in the original source, never a
+  // matching comment/string or an unrelated expression.
+  const hasBoundaryRisk = invalidIndex !== undefined;
+  const compareOffset = loopOffset + header.indexOf("<=");
+  const suggestion = hasBoundaryRisk && operator === "<=" && bound === values.length
+    ? { title: "Use the exclusive upper bound", detail: "The modeled valid indices stop at " + (values.length - 1) + ". Compile and test the proposed change.", code: source.slice(0, compareOffset) + "<" + source.slice(compareOffset + 2) }
     : undefined;
-  if (!frames.some((item) => item.kind === "error")) frames.push(frame("trace-complete", loopLine, "Loop completed safely", "Every observed array access stayed inside the allocated memory.", { [arrayName]: "safe" }, { array: { name: arrayName, values }, kind: "complete", event: event("trace-complete", "complete", loopLine, "Loop completed") }));
+  if (!hasBoundaryRisk) frames.push(frame("model-complete", loopLine, "Modeled accesses stay in bounds", "The bounded model has no invalid access under its stated assumptions. Run the actual program to verify its behavior.", {}, { array: { name: arrayName, values }, kind: "complete", event: event("model-complete", "complete", loopLine, "Static model complete") }));
   const causalChain: CausalLink[] = hasBoundaryRisk ? [
-    { id: "cause-allocation", title: "The array has a fixed boundary", detail: `${arrayName} has ${values.length} cells, so its final valid index is ${values.length - 1}.`, line: lineOf(source, arrayMatch.index ?? 0), evidence: "static-analysis" },
-    { id: "cause-bound", title: "The loop admits the boundary value", detail: `${indexName} <= ${bound} permits ${indexName} = ${values.length}, one step beyond the last valid index.`, line: loopLine, dependsOn: "cause-allocation", evidence: "static-analysis" },
-    { id: "cause-access", title: "The access consumes the invalid index", detail: `${arrayName}[${values.length}] is the first evidenced failure point in this static lens.`, line: accessLine, dependsOn: "cause-bound", evidence: "static-analysis" },
+    { id: "cause-allocation", title: "The array has a fixed boundary", detail: arrayName + " has " + values.length + " modeled cells.", line: allocationLine, evidence: "static-analysis" },
+    { id: "cause-bound", title: "The loop admits the boundary value", detail: indexName + " " + operator + " " + bound + " permits index " + invalidIndex + " in the model.", line: loopLine, dependsOn: "cause-allocation", evidence: "static-analysis" },
+    { id: "cause-access", title: "The access consumes the invalid index", detail: arrayName + "[" + invalidIndex + "] is the first modeled invalid access, not an observed runtime failure.", line: accessLine, dependsOn: "cause-bound", evidence: "static-analysis" },
   ] : [];
-  return { version: "bountyforge-visual-v1", runId: request.runId ?? `visual-${codeHash}`, language: request.language, codeHash, evidence: "static-analysis", complete: true, frames: frames.slice(0, MAX_FRAMES), diagnostics: hasBoundaryRisk ? ["The loop condition may permit one access past the last valid index."] : [], events: frames.flatMap((item) => item.event ? [item.event] : []), syntaxNodes: buildSyntaxMap(source, request.language), causalChain, suggestion };
+  return { version: "bountyforge-visual-v1", runId: request.runId ?? "visual-" + codeHash, language: request.language, codeHash, evidence: "static-analysis", complete: true, frames, diagnostics: hasBoundaryRisk ? ["The loop condition may permit an access past the last valid index in the static teaching model."] : [], events: frames.flatMap(item => item.event ? [item.event] : []), syntaxNodes: buildSyntaxMap(source, request.language), causalChain, suggestion };
 }
 
 function buildCausalRiskTrace(request: CompilerVisualRequest, source: string, codeHash: string): CompilerVisualTrace | null {
   const syntaxNodes = buildSyntaxMap(source, request.language);
+  const code = maskedSource(source, request.language);
   const candidates: Array<{
     id: string;
     match: RegExpMatchArray;
@@ -280,19 +352,19 @@ function buildCausalRiskTrace(request: CompilerVisualRequest, source: string, co
     diagnostic: string;
     kind: "warning" | "error";
   }> = [];
-  const division = source.match(/(?:\/|%)\s*0+(?![\d.])/m);
+  const division = code.match(/(?:\/|%)\s*0(?![\w.])/m);
   if (division) candidates.push({
     id: "division-by-zero",
     match: division,
-    title: "A zero divisor is visible",
-    detail: "This operation has a zero denominator. If this path executes, the result is invalid or the runtime will raise an error.",
+    title: "A possible zero divisor is visible",
+    detail: "A literal zero divisor appears in this expression. The actual consequence depends on language, operand types and whether the path executes.",
     diagnostic: "Static analysis found division or remainder by zero on a visible code path.",
-    kind: "error",
+    kind: "warning",
   });
   const infiniteLoop = request.language === "python"
-    ? source.match(/\bwhile\s+True\s*:/m)
-    : source.match(/\bwhile\s*\(\s*(?:true|1)\s*\)/m);
-  if (infiniteLoop && !/\bbreak\b/.test(source.slice((infiniteLoop.index ?? 0)))) candidates.push({
+    ? code.match(/\bwhile\s+True\s*:/m)
+    : code.match(/\bwhile\s*\(\s*(?:true|1)\s*\)/m);
+  if (infiniteLoop && !/\bbreak\b/.test(code.slice((infiniteLoop.index ?? 0)))) candidates.push({
     id: "unbounded-loop",
     match: infiniteLoop,
     title: "The loop has no visible exit",
@@ -301,22 +373,24 @@ function buildCausalRiskTrace(request: CompilerVisualRequest, source: string, co
     kind: "warning",
   });
   let nullAccess = request.language === "python"
-    ? source.match(/\bNone\s*\./m)
-    : source.match(/\bnull\s*(?:\.|->)/m);
+    ? code.match(/\bNone\s*\./m)
+    : code.match(/\bnull\s*(?:\.|->)/m);
   if (!nullAccess) {
-    const nullAssignment = source.match(/\b([A-Za-z_]\w*)\s*=\s*(?:null|None)\b/m);
+    const nullAssignment = code.match(/\b([A-Za-z_]\w*)\s*=\s*(?:null|None)\b/m);
     if (nullAssignment) {
       const escapedName = nullAssignment[1].replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-      nullAccess = source.match(new RegExp(`\\b${escapedName}\\s*(?:\\.|->)`, "m"));
+      const after = (nullAssignment.index ?? 0) + nullAssignment[0].length;
+      nullAccess = code.slice(after).match(new RegExp(`\\b${escapedName}\\s*(?:\\.|->)`, "m"));
+      if (nullAccess?.index !== undefined) nullAccess.index += after;
     }
   }
   if (nullAccess) candidates.push({
     id: "null-access",
     match: nullAccess,
-    title: "A null-like value is dereferenced",
-    detail: "The receiver is visibly null-like at this source location. If it remains null at runtime, the member access will fail.",
+    title: "Possible null-like receiver",
+    detail: "The lexical lens found a null-like literal or prior assignment. It does not establish whether the receiver remains null at this access.",
     diagnostic: "Static analysis found a member access on a null-like literal.",
-    kind: "error",
+    kind: "warning",
   });
   if (!candidates.length) return null;
 
@@ -334,7 +408,7 @@ function buildCausalRiskTrace(request: CompilerVisualRequest, source: string, co
       title: candidate.title,
       detail: candidate.detail,
       line,
-      dependsOn: index ? `cause-${candidates[index - 1].id}-${index - 1}` : undefined,
+      // Independent lexical risks do not establish causality between them.
       evidence: "static-analysis" as const,
     };
   });
@@ -354,9 +428,14 @@ function buildCausalRiskTrace(request: CompilerVisualRequest, source: string, co
 }
 
 export function buildCompilerVisualTrace(request: CompilerVisualRequest): CompilerVisualTrace {
-  const source = request.source.slice(0, MAX_SOURCE);
+  const source = request.source;
   const codeHash = compilerVisualCodeHash(source);
   const runId = request.runId ?? `visual-${codeHash}`;
+  if (source.length > MAX_SOURCE) {
+    return { version: "bountyforge-visual-v1", runId, language: request.language, codeHash, evidence: "static-analysis", complete: false,
+      frames: [frame("source-limit", undefined, "Visual analysis unavailable", "The source exceeds the visual analysis limit. No partial-source state is inferred.", {}, { kind: "warning" })],
+      diagnostics: ["Source exceeds visual analysis limit."], events: [], syntaxNodes: [], causalChain: [] };
+  }
   const structuralIssue = detectUnbalancedBraces(source, request.language);
   const syntaxNodes = buildSyntaxMap(source, request.language);
   if (structuralIssue) {
@@ -368,8 +447,8 @@ export function buildCompilerVisualTrace(request: CompilerVisualRequest): Compil
   if (causalRisk) return causalRisk;
   return {
     version: "bountyforge-visual-v1", runId, language: request.language, codeHash,
-    evidence: "static-analysis", complete: true,
-    frames: [frame("no-supported-lens", undefined, "Code lens ready", "Run the program for authoritative output. Visualize currently exposes deterministic array and loop evidence for this draft.", {}, { kind: "complete", event: event("no-supported-lens", "complete", undefined, "Lens ready") })],
+    evidence: "static-analysis", complete: false,
+    frames: [frame("no-supported-lens", undefined, "Code lens ready", "Run the program for authoritative output. No supported static execution model was recognized for this draft; the syntax overview is lexical only.", {}, { kind: "complete", event: event("no-supported-lens", "complete", undefined, "Lens ready") })],
     diagnostics: [],
     events: [event("no-supported-lens", "complete", undefined, "Lens ready")],
     syntaxNodes,
