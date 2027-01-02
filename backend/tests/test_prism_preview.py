@@ -527,6 +527,16 @@ def test_verbal_hint_sequences_are_stage_specific_and_distinguish_evidence():
     assert "300%" in qualifier.activities[4].hints[1]
 
 
+def test_every_current_candidate_stage_has_two_distinct_hints():
+    assert len(PACKAGES) == 41
+    for file in PACKAGES:
+        package = _load(file.stem)
+        assert package is not None
+        for activity in package.activities:
+            assert len(activity.hints) >= 2, f"{file.stem}:{activity.id} lacks progressive hints"
+            assert len(set(activity.hints)) == len(activity.hints), f"{file.stem}:{activity.id} repeats a hint"
+
+
 def test_percentage_existing_scene():
     view = teaching_view({"problem_type":"successive_percentage","base_value":100,"first_change":20,"second_change":-20})
     assert [n["value"] for n in view["nodes"]] == ["100","120","96"]
