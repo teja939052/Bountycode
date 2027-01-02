@@ -22,6 +22,8 @@ class TestEngine(unittest.TestCase):
         self.assertIn('cannot distinguish', question['prompt'])
         self.assertEqual(evaluate_probe(s, 100, ['original_base']), 'uncertain')
         self.assertEqual(evaluate_probe(s, 100, ['unclassified']), 'uncertain')
+        self.assertIn('original and current bases are equal', hint(s, 2))
+        self.assertNotIn('not 100', hint(s, 2))
 
     def test_no_forced_diagnosis(self): self.assertEqual(diagnose(scenario(),42)['candidates'],['unclassified'])
 if __name__=='__main__': unittest.main()
