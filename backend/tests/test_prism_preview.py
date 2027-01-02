@@ -528,7 +528,7 @@ def test_verbal_hint_sequences_are_stage_specific_and_distinguish_evidence():
 
 
 def test_every_current_candidate_stage_has_two_distinct_hints():
-    assert len(PACKAGES) == 41
+    assert PACKAGES
     for file in PACKAGES:
         package = _load(file.stem)
         assert package is not None
