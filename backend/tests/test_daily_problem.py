@@ -1,6 +1,7 @@
 """Daily challenge uses released grading data without exposing hidden tests."""
 
 from uuid import uuid4
+from datetime import datetime, timedelta, timezone
 
 import pytest
 from fastapi import HTTPException
@@ -72,6 +73,30 @@ async def test_today_projection_never_includes_hidden_test_payload(monkeypatch):
     assert public["visible_test_cases"] == [{"input": "7", "expected": "7"}]
     assert public["hidden_test_count"] == 1
     assert "hidden_test_cases" not in public and "solution" not in public
+
+
+@pytest.mark.asyncio
+async def test_today_completion_flag_ignores_previous_day_attempts(monkeypatch):
+    problem = {"id": "released-code-1", "type": "coding", "topic": "Arrays",
+               "visible_test_cases": [{"input": "1", "expected": "1"}]}
+
+    async def pick(*args, **kwargs):
+        return problem
+
+    class Repo:
+        def __init__(self, session):
+            pass
+
+        async def list_by_user(self, *args, **kwargs):
+            return [type("Solved", (), {
+                "problem_id": "released-code-1",
+                "created_at": datetime.now(timezone.utc) - timedelta(days=1),
+            })()]
+
+    monkeypatch.setattr(daily_problem, "_pick_problem", pick)
+    monkeypatch.setattr(daily_problem, "SolvedProblemRepository", Repo)
+    result = await daily_problem.get_today_problem(user={"id": str(uuid4())}, session=object())
+    assert result["already_completed"] is False
 
 
 @pytest.mark.asyncio
