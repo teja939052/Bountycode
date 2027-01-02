@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "lesson_id": "reasoning.seating.linear.01",
-  "content_version": 4,
+  "content_version": 5,
   "skill_id": "reasoning.seating_arrangements",
   "title": "Linear seating facing same way",
   "estimated_minutes": 20,
@@ -72,7 +72,8 @@
       ],
       "assessment_ref": null,
       "hints": [
-        "All face the same direction; left means smaller seat number, immediate means one position away."
+        "Treat each clue as a constraint; do not assume the seating is unique yet.",
+        "Ask whether the question needs one seat occupant or the entire arrangement."
       ],
       "misconception_ids": [],
       "completion_condition": "student_action_required",
@@ -163,7 +164,8 @@
       ],
       "assessment_ref": null,
       "hints": [
-        "All face the same direction; left means smaller seat number, immediate means one position away."
+        "Place D in seat 4, then keep A immediately to the left of B as a two-seat block.",
+        "The C-before-A clue limits where that block can begin."
       ],
       "misconception_ids": [],
       "completion_condition": "student_action_required",
@@ -225,7 +227,8 @@
       ],
       "assessment_ref": null,
       "hints": [
-        "Identify the given facts and required result. Commit a prediction before revealing the model or using a rule hint."
+        "Translate “immediately left” to consecutive positions in the stated direction.",
+        "Check all clues before naming the seat-2 occupant."
       ],
       "misconception_ids": [],
       "completion_condition": "student_action_required",
@@ -316,7 +319,8 @@
       ],
       "assessment_ref": null,
       "hints": [
-        "All face the same direction; left means smaller seat number, immediate means one position away."
+        "Enumerate the legal starts for the A,B block and place C before A.",
+        "Reject a board as soon as it violates one clue; count valid boards and check the asked seat."
       ],
       "misconception_ids": [],
       "completion_condition": "student_action_required",
@@ -501,7 +505,8 @@
       ],
       "assessment_ref": null,
       "hints": [
-        "All face the same direction; left means smaller seat number, immediate means one position away."
+        "Without C-before-A, place the A,B block in more than one legal location.",
+        "Add a clue that conflicts with D fixed in seat 4 and check whether any board remains."
       ],
       "misconception_ids": [],
       "completion_condition": "student_action_required",
@@ -569,7 +574,8 @@
       ],
       "assessment_ref": null,
       "hints": [
-        "All face the same direction; left means smaller seat number, immediate means one position away."
+        "Fix R in seat 1 and E in seat 5, then place P immediately before Q.",
+        "Use S-before-P to determine whether Q’s position is fixed across all valid boards."
       ],
       "misconception_ids": [],
       "completion_condition": "student_action_required",
@@ -631,7 +637,8 @@
       ],
       "assessment_ref": null,
       "hints": [
-        "All face the same direction; left means smaller seat number, immediate means one position away."
+        "Zero boards means the clues conflict; one means a unique full arrangement.",
+        "Several boards can still give a unique answer if the queried seat is unchanged across them."
       ],
       "misconception_ids": [],
       "completion_condition": "student_action_required",
