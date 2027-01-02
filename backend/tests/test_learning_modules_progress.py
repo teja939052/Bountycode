@@ -42,7 +42,7 @@ async def test_user_progress_uses_owned_gamification_projection(monkeypatch):
         async def execute(self, statement):
             # SQLAlchemy builds this query without opening a database connection.
             assert "xp_event_ledger.user_id" in str(statement)
-            assert str(user_id) in str(statement)
+            assert user_id in statement.compile().params.values()
             return type("Result", (), {"scalar_one": lambda self: 40})()
 
     monkeypatch.setattr(learning_modules, "UserLearningProgressRepository", ProgressRepository)
