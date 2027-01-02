@@ -566,6 +566,8 @@ function sqlSargableRange(input){
 function sqlRankPeers(input){
   const raw=String(input.rows??"").trim(),entries=raw?raw.split(","):[];
   if(!entries.length||entries.length>32)throw Error("Use 1–32 order-id:amount-or-NULL rows.");
+  const mode=String(input.mode??"RANK");
+  if(!["RANK","DENSE_RANK","ROW_NUMBER"].includes(mode))throw Error("Choose RANK, DENSE_RANK, or ROW_NUMBER.");
   const parsed=entries.map(entry=>{
     const fields=entry.trim().split(":");
     if(fields.length!==2)throw Error("Use order-id:amount-or-NULL rows.");
@@ -573,19 +575,18 @@ function sqlRankPeers(input){
     return {id,amount};
   });
   if(new Set(parsed.map(row=>row.id)).size!==parsed.length)throw Error("Order IDs must be unique.");
-  const order=parsed.filter(row=>row.amount!==null).sort((a,b)=>b.amount-a.amount||a.id-b.id);
-  let lastAmount=null,currentRank=0;
+  const order=parsed.filter(row=>row.amount!==null).sort((a,b)=>(mode==="ROW_NUMBER"?a.amount-b.amount:b.amount-a.amount)||a.id-b.id);
+  let lastAmount=null,currentRank=0,denseRank=0;
   const traced=order.map((row,index)=>{
-    if(index===0||row.amount!==lastAmount)currentRank=index+1;
+    if(index===0||row.amount!==lastAmount){currentRank=index+1;denseRank++}
     lastAmount=row.amount;
-    return {...row,rank:currentRank};
+    return {...row,rank:mode==="ROW_NUMBER"?index+1:mode==="RANK"?currentRank:denseRank};
   });
-  const ranked=traced.slice().sort((a,b)=>a.id-b.id);
-  const inspect=whole(input.inspectId,1,100000),selected=ranked.find(row=>row.id===inspect);
+  const ranked=traced.slice().sort((a,b)=>a.id-b.id),inspect=whole(input.inspectId,1,100000),selected=ranked.find(row=>row.id===inspect);
   const trace=traced.map((row,index)=>({id:index+1,orderId:row.id,amount:row.amount,rank:row.rank}));
   const frames=[
-    frame("Rank non-NULL amounts","RANK gives peers the same position and leaves gaps after ties; NULL amounts are filtered out first.",trace),
-    frame("Order output by ID","The outer result is sorted by order ID, independently of the ordering used to calculate rank.",ranked),
+    frame(`Calculate ${mode}`,mode==="RANK"?"Peers share rank and the next rank skips occupied positions.":mode==="DENSE_RANK"?"Peers share rank and each new amount advances by one, without gaps.":"ROW_NUMBER gives every row a distinct position; the ID tie-breaker makes equal amounts deterministic.",trace),
+    frame("Order output by ID","The outer result is sorted by order ID, independently of the amount ordering used for ranking.",ranked),
   ];
   return {frames,result:selected?.rank??null,rows:ranked};
 }
