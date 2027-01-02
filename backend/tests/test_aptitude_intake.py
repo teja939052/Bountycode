@@ -295,3 +295,45 @@ class IntakeAuditTests(TestCase):
             (root / VA).unlink()
             with self.assertRaises(FileNotFoundError):
                 audit_directory(root)
+
+
+def test_existing_clock_calendar_sources_match_exact_arithmetic_and_expose_duplicates():
+    """A source audit is not approval or reservation of independent inventory."""
+    from datetime import date, timedelta
+
+    root = PLACEMENT_SOURCE.parent / "content" / "aptitude"
+    sources = [json.loads((root / name).read_text(encoding="utf-8")) for name in
+               ("clocks_calendars.json", "clocks_calendars_basics.json")]
+    assert all(source["trust_status"] == "UNVERIFIED" for source in sources)
+    rows = {row["id"]: row for source in sources for row in source["practice"]}
+    assert len(rows) == 14
+
+    def clock_angle(hour, minute):
+        hour_position = Fraction(30 * (hour % 12)) + Fraction(minute, 2)
+        minute_position = 6 * minute
+        difference = abs(hour_position - minute_position) % 360
+        return min(difference, 360 - difference)
+
+    def keyed_number(row):
+        text = row["options"][row["correct_answer"]]
+        return Fraction(text.split()[0].replace("°", ""))
+
+    for item_id, hour, minute in (("CLK-PRACTICE-001", 3, 0),
+                                   ("CLK-PRACTICE-002", 6, 30),
+                                   ("CLK-PRACTICE-006", 3, 0),
+                                   ("CLK-PRACTICE-007", 6, 0),
+                                   ("CCB-PRACTICE-003", 6, 0),
+                                   ("CCB-PRACTICE-007", 10, 10)):
+        assert keyed_number(rows[item_id]) == clock_angle(hour, minute)
+
+    for item_id in ("CLK-PRACTICE-004", "CCB-PRACTICE-004"):
+        assert keyed_number(rows[item_id]) == 365 % 7
+    for item_id, years in (("CLK-PRACTICE-005", (1900, 2001, 2010, 2016)),
+                           ("CCB-PRACTICE-005", (1900, 2000, 2100, 1902))):
+        leap_years = [year for year in years if year % 4 == 0 and (year % 100 != 0 or year % 400 == 0)]
+        assert leap_years == [int(rows[item_id]["options"][rows[item_id]["correct_answer"]])]
+    assert rows["CCB-PRACTICE-006"]["options"][rows["CCB-PRACTICE-006"]["correct_answer"]] == (
+        date(2027, 1, 4) + timedelta(days=45)
+    ).strftime("%A")
+    assert rows["CLK-PRACTICE-001"]["question"] == rows["CLK-PRACTICE-006"]["question"]
+    assert clock_angle(6, 0) == keyed_number(rows["CLK-PRACTICE-007"]) == keyed_number(rows["CCB-PRACTICE-003"])
