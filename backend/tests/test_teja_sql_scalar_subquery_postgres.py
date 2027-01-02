@@ -549,3 +549,53 @@ async def test_primary_and_foreign_key_acceptance_matches_postgres_and_models():
     finally:
         await connection.execute(f"DROP SCHEMA IF EXISTS {schema} CASCADE")
         await connection.close()
+
+
+@pytest.mark.asyncio
+async def test_unique_null_policies_match_postgres_and_lesson_model():
+    url=os.environ.get("SUPABASE_DB_URL","")
+    parsed=urlsplit(url)
+    cluster=os.environ.get("BOUNTYCODE_TEST_CLUSTER_NAME","")
+    if (parsed.scheme!="postgresql+asyncpg" or parsed.hostname not in {"127.0.0.1","localhost"}
+            or parsed.path!="/bountycode_test" or parsed.username!="bountyops_test"
+            or not cluster.startswith("bountycode-release-") or parsed.query or parsed.fragment):
+        pytest.fail("Use the maintained disposable PostgreSQL release runner")
+    connection=await asyncpg.connect(url.replace("postgresql+asyncpg://","postgresql://",1),timeout=10)
+    schema="teja_unique_nulls_"+uuid4().hex
+    rows="a:a@x,b:b@x,c:a@x,d:NULL,e:NULL"
+    cases=[{"rows":rows,"nullPolicy":"NULLS DISTINCT"},{"rows":rows,"nullPolicy":"NULLS NOT DISTINCT"}]
+    try:
+        identity=await connection.fetchrow(
+            "SELECT current_database(), current_user, host(inet_server_addr()), current_setting('cluster_name')")
+        assert tuple(identity)==("bountycode_test","bountyops_test",
+                                 os.environ["BOUNTYCODE_TEST_SERVER_ADDRESS"],cluster)
+        version=int(await connection.fetchval("SHOW server_version_num"))
+        assert version>=150000, f"NULLS NOT DISTINCT requires PostgreSQL 15+, got {version}"
+        await connection.execute(f"CREATE SCHEMA {schema}")
+        await connection.execute(f"SET search_path TO {schema}")
+        await connection.execute("SET statement_timeout='5s'")
+        observed=[]
+        for mode,table in (("DISTINCT","unique_distinct"),("NOT DISTINCT","unique_not_distinct")):
+            await connection.execute(f"CREATE TABLE {table}(row_id text PRIMARY KEY, value text UNIQUE NULLS {mode})")
+            accepted=[]
+            for entry in rows.split(","):
+                row_id,raw_value=entry.split(":")
+                value=None if raw_value.upper()=="NULL" else raw_value
+                try:
+                    async with connection.transaction():
+                        await connection.execute(f"INSERT INTO {table} VALUES ($1,$2)",row_id,value)
+                except asyncpg.PostgresError:
+                    continue
+                accepted.append(row_id)
+            observed.append(accepted)
+        proc=subprocess.run([
+            "node","--input-type=module","--eval",
+            "import fs from 'node:fs';const {runLab}=await import(process.argv[1]);"
+            "const cases=JSON.parse(fs.readFileSync(0,'utf8'));"
+            "console.log(JSON.stringify(cases.map(input=>runLab('sqlUniqueConstraint',input).rows.map(row=>row.row))));",ENGINE.as_uri(),
+        ],input=json.dumps(cases),text=True,capture_output=True,check=True,timeout=15)
+        modeled=json.loads(proc.stdout)
+        assert observed==modeled==[["a","b","d","e"],["a","b","d"]]
+    finally:
+        await connection.execute(f"DROP SCHEMA IF EXISTS {schema} CASCADE")
+        await connection.close()
