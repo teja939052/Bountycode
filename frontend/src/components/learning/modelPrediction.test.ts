@@ -578,3 +578,29 @@ it("checks Java abstraction, dispatch, and reference boundaries",()=>{
  expect(runLab("covariantReturn",{"type":"unrelated"}).result).toBe("blocked");
  expect(runLab("shapeCollection",{"sides":"square:3,circle:2"}).result).toBe("9,4");
 });
+
+it("checks design principle and object collaboration boundaries",()=>{
+ expect(runLab("paymentGateway",{provider:"legacy",amount:"100",available:"yes",inspect:"argument"}).result).toBe(10000);
+ expect(runLab("responsibilitySplit",{"design":"split","change":"format"}).result).toBe("InvoiceFormatter");
+ expect(runLab("responsibilitySplit",{"design":"combined","change":"calculation"}).result).toBe("InvoiceService");
+ expect(runLab("discountPolicy",{"subtotal":"200","policy":"tenpercent"}).result).toBe(180);
+ expect(runLab("discountPolicy",{"subtotal":"20","policy":"fixed"}).result).toBe(0);
+ expect(runLab("accountSubstitution",{"type":"readonly","balance":"50","amount":"10"}).result).toBe("violated");
+ expect(runLab("accountSubstitution",{"type":"writable","balance":"50","amount":"10"}).result).toBe("holds");
+ expect(runLab("deviceContract",{"device":"printer","contract":"print-and-scan"}).result).toBe("mismatch");
+ expect(runLab("deviceContract",{"device":"printer","contract":"print"}).result).toBe("fits");
+ expect(runLab("paymentGateway",{"provider":"legacy","amount":"100","available":"yes"}).result).toBe("accepted");
+ expect(runLab("paymentGateway",{"provider":"wallet","amount":"100","available":"no"}).result).toBe("declined");
+ expect(runLab("repositoryInjection",{"repository":"fake","found":"no"}).result).toBe("missing");
+ expect(runLab("shippingStrategy",{"strategy":"road","weight":"10"}).result).toBe(70);
+ expect(runLab("shippingStrategy",{"strategy":"air","weight":"10"}).result).toBe(170);
+ expect(runLab("observerNotify",{"count":"4","unsubscribe":"1","change":"yes"}).result).toBe(3);
+ expect(runLab("observerNotify",{"count":"4","unsubscribe":"1","change":"no"}).result).toBe(0);
+ expect(runLab("streamDecorator",{"count":"3","logging":"yes"}).result).toBe(3);
+ expect(runLab("streamDecorator",{"count":"3","logging":"no"}).result).toBe(0);
+ expect(runLab("imageProxy",{"displays":"0"}).result).toBe(0);
+ expect(runLab("imageProxy",{"displays":"3"}).result).toBe(1);
+ expect(runLab("deploymentFacade",{"build":"fail","test":"pass"}).result).toBe("build");
+ expect(runLab("deploymentFacade",{"build":"pass","test":"fail"}).result).toBe("build,test");
+ expect(runLab("deploymentFacade",{"build":"pass","test":"pass"}).result).toBe("build,test,publish");
+});
