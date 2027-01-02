@@ -210,4 +210,49 @@ function identityConstraint(input){
   for(const raw of values){const value=raw.trim(),duplicate=seen.has(value);if(!duplicate){seen.add(value);accepted.push({id:mode==="surrogate"?accepted.length+1:value,business:value})}frames.push(frame(duplicate?"Reject duplicate identifier":"Store distinct identifier",mode==="surrogate"?"A new generated ID cannot waive the tax-ID uniqueness constraint.":"The natural-key uniqueness constraint applies to the ISBN.",[cell("Business identifier",value),cell("Rows",accepted.length)]))}
   return {frames,result:accepted.length,rows:accepted};
 }
-export const dbmsModels={enrollmentKey,keyChoice,identityConstraint,externalProjection,storageAbstraction,logicalIndependence,catalogStatistics,conceptualEnrollment,declaredKeys,dependencyUpdate,schemaChange:input=>relationChange(input,true),relationChange:input=>relationChange(input,false),transactionVisibility,atomicUpsert};
+function relationshipRows(input){
+  const mode=option(input.mode,["one-to-one","one-to-many","many-to-many","required","weak","phones"]);
+  const parentIds=String(input.parents??"").trim().split(",").map(v=>integer(v,1,9999));
+  if(parentIds.length>8||new Set(parentIds).size!==parentIds.length)throw Error("Use 1–8 distinct owner IDs.");
+  const pairs=rows(input.relationships,2),accepted=[],frames=[frame("Declare relationship constraints","Each example relationship uses explicit ownership and uniqueness rules.",[cell("Relationship",mode),cell("Owners",parentIds.join(","))])];
+  for(const [ownerRaw,memberRaw] of pairs){
+    const owner=ownerRaw.trim().toUpperCase()==="NULL"?null:integer(ownerRaw,1,9999);
+    const member=memberRaw.trim();if(!/^[A-Za-z0-9+-]{1,20}$/.test(member))throw Error("Use simple nonempty member identifiers.");
+    const ownerExists=parentIds.includes(owner),samePair=accepted.some(x=>x.owner===owner&&x.member===member);
+    const memberTaken=accepted.some(x=>x.member===member),ownerTaken=accepted.some(x=>x.owner===owner);
+    const valid=ownerExists&&!samePair&&(!(mode==="one-to-one"||mode==="one-to-many"||mode==="required")||!memberTaken)&&(mode!=="one-to-one"||!ownerTaken);
+    if(valid)accepted.push({owner,member});
+    frames.push(frame(valid?"Accept relationship":"Reject relationship","Check mandatory owner reference and relevant uniqueness constraints.",[cell("Owner",owner??"NULL"),cell("Member",member),cell("Accepted rows",accepted.length)]))
+  }
+  return {frames,result:accepted.length,rows:accepted};
+}
+function derivedAge(input){
+  function date(raw){const s=String(raw),m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s);if(!m)throw Error("Use YYYY-MM-DD.");const y=Number(m[1]),mo=Number(m[2]),day=Number(m[3]);if(y<1900||y>2100)throw Error("Use years 1900–2100.");const d=new Date(Date.UTC(y,mo-1,day));if(d.getUTCFullYear()!==y||d.getUTCMonth()!==mo-1||d.getUTCDate()!==day)throw Error("Use a valid calendar date.");return {s,y,mo,day};}
+  const birth=date(input.birth),reference=date(input.reference);if(reference.s<birth.s)throw Error("Reference date must not precede birth.");
+  const before=reference.mo<birth.mo||(reference.mo===birth.mo&&reference.day<birth.day),age=reference.y-birth.y-(before?1:0);
+  return {frames:[frame("Read stored and reference attributes","Birth date is stored; age is derived from the reference date.",[cell("Birth",birth.s),cell("Reference",reference.s)]),frame("Count completed years","This example uses the month/day anniversary rule (a leap-day birthday advances on March 1 in nonleap years).",[cell("Birthday passed",before?"no":"yes"),cell("Completed years",age)])],result:age};
+}
+function addressParts(input){
+  const street=name(input.street),city=name(input.city),postcode=String(input.postcode).trim();
+  if(!/^[A-Za-z0-9 -]{1,12}$/.test(postcode))throw Error("Use a simple postcode.");
+  return {frames:[frame("Represent a composite attribute","Address contains separate meaningful components.",[cell("Street",street),cell("City",city),cell("Postcode",postcode)]),frame("Project the requested attribute","A query can use the city component without parsing an undifferentiated address string.",[cell("City",city)])],result:city};
+}
+function enrollmentAnomaly(input){
+  const design=option(input.design,["repeated","normalized"]),operation=option(input.operation,["insert-course","delete-last"]);
+  const courses=design==="normalized"?1:0;
+  const result=operation==="insert-course"?(design==="normalized"?"stored":"blocked"):(courses===1?"retained":"lost");
+  return {frames:[frame("Inspect the representation","Repeated design stores course title only in Enrollment; normalized design stores Course independently.",[cell("Design",design),cell("Operation",operation)]),frame("Apply the change",operation==="insert-course"?"An enrollment-only schema cannot store a course without a student under these constraints.":"Deleting the last enrollment removes the only repeated title unless Course is separate.",[cell("Course information",result)])],result};
+}
+function departmentUpdate(input){
+  const design=option(input.design,["repeated","normalized"]),employees=integer(input.employees,1,8),updated=integer(input.updated,1,employees);
+  const result=design==="repeated"&&updated<employees?"conflict":"consistent";
+  return {frames:[frame("Declare department dependency","Department ID determines department name. Every employee in this fixture references the same department.",[cell("Employees",employees),cell("Storage",design)]),frame("Rename department",design==="normalized"?"Change one Department record, so all employee joins see the same name.":"Updating only a subset of copied names can create contradictory department values.",[cell("Copied rows updated",design==="normalized"?"not applicable":updated),cell("Dependency",result)])],result};
+}
+function gradedEnrollment(input){
+  const students=String(input.students).trim().split(",").map(v=>integer(v,1,9999)),courses=String(input.courses).trim().split(",").map(v=>integer(v,1,9999));
+  if(students.length>8||courses.length>8||new Set(students).size!==students.length||new Set(courses).size!==courses.length)throw Error("Use distinct IDs.");
+  const accepted=[],seen=new Set(),frames=[frame("Declare a junction relation","Student and Course have separate keys; Enrollment adds grade to their relationship.",[cell("Key","student+course"),cell("Payload","grade")])];
+  for(const [s,c,g] of rows(input.enrollments,3)){const student=integer(s,1,9999),course=integer(c,1,9999),grade=integer(g,0,100),key=student+":"+course;const valid=students.includes(student)&&courses.includes(course)&&!seen.has(key);if(valid){seen.add(key);accepted.push({student,course,grade})}frames.push(frame(valid?"Store enrollment":"Reject enrollment","Grade belongs to the student-course relationship; it is not part of its identity.",[cell("Pair",key),cell("Grade",grade),cell("Accepted rows",accepted.length)]))}
+  return {frames,result:accepted.length,rows:accepted};
+}
+export const dbmsModels={gradedEnrollment,relationshipRows,derivedAge,addressParts,enrollmentAnomaly,departmentUpdate,enrollmentKey,keyChoice,identityConstraint,externalProjection,storageAbstraction,logicalIndependence,catalogStatistics,conceptualEnrollment,declaredKeys,dependencyUpdate,schemaChange:input=>relationChange(input,true),relationChange:input=>relationChange(input,false),transactionVisibility,atomicUpsert};
