@@ -154,3 +154,37 @@ class TestPRISMReasoningReveal(unittest.TestCase):
 
     def test_syllogism_countermodels_wait_for_prediction(self):
         test_syllogism_shows_countermodels_only_after_prediction()
+
+
+def test_direction_sense_return_and_transfer_match_their_scenes():
+    package = _load("reasoning.direction_sense.01")
+    assert package is not None
+    feel = package.activities[0]
+    feel_step = {"id": "prism-preview.direction_sense_01_feel", "title": "Feel",
+                 "simulation_parameters": feel.parameters}
+    state, error = check_action(feel_step, None, "prism_commit", {
+        "prism_step_id": feel_step["id"], "prism_response": "I expect a difference",
+        "selected_option_id": "no",
+    })
+    assert error is None
+    assert len(state["view"]["evidence_frames"]) == 1
+    assert "visual" not in state["view"]["evidence_frames"][0]
+
+    broken = package.activities[4]
+    break_view = teaching_view(broken.parameters, reveal_reasoning_models=True)
+    assert break_view["evidence_frames"][-1]["cells"] == [
+        {"label": "Travel", "value": "14 units"},
+        {"label": "Displacement", "value": "0 units"},
+    ]
+
+    transfer = package.activities[5]
+    transfer_view = teaching_view(transfer.parameters, reveal_reasoning_models=True)
+    assert transfer_view["evidence_frames"][-1]["cells"] == [
+        {"label": "Travel", "value": "17 km"},
+        {"label": "Displacement", "value": "13 km"},
+    ]
+
+
+class TestDirectionSenseReveal(unittest.TestCase):
+    def test_direction_scene_and_unit_regression(self):
+        test_direction_sense_return_and_transfer_match_their_scenes()

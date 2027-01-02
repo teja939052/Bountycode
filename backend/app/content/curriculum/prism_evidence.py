@@ -61,7 +61,7 @@ def _membership_worlds(model):
     return [(name_order, world, result) for result, world in sorted(witnesses.items())]
 
 
-def evidence_frames(parameters, *, reveal_membership_worlds=False):
+def evidence_frames(parameters, *, reveal_reasoning_models=False):
     model=parameters.get("model_inputs") or {}
     recipe=parameters.get("presentation_recipe")
     source=evidence_source(parameters)
@@ -94,22 +94,29 @@ def evidence_frames(parameters, *, reveal_membership_worlds=False):
             angles=model["orientations_degrees"]
             return [frame("Track clockwise orientation from up.",[(f"Angle {a}°",directions[(a//90)%4]) for a in angles[:i+1]],"timeline") for i in range(len(angles))]
         if "moves" in model:
+            if not reveal_reasoning_models:
+                return [frame("Commit a path prediction before the coordinate trace.",
+                              [("Starting point", model.get("start", [0, 0])),
+                               ("Initial facing", model.get("facing", "unspecified")),
+                               ("Moves", model["moves"])], "relation")]
             x,y=model.get("start",[0,0]); facing=["north","east","south","west"].index(model["facing"]);distance=0
-            points=[(x,y)];out=[]
+            points=[(x,y)];out=[];unit=model.get("unit", "units")
+            if not isinstance(unit,str) or not unit or len(unit)>12: unit="units"
             for turn,steps in model["moves"]:
                 facing=(facing+{"forward":0,"right":1,"left":-1,"back":2}[turn])%4
                 dx,dy=[(0,1),(1,0),(0,-1),(-1,0)][facing];x+=dx*steps;y+=dy*steps;distance+=steps;points.append((x,y))
             extent=max(1,*(abs(v) for p in points for v in p))
             for i,(x,y) in enumerate(points):
-                out.append(frame("Track position instead of assuming total distance equals displacement.",[("Position",f"({x}, {y})")],"flow",{"kind":"coordinates","x":x,"y":y,"extent":extent}))
+                out.append(frame("Track position instead of assuming total distance equals displacement.",[("Position",f"({x} {unit}, {y} {unit})")],"flow",{"kind":"coordinates","x":x,"y":y,"extent":extent}))
             dx,dy=x-points[0][0],y-points[0][1];squared=dx*dx+dy*dy;root=isqrt(squared)
-            return out+[frame("Compare accumulated travel and straight-line distance.",[("Travel",distance),("Displacement",root if root*root==squared else f"sqrt({squared})")],"flow")]
+            displacement=root if root*root==squared else f"sqrt({squared})"
+            return out+[frame("Compare accumulated travel and straight-line distance.",[("Travel",f"{distance} {unit}"),("Displacement",f"{displacement} {unit}")],"flow")]
         if "observations" in model:
             return [frame("Keep observed facts separate from proposed cause.",[(f"Observation {i+1}",x) for i,x in enumerate(model["observations"])],"relation"),frame("Evaluate the causal interpretation and competing explanations.",[("Claim",model["claim"])],"relation")]
         if "premises" in model:
             frames = [frame("Treat each premise as a constraint, not a claim of existence.",[(f"Premise {i+1}",x) for i,x in enumerate(model["premises"])],"relation"),frame("Commit whether the premises force the query before exploring example worlds.",[("Query",model["query"]),("Assumption",model["universe_note"])],"relation")]
             syllogism = model.get("membership_model")
-            if not reveal_membership_worlds or not isinstance(syllogism, dict):
+            if not reveal_reasoning_models or not isinstance(syllogism, dict):
                 return frames
             for index, (world_names, world, query_holds) in enumerate(_membership_worlds(syllogism), 1):
                 rows = [[f"Object {i+1}", *["yes" if name in membership else "no" for name in world_names]]

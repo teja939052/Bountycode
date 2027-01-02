@@ -217,9 +217,9 @@
       "widget_id": "language_lab",
       "simulation_engine_id": null,
       "scored": false,
-      "objective": "Return along same route; path grows but displacement becomes zero.",
+      "objective": "Return to the origin along the same route. Total path length grows, but displacement is zero.",
       "parameters": {
-        "prompt": "Return along same route; path grows but displacement becomes zero.",
+        "prompt": "Return to the origin along the same route. Total path length grows, but displacement is zero.",
         "model_inputs": {
           "start": [
             0,
@@ -234,6 +234,14 @@
             [
               "right",
               4
+            ],
+            [
+              "back",
+              4
+            ],
+            [
+              "left",
+              3
             ]
           ],
           "model_name": "Displacement versus total distance",
@@ -268,7 +276,26 @@
       "objective": "Walk 5 km east, then 12 km north. Give total and shortest straight-line distances.",
       "parameters": {
         "prompt": "Walk 5 km east, then 12 km north. Give total and shortest straight-line distances.",
-        "model_inputs": {},
+        "model_inputs": {
+          "start": [
+            0,
+            0
+          ],
+          "facing": "east",
+          "moves": [
+            [
+              "forward",
+              5
+            ],
+            [
+              "left",
+              12
+            ]
+          ],
+          "unit": "km",
+          "model_name": "Displacement versus total distance",
+          "presentation_recipe": "reasoning_evidence"
+        },
         "presentation_recipe": "reasoning_evidence",
         "response_mode": "explain",
         "mode": "sentence_construction",
