@@ -24,6 +24,47 @@ def source(prompt, **kw):
 
 
 class ExactOracleTests(TestCase):
+    def test_current_readable_banks_keep_oracle_proposals_quarantined(self):
+        """Whole-bank property: proposal generation is evidence, never release authority."""
+        from app.services.question_governance import BANK_OWNERSHIP
+
+        backend_root = Path(__file__).resolve().parents[1]
+        banks = {row["bank"] for row in BANK_OWNERSHIP}
+
+        checked = 0
+        unavailable = []
+        for bank in sorted(banks):
+            try:
+                path = (backend_root / bank).resolve()
+                if not path.is_relative_to(backend_root.resolve()):
+                    raise ValueError("bank path escapes backend")
+                records = json.loads(path.read_text(encoding="utf-8-sig"))
+                if isinstance(records, dict):
+                    records = records.get("questions")
+                if not isinstance(records, list):
+                    raise ValueError("unsupported bank envelope")
+            except (OSError, ValueError, TypeError):
+                unavailable.append(bank)
+                continue  # The independent preflight owns missing-bank blockers.
+            for raw in records:
+                if not isinstance(raw, dict):
+                    continue
+                if not placeholder_choices(raw.get("options")):
+                    continue
+                patch = propose_placeholder_patch(raw)
+                if patch is None:
+                    continue
+                evidence = verify_payload(str(raw.get("id")), {**raw, **patch})
+                self.assertEqual(evidence["status"], "passed", raw.get("id"))
+                self.assertFalse(evidence["publication_authorized"], raw.get("id"))
+                self.assertEqual(patch["trust_status"], "UNVERIFIED", raw.get("id"))
+                self.assertEqual(patch["publication_status"], "UNPUBLISHED", raw.get("id"))
+                checked += 1
+        self.assertGreater(checked, 0)
+        # Missing sources remain a separate production preflight gate; this test
+        # must not conceal them by asserting an expected row count.
+        self.assertIsInstance(unavailable, list)
+
     def test_exact_numeric_grammars(self):
         cases = [
             ("What is 20% of 150?", Fraction(30)),
