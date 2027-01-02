@@ -164,6 +164,12 @@ def evidence_frames(parameters, *, reveal_reasoning_models=False):
             result=[frame("Inspect the original evidence.",fields,"passage")]
             if model.get("claims"): result += [frame("Check this claim against the source; distinguish stated, contradicted and not established.",[("Source",source),("Claim",claim)],"passage") for claim in model["claims"]]
             if model.get("constraints"): result.append(frame("Preserve the stated requirements.",[(f"Requirement {i+1}",x) for i,x in enumerate(model["constraints"])],"flow"))
+            examples=model.get("response_examples")
+            if reveal_reasoning_models and isinstance(examples,list) and len(examples)<=8:
+                for item in examples:
+                    if (isinstance(item,dict) and set(item)=={"label","text","review"}
+                            and all(isinstance(item[key],str) and item[key] for key in item)):
+                        result.append(frame(item["label"],[("Draft reply",item["text"]),("Review against request",item["review"])],"passage"))
             return result
     if recipe=="reasoning_evidence":
         if "terms" in model:

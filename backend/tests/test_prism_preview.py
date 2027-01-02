@@ -379,3 +379,21 @@ def test_paragraph_order_candidates_obey_only_the_named_constraints():
 class TestParagraphOrderingReveal(unittest.TestCase):
     def test_ordering_candidates_remain_explicitly_non_authoritative(self):
         test_paragraph_order_candidates_obey_only_the_named_constraints()
+
+def test_email_reply_examples_preserve_request_without_inventing_completion():
+    package = _load("english.email_etiquette.01")
+    assert package is not None
+    predict = package.activities[2]
+    hidden = teaching_view(predict.parameters)["evidence_frames"]
+    assert not any("Draft reply" in str(frame) for frame in hidden)
+    revealed = teaching_view(predict.parameters, reveal_reasoning_models=True)["evidence_frames"]
+    examples = [frame["cells"] for frame in revealed if len(frame["cells"]) == 2 and frame["cells"][0]["label"] == "Draft reply"]
+    assert len(examples) == 2
+    assert "Thursday noon" in examples[0][0]["value"]
+    assert "before Wednesday ends" in examples[0][0]["value"]
+    assert "not establish that the work is finished" in examples[1][1]["value"]
+
+
+class TestEmailEtiquetteEvidence(unittest.TestCase):
+    def test_reply_examples_are_post_prediction_and_condition_aware(self):
+        test_email_reply_examples_preserve_request_without_inventing_completion()
