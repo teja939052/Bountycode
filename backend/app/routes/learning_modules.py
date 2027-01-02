@@ -1,11 +1,12 @@
 """Learning Modules routes — Duolingo-style step-by-step coding lessons.
 Migrated from MongoDB `learning_modules` collection to PostgreSQL repositories.
 """
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from typing import Optional, List
 from uuid import UUID
 
 from fastapi import APIRouter, Depends, HTTPException, Query
+from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.database import get_session
