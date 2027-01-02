@@ -723,6 +723,21 @@ it("checks mutex-protected state, IPC, file names and isolation boundaries",()=>
  expect(runLab("journalReplay",{committed:"no",applied:"no"}).result).toBe("skip");
 });
 
+it("keeps VM guest kernels separate while containers share the host kernel",()=>{
+ const vm=capabilityProfiles()["kinetic.os.extension.074.v3"];
+ const container=capabilityProfiles()["kinetic.os.extension.075.v3"];
+ expect(vm.engine).toBe("kernelSeparation");
+ expect(container.engine).toBe("kernelSeparation");
+ for(let workloads=1;workloads<=12;workloads++){
+  const vmModel=runLab(vm.engine,{mode:"vm",count:String(workloads)});
+  const containerModel=runLab(container.engine,{mode:"container",count:String(workloads)});
+  expect(vmModel.result,`VM with ${workloads} guest workloads`).toBe(workloads+1);
+  expect(containerModel.result,`containers with ${workloads} workloads`).toBe(1);
+  expect(vmModel.frames.at(-1)?.title).toBe("Count kernels");
+  expect(containerModel.frames.at(-1)?.title).toBe("Count kernels");
+ }
+});
+
 it("checks network delivery, TCP and IPv4 forwarding boundaries",()=>{
  expect(runLab("byteAck",{start:"100",length:"50",gap:"yes"}).result).toBe(100);
  expect(runLab("retransmit",{delivered:"yes",acked:"yes"}).result).toBe(1);
