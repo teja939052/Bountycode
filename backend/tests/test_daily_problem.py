@@ -191,8 +191,8 @@ async def test_submit_records_only_real_test_results(
         async def execute_code(self, code, language, stdin, timeout):
             return {"success": True, "stdout": "2\n" if stdin == "1" else second_output + "\n"}
 
-    async def record_practice(session, user_id, activity, score, metadata, *, role):
-        practice.append({"score": score, "metadata": metadata})
+    async def record_practice(session, user_id, activity, score, metadata, *, role, idempotency_key):
+        practice.append({"score": score, "metadata": metadata, "idempotency_key": idempotency_key})
         return {"xp_gained": 11}
 
     monkeypatch.setattr(daily_problem, "get_grading_question", grading_question)
@@ -207,4 +207,5 @@ async def test_submit_records_only_real_test_results(
     assert result["passed_count"] == (2 if expected_passed else 1)
     assert stored[0]["status"] == expected_status
     assert practice[0]["metadata"]["total"] == 2
+    assert practice[0]["idempotency_key"] == f"daily-problem:{daily_problem._today_key()}:released-code-1"
     assert result["xp_gained"] == 11
