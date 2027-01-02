@@ -73,7 +73,7 @@ it("restores only the same authenticated tab's edited WINDOW experiment, compari
  expect(screen.getByRole("region",{name:"Compare experiments"})).toBeTruthy();
  expect((screen.getByLabelText("Jump to illustration step") as HTMLInputElement).value).toBe("2");
  expect((screen.getByLabelText("Speed") as HTMLSelectElement).value).toBe("2");
- expect(screen.getByRole("button",{name:"Play",exact:true})).toBeTruthy();
+ expect(screen.getByRole("button",{name:"Play"})).toBeTruthy();
  fireEvent.change(screen.getByLabelText("Values in order"),{target:{value:"9,1,2"}});
  fireEvent.change(screen.getByLabelText(predictionLabel),{target:{value:"10"}});
  mounted.unmount();
