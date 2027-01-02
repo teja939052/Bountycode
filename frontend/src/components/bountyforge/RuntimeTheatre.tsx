@@ -101,7 +101,7 @@ function RuntimePlayback({ trace }: RuntimeTheatreProps) {
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <p className="text-xs font-black uppercase tracking-[0.18em] text-[#1f7a5c]">Actual runtime evidence · Memory Theatre</p>
-          <p className="mt-1 text-xs text-[#526158]">{trace.events.length} bounded events · {trace.executionMs.toFixed(1)} ms · {trace.complete ? "complete" : "truncated"}</p>
+          <p className="mt-1 text-xs text-[#526158]">{trace.events.length} bounded events · {trace.executionMs.toFixed(1)} ms · {trace.truncated ? "truncated" : trace.complete ? "complete" : "partial"}</p>
         </div>
         <span className="rounded-full border border-[#b9d9c3] bg-[#f4fbf5] px-2.5 py-1 text-[10px] font-black text-[#1f7a5c]">{trace.evidence}</span>
       </div>

@@ -65,3 +65,49 @@ export function diagnoseObservation(result,language,code){
  }[simple??""];
  return {kind,hint:kind==="runtime"?(specific??hint):hint,line,locations,reportedType:reportedType?.slice(0,100),source:"browser-practice",verified:false};
 }
+
+/*
+ * Project the existing runtime-v1 event protocol, identically for Quick and Full
+ * transports. A limited prefix is not a complete trace. Reject malformed events
+ * rather than silently dropping an event and thereby inventing adjacency.
+ * A source line bound constrains locations; it does not prove AST attribution.
+ */
+const TRACE_KINDS = new Set(["allocation","loop-check","memory-read","variable-write","output","operation","call","diagnostic","complete"]);
+export const MAX_RUNTIME_EVENTS = 256;
+
+export function normalizeRuntimeTrace(value, sourceCode) {
+ const raw=value && typeof value==="object" && !Array.isArray(value) ? value.trace : undefined;
+ if(!raw || typeof raw!=="object" || Array.isArray(raw) ||
+    raw.version!=="bountyforge-runtime-v1" || raw.evidence!=="runtime-trace" ||
+    typeof raw.complete!=="boolean" || typeof raw.truncated!=="boolean" ||
+    typeof raw.executionMs!=="number" || !Number.isFinite(raw.executionMs) || raw.executionMs<0 ||
+    !Array.isArray(raw.events) || !raw.events.length) return undefined;
+ const maxLine=typeof sourceCode==="string" ? sourceCode.split(/\r\n|\r|\n/).length : Infinity;
+ let truncated=raw.truncated || raw.events.length>MAX_RUNTIME_EVENTS;
+ const events=[],seen=new Set();
+ for(const item of raw.events.slice(0,MAX_RUNTIME_EVENTS)){
+  if(!item || typeof item!=="object" || Array.isArray(item) ||
+     typeof item.id!=="string" || !item.id.trim() || item.id.length>120 || seen.has(item.id) ||
+     !TRACE_KINDS.has(item.kind) || typeof item.label!=="string" || item.evidence!=="runtime-trace" ||
+     (item.line!==undefined && (!Number.isSafeInteger(item.line) || item.line<1 || item.line>maxLine))) return undefined;
+  seen.add(item.id);
+  if(item.label.length>180) truncated=true;
+  let payload;
+  if(item.payload!==undefined){
+   if(item.payload && typeof item.payload==="object" && !Array.isArray(item.payload)){
+    const pairs=Object.entries(item.payload);
+    const accepted=pairs.slice(0,16).filter(([key,value])=>
+      /^[A-Za-z_][A-Za-z0-9_.-]{0,63}$/.test(key) &&
+      !["__proto__","constructor","prototype"].includes(key) &&
+      ((typeof value==="string" && value.length<=240) ||
+       (typeof value==="number" && Number.isFinite(value) && Math.abs(value)<=1_000_000_000)));
+    if(accepted.length!==pairs.length) truncated=true;
+    if(accepted.length) payload=Object.fromEntries(accepted);
+   }else truncated=true;
+  }
+  events.push({id:item.id,kind:item.kind,label:item.label.slice(0,180),evidence:"runtime-trace",
+    ...(item.line!==undefined?{line:item.line}:{}),...(payload?{payload}:{})});
+ }
+ return {version:"bountyforge-runtime-v1",evidence:"runtime-trace",complete:raw.complete&&!truncated,
+  truncated,executionMs:raw.executionMs,events};
+}

@@ -188,6 +188,9 @@ describe("browser compiler trust boundary", () => {
         events: [{id: "safe", kind: "output", label: "safe", evidence: "runtime-trace", payload: {value: "ok", nested: {secret: "drop"}, huge: "x".repeat(241)}}]},
     });
     expect(boundedPayload.trace?.events[0].payload).toEqual({value: "ok"});
+    expect(boundedPayload.trace).toMatchObject({complete:false,truncated:true});
+    const outsideSource = {...terminal, trace: {...terminal.trace!, events:[{id:"outside",kind:"operation",line:2,label:"Outside",evidence:"runtime-trace"}]}};
+    expect(normalizePracticeResult(outsideSource, "print(42)")).not.toHaveProperty("trace");
   });
   it("rejects hidden cases and excessive workloads", () => {
     expect(() => visiblePracticeCases([{input:"",expected:"",isHidden:true}])).toThrow();

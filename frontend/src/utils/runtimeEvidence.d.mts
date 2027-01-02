@@ -7,3 +7,5 @@ export function runIdentity(language:string,code:string,stdin:string,cases?:unkn
 export function canCompareObservation(result:unknown):boolean;
 export type BrowserDiagnostic={kind:string;hint:string;line:number|null;locations:{line:number;column:number|null}[];reportedType?:string;source:"browser-practice";verified:false};
 export function diagnoseObservation(result:unknown,language:string,code:string):BrowserDiagnostic|null;
+export const MAX_RUNTIME_EVENTS:number;
+export function normalizeRuntimeTrace(value:unknown,sourceCode?:string):import("../services/compilerVisualization").CompilerRuntimeTrace|undefined;
