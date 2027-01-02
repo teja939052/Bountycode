@@ -150,7 +150,8 @@ addEventListener("message", async (event: MessageEvent) => {
   const origin=event.origin;
   if(m.type==="dispose"){disposeRuntime();return;}
   if(m.type==="cancel-precompile"){
-    if(activeDraft?.id===m.id&&activeDraft.origin===origin&&m.language==="java")activeDraft.cancel();
+    const draft=activeDraft;
+    if(draft&&typeof m.id==="string"&&draft.id===m.id&&draft.origin===origin&&m.language==="java")draft.cancel();
     return;
   }
   if (m.type==="hello" && !busy) { send(origin,capabilities); return; }

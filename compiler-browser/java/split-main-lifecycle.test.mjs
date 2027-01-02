@@ -109,13 +109,21 @@ test("Java warmup and idle draft never execute; exact cached classes go to fresh
 
 test("obsolete Java draft cancellation preserves verified assets and rejects foreign/stale replies",async()=>{
   const h=setup();
+  await h.dispatch({type:"cancel-precompile"});
+  await h.dispatch({type:"cancel-precompile",id:"not-active"});
+  assert.equal(h.workers.length,0);
   await h.request("precompile","obsolete");
   const old=h.workers[0], id=old.last().id, stale=old.onmessage;
   await h.dispatch({type:"cancel-precompile",id:"obsolete"},"https://foreign.example");
   await h.dispatch({type:"cancel-precompile",id:"wrong"});
+  await h.dispatch({type:"cancel-precompile"});
+  await h.dispatch({type:"cancel-precompile",id:"obsolete",language:"python"});
   assert.equal(old.terminated,undefined);
   await h.dispatch({type:"cancel-precompile",id:"obsolete"});
   assert.equal(old.terminated,true);
+  assert.equal(h.received("obsolete","precompile-cancelled").length,1);
+  await h.dispatch({type:"cancel-precompile"});
+  await h.dispatch({type:"cancel-precompile",id:"obsolete"});
   assert.equal(h.received("obsolete","precompile-cancelled").length,1);
   stale({data:{id,type:"class-files",classes:[[...classBytes]]}});
   stale({data:{id,type:"done",exitCode:0}});
