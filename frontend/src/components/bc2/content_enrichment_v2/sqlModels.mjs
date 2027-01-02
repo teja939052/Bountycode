@@ -320,4 +320,23 @@ function sqlForeignKey(input){
   return {frames,result:accepted.length,rows:accepted};
 }
 
-export const sqlModels={sqlLag,sqlWindowFrame,sqlTopN,sqlRecursiveNumbers,sqlScalarSubquery,sqlInSubquery,sqlDerivedTable,sqlNamedCte,sqlExists,sqlCorrelatedMean,sqlAll,sqlSetUnion,sqlPrimaryKey,sqlForeignKey};
+function sqlUniqueConstraint(input){
+  const raw=String(input.rows??"").trim(),entries=raw?raw.split(","):[];
+  if(!entries.length||entries.length>32)throw Error("Use 1–32 row-id:unique-value attempts.");
+  const policy=String(input.nullPolicy??"NULLS DISTINCT");
+  if(!["NULLS DISTINCT","NULLS NOT DISTINCT"].includes(policy))throw Error("Choose an explicit NULL uniqueness policy.");
+  const seen=new Set(),accepted=[],frames=[];
+  entries.forEach((entry,index)=>{
+    const fields=entry.trim().split(":");
+    if(fields.length!==2||!/^[A-Za-z0-9_-]{1,16}$/.test(fields[0].trim()))throw Error("Use row-id:unique-value-or-NULL rows.");
+    const id=fields[0].trim(),rawValue=fields[1].trim(),value=rawValue.toUpperCase()==="NULL"?null:rawValue;
+    if(value!==null&&!/^[A-Za-z0-9@._-]{1,40}$/.test(value))throw Error("Use a short unique value or NULL.");
+    const key=value===null?"NULL":String(value),duplicate=value===null?policy==="NULLS NOT DISTINCT"&&seen.has(key):seen.has(key);
+    if(!duplicate){accepted.push({id:accepted.length+1,row:id,value:value??"NULL"});if(value!==null||policy==="NULLS NOT DISTINCT")seen.add(key)}
+    frames.push(frame("Check UNIQUE value",`Row ${id}: ${value===null?"NULL under "+policy:value}; ${duplicate?"REJECT duplicate unique value":"ACCEPT"}.`,[{id:index+1,row:id,value:value??"NULL",policy,status:duplicate?"reject":"accept"}]));
+  });
+  frames.push(frame("Inspect accepted rows",`${accepted.length} row(s) pass the UNIQUE constraint with explicit policy ${policy}.`,accepted));
+  return {frames,result:accepted.length,rows:accepted};
+}
+
+export const sqlModels={sqlLag,sqlWindowFrame,sqlTopN,sqlRecursiveNumbers,sqlScalarSubquery,sqlInSubquery,sqlDerivedTable,sqlNamedCte,sqlExists,sqlCorrelatedMean,sqlAll,sqlSetUnion,sqlPrimaryKey,sqlForeignKey,sqlUniqueConstraint};

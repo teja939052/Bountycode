@@ -301,3 +301,12 @@ it("renders parent reference checks and nullable foreign keys",async()=>{
   expect(screen.getByRole("status")).toHaveTextContent("Prediction matched. Accepted child rows: 3");
   expect(screen.getByRole("region",{name:"Validate child references"})).toBeTruthy();
 });
+
+
+it("renders UNIQUE duplicate checks with explicit NULL policy",async()=>{
+  render(<ConceptExperiment skill="sql.constraints" lessonId="kinetic.sql.extension.072.v3"/>);
+  fireEvent.change(await screen.findByLabelText("Predict accepted rows under UNIQUE"),{target:{value:"4"}});
+  fireEvent.click(screen.getByRole("button",{name:"Build and compare trace"}));
+  expect(screen.getByRole("status")).toHaveTextContent("Prediction matched. Accepted UNIQUE rows: 4");
+  expect(screen.getByRole("region",{name:"Enforce alternate key uniqueness"})).toBeTruthy();
+});

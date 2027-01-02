@@ -316,3 +316,15 @@ it("accepts nullable foreign keys and rejects missing parent references",()=>{
  expect(model.frames[2].detail).toContain("parent 4 is missing");
  expect(projectPrediction(model,"foreign-key-accepted-count")).toBe(3);
 });
+
+
+it("enforces unique non-NULL values and exposes both NULL policies",()=>{
+ const rows="a:a@x,b:b@x,c:a@x,d:NULL,e:NULL";
+ const distinct=runLab("sqlUniqueConstraint",{rows,nullPolicy:"NULLS DISTINCT"});
+ const notDistinct=runLab("sqlUniqueConstraint",{rows,nullPolicy:"NULLS NOT DISTINCT"});
+ expect(distinct.result).toBe(4);
+ expect(notDistinct.result).toBe(3);
+ expect(distinct.rows.map(row=>row.row)).toEqual(["a","b","d","e"]);
+ expect(notDistinct.rows.map(row=>row.row)).toEqual(["a","b","d"]);
+ expect(projectPrediction(distinct,"unique-accepted-count")).toBe(4);
+});

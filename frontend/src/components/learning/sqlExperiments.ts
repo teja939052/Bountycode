@@ -155,6 +155,18 @@ export const sqlExperiments={
     ],
   },
 
+  "kinetic.sql.extension.072.v3":{
+    engine:"sqlUniqueConstraint",
+    title:"Enforce alternate key uniqueness",
+    predictionLabel:"Predict accepted rows under UNIQUE",
+    predictionProjection:"unique-accepted-count",
+    resultLabel:"Accepted UNIQUE rows",
+    fields:[
+      {key:"rows",label:"Row ID:unique value attempts",initial:"a:a@x,b:b@x,c:a@x,d:NULL,e:NULL",help:"Duplicate non-NULL values are rejected. Choose a NULL policy because implementations differ."},
+      {key:"nullPolicy",label:"NULL uniqueness policy",initial:"NULLS DISTINCT",help:"NULLS DISTINCT permits multiple NULLs; NULLS NOT DISTINCT treats NULLs as duplicates. This is a semantics comparison, not a dialect execution claim."},
+    ],
+  },
+
   "kinetic.sql.extension.071.v3":{
     engine:"sqlForeignKey",
     title:"Validate child references",
