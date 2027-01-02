@@ -733,3 +733,17 @@ it("checks network delivery, TCP and IPv4 forwarding boundaries",()=>{
  expect(runLab("routeLookup",{ip:"203.0.113.5",routes:"192.168.0.0/16:wide"}).result).toBe("no route");
  expect(runLab("localNextHop",{local:"192.168.1.20",destination:"192.168.1.30",prefix:"24",gateway:"192.168.1.1"}).result).toBe("192.168.1.30");
 });
+
+it("checks DNS, DHCP, HTTP and bounded TLS semantics",()=>{
+ expect(runLab("reverseDns",{ip:"192.0.2.1"}).result).toBe("1.2.0.192.in-addr.arpa");
+ expect(runLab("dhcpStage",{completed:"3"}).result).toBe("ACK");
+ expect(runLab("httpMethod",{operation:"patch"}).result).toBe("PATCH");
+ expect(runLab("httpStatus",{scenario:"missing-auth"}).result).toBe(401);
+ expect(runLab("httpStatus",{scenario:"forbidden"}).result).toBe(403);
+ expect(runLab("tlsIdentity",{requested:"example.com",certificate:"example.com",trusted:"yes"}).result).toBe("accepted");
+ expect(runLab("tlsIdentity",{requested:"example.com",certificate:"other.example.com",trusted:"yes"}).result).toBe("rejected");
+ expect(runLab("tlsTrafficKeys",{sender:"K1",receiver:"K2"}).result).toBe("mismatch");
+ expect(runLab("authenticatedRecord",{changed:"no",key:"matching"}).result).toBe("accepted");
+ expect(runLab("authenticatedRecord",{changed:"yes",key:"matching"}).result).toBe("rejected");
+ expect(runLab("forwardSecrecy",{exchange:"ephemeral",compromise:"session"}).result).toBe("at risk");
+});
