@@ -921,3 +921,57 @@ async def test_active_users_view_tracks_base_table_changes():
     finally:
         await connection.execute(f"DROP SCHEMA IF EXISTS {schema} CASCADE")
         await connection.close()
+
+
+@pytest.mark.asyncio
+async def test_composite_index_leading_prefix_matches_postgres_observation():
+    url=os.environ.get("SUPABASE_DB_URL","")
+    parsed=urlsplit(url)
+    cluster=os.environ.get("BOUNTYCODE_TEST_CLUSTER_NAME","")
+    if (parsed.scheme!="postgresql+asyncpg" or parsed.hostname not in {"127.0.0.1","localhost"}
+            or parsed.path!="/bountycode_test" or parsed.username!="bountyops_test"
+            or not cluster.startswith("bountycode-release-") or parsed.query or parsed.fragment):
+        pytest.fail("Use the maintained disposable PostgreSQL release runner")
+    connection=await asyncpg.connect(url.replace("postgresql+asyncpg://","postgresql://",1),timeout=10)
+    schema="teja_composite_prefix_"+uuid4().hex
+    try:
+        identity=await connection.fetchrow(
+            "SELECT current_database(), current_user, host(inet_server_addr()), current_setting('cluster_name')")
+        assert tuple(identity)==("bountycode_test","bountyops_test",
+                                 os.environ["BOUNTYCODE_TEST_SERVER_ADDRESS"],cluster)
+        await connection.execute(f"CREATE SCHEMA {schema}")
+        await connection.execute(f"SET search_path TO {schema}")
+        await connection.execute("SET statement_timeout='10s'")
+        await connection.execute("CREATE TABLE events(tenant_id integer NOT NULL,created_at integer NOT NULL)")
+        await connection.execute("INSERT INTO events SELECT n % 100,n FROM generate_series(1,100000) AS n")
+        await connection.execute("CREATE INDEX events_tenant_created_idx ON events(tenant_id,created_at)")
+        await connection.execute("ANALYZE events")
+        raw_plan=await connection.fetchval(
+            "EXPLAIN (ANALYZE, BUFFERS, FORMAT JSON) SELECT created_at FROM events "
+            "WHERE tenant_id=42 AND created_at >= 40042 AND created_at < 50042")
+        plan=json.loads(raw_plan) if isinstance(raw_plan,str) else raw_plan
+        nodes=[]
+        def visit(node):
+            nodes.append(node)
+            for child in node.get("Plans",[]): visit(child)
+        visit(plan[0]["Plan"])
+        index_nodes=[node for node in nodes if node.get("Index Name")=="events_tenant_created_idx"]
+        assert index_nodes, [(node.get("Node Type"),node.get("Index Name")) for node in nodes]
+        result_counts=[
+            await connection.fetchval("SELECT count(*) FROM events WHERE tenant_id=42 AND created_at >= 40042 AND created_at < 50042"),
+            await connection.fetchval("SELECT count(*) FROM events WHERE tenant_id=42"),
+            await connection.fetchval("SELECT count(*) FROM events WHERE created_at >= 40042 AND created_at < 50042"),
+        ]
+        inputs=["leading-and-next-range","leading-only","second-only"]
+        proc=subprocess.run([
+            "node","--input-type=module","--eval",
+            "import fs from 'node:fs';const {runLab}=await import(process.argv[1]);"
+            "const inputs=JSON.parse(fs.readFileSync(0,'utf8'));"
+            "console.log(JSON.stringify(inputs.map(predicate=>runLab('sqlIndexPrefix',{keys:'tenant_id,created_at',predicate}).result)));",ENGINE.as_uri(),
+        ],input=json.dumps(inputs),text=True,capture_output=True,check=True,timeout=15)
+        modeled=json.loads(proc.stdout)
+        assert result_counts==[100,1000,10000]
+        assert modeled==[2,1,0]
+    finally:
+        await connection.execute(f"DROP SCHEMA IF EXISTS {schema} CASCADE")
+        await connection.close()
