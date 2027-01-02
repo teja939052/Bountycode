@@ -91,4 +91,54 @@ function bridgeLoop(input){
  const redundant=choice(input.redundant,["forwarding","blocked"]);
  return {frames:[step("Inspect a triangle of bridges","With all three links forwarding there is a layer-two cycle.",{RedundantLink:redundant}),step("Apply the tree state","A nonforwarding redundant link breaks the forwarding cycle in this fixture.",{Cycle:redundant==="blocked"?"no":"yes"})],result:redundant==="blocked"?"no cycle":"cycle"};
 }
-export const cnModels={networkLayer,tcpHandshake,byteAck,retransmit,halfClose,receiveWindow,congestionWindow,udpDatagram,portDelivery,addressClass,natFlow,subnetMath,routeLookup,ttlHops,localNextHop,switchForward,bridgeLoop};
+function dnsAlias(input){
+ const kind=choice(input.kind,["cname","mx","ptr"]),host=String(input.host).trim(),target=String(input.target).trim();
+ const valid=s=>s.length<=253&&s.split(".").every(l=>/^[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?$/.test(l));
+ if(!valid(host)||!valid(target))throw Error("Use ordinary DNS labels without a trailing dot.");
+ return {frames:[step("Read the resource record",kind==="cname"?"CNAME maps an alias to a canonical hostname. Resolve the target's address separately.":kind==="mx"?"MX identifies a mail exchanger; preference and its address records matter for delivery. This fixture has one exchanger.":"PTR maps a reverse DNS owner name to a hostname. Reverse names are derived from IP addresses.",{Owner:host,Type:kind.toUpperCase()}),step("Inspect record data","This is a supplied record in a teaching fixture, not a live DNS lookup.",{Target:target})],result:target};
+}
+function reverseDns(input){
+ const address=ipv4(input.ip),parts=ipText(address).split("."),owner=parts.reverse().join(".")+".in-addr.arpa";
+ return {frames:[step("Reverse the IPv4 octets","IPv4 reverse DNS uses the in-addr.arpa namespace.",{Address:ipText(address)}),step("Form the PTR query owner","A PTR record may return a hostname if configured; this fixture computes the query name only.",{Owner:owner})],result:owner};
+}
+function dhcpStage(input){
+ const completed=whole(input.completed,0,4),steps=["DISCOVER","OFFER","REQUEST","ACK"],states=["unconfigured","discovered","offered","requested","configured"];
+ const frames=[step("Begin an initial DHCP exchange","This simplified IPv4 client selects a single offered lease.",{State:"unconfigured"})];
+ for(let i=0;i<completed;i++)frames.push(step("Process DHCP"+steps[i],"The fixture assumes valid delivered messages and no competing offer or error.",{State:states[i+1]}));
+ return {frames,result:completed===4?"configured":steps[completed]};
+}
+function httpMethod(input){
+ const operation=choice(input.operation,["retrieve","replace","submit","patch"]);
+ const method={retrieve:"GET",replace:"PUT",submit:"POST",patch:"PATCH"}[operation];
+ const detail={retrieve:"GET requests retrieval; its defined semantics are safe, although incidental logging can occur.",replace:"PUT requests creation or complete replacement of the state at a known target URI and is idempotent by its defined semantics.",submit:"POST asks the target resource to process the representation according to its own semantics.",patch:"PATCH applies partial modifications; it is not generally idempotent."}[operation];
+ return {frames:[step("Read the client's intent",detail,{Operation:operation}),step("Choose the request method","The method expresses the request semantics, not a guarantee of server implementation.",{Method:method})],result:method};
+}
+function httpStatus(input){
+ const scenario=choice(input.scenario,["created","missing-auth","forbidden","missing"]);
+ const status={created:201,"missing-auth":401,forbidden:403,missing:404}[scenario];
+ const detail={created:"The request created a resource; a Location header can identify the new resource.","missing-auth":"The request lacks valid authentication credentials; a 401 response includes an authentication challenge.",forbidden:"The server understands the request but refuses to fulfill it, such as insufficient authorization.",missing:"The target resource is not found, or the server is unwilling to disclose its existence."}[scenario];
+ return {frames:[step("Read the server situation",detail,{Scenario:scenario}),step("Inspect the modeled status","This is a semantic example, not an observed HTTP response.",{Status:status})],result:status};
+}
+function tlsIdentity(input){
+ const requested=String(input.requested).trim().toLowerCase(),certificate=String(input.certificate).trim().toLowerCase(),trusted=choice(input.trusted,["yes","no"]);
+ if(!requested||!certificate||requested.length>253||certificate.length>253)throw Error("Use nonempty fixture hostnames.");
+ const accepted=requested===certificate&&trusted==="yes";
+ return {frames:[step("Check the fixture identity","This teaching case assumes one exact DNS SAN and checks trust status supplied by the fixture. Real validation includes validity, chains, hostname rules and policy.",{Requested:requested,Certificate:certificate,Trusted:trusted}),step("Accept the modeled identity only when both checks pass","A different hostname or untrusted certificate fails this bounded check.",{Decision:accepted?"accepted":"rejected"})],result:accepted?"accepted":"rejected"};
+}
+function tlsTrafficKeys(input){
+ const sender=String(input.sender).trim(),receiver=String(input.receiver).trim();
+ if(!/^[A-Za-z0-9]{1,12}$/.test(sender)||!/^[A-Za-z0-9]{1,12}$/.test(receiver))throw Error("Use simple key identifiers; do not enter real secrets.");
+ const match=sender===receiver;
+ return {frames:[step("Read one traffic direction","Symmetric AEAD uses the corresponding secret key for encrypting and decrypting a traffic direction. These are illustrative key identifiers, not secret material.",{Sender:sender,Receiver:receiver}),step("Compare the configured keys","Matching identifiers is necessary in this fixture. Real decryption also checks nonce, ciphertext, associated data and authentication tag.",{Result:match?"matches":"mismatch"})],result:match?"matches":"mismatch"};
+}
+function authenticatedRecord(input){
+ const changed=choice(input.changed,["yes","no"]),key=choice(input.key,["matching","wrong"]);
+ const accept=changed==="no"&&key==="matching";
+ return {frames:[step("Receive an AEAD record","This example assumes a valid original authenticated ciphertext, correct nonce and associated data. A changed ciphertext or wrong key fails authentication except for negligible forgery probability.",{CiphertextChanged:changed,Key:key}),step("Use the authentication result","Reject unauthenticated plaintext. This models an expected outcome; no cryptographic operation is performed.",{Decision:accept?"accepted":"rejected"})],result:accept?"accepted":"rejected"};
+}
+function forwardSecrecy(input){
+ const exchange=choice(input.exchange,["ephemeral","static"]),compromise=choice(input.compromise,["long-term","session"]);
+ const risk=compromise==="session"||exchange==="static";
+ return {frames:[step("Distinguish long-term and ephemeral secrets","The ephemeral authenticated key exchange fixture assumes session secrets were securely erased; the contrasting static key exchange depends on a later-compromised long-term decryption key.",{Exchange:exchange,Compromised:compromise}),step("Assess a captured past session","Forward secrecy protects past session keys against later long-term key compromise under these assumptions; it does not protect a compromised session secret.",{PastSession:risk?"at risk":"protected under assumptions"})],result:risk?"at risk":"protected under assumptions"};
+}
+export const cnModels={dnsAlias,reverseDns,dhcpStage,httpMethod,httpStatus,tlsIdentity,tlsTrafficKeys,authenticatedRecord,forwardSecrecy,networkLayer,tcpHandshake,byteAck,retransmit,halfClose,receiveWindow,congestionWindow,udpDatagram,portDelivery,addressClass,natFlow,subnetMath,routeLookup,ttlHops,localNextHop,switchForward,bridgeLoop};
