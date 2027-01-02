@@ -35,7 +35,10 @@ def test_registered_lesson_answer_maps_match_assessment_keys():
             if not isinstance(question, dict):
                 continue
             item_id = question.get("id")
-            keyed = lesson["deterministic_answer_key"].get(item_id)
+            assert isinstance(item_id, str) and item_id in lesson["deterministic_answer_key"], (
+                f"{slug}/{item_id} has no deterministic answer-map entry"
+            )
+            keyed = lesson["deterministic_answer_key"][item_id]
             actual = question.get("correct_index")
             if type(keyed) is int and type(actual) is int and keyed != actual:
                 mismatches.append((slug, item_id, keyed, actual))
