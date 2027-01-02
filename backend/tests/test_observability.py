@@ -466,3 +466,21 @@ def test_formatter_redacts_raw_extra_fields_without_log_context():
     assert parsed["context"]["secret_key"] == "[REDACTED]"
     assert parsed["context"]["nested"][0]["password"] == "[REDACTED]"
     assert "hidden" not in stream.getvalue()
+
+
+def test_setup_applies_sanitized_formatter_to_existing_root_handler():
+    root = logging.getLogger()
+    old_handlers, old_level = root.handlers[:], root.level
+    stream = StringIO()
+    try:
+        root.handlers = [logging.StreamHandler(stream)]
+        setup_structured_logging()
+        set_request_id("setup-regression")
+        logging.getLogger("test.setup").info("login", extra={"secret_key": "hidden"})
+        parsed = json.loads(stream.getvalue())
+        assert parsed["request_id"] == "setup-regression"
+        assert parsed["context"]["secret_key"] == "[REDACTED]"
+        assert "hidden" not in stream.getvalue()
+    finally:
+        root.handlers = old_handlers
+        root.setLevel(old_level)

@@ -49,10 +49,12 @@ def get_logger(name: str) -> logging.Logger:
 
 def setup_structured_logging():
     """Setup structured logging configuration."""
-    logging.basicConfig(
-        level=logging.INFO,
-        format="%(message)s",
-    )
+    root = logging.getLogger()
+    if not root.handlers:
+        root.addHandler(logging.StreamHandler())
+    root.setLevel(logging.INFO)
+    for handler in root.handlers:
+        handler.setFormatter(StructuredFormatter())
     return logging.getLogger(__name__)
 
 
