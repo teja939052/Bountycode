@@ -156,49 +156,54 @@ async def get_user_skills(user_id: str, *, session=None) -> list:
     return skills
 
 
-async def get_readiness_score(user_id: str) -> dict:
-    """Calculate overall readiness score from skill mastery probabilities."""
-    skills = await get_user_skills(user_id)
-    if not skills:
-        return {
-            "user_id": user_id,
-            "overall_readiness": 0,
-            "readiness_level": "not_assessed",
-            "skills": [],
-            "distinct_skills": 0,
-        }
+def summarize_skill_progress(skills: list) -> dict:
+    """Use BKT evidence status rather than probability alone across all modules."""
+    mastered = sum(s.get("status") == "mastered" for s in skills)
+    developing = sum(s.get("status") == "developing" for s in skills)
+    return {
+        "mastered": mastered,
+        "developing": developing,
+        "not_assessed": len(skills) - mastered - developing,
+        "assessed_skills": mastered + developing,
+    }
 
-    probs = [s["mastery_probability"] for s in skills]
-    overall = sum(probs) / len(probs) if probs else 0
 
-    if overall >= 0.80:
+def project_readiness(user_id: str, skills: list) -> dict:
+    """Aggregate assessed evidence only; preserve unknown readiness."""
+    counts = summarize_skill_progress(skills)
+    assessed = [s for s in skills if s.get("status") in {"mastered", "developing"}]
+    overall = sum(s["mastery_probability"] for s in assessed) / len(assessed) if assessed else None
+    if overall is None:
+        level = "not_assessed"
+    elif overall >= 0.80:
         level = "ready"
     elif overall >= 0.60:
         level = "developing"
-    elif overall >= 0.30:
-        level = "beginner"
     else:
-        level = "not_assessed"
-
-    assessed = sum(1 for s in skills if s["status"] != "insufficient_evidence")
-
+        level = "beginner"
     return {
         "user_id": user_id,
-        "overall_readiness": round(overall * 100, 1),
+        "overall_readiness": round(overall * 100, 1) if overall is not None else None,
         "readiness_level": level,
         "distinct_skills": len(skills),
-        "assessed_skills": assessed,
+        "assessed_skills": counts["assessed_skills"],
         "skills": [
             {
                 "skill_id": s["skill_id"],
                 "name": s["name"],
-                "score": round(s["mastery_probability"] * 100, 1),
+                "score": round(s["mastery_probability"] * 100, 1)
+                         if s["status"] in {"mastered", "developing"} else None,
                 "mastery_level": s["mastery_level"],
                 "status": s["status"],
             }
             for s in skills
         ],
     }
+
+
+async def get_readiness_score(user_id: str) -> dict:
+    """Calculate readiness from canonical independent evidence."""
+    return project_readiness(user_id, await get_user_skills(user_id))
 
 
 async def get_skill_graph(user_id: str) -> dict:
@@ -209,9 +214,7 @@ async def get_skill_graph(user_id: str) -> dict:
         "skills": skills,
         "prerequisites": SKILL_PREREQUISITES,
         "total_skills": len(skills),
-        "mastered": sum(1 for s in skills if s["mastery_probability"] >= 0.80),
-        "developing": sum(1 for s in skills if 0.30 <= s["mastery_probability"] < 0.80),
-        "not_assessed": sum(1 for s in skills if s["status"] == "insufficient_evidence"),
+        **summarize_skill_progress(skills),
     }
     return graph
 
