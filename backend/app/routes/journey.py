@@ -57,7 +57,7 @@ async def get_journey_state(user=Depends(get_current_user)):
 async def get_journey_today(user=Depends(get_current_user)):
     """Get today's personalized learning plan (alias for /api/v1/study/today)."""
     from app.routes.study import get_study_today
-    return await get_study_today(user)
+    return await get_study_today(user=user, budget_minutes=None)
 
 
 @router.get("/roadmap")
