@@ -265,3 +265,18 @@ it("deduplicates UNION values across both inputs, including NULL",()=>{
  expect(all.result).toBe(5);
  expect(all.rows.map(row=>row.value)).toEqual([1,1,null,1,null]);
 });
+
+it("preserves duplicate rows across UNION ALL inputs",()=>{
+ const model=runLab("sqlSetUnion",{left:"1,2,2",right:"2,3",mode:"UNION ALL"});
+ expect(model.rows.map(row=>row.value)).toEqual([1,2,2,2,3]);
+ expect(projectPrediction(model,"union-row-count")).toBe(5);
+});
+
+it("returns distinct shared rows for INTERSECT while preserving prior set modes",()=>{
+ const model=runLab("sqlSetUnion",{left:"1,2,2,NULL",right:"2,3,2,NULL,NULL",mode:"INTERSECT"});
+ expect(model.result).toBe(2);
+ expect(model.rows.map(row=>row.value)).toEqual([2,null]);
+ expect(projectPrediction(model,"union-row-count")).toBe(2);
+ expect(runLab("sqlSetUnion",{left:"1,1",right:"2",mode:"UNION"}).result).toBe(2);
+ expect(runLab("sqlSetUnion",{left:"1,1",right:"2",mode:"UNION ALL"}).result).toBe(3);
+});
