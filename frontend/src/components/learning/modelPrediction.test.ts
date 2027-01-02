@@ -738,6 +738,20 @@ it("keeps VM guest kernels separate while containers share the host kernel",()=>
  }
 });
 
+it("rotates unfinished ready jobs to the tail for the existing round-robin source",()=>{
+ const profile=capabilityProfiles()["kinetic.os.007.v2"];
+ expect(profile.engine).toBe("quantumSlices");
+ const model=runLab(profile.engine,{jobs:"A:5,B:3",quantum:"2"});
+ expect(model.result).toBe("A(2), B(2), A(2), B(1), A(1)");
+ expect(model.frames[1].cells).toEqual([
+  {label:"Ready before",value:"A:5 → B:3"},{label:"Ran",value:"2"},
+  {label:"Remaining",value:"3"},{label:"Ready after",value:"B:3 → A:3"},
+ ]);
+ expect(runLab(profile.engine,{burst:"5",quantum:"2"}).result).toBe(3);
+ expect(()=>runLab(profile.engine,{jobs:"A:5,A:3",quantum:"2"})).toThrow(/distinct/);
+ expect(()=>runLab(profile.engine,{jobs:"A:5,B:3",quantum:"0"})).toThrow(/whole number/);
+});
+
 it("checks network delivery, TCP and IPv4 forwarding boundaries",()=>{
  expect(runLab("byteAck",{start:"100",length:"50",gap:"yes"}).result).toBe(100);
  expect(runLab("retransmit",{delivered:"yes",acked:"yes"}).result).toBe(1);
