@@ -287,12 +287,13 @@ def package_inventory(directory: Path, skill_ids: set[str],
     if not skill_ids:
         raise ValueError("canonical skill set unavailable")
     rows = []
+    schema_diagnostics = {}
     for path in sorted(directory.glob("*.json")):
         raw = path.read_bytes()
         content_hash = sha256_bytes(raw)
         if cache is not None:
             cached = cache.get(path.name, content_hash)
-            if cached is not None:
+            if cached is not None and "schema_rejected" not in cached.get("structural_errors", []):
                 rows.append(cached)
                 continue
         row = {"file": path.name, "sha256": content_hash, "structural_errors": [],
@@ -301,16 +302,18 @@ def package_inventory(directory: Path, skill_ids: set[str],
             package = LessonPackage.model_validate_json(raw)
         except ValidationError as exc:
             row["structural_errors"] = ["schema_rejected"]
-            # Keep diagnostics actionable without printing invalid input values.
+            # Keep diagnostics outside the cacheable package result and omit invalid values.
             safe_errors = exc.errors(include_input=False)
-            row["schema_error_types"] = sorted({str(error.get("type", "validation_error")) for error in safe_errors})
-            row["schema_error_locations"] = sorted({
-                ".".join(str(part) for part in error.get("loc", ())) for error in safe_errors
-            })
+            schema_diagnostics[path.name] = {
+                "error_types": sorted({str(error.get("type", "validation_error")) for error in safe_errors}),
+                "error_locations": sorted({".".join(str(part) for part in error.get("loc", ()))
+                                           for error in safe_errors}),
+            }
         except ValueError:
             row["structural_errors"] = ["schema_rejected"]
-            row["schema_error_types"] = ["invalid_json_or_value"]
-            row["schema_error_locations"] = []
+            schema_diagnostics[path.name] = {
+                "error_types": ["invalid_json_or_value"], "error_locations": [],
+            }
         else:
             row["lesson_id"] = package.lesson_id
             row["schema_version"] = package.schema_version
@@ -329,7 +332,8 @@ def package_inventory(directory: Path, skill_ids: set[str],
             except (ValueError, TypeError, KeyError, AttributeError, IndexError, ArithmeticError):
                 row["structural_errors"].append("semantic_validator_rejected")
         # Exceptions from the semantic validator require real re-execution.
-        if cache is not None and "semantic_validator_rejected" not in row["structural_errors"]:
+        if cache is not None and not any(error in row["structural_errors"] for error in
+                                        ("semantic_validator_rejected", "schema_rejected")):
             cache.put(path.name, content_hash, row)
         rows.append(row)
     ids = Counter(r["lesson_id"] for r in rows if "lesson_id" in r)
@@ -354,9 +358,7 @@ def package_inventory(directory: Path, skill_ids: set[str],
                 not r["semantic_error_count"] and not r["semantic_warning_count"] for r in rows),
             "structural_blockers": dict(Counter(e for r in rows for e in r["structural_errors"])),
             "schema_rejected_packages": [
-                {"file": r["file"], "error_types": r.get("schema_error_types", []),
-                 "error_locations": r.get("schema_error_locations", [])}
-                for r in rows if "schema_rejected" in r["structural_errors"]
+                {"file": name, **schema_diagnostics[name]} for name in sorted(schema_diagnostics)
             ],
             "with_semantic_errors": sum(r["semantic_error_count"] > 0 for r in rows),
             "with_semantic_warnings": sum(r["semantic_warning_count"] > 0 for r in rows),
