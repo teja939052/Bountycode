@@ -319,3 +319,12 @@ it("renders CHECK and NULL constraint behavior",async()=>{
   expect(screen.getByRole("status")).toHaveTextContent("Prediction matched. Accepted CHECK rows: 3");
   expect(screen.getByRole("region",{name:"Check the price domain"})).toBeTruthy();
 });
+
+
+it("renders explicit INSERT column mapping",async()=>{
+  render(<ConceptExperiment skill="sql.queries" lessonId="kinetic.sql.extension.074.v3"/>);
+  fireEvent.change(await screen.findByLabelText("Predict inserted row count"),{target:{value:"1"}});
+  fireEvent.click(screen.getByRole("button",{name:"Build and compare trace"}));
+  expect(screen.getByRole("status")).toHaveTextContent("Prediction matched. Rows inserted by the teaching model: 1");
+  expect(screen.getByRole("region",{name:"Map INSERT values to explicit columns"})).toBeTruthy();
+});

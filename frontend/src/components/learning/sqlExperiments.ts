@@ -155,6 +155,19 @@ export const sqlExperiments={
     ],
   },
 
+  "kinetic.sql.extension.074.v3":{
+    engine:"sqlInsertExplicit",
+    title:"Map INSERT values to explicit columns",
+    predictionLabel:"Predict inserted row count",
+    predictionProjection:"insert-row-count",
+    resultLabel:"Rows inserted by the teaching model",
+    fields:[
+      {key:"schemaColumns",label:"Table column order",initial:"id,name,price",help:"Change table order to see that the explicit INSERT column list still controls value mapping."},
+      {key:"columns",label:"Explicit INSERT columns",initial:"name,id,price",help:"The VALUES list follows this named column list, not the table's physical column order."},
+      {key:"values",label:"VALUES in explicit column order",initial:"Pen,1,4"},
+    ],
+  },
+
   "kinetic.sql.extension.073.v3":{
     engine:"sqlCheckConstraint",
     title:"Check the price domain",

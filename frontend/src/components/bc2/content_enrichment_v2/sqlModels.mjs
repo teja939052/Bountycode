@@ -359,4 +359,31 @@ function sqlCheckConstraint(input){
   return {frames,result:accepted.length,rows:accepted};
 }
 
-export const sqlModels={sqlLag,sqlWindowFrame,sqlTopN,sqlRecursiveNumbers,sqlScalarSubquery,sqlInSubquery,sqlDerivedTable,sqlNamedCte,sqlExists,sqlCorrelatedMean,sqlAll,sqlSetUnion,sqlPrimaryKey,sqlForeignKey,sqlUniqueConstraint,sqlCheckConstraint};
+function sqlInsertExplicit(input){
+  const schema=String(input.schemaColumns??"").split(",").map(value=>value.trim()),columns=String(input.columns??"").split(",").map(value=>value.trim()),rawValues=String(input.values??"").trim(),tokens=rawValues?rawValues.split(",").map(value=>value.trim()):[];
+  const allowed=new Set(["id","name","price"]);
+  if(schema.length!==3||new Set(schema).size!==schema.length||schema.some(name=>!allowed.has(name)))throw Error("Schema columns must be id, name, and price in any order.");
+  if(!columns.length||columns.some(name=>!allowed.has(name)))throw Error("Use explicit id, name, or price columns.");
+  if(new Set(columns).size!==columns.length)throw Error("Explicit insert columns must be unique.");
+  if(tokens.length!==columns.length)throw Error("Provide one value for each explicit column.");
+  const row={id:null,name:null,price:null};
+  columns.forEach((column,index)=>{
+    const token=tokens[index];
+    if(token.toUpperCase()==="NULL"){row[column]=null;return}
+    if(column==="id"||column==="price"){
+      row[column]=whole(token,-100000,100000);
+      return;
+    }
+    if(!/^[A-Za-z][A-Za-z0-9 _-]{0,31}$/.test(token))throw Error("Use a short product name.");
+    row[column]=token;
+  });
+  if(row.id===null||row.name===null)throw Error("This example requires explicit id and name values.");
+  const stored=schema.map(column=>({column,value:row[column]}));
+  const frames=[
+    frame("Map values by explicit column list",`Each value maps to the column at the same position in (${columns.join(", ")}), independent of schema order (${schema.join(", ")}).`,columns.map((column,index)=>({id:index+1,column,value:row[column]??"NULL"}))),
+    frame("Store the inserted row","The resulting row is shown by named columns; positional table order is not used to interpret the VALUES list.",stored.map((item,index)=>({id:index+1,column:item.column,value:item.value??"NULL"}))),
+  ];
+  return {frames,result:1,rows:[row]};
+}
+
+export const sqlModels={sqlLag,sqlWindowFrame,sqlTopN,sqlRecursiveNumbers,sqlScalarSubquery,sqlInSubquery,sqlDerivedTable,sqlNamedCte,sqlExists,sqlCorrelatedMean,sqlAll,sqlSetUnion,sqlPrimaryKey,sqlForeignKey,sqlUniqueConstraint,sqlCheckConstraint,sqlInsertExplicit};

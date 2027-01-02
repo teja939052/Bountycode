@@ -340,3 +340,14 @@ it("models CHECK UNKNOWN acceptance and separate NOT NULL rejection",()=>{
  expect(required.rows.map(row=>row.row)).toEqual(["b","c"]);
  expect(check.frames[3].detail).toContain("is UNKNOWN");
 });
+
+
+it("maps INSERT values by explicit columns independent of schema order",()=>{
+ const first=runLab("sqlInsertExplicit",{schemaColumns:"id,name,price",columns:"name,id,price",values:"Pen,1,4"});
+ const reordered=runLab("sqlInsertExplicit",{schemaColumns:"price,id,name",columns:"name,id,price",values:"Pen,1,4"});
+ expect(first.rows[0]).toEqual({id:1,name:"Pen",price:4});
+ expect(reordered.rows[0]).toEqual(first.rows[0]);
+ expect(projectPrediction(first,"insert-row-count")).toBe(1);
+ expect(()=>runLab("sqlInsertExplicit",{schemaColumns:"id,name,price",columns:"id,id",values:"1,2"})).toThrow("columns must be unique");
+ expect(()=>runLab("sqlInsertExplicit",{schemaColumns:"id,name,price",columns:"name,id",values:"Pen"})).toThrow("one value for each");
+});
