@@ -106,3 +106,16 @@ it("opens monotonic feasibility and reuses the signed model after changing the a
  expect(screen.getByText(/Prediction matched.*Rule and exhaustive lengths: \[1,2\]/)).toBeTruthy();
  expect(screen.getByRole("region",{name:"Compare experiments"})).toBeTruthy();
 });
+
+it.each([
+ ["kinetic.dsa.pattern.sliding-window.15.v5","dsa.fixed_sliding_window","Predict the minimum window start and sum (comma-separated)","1,3","Start and sum: [1,3]"],
+ ["kinetic.dsa.pattern.sliding-window.16.v5","dsa.variable_sliding_window","Predict at-most and exactly-k counts (comma-separated)","5,4","At-most and exact counts: [5,4]"],
+ ["kinetic.dsa.pattern.sliding-window.17.v5","dsa.variable_sliding_window","Predict the number of subarrays containing all required symbols","3","Valid subarrays: 3"],
+ ["kinetic.dsa.pattern.sliding-window.18.v5","dsa.variable_sliding_window","Predict the longest feasible length","4","Longest length: 4"],
+])("binds v5 source %s through prediction and replay",async(id,skill,label,value,result)=>{
+ render(<ConceptExperiment skill={skill} lessonId={id}/>);
+ const prediction=await screen.findByLabelText(label);
+ fireEvent.change(prediction,{target:{value}});
+ fireEvent.click(screen.getByRole("button",{name:"Build and compare trace"}));
+ expect(screen.getByText(text=>text.includes("Prediction matched.")&&text.includes(result))).toBeTruthy();
+});

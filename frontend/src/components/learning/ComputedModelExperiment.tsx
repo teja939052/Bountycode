@@ -38,6 +38,10 @@ export default function ComputedModelExperiment({profile}:{profile:TeachingCapab
   const id=useId();
   const initial=()=>Object.fromEntries(profile.fields.map(field=>[field.key,field.initial]));
   const windowGuide:Record<string,{heading:string;body:string}>={
+    minimumFixedWindow:{heading:"Keep width; change comparison",body:"Remove the outgoing value and add the incoming value. A strict minimum comparison keeps the earliest equal window; an inclusive comparison keeps the latest."},
+    oddWindowCounts:{heading:"Count odd values, not their sum",body:"Each odd input contributes one. Restore the count budget and count every valid suffix; subtract adjacent at-most counts to isolate exactly k."},
+    requiredSymbolsWindow:{heading:"The oldest last position controls the starts",body:"A start must be at or before each required symbol's last position. Once all symbols appear, the smallest last position determines the number of valid starts."},
+    binaryFlipWindow:{heading:"A zero is one required change",body:"The window can become all ones if its zero count is within the budget. Preserve the earliest maximum-length range, then recover the exact zero indices."},
     fixedWindowBounds:{heading:"Start and end",body:"A window [start, end) includes its start but excludes its end. Zero-length windows are excluded here."},
     fixedWindow:{heading:"A fixed-width range",body:"Keep the width constant. Remove the outgoing value, then add the incoming value."},
     shortestPositiveWindow:{heading:"Shrink while feasible",body:"After the sum reaches the target, record the range before removing its left value. This model requires positive values."},

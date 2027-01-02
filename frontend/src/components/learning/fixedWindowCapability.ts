@@ -28,7 +28,17 @@ export const rollingWindowProfile={
     {key:"k",label:"Window length",initial:"3",help:"Choose a window length from 1 through the number of values."},
   ],
 } satisfies TeachingCapabilityProfile;
+export const minimumFixedWindowLessonId="kinetic.dsa.pattern.sliding-window.15.v5" as const;
 export const fixedWindowExperiments:Readonly<Record<string,TeachingCapabilityProfile>>=Object.freeze({
   [fixedWindowLessonId]:fixedWindowProfile,
   [rollingWindowLessonId]:rollingWindowProfile,
+  [minimumFixedWindowLessonId]:{
+    engine:"minimumFixedWindow",title:"Find the minimum-sum fixed window and choose the tie rule",
+    predictionLabel:"Predict the minimum window start and sum (comma-separated)",resultLabel:"Start and sum",
+    fields:[
+      {key:"values",label:"Values in order",initial:"3,1,2,1,4",help:"Enter 1–32 whole numbers between -10000 and 10000."},
+      {key:"k",label:"Window length",initial:"2",help:"Choose a length from 1 through the number of values."},
+      {key:"tie",label:"Tie rule",initial:"earliest",help:"Enter earliest or latest."},
+    ],
+  },
 });

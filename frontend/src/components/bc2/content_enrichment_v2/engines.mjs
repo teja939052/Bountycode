@@ -51,7 +51,59 @@ function distinctWindowModel(v,exact){
  frames.push(fr('Exactly by subtraction',`At most ${k}: ${upper}; at most ${k-1}: ${lower}. Exactly ${k}: ${upper} − ${lower} = ${result}.`,a,[],{headers:['Count','Subarrays'],rows:[[`At most ${k}`,upper],[`At most ${k-1}`,lower],[`Exactly ${k}`,result]],stage:'Compare counts'}));
  return done(frames,result);
 }
+// Nonnegative predicate counts share the same expand/shrink invariant.
+function predicateWindow(a,limit,predicate,unit,frames,stage){
+ let left=0,count=0,total=0,best=0,bestStart=0;
+ const active=right=>Array.from({length:Math.max(0,right-left+1)},(_,i)=>left+i);
+ const snapshot=(title,detail,right)=>frames.push(fr(title,detail,a,active(right),{
+  headers:['State','Value'],rows:[['Left',left],['Right',right],[unit,count],['Limit',limit],['Valid suffixes so far',total],['Best width',best]],stage,
+ }));
+ if(limit<0){snapshot('No qualifying nonempty ranges','A negative predicate budget admits no nonempty range.',-1);return {total,best,bestStart};}
+ for(let right=0;right<a.length;right++){
+  count+=Number(predicate(a[right]));
+  snapshot('Expand right',`Add index ${right}; ${unit}: ${count}.`,right);
+  while(count>limit){
+   const removed=left;count-=Number(predicate(a[left++]));
+   snapshot('Shrink left',`Remove index ${removed}; ${unit}: ${count}. Restore count ≤ ${limit}.`,right);
+  }
+  const length=right-left+1;
+  total+=length;
+  if(length>best){best=length;bestStart=left;}
+  snapshot('Record feasible window',`All ${length} suffix(es) ending here meet the predicate budget; running count ${total}. Best feasible width ${best}.`,right);
+ }
+ return {total,best,bestStart};
+}
 const E={
+oddWindowCounts(v){
+ const a=csv(v.values),k=num(v.k,0,32),frames=[],odd=x=>Math.abs(x)%2===1;
+ const upper=predicateWindow(a,k,odd,'Odd count',frames,`At most ${k} odds`).total;
+ const lower=predicateWindow(a,k-1,odd,'Odd count',frames,`At most ${k-1} odds`).total;
+ frames.push(fr('Exactly by subtraction',`Every nonempty range counted by at most ${k} but not at most ${k-1} has exactly ${k} odd values.`,a,[],{headers:['Count','Subarrays'],rows:[['At most',upper],['Exactly',upper-lower]],stage:'Compare counts'}));
+ return done(frames,[upper,upper-lower]);
+},
+binaryFlipWindow(v){
+ const a=csv(v.values,{min:0,max:1}),k=num(v.k,0,32),frames=[];
+ const {best,bestStart}=predicateWindow(a,k,x=>x===0,'Zero count',frames,'Flip budget');
+ const range=Array.from({length:best},(_,i)=>bestStart+i),flips=range.filter(i=>a[i]===0);
+ frames.push(fr('Earliest best range',best===0?'No nonempty window is feasible.':`Range ${bestStart}..${bestStart+best-1} has length ${best}; flip precisely the zero indices shown. Ties keep the earliest range.`,a,range,{
+  headers:['Measure','Value'],rows:[['Length',best],['Flip indices',flips.length?flips.join(', '):'None']],stage:'Transfer: recover indices'
+ }));
+ return done(frames,best);
+},
+requiredSymbolsWindow(v){
+ const size=num(v.size,3,4),a=csv(v.values,{min:0,max:size-1}),last=Array(size).fill(-1),frames=[];
+ let total=0;
+ for(let right=0;right<a.length;right++){
+  const x=a[right];last[x]=right;
+  const earliestLast=Math.min(...last),contribution=earliestLast+1;
+  total+=contribution;
+  const active=contribution?Array.from({length:right-earliestLast+1},(_,i)=>earliestLast+i):[];
+  frames.push(fr(`Record last position of ${x}`,contribution?`All symbols appeared. Starts 0..${earliestLast} cover every required symbol through index ${right}; add ${contribution}, total ${total}.`:'At least one required symbol has not appeared; no valid start yet.',a,active,{
+   headers:['Symbol','Last index'],rows:last.map((index,symbol)=>[symbol,index===-1?'Not seen':index]),stage:`Required symbols: ${size}; count ${total}`
+  }));
+ }
+ return done(frames,total);
+},
 atMostDistinct(v){return distinctWindowModel(v,false)},
 exactDistinct(v){return distinctWindowModel(v,true)},
 scan(v){const a=csv(v.values),target=num(v.target),f=[];for(let i=0;i<a.length;i++){f.push(fr(`Inspect index ${i}`,`${a[i]} ${a[i]===target?'matches':'does not match'} ${target}.`,a,[i]));if(a[i]===target)return done(f,i)}return done(f,-1)},
@@ -60,8 +112,10 @@ prefix(v){const a=csv(v.values),p=[0],f=[fr('Start with sentinel','P[0] = 0.',p)
 difference(v){const n=num(v.n,1,MAX),d=Array(n+1).fill(0),f=[fr('Initialize','Difference array includes a sentinel.',[...d])];const updates=String(v.updates).trim()?String(v.updates).split(','):[];if(updates.length>16)throw Error('Use at most 16 updates.');for(const s of updates){const q=s.split(':');if(q.length!==3)throw Error('Use left:right:delta.');const l=num(q[0],0,n-1),r=num(q[1],l,n-1),x=num(q[2],-1000,1000);d[l]+=x;d[r+1]-=x;f.push(fr(`Range ${l}..${r}`,`Add ${x} at ${l}; subtract it at ${r+1}.`,[...d],[l,r+1]))}let sum=0;const a=[];for(let i=0;i<n;i++){sum+=d[i];a.push(sum);f.push(fr(`Reconstruct ${i}`,`Running sum = ${sum}.`,[...a],[i]))}return done(f,a)},
 twoSum(v){const a=csv(v.values),target=num(v.target),f=[],m=new Map();for(let i=0;i<a.length;i++){const need=target-a[i];f.push(fr(`Find complement ${need}`,m.has(need)?'Complement already seen.':'Store current value after lookup.',a,[i],{headers:['Seen','Index'],rows:[...m]}));if(m.has(need))return done(f,[m.get(need),i]);if(!m.has(a[i]))m.set(a[i],i)}return done(f,null)},
 twoPointers(v){const a=sorted(csv(v.values)),target=num(v.target),f=[];let l=0,r=a.length-1;while(l<r){const s=a[l]+a[r];f.push(fr(`Compare ${l} and ${r}`,`${a[l]} + ${a[r]} = ${s}. ${s===target?'Found.':s<target?'Move left rightward.':'Move right leftward.'}`,a,[l,r]));if(s===target)return done(f,[l,r]);s<target?l++:r--}return done(f,null)},
-fixedWindow(v){
+fixedWindow(v,minimum=false){
  const a=csv(v.values),k=num(v.k,1,a.length),f=[];
+ const tie=minimum?String(v.tie):'earliest';
+ if(!['earliest','latest'].includes(tie))throw Error('Choose earliest or latest.');
  let sum=a.slice(0,k).reduce((total,value)=>total+value,0),best=sum,bestStart=0;
  f.push(fr(`Window 0..${k-1}`,`First complete window: sum ${sum}; best ${best}.`,a,Array.from({length:k},(_,j)=>j)));
  for(let i=k;i<a.length;i++){
@@ -70,12 +124,17 @@ fixedWindow(v){
   f.push(fr(`Remove index ${outgoing}`,`Remove ${a[outgoing]}: ${previous} - (${a[outgoing]}) = ${sum}. The window is incomplete; best remains ${best}.`,a,Array.from({length:k-1},(_,j)=>outgoing+1+j)));
   const remaining=sum;
   sum+=a[i];
-  if(sum>best){best=sum;bestStart=outgoing+1;}
+  if(minimum?(sum<best||(tie==='latest'&&sum===best)):sum>best){best=sum;bestStart=outgoing+1;}
   f.push(fr(`Add index ${i}`,`Add ${a[i]}: ${remaining} + (${a[i]}) = ${sum}. The window is complete; best is ${best}.`,a,Array.from({length:k},(_,j)=>outgoing+1+j)));
+ }
+ if(minimum){
+  f.at(-1).detail+=` The ${tie} minimum-sum window is ${bestStart}..${bestStart+k-1}, with sum ${best}. ${tie==='earliest'?'Only strictly smaller sums replace the best.':'Equal sums also replace the best.'}`;
+  return done(f,[bestStart,best]);
  }
  f.at(-1).detail+=` The earliest maximum-sum window is ${bestStart}..${bestStart+k-1}. All windows have length ${k}, so the maximum average is exactly ${best}/${k}; compare sums before dividing.`;
  return done(f,best);
 },
+minimumFixedWindow(v){return E.fixedWindow(v,true)},
 frequencyWindow(v){
  const a=csv(v.values),k=num(v.k,1,a.length),counts=new Map(),output=[],frames=[];
  const active=(left,right)=>Array.from({length:Math.max(0,right-left+1)},(_,i)=>left+i);
