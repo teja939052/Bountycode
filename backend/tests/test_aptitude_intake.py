@@ -5,15 +5,13 @@ from hashlib import sha256
 import json
 from pathlib import Path
 import ast
-from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest import TestCase
 
 from app.services.question_independent_verifier import verify_payload
 from app.services.question_release import digest, normalize_question
 from scripts.audit_aptitude_intake import PACKS, audit_directory, audit_packs
-
-QA, LR, VA = PACKS
+from scripts.content_allocation import _static_assignment
 
 PLACEMENT_SOURCE = Path(__file__).resolve().parents[1] / "app/data/placement_aptitude_questions.py"
 
@@ -40,6 +38,8 @@ def verify_placement_projection(row):
         "correct_answer": row["correct_answer"],
     })
     return verify_payload(row["id"], projection)
+
+QA, LR, VA = PACKS
 
 
 def sample(pack=QA, **overrides):
@@ -114,6 +114,7 @@ class IntakeAuditTests(TestCase):
         self.assertEqual(full_siblings["mother_of_A"], "C")
         self.assertNotEqual(paternal_half_siblings["mother_of_A"], "C")
         self.assertEqual(paternal_half_siblings["father_of_A"], paternal_half_siblings["father_of_B"])
+        # Both models satisfy the wording, but only the first makes D A's grandparent.
         self.assertEqual(row["correct_answer"], "Grandson")
         evidence = verify_placement_projection(row)
         self.assertEqual(evidence["status"], "blocked")
@@ -202,7 +203,7 @@ class IntakeAuditTests(TestCase):
         original_spending = original_income * Fraction(3, 4)
         new_income = original_income * Fraction(6, 5)
         new_spending = original_spending * Fraction(11, 10)
-        increase = new_income - new_spending - (original_income - original_spending)
+        increase = (new_income - new_spending - (original_income - original_spending))
         relative_increase_percent = increase / (original_income - original_spending) * 100
         self.assertEqual(relative_increase_percent, Fraction(50))
         self.assertEqual(row["correct_answer"], "50%")

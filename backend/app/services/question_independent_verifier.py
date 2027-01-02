@@ -76,7 +76,7 @@ def exact_oracle(prompt: object) -> Oracle | None:
         return Oracle("percentage_of", answer, (base * rate, base + answer, base - answer, rate), "",
                       f"Multiply {_fmt(base)} by {_fmt(rate)}/100 = {_fmt(answer)}.",
                       ("Percent means parts per hundred.", "Multiply the base by the percentage divided by 100."))
-    m = _match(rf"a man spends ({NUM})\\s*% of his income\\. income increases by ({NUM})\\s*% and expenditure by ({NUM})\\s*%\\. what is the percentage increase in savings\\?", text)
+    m = _match(rf"a man spends ({NUM})\s*% of his income\. income increases by ({NUM})\s*% and expenditure by ({NUM})\s*%\. what is the percentage increase in savings\?", text)
     if m:
         spending_rate, income_rate, expenditure_rate = map(_number, m.groups())
         if not 0 <= spending_rate < 100 or income_rate < 0 or expenditure_rate < 0:
@@ -96,7 +96,7 @@ def exact_oracle(prompt: object) -> Oracle | None:
                       f"Increase = {_fmt(new_savings)} - {_fmt(initial_savings)} = {_fmt(increase)}; relative increase = {_fmt(answer)}%.",
                       ("Choose 100 as the original income to express both percentages.",
                        "Compute old and new savings before finding the increase relative to old savings."))
-    m = _match(rf"a shop offers a ({NUM})\\s*% discount followed by a ({NUM})\\s*% discount\\. what is the effective discount\\?", text)
+    m = _match(rf"a shop offers a ({NUM})\s*% discount followed by a ({NUM})\s*% discount\. what is the effective discount\?", text)
     if m:
         first, second = map(_number, m.groups())
         if not 0 <= first <= 100 or not 0 <= second <= 100:
@@ -108,7 +108,7 @@ def exact_oracle(prompt: object) -> Oracle | None:
                       f"Effective discount = 100 - {_fmt(remaining * 100)} = {_fmt(answer)}%.",
                       ("The second discount applies after the first discount.",
                        "Multiply the two remaining-price factors, then subtract from 100%."))
-    m = _match(rf"a train ({NUM})\\s*m long crosses a pole in ({NUM})\\s*seconds?\\. what is its speed\\?", text)
+    m = _match(rf"a train ({NUM})\s*m long crosses a pole in ({NUM})\s*seconds?\. what is its speed\?", text)
     if m:
         length, seconds = map(_number, m.groups())
         if length <= 0 or seconds <= 0:
@@ -118,7 +118,7 @@ def exact_oracle(prompt: object) -> Oracle | None:
                       f"Crossing a pole covers the train length: speed = {_fmt(length)}/{_fmt(seconds)} = {_fmt(length / seconds)} m/s = {_fmt(answer, 'km/h')}.",
                       ("At the instant it clears a pole, the train has travelled one train length.",
                        "Convert metres per second to kilometres per hour by multiplying by 18/5."))
-    m = _match(rf"if ({NUM}) men can finish a work in ({NUM}) days?, how many days will ({NUM}) men take\\?", text)
+    m = _match(rf"if ({NUM}) men can finish a work in ({NUM}) days?, how many days will ({NUM}) men take\?", text)
     if m:
         first_workers, first_days, second_workers = map(_number, m.groups())
         if (first_workers <= 0 or first_days <= 0 or second_workers <= 0
@@ -130,26 +130,6 @@ def exact_oracle(prompt: object) -> Oracle | None:
                       f"At {_fmt(second_workers)} workers, time = {_fmt(first_workers * first_days)}/{_fmt(second_workers)} = {_fmt(answer, 'days')}.",
                       ("For the same work and equal worker rates, worker-days stay constant.",
                        "Multiply the first worker count by its days, then divide by the new count."))
-    m = _match(rf"a man spends ({NUM})\\s*% of his income\\. income increases by ({NUM})\\s*% and expenditure by ({NUM})\\s*%\\. what is the percentage increase in savings\\?", text)
-    if m:
-        spending_rate, income_rate, expenditure_rate = map(_number, m.groups())
-        if not 0 <= spending_rate < 100 or income_rate < 0 or expenditure_rate < 0:
-            return None
-        initial_savings = 100 - spending_rate
-        new_income = 100 * (1 + income_rate / 100)
-        new_expenditure = spending_rate * (1 + expenditure_rate / 100)
-        new_savings = new_income - new_expenditure
-        increase = new_savings - initial_savings
-        if new_savings < 0 or increase < 0:
-            return None
-        answer = increase / initial_savings * 100
-        return Oracle("savings_change_percent", answer,
-                      (increase, initial_savings, new_savings, income_rate + expenditure_rate), "%",
-                      f"Start with income 100: savings = 100 - {_fmt(spending_rate)} = {_fmt(initial_savings)}. "
-                      f"New income = {_fmt(new_income)} and spending = {_fmt(new_expenditure)}, so new savings = {_fmt(new_savings)}. "
-                      f"Increase = {_fmt(new_savings)} - {_fmt(initial_savings)} = {_fmt(increase)}; relative increase = {_fmt(answer)}%.",
-                      ("Choose 100 as the original income to express both percentages.",
-                       "Compute old and new savings before finding the increase relative to old savings."))
     m = _match(rf"(?:what is|calculate) ({NUM})\s*([+\-×*÷/])\s*({NUM})\?", text)
     if m:
         a, b = _number(m[1]), _number(m[3])
@@ -173,7 +153,7 @@ def exact_oracle(prompt: object) -> Oracle | None:
         return Oracle("ratio_share", answer, (total*other/(a+b), total/(a+b), total, total/selected, total*selected/other),
                       "Rs", f"Total parts = {_fmt(a+b)}. Selected share = {_fmt(total)} × {_fmt(selected)}/{_fmt(a+b)} = {_fmt(answer, 'Rs')}.",
                       ("Add the two ratio parts.", "Divide the total by all parts, then multiply by the requested share."))
-    m = _match(rf"the ratio of boys to girls is ({NUM}):({NUM}) and there are ({NUM}) students?\\. how many (boys|girls) are there\\?", text)
+    m = _match(rf"the ratio of boys to girls is ({NUM}):({NUM}) and there are ({NUM}) students?\. how many (boys|girls) are there\?", text)
     if m:
         boys_parts, girls_parts, total = map(_number, m.groups()[:3])
         requested = m[4].lower()
@@ -192,9 +172,18 @@ def exact_oracle(prompt: object) -> Oracle | None:
                       f"The requested {requested} count is {_fmt(selected)} parts = {_fmt(answer)}.",
                       ("Add both ratio parts to get the total number of equal parts.",
                        "Find the people in one part, then multiply by the requested side's parts."))
-    m = _match(rf"a chart shows sales of ({NUM}(?:,\\s*{NUM})*(?:,\\s*and\\s*{NUM})?) units? over ([a-z]+|\\d{{1,2}}) months?\\. what is the average monthly sales\\?", text)
+    m = _match(rf"if x \+ 1/x = ({NUM}), what is x\^2 \+ 1/x\^2\?", text)
     if m:
-        values = [_number(value.strip()) for value in re.sub(r",\\s*and\\s*", ",", m[1]).split(",")]
+        reciprocal_sum = _number(m[1])
+        answer = reciprocal_sum**2 - 2
+        return Oracle("reciprocal_square_sum", answer,
+                      (reciprocal_sum**2, reciprocal_sum**2 + 2, reciprocal_sum + 2, reciprocal_sum - 2), "",
+                      f"Square both sides: (x + 1/x)^2 = x^2 + 2 + 1/x^2. Therefore x^2 + 1/x^2 = {_fmt(reciprocal_sum)}^2 - 2 = {_fmt(answer)}.",
+                      ("Expand the square and keep the middle term 2x(1/x).",
+                       "Subtract 2 from the given sum squared."))
+    m = _match(rf"a chart shows sales of ({NUM}(?:,\s*{NUM})*(?:,\s*and\s*{NUM})?) units? over ([a-z]+|\d{{1,2}}) months?\. what is the average monthly sales\?", text)
+    if m:
+        values = [_number(value.strip()) for value in re.sub(r",\s*and\s*", ",", m[1]).split(",")]
         month_counts = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5,
                         "six": 6, "seven": 7, "eight": 8, "nine": 9, "ten": 10,
                         "eleven": 11, "twelve": 12, "thirteen": 13, "fourteen": 14,
@@ -210,20 +199,11 @@ def exact_oracle(prompt: object) -> Oracle | None:
                       f"Add the {months} monthly values = {_fmt(sum(values, Fraction(0)))} units. "
                       f"Average = {_fmt(sum(values, Fraction(0)))}/{months} = {_fmt(answer, 'units')}.",
                       ("Include one value for each month.", "Add all months and divide by the number of months."))
-    if _match(r"what is the time complexity of binary search on a sorted array\\?", text):
+    if _match(r"what is the time complexity of binary search on a sorted array\?", text):
         return Oracle("binary_search_sorted_array", "O(log n)", ("O(1)", "O(n)", "O(n log n)"), "",
                       "Binary search halves the remaining sorted search interval each iteration, so its worst-case time is O(log n).",
                       ("Each comparison rules out roughly half the remaining positions.",
                        "Count how many times n can be halved before one position remains."))
-    m = _match(rf"if x \\+ 1/x = ({NUM}), what is x\\^2 \\+ 1/x\\^2\\?", text)
-    if m:
-        reciprocal_sum = _number(m[1])
-        answer = reciprocal_sum**2 - 2
-        return Oracle("reciprocal_square_sum", answer,
-                      (reciprocal_sum**2, reciprocal_sum**2 + 2, reciprocal_sum + 2, reciprocal_sum - 2), "",
-                      f"Square both sides: (x + 1/x)^2 = x^2 + 2 + 1/x^2. Therefore x^2 + 1/x^2 = {_fmt(reciprocal_sum)}^2 - 2 = {_fmt(answer)}.",
-                      ("Expand the square and keep the middle term 2x(1/x).",
-                       "Subtract 2 from the given sum squared."))
     m = _match(rf"a car covers ({NUM}) km in ({NUM}) hours?\. speed\?", text)
     if m:
         distance, hours = map(_number, m.groups())
@@ -317,6 +297,11 @@ def _option_value(text: object, oracle: Oracle):
     if not isinstance(text, str):
         return None
     text = text.strip()
+    if oracle.kind == "binary_search_sorted_array":
+        normalized = re.sub(r"\s+", "", text).casefold()
+        canonical = {"o(1)": "O(1)", "o(logn)": "O(log n)",
+                     "o(n)": "O(n)", "o(nlogn)": "O(n log n)"}
+        return canonical.get(normalized)
     if isinstance(oracle.answer, str):
         if oracle.kind == "net_direction":
             direction = text.casefold().replace("-", "").replace(" ", "")
