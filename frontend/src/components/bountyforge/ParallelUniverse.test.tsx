@@ -26,7 +26,7 @@ describe("ParallelUniverse", () => {
     fireEvent.click(next);
     fireEvent.click(next);
     expect(screen.getByText(/modeled memory boundary crossed/i)).toBeInTheDocument();
-    expect(screen.getByText("Loop completed safely")).toBeInTheDocument();
+    expect(screen.getByText("Modeled accesses stay in bounds")).toBeInTheDocument();
     expect(screen.getByText(/static-analysis evidence/)).toBeInTheDocument();
   });
 });

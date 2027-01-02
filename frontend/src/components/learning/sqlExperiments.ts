@@ -1,5 +1,6 @@
+import type {TeachingCapabilityProfile} from "./teachingCapabilityRegistry";
 const orderedRows={key:"rows",label:"Group, ordering key and value",initial:"A:1:20,A:2:35,A:3:25",help:"Use group:key:value rows separated by commas, up to 12. Input position breaks tied ordering keys."};
-export const sqlExperiments={
+export const sqlExperiments:Readonly<Record<string,TeachingCapabilityProfile>>={
   "kinetic.expansion01.sql.001.v1":{
     engine:"sqlLag",title:"Track the predecessor in each partition",predictionLabel:"Predict the inspected row's change",resultLabel:"Inspected change",
     fields:[orderedRows,{key:"inspect",label:"Inspect sorted result row",initial:"3",help:"Choose a row from 1 to the number of input rows. Predict NULL for a row without a predecessor."}],

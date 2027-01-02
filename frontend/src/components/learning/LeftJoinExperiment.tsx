@@ -40,8 +40,8 @@ export default function LeftJoinExperiment() {
   function reveal() {
     invalidate();
     try {
-      const wholeNumberList = (value: string) => value.trim() === "" || value.split(",").every(item => /^-?\\d+$/.test(item.trim()));
-      if (!wholeNumberList(left) || !wholeNumberList(right) || !/^-?\\d+$/.test(minimum.trim())) throw new Error("Use whole numbers");
+      const wholeNumberList = (value: string) => value.trim() === "" || value.split(",").every(item => /^-?\d+$/.test(item.trim()));
+      if (!wholeNumberList(left) || !wholeNumberList(right) || !/^-?\d+$/.test(minimum.trim())) throw new Error("Use whole numbers");
       if (left.split(",").filter(value => value.trim()).length > 12 || right.split(",").filter(value => value.trim()).length > 12) throw new Error("Use up to 12 whole numbers per table.");
       setTrace(runLab("sqlJoin", {
         left, right, mode: "LEFT", filterPlacement: placement, minimumRightKey: minimum,
