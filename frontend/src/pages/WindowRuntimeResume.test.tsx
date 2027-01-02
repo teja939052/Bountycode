@@ -30,3 +30,13 @@ it("restores the saved WINDOW teaching cursor after returning to the lab",async(
  expect(await screen.findByRole("heading",{name:"Worked example"})).toBeTruthy();
  expect(screen.getByText("1 / 2 teaching steps")).toBeTruthy();
 });
+
+
+it("offers the original lesson check after saved WINDOW teaching steps finish",async()=>{
+ const slug="kinetic.dsa.pattern.sliding-window.02.v3";
+ vi.mocked(requestWithRetry).mockResolvedValue({id:slug,title:"Rolling sums",skill_id:"dsa.sliding_window",content_version:"3",steps:[{title:"Concept",step_type:"explain"}]});
+ vi.mocked(api.lessonRuntime.startSession).mockResolvedValue({session_id:"session",student_id:"learner",lesson_id:slug,version:"3",current_step_index:1,revision:1,state:"completed",completed:true});
+ render(<MemoryRouter initialEntries={["/lab/"+slug]}><Routes><Route path="/lab/:slug" element={<CresnelLessonLab/>}/><Route path="/lessons/:lessonId" element={<p>Lesson check destination</p>}/></Routes></MemoryRouter>);
+ fireEvent.click(await screen.findByRole("button",{name:"Review lesson and take its check"}));
+ expect(await screen.findByText("Lesson check destination")).toBeTruthy();
+});
