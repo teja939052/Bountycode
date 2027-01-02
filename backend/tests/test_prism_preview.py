@@ -1274,3 +1274,12 @@ def test_paragraph_transfer_supplies_sentences_and_linked_order():
     assert len(candidates) == 1
     assert candidates[0]["cells"][0]["value"] == "C → B → A → D"
     assert "does not prove semantic coherence" in candidates[0]["cells"][1]["value"]
+
+
+def test_qualifier_does_not_treat_unasked_reasons_as_logically_disproved():
+    package = _load("verbal.prism.qualifier.01")
+    for activity in (package.activities[0], package.activities[1], package.activities[2], package.activities[3], package.activities[6]):
+        annotations = activity.parameters["model_inputs"]["evidence_annotations"]
+        reason_claim = next(item for item in annotations if item["claim"] == "The survey established why they chose A.")
+        assert reason_claim["status"] == "Not established"
+        assert reason_claim["evidence"] in activity.parameters["model_inputs"]["passage"]
