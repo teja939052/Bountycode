@@ -45,6 +45,19 @@ def test_registered_lesson_answer_maps_match_assessment_keys():
     assert mismatches == []
 
 
+def test_release_audit_blocks_numeric_assessment_answer_map_drift():
+    from app.scripts.audit_learning_release import inspect_lesson
+
+    question = {"id": "fixture-assessment", "question": "Choose the first value.",
+                "options": ["first", "second"], "correct_index": 0}
+    lesson = {"lesson_id": "audit-answer-map-fixture", "content_version": "v1",
+              "skill_id": "dsa.linked_list", "concept_explanation":{"text":"A small fixture."},
+              "assessment":{"questions":[question]},
+              "deterministic_answer_key":{"fixture-assessment":1}}
+    result = inspect_lesson("audit-answer-map-fixture", lesson, registered=True, source="fixture")
+    assert "assessment_answer_map_mismatch" in result["blockers"]
+
+
 def test_all_step_based_lessons_have_valid_assessment_keys():
     seen_ids = set()
     lesson_count = 0
