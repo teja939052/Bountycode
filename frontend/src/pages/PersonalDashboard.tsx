@@ -239,11 +239,12 @@ export default function PersonalDashboard() {
   const earnedBadgeCount = earnedBadgeDetails.length || earnedBadgeIds.length;
   const totalBadges = badges.length || 20;
 
-  const readinessScore = useMemo(() => {
-    const s = profileReadiness?.score ?? Math.round((gamReadiness?.overall ?? 0) * 10);
-    if (s) return Math.min(100, Math.max(0, s));
-    return pd?.readiness_score ?? 0;
-  }, [profileReadiness, gamReadiness, pd]);
+  const readinessScore = useMemo<number | null>(() => {
+    const value = profileReadiness?.score;
+    return typeof value === "number" && Number.isFinite(value)
+      ? Math.min(100, Math.max(0, value))
+      : null;
+  }, [profileReadiness]);
 
   const skillList = useMemo(() => {
     const src = profileStats?.skills || analyticsOverview?.skill_categories || skillGraph?.categories || {};
@@ -374,9 +375,11 @@ export default function PersonalDashboard() {
         {/* ── Readiness + Skills + Companies ── */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-3 sm:gap-4">
           <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }} className={cardCls}>
-            <SectionHeader icon={<Brain size={14} />} title="Interview Readiness" subtitle={profileReadiness?.next_milestone || "Overall readiness across all domains"} />
+            <SectionHeader icon={<Brain size={14} />} title="Learning Readiness" subtitle="Based on verified independent evidence" />
             <div className="flex flex-col items-center">
-              <PredictorGauge probability={Math.round(readinessScore)} size={200} />
+              {readinessScore !== null
+                ? <PredictorGauge probability={Math.round(readinessScore)} size={200} label="Learning readiness" />
+                : <div role="status" className="flex min-h-[130px] w-full items-center justify-center text-center text-sm text-brand-muted">Not assessed yet. Complete a reviewed independent check to build your readiness evidence.</div>}
               <div className="w-full grid grid-cols-2 gap-2 mt-3">
                 {(profileReadiness?.breakdown && Object.entries(profileReadiness.breakdown)) || (gamReadiness?.categories && Object.entries(gamReadiness.categories)) ? (
                   Object.entries(profileReadiness?.breakdown || gamReadiness?.categories || {}).slice(0, 4).map(([key, val]) => (
