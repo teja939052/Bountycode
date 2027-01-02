@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "lesson_id": "verbal.vocabulary_context.01",
-  "content_version": 4,
+  "content_version": 5,
   "skill_id": "verbal.vocabulary",
   "title": "Context clue contrast",
   "estimated_minutes": 20,
@@ -322,7 +322,32 @@
       "objective": "In 'Unlike the noisy lobby, the study was tranquil,' infer tranquil from context.",
       "parameters": {
         "prompt": "In 'Unlike the noisy lobby, the study was tranquil,' infer tranquil from context.",
-        "model_inputs": {},
+        "model_inputs": {
+          "passage": "Unlike the noisy lobby, the study was tranquil; its quiet atmosphere helped students read.",
+          "target": "tranquil",
+          "options": [
+            "peaceful and quiet",
+            "crowded",
+            "loud",
+            "temporary"
+          ],
+          "model_name": "Transfer: contrast clue with a reinforcing restatement",
+          "presentation_recipe": "language_evidence",
+          "evidence_annotations": [
+            {
+              "claim": "In this sentence, tranquil means peaceful and quiet.",
+              "status": "Supported",
+              "evidence": "Unlike the noisy lobby, the study was tranquil; its quiet atmosphere helped students read.",
+              "rationale": "“Unlike” sets up a contrast with noisy, and “quiet atmosphere” reinforces the meaning."
+            },
+            {
+              "claim": "In this sentence, tranquil means crowded.",
+              "status": "Contradicted",
+              "evidence": "Unlike the noisy lobby, the study was tranquil; its quiet atmosphere helped students read.",
+              "rationale": "Crowded does not fit the contrast with noisy or the explicit quiet-atmosphere clue."
+            }
+          ]
+        },
         "presentation_recipe": "language_evidence",
         "response_mode": "explain",
         "mode": "reading_comprehension",
