@@ -5,6 +5,21 @@ import ConceptExperiment from "./ConceptExperiment";
 afterEach(cleanup);
 beforeAll(async()=>{await import("./ComputedModelExperiment")});
 
+it("preserves published history when reverting and exposes a possible conflict",async()=>{
+ render(<ConceptExperiment skill="software_engineering.git_version_control" lessonId="kinetic.git_se.010.v2"/>);
+ const outcome=await screen.findByLabelText("Applying the inverse");
+ const prediction=screen.getByLabelText("Predict new commit or conflict");
+ fireEvent.change(prediction,{target:{value:"new commit"}});
+ fireEvent.click(screen.getByRole("button",{name:"Build and compare trace"}));
+ expect(screen.getByRole("status")).toHaveTextContent("Revert outcome: new commit");
+ fireEvent.click(screen.getByRole("button",{name:"Next"}));
+ expect(screen.getByText("A → B → C → R")).toBeInTheDocument();
+ fireEvent.change(outcome,{target:{value:"conflict"}});
+ fireEvent.change(prediction,{target:{value:"conflict"}});
+ fireEvent.click(screen.getByRole("button",{name:"Build and compare trace"}));
+ expect(screen.getByRole("status")).toHaveTextContent("Revert outcome: conflict");
+});
+
 it("shows fetch updating the remote-tracking branch without merging local main",async()=>{
  render(<ConceptExperiment skill="software_engineering.git_version_control" lessonId="kinetic.git_se.008.v2"/>);
  fireEvent.change(await screen.findByLabelText("Predict origin/main after the action"),{target:{value:"B"}});
