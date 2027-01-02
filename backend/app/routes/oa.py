@@ -1890,7 +1890,8 @@ async def get_oa_history(
 ):
     assessment_service = PostgresAssessmentService(session)
     attempts = await assessment_service.get_user_attempts(
-        UUID(user["id"]), limit=20, offset=0
+        UUID(user["id"]), limit=20, offset=0,
+        assessment_id=OA_ASSESSMENT_DEFINITION_ID,
     )
 
     out = []
