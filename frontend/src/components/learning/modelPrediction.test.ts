@@ -399,3 +399,11 @@ it("commits staged debit and credit together and preserves rollback option",()=>
  expect(rolledBack.rows.map(row=>row.balance)).toEqual([100,50]);
  expect(projectPrediction(committed,"transaction-decision")).toBe("COMMIT");
 });
+
+
+it("binds the rollback lesson to restored opening balances",()=>{
+ const model=runLab("sqlTransactionDecision",{accounts:"A:100,B:50",from:"A",to:"B",amount:"20",decision:"ROLLBACK"});
+ expect(model.result).toBe("ROLLBACK");
+ expect(model.rows.map(row=>row.balance)).toEqual([100,50]);
+ expect(projectPrediction(model,"transaction-decision")).toBe("ROLLBACK");
+});

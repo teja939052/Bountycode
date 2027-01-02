@@ -364,3 +364,12 @@ it("renders commit after both transfer writes are staged",async()=>{
   expect(screen.getByRole("status")).toHaveTextContent("Prediction matched. Transaction decision: COMMIT");
   expect(screen.getByRole("region",{name:"Commit a completed transfer"})).toBeTruthy();
 });
+
+
+it("renders rollback restoring the opening transfer balances",async()=>{
+  render(<ConceptExperiment skill="sql.acid_transactions" lessonId="kinetic.sql.extension.079.v3"/>);
+  fireEvent.change(await screen.findByLabelText("Predict the transaction decision"),{target:{value:"ROLLBACK"}});
+  fireEvent.click(screen.getByRole("button",{name:"Build and compare trace"}));
+  expect(screen.getByRole("status")).toHaveTextContent("Prediction matched. Transaction decision: ROLLBACK");
+  expect(screen.getByRole("region",{name:"Roll back an unsuccessful transfer"})).toBeTruthy();
+});
