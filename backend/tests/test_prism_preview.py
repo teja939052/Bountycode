@@ -1459,3 +1459,23 @@ def test_vocabulary_transfer_counterclaim_uses_conflicting_noise_evidence():
     assert contradiction["claim"] == "In this sentence, tranquil means loud."
     assert "quiet" in contradiction["evidence"]
     assert "quiet-atmosphere" in contradiction["rationale"]
+
+
+def test_percentage_candidate_flags_proposed_probe_and_guided_practice_reuse():
+    package = _load("aptitude.successive_percentage.01")
+    assert package is not None
+    metadata = package.personalization_metadata["golden_candidate"]
+    probe = metadata["diagnostic_candidate"]["base_selection_probe"]
+    authored = probe["scenario"]
+    step = {"id": "prism-preview.exposure", "title": "Predict", "simulation_parameters": package.activities[2].parameters}
+    payload = {"prism_step_id": step["id"], "prism_response": "same starting base", "prism_numeric": "100"}
+    state, error = check_action(step, None, "prism_commit", payload)
+    assert error is None
+    repaired, error = check_action(step, state, "prism_probe", payload)
+    assert error is None
+    guided = repaired["view"]["retest"]
+    same_scenario = (guided["base"] == str(authored["base_value"]) and
+                     guided["rates"] == [str(authored["first_change"]), str(authored["second_change"])])
+    if same_scenario:
+        assert "do not reserve" in probe["exposure_warning"]
+        assert metadata["fresh_retest"]["status"] == "BLOCKED"
