@@ -169,6 +169,7 @@ function ReadinessCard({ readiness }: any) {
     "Getting Started": "from-gray-400 to-slate-500",
   };
 
+  const readinessScore = typeof readiness.overall_readiness === "number" ? readiness.overall_readiness : null;
   const bgColor = Object.entries(levelColors).find(([key]) => readiness.readiness_level.startsWith(key.split(" ")[0]))?.[1] || "from-gray-400 to-slate-500";
 
   return (
@@ -183,7 +184,7 @@ function ReadinessCard({ readiness }: any) {
               strokeWidth="8" strokeLinecap="round"
               strokeDasharray={`${2 * Math.PI * 54}`}
               initial={{ strokeDashoffset: 2 * Math.PI * 54 }}
-              animate={{ strokeDashoffset: 2 * Math.PI * 54 * (1 - readiness.overall_readiness / 100) }}
+              animate={{ strokeDashoffset: 2 * Math.PI * 54 * (1 - (readinessScore ?? 0) / 100) }}
               transition={{ duration: 1.5, ease: "easeOut" }}
               transform="rotate(-90 60 60)"
             />
@@ -193,7 +194,7 @@ function ReadinessCard({ readiness }: any) {
                 <stop offset="100%" stopColor="#3B82F6" />
               </linearGradient>
             </defs>
-            <text x="60" y="55" textAnchor="middle" className="text-3xl font-bold fill-gray-800" fontSize="28">{Math.round(readiness.overall_readiness)}</text>
+            <text x="60" y="55" textAnchor="middle" className="text-3xl font-bold fill-gray-800" fontSize="28">{readinessScore === null ? "—" : Math.round(readinessScore)}</text>
             <text x="60" y="75" textAnchor="middle" className="text-xs fill-gray-500" fontSize="10">READINESS</text>
           </svg>
         </div>
