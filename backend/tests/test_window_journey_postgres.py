@@ -1,0 +1,96 @@
+"""WINDOW intelligence contract in isolated PostgreSQL using synthetic reviews.
+
+The real source remains unpublished. All approvals and questions below are
+in-memory test fixtures; this test cannot approve, publish or mutate real content.
+"""
+from uuid import UUID, uuid4
+
+import pytest
+from fastapi import HTTPException
+from sqlalchemy import func, select
+
+from app.content import lesson_release
+from app.content.curriculum.registry import LESSON_REGISTRY, get_lesson_dict
+from app.content.lesson_access import lesson_available
+from app.models.content import QuestionMetadata
+from app.models.identity import User
+from app.models.learning import LearningAttempt, LearningEvidence, RepairMission, ReviewCard, Skill
+from app.services import lesson_learning_context, question_store, released_assessment
+from app.services.question_release import digest
+from tests.pg_release_fixture import release_pg
+
+
+@pytest.mark.asyncio
+async def test_window_source_handoff_independent_evidence_and_repair(monkeypatch, release_pg):
+    factory, uid = release_pg
+    slug = "kinetic.dsa.pattern.sliding-window.02.v3"
+    skill_name = "dsa.sliding_window"
+    raw = LESSON_REGISTRY[slug]
+    assert raw["skill_id"] == skill_name
+    assert raw["trust_status"] == "UNVERIFIED"
+    # No test may rely on or modify a real review decision.
+    monkeypatch.setattr(lesson_release, "load_approvals", lambda: {})
+    assert not lesson_available(get_lesson_dict(slug), slug)
+    assert (await lesson_learning_context.read_context(None, uid, skill_name, released=False))["status"] == "preview_only"
+
+    # Test-only approval lets us exercise the real gate and server contracts.
+    approval = {"lesson_id": slug, "version": str(raw["version"]), "skill_id": skill_name,
+                "source_sha256": lesson_release.lesson_digest(raw), "decision": "APPROVED",
+                "reviewer": "TEST ONLY", "review_evidence": "isolated fixture",
+                "reviewed_at": "2027-01-02"}
+    monkeypatch.setattr(lesson_release, "load_approvals", lambda: {slug: approval})
+    assert lesson_available(get_lesson_dict(slug), slug)
+
+    sources = {}
+    async with factory.begin() as db:
+        skill = Skill(name=skill_name, topic="dsa", difficulty="medium", is_active=True)
+        other = User(email=uuid4().hex + "@example.invalid", name="Other", password_hash="fixture")
+        db.add_all([skill, other])
+        await db.flush()
+        other_id = other.id
+        for i in range(3):
+            q = {"id": f"fixture-window-{i}", "type": "mcq", "topic": "dsa",
+                 "difficulty": "medium", "language": "python",
+                 "question": f"TEST ONLY window fixture {i}: choose a valid count.",
+                 "options": ["valid", "invalid"], "correct_index": 0,
+                 "explanation": "Fixture explanation.", "assessment_only": True,
+                 "cognitive_mapping": {"review_status": "HUMAN_REVIEWED", "version": "fixture",
+                     "family": f"test-only-window-{i}", "components": [skill_name + ".fixture"]}}
+            sources[q["id"]] = q
+            db.add(QuestionMetadata(question_id=q["id"], topic="dsa", difficulty="medium",
+                trust_status="TRUSTED", serving_status="PUBLISHED", is_active=True,
+                content_bank="fixture", content_version="v1", content_hash=digest(q),
+                canonical_skill_id=skill_name, estimated_minutes=2))
+        await db.flush()
+    monkeypatch.setattr(question_store, "get_source_question", lambda bank, qid: sources.get(qid) if bank == "fixture" else None)
+
+    async with factory.begin() as db:
+        initial = await lesson_learning_context.read_context(db, uid, skill_name, released=True)
+        assert initial["status"] == "available"
+        assert initial["assessment_available"] == 3
+        assert initial["mastery"] is None
+        first = await released_assessment.start(db, uid, skill_name)
+        assert "correct_index" not in first["question"] and "explanation" not in first["question"]
+        sid = UUID(first["session_id"])
+        with pytest.raises(HTTPException) as denied:
+            await released_assessment.view(db, other_id, sid)
+        assert denied.value.status_code == 404
+        operation = uuid4()
+        correct = await released_assessment.answer(db, uid, sid, operation, "0", "v1")
+        assert correct["result"]["correct"] is True
+        assert await released_assessment.answer(db, uid, sid, operation, "0", "v1") == correct
+        assert (await db.execute(select(func.count()).select_from(LearningAttempt))).scalar_one() == 1
+        assert (await db.execute(select(func.count()).select_from(LearningEvidence))).scalar_one() == 1
+        assert (await db.execute(select(func.count()).select_from(ReviewCard))).scalar_one() == 1
+        second = await released_assessment.start(db, uid, skill_name)
+        assert second["question"]["id"] != first["question"]["id"]
+        wrong = await released_assessment.answer(db, uid, UUID(second["session_id"]), uuid4(), "1", "v1")
+        assert wrong["result"]["correct"] is False
+        assert wrong["result"]["new_repair_mission_id"]
+        context = await lesson_learning_context.read_context(db, uid, skill_name, released=True)
+        assert context["mastery"]["recorded_attempts"] == 2
+        assert context["open_repair_count"] == 1
+        missions = (await db.execute(select(RepairMission).where(RepairMission.user_id == uid))).scalars().all()
+        assert len(missions) == 1 and missions[0].status == "open"
+        other_context = await lesson_learning_context.read_context(db, other_id, skill_name, released=True)
+        assert other_context["mastery"] is None and other_context["open_repair_count"] == 0

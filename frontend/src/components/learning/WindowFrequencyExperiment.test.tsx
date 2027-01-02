@@ -25,3 +25,10 @@ it("opens the v5 fixed-frequency transfer with its own source example",async()=>
  fireEvent.click(screen.getByRole("button",{name:"Build and compare trace"}));
  expect(screen.getByText(/Prediction matched.*Distinct counts: \[2,3,3\]/)).toBeTruthy();
 });
+
+
+it("explains the signed-input assumption and accepts all bounded list input",async()=>{
+ render(<ConceptExperiment skill="dsa.sliding_window" lessonId="kinetic.dsa.pattern.sliding-window.12.v3"/>);
+ expect(await screen.findByRole("complementary",{name:"Window strategy"})).toHaveTextContent("negative values");
+ expect(screen.getByLabelText("Signed values")).toHaveAttribute("maxLength","256");
+});

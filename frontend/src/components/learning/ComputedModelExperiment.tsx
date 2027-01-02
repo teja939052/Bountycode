@@ -37,6 +37,13 @@ export function firstChangedState(before:ModelResult["frames"],after:ModelResult
 export default function ComputedModelExperiment({profile}:{profile:TeachingCapabilityProfile}) {
   const id=useId();
   const initial=()=>Object.fromEntries(profile.fields.map(field=>[field.key,field.initial]));
+  const windowGuide:Record<string,{heading:string;body:string}>={
+    fixedWindow:{heading:"A fixed-width range",body:"Keep the width constant. Remove the outgoing value, then add the incoming value."},
+    variableWindow:{heading:"A flexible range",body:"Expand right; when the sum exceeds the limit, shrink left. This rule requires nonnegative values."},
+    frequencyWindow:{heading:"A moving frequency table",body:"Track only values in the active range. A key disappears when its count becomes zero."},
+    signedWindowComparison:{heading:"Test the assumption",body:"Compare the shrinking rule with exhaustive search; negative values can make a discarded start useful again."},
+  };
+  const guide=windowGuide[profile.engine];
   const [inputs,setInputs]=useState(initial);
   const [prediction,setPrediction]=useState("");
   const [run,setRun]=useState<ModelResult|null>(null);
@@ -62,12 +69,12 @@ export default function ComputedModelExperiment({profile}:{profile:TeachingCapab
   const frames:PracticeFrame[]=run?toTeachingFrames(run.frames.map(frame=>({
     ...frame,...(frame.board?{visual:{kind:"board",label:profile.title,...frame.board} as const}:{})
   })),profile.title):[];
-  return <div className="space-y-4">
+  return <div className="space-y-4">\n    {guide&&<aside aria-label="Window strategy" className="rounded-xl border border-[#b9cce2] bg-[#eef5fc] p-4 text-[#1f3654]"><p className="text-xs font-semibold uppercase tracking-wider">Window strategy</p><h4 className="mt-1 font-semibold">{guide.heading}</h4><p className="mt-1 text-sm leading-relaxed">{guide.body}</p></aside>}
     <form className="space-y-4" onSubmit={event=>{event.preventDefault();execute()}}>
       <div className="grid gap-4 sm:grid-cols-2">
       {profile.fields.map(field=><label className="block text-sm font-medium" key={field.key}>
         <span id={id+"-"+field.key+"-label"}>{field.label}</span><input className="mt-1 block w-full rounded-lg border bg-white p-3 font-mono"
-          aria-labelledby={id+"-"+field.key+"-label"} aria-describedby={id+"-"+field.key} value={inputs[field.key]} maxLength={100}
+          aria-labelledby={id+"-"+field.key+"-label"} aria-describedby={id+"-"+field.key} value={inputs[field.key]} maxLength={256}
           onChange={event=>{setInputs(old=>({...old,[field.key]:event.target.value}));clear();setPrediction("")}}/>
         <span className="mt-1 block text-xs font-normal text-slate-600" id={id+"-"+field.key}>{field.help}</span>
       </label>)}

@@ -39,3 +39,11 @@ it("refreshes the actual handoff after formative progress becomes saved",async()
  await waitFor(()=>expect(screen.getByRole("link",{name:/Start or resume independent check/})).toBeVisible());
  expect(vi.mocked(lessonsApi.learningContext)).toHaveBeenCalledTimes(2);
 });
+
+
+it("uses the server's WINDOW skill and does not offer assessments for a preview",async()=>{
+ vi.mocked(lessonsApi.learningContext).mockResolvedValueOnce({skill_id:"dsa.sliding_window",status:"preview_only",assessment_available:0,mastery:null,open_repair_count:0});
+ render(<MemoryRouter><LessonLearningHandoff lessonSlug="kinetic.dsa.pattern.sliding-window.02.v3" saved={false}/></MemoryRouter>);
+ expect(await screen.findByText(/independent checks are not attached to draft content/i)).toBeVisible();
+ expect(screen.queryByRole("link",{name:/Start or resume independent check/})).toBeNull();
+});
