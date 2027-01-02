@@ -108,12 +108,14 @@ async def start_chat_interview(
         "role": req.job_role,
         "difficulty": req.difficulty,
         "status": "active",
-        "messages": [],
-        "turn_count": 0,
-        "started_at": now.isoformat(),
-        "completed_at": None,
-        "final_score": None,
-        "report": None,
+        "attempt_metadata": {
+            "messages": [],
+            "turn_count": 0,
+            "started_at": now.isoformat(),
+            "completed_at": None,
+            "final_score": None,
+            "report": None,
+        },
     })
     session_id = str(chat_session.id)
     rid = request_id_var.get("")
