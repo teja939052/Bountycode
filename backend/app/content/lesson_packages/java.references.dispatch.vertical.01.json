@@ -20,14 +20,20 @@
         "explanation": "In Java, object variables hold references (memory addresses) to objects on the heap. String s = \"hello\"; — s holds a reference to a String object. When you assign s2 = s, both refer to the same object. Java references cannot be null-checked for pointer arithmetic — there's no pointer arithmetic in Java. Method overriding (same signature in subclass) uses dynamic dispatch at runtime based on the actual object type. Method overloading (same name, different parameters) is resolved at compile time based on the reference type.",
         "key_point": "Reference type determines what you can call; object type determines which overridden method actually runs."
       },
-      "allowed_actions": ["inspect", "reset"],
+      "allowed_actions": [
+        "inspect",
+        "reset"
+      ],
       "assessment_ref": null,
       "hints": [
         "Java variables hold references to heap objects, not the objects themselves.",
         "Two reference variables can point to the same object.",
         "Overriding is runtime polymorphism; overloading is compile-time."
       ],
-      "misconception_ids": ["java.misconception.reference_holds_object", "java.misconception.overriding_is_overloading"],
+      "misconception_ids": [
+        "java.misconception.reference_holds_object",
+        "java.misconception.overriding_is_overloading"
+      ],
       "completion_condition": "student_action_required",
       "personalization_metadata": {}
     },
@@ -44,26 +50,48 @@
             "name": "Animal",
             "super": null,
             "methods": {
-              "speak": {"name": "speak", "class": "Animal", "code": "System.out.println(\"Animal sound\")"},
-              "type": {"name": "type", "class": "Animal", "code": "return \"Animal\""}
+              "speak": {
+                "name": "speak",
+                "class": "Animal",
+                "code": "System.out.println(\"Animal sound\")"
+              },
+              "type": {
+                "name": "type",
+                "class": "Animal",
+                "code": "return \"Animal\""
+              }
             },
-            "constructors": ["Animal()"]
+            "constructors": [
+              "Animal()"
+            ]
           },
           {
             "name": "Dog",
             "super": "Animal",
             "methods": {
-              "speak": {"name": "speak", "class": "Dog", "code": "System.out.println(\"Woof\")"}
+              "speak": {
+                "name": "speak",
+                "class": "Dog",
+                "code": "System.out.println(\"Woof\")"
+              }
             },
-            "constructors": ["Dog()"]
+            "constructors": [
+              "Dog()"
+            ]
           },
           {
             "name": "Cat",
             "super": "Animal",
             "methods": {
-              "speak": {"name": "speak", "class": "Cat", "code": "System.out.println(\"Meow\")"}
+              "speak": {
+                "name": "speak",
+                "class": "Cat",
+                "code": "System.out.println(\"Meow\")"
+              }
             },
-            "constructors": ["Cat()"]
+            "constructors": [
+              "Cat()"
+            ]
           }
         ],
         "objects": [
@@ -84,14 +112,22 @@
           }
         ]
       },
-      "allowed_actions": ["invoke_method", "inspect_object", "inspect_class", "reset"],
+      "allowed_actions": [
+        "invoke_method",
+        "inspect_object",
+        "inspect_class",
+        "reset"
+      ],
       "assessment_ref": null,
       "hints": [
         "animal1.speak() prints \"Animal sound\" — Animal object, Animal method.",
         "dog1.speak() prints \"Woof\" — Dog object overrides speak().",
         "If you have Animal ref = new Dog(); ref.speak() — prints \"Woof\" due to dynamic dispatch on actual object type."
       ],
-      "misconception_ids": ["java.misconception.static_type_dispatch", "java.misconception.overriding_vs_overloading"],
+      "misconception_ids": [
+        "java.misconception.static_type_dispatch",
+        "java.misconception.overriding_vs_overloading"
+      ],
       "completion_condition": "student_action_required",
       "personalization_metadata": {}
     },
@@ -105,22 +141,37 @@
       "parameters": {
         "question": "Animal a = new Dog(); a.speak(); What prints?",
         "options": [
-          {"id": "a", "text": "Animal sound"},
-          {"id": "b", "text": "Woof"},
-          {"id": "c", "text": "Compile error"},
-          {"id": "d", "text": "Runtime error"}
-        ],
-        "correct_index": 1,
-        "expected_answer": "Woof"
+          {
+            "id": "a",
+            "text": "Animal sound"
+          },
+          {
+            "id": "b",
+            "text": "Woof"
+          },
+          {
+            "id": "c",
+            "text": "Compile error"
+          },
+          {
+            "id": "d",
+            "text": "Runtime error"
+          }
+        ]
       },
-      "allowed_actions": ["select_option", "submit"],
+      "allowed_actions": [
+        "select_option",
+        "submit"
+      ],
       "assessment_ref": "java.references.dispatch.vertical.01.predict.assess",
       "hints": [
         "a is declared as Animal but actually holds a Dog object.",
         "Method overriding uses dynamic dispatch — the actual object's class determines which method runs.",
         "Dog overrides speak(), so \"Woof\" prints."
       ],
-      "misconception_ids": ["java.misconception.static_type_dispatch"],
+      "misconception_ids": [
+        "java.misconception.static_type_dispatch"
+      ],
       "completion_condition": "student_action_required",
       "personalization_metadata": {}
     },
@@ -133,19 +184,23 @@
       "objective": "Implement a Java class hierarchy with method overriding and demonstrate dynamic dispatch.",
       "parameters": {
         "starter_code": "class Shape {\n    double area() { return 0; }\n}\n\nclass Circle extends Shape {\n    double radius;\n    Circle(double r) { radius = r; }\n    // TODO: Override area() to return Math.PI * radius * radius\n}\n\nclass Rectangle extends Shape {\n    double width, height;\n    Rectangle(double w, double h) { width = w; height = h; }\n    // TODO: Override area() to return width * height\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        Shape[] shapes = {new Circle(5), new Rectangle(4, 3)};\n        for (Shape s : shapes) {\n            System.out.println(s.area());\n        }\n    }\n}",
-        "language": "java",
-        "test_cases": [
-          {"input": [], "expected": "78.53981633974483\\n12.0"}
-        ]
+        "language": "java"
       },
-      "allowed_actions": ["write_code", "run_tests", "submit"],
+      "allowed_actions": [
+        "write_code",
+        "run_tests",
+        "submit"
+      ],
       "assessment_ref": "java.references.dispatch.vertical.01.dispatch.assess",
       "hints": [
         "Override area() in Circle: return Math.PI * radius * radius;",
         "Override area() in Rectangle: return width * height;",
         "The Shape[] array holds references; s.area() dispatches to the actual object's method at runtime."
       ],
-      "misconception_ids": ["java.misconception.static_type_dispatch", "java.misconception.overriding_is_overloading"],
+      "misconception_ids": [
+        "java.misconception.static_type_dispatch",
+        "java.misconception.overriding_is_overloading"
+      ],
       "completion_condition": "student_action_required",
       "personalization_metadata": {}
     },
@@ -158,23 +213,28 @@
       "objective": "Find and fix the NullPointerException bug.",
       "parameters": {
         "buggy_code": "public class Main {\n    public static void main(String[] args) {\n        String s = null;\n        System.out.println(s.length());  // BUG: NullPointerException\n    }\n}",
-        "language": "java",
-        "expected_failure": "NullPointerException at s.length()"
+        "language": "java"
       },
-      "allowed_actions": ["write_code", "run_tests", "submit"],
+      "allowed_actions": [
+        "write_code",
+        "run_tests",
+        "submit"
+      ],
       "assessment_ref": "java.references.dispatch.vertical.01.debug.assess",
       "hints": [
         "s is null — it doesn't refer to any String object.",
         "Calling a method on null throws NullPointerException.",
         "Check for null before calling methods: if (s != null) { s.length(); }"
       ],
-      "misconception_ids": ["java.misconception.null_reference"],
+      "misconception_ids": [
+        "java.misconception.null_reference"
+      ],
       "completion_condition": "student_action_required",
       "personalization_metadata": {}
     },
     {
       "id": "assessment_arena",
-      "intent": "assessment",
+      "intent": "retrieve",
       "widget_id": "decision_card",
       "simulation_engine_id": null,
       "scored": true,
@@ -189,9 +249,7 @@
               "Dog.speak()",
               "Both",
               "Compile error"
-            ],
-            "correct_index": 1,
-            "explanation": "Dynamic dispatch uses the actual object type (Dog), not the reference type (Animal)."
+            ]
           },
           {
             "id": "q2",
@@ -201,13 +259,14 @@
               "A reference (memory address) to the object",
               "A copy of the object",
               "Nothing"
-            ],
-            "correct_index": 1,
-            "explanation": "Java object variables hold references to heap objects."
+            ]
           }
         ]
       },
-      "allowed_actions": ["select_option", "submit"],
+      "allowed_actions": [
+        "select_option",
+        "submit"
+      ],
       "assessment_ref": "java.references.dispatch.vertical.01.assessment.assess",
       "hints": [],
       "misconception_ids": [],
