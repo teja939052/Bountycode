@@ -215,3 +215,62 @@ async def test_daily_leaderboard_repository_selects_completed_window_and_orders_
         rows = await SolvedProblemRepository(session).list_for_daily_leaderboard(start, end, limit=10)
 
     assert [row.problem_id for row in rows] == ["fast", "slow"]
+
+
+@pytest.mark.asyncio
+async def test_legacy_daily_submit_wrapper_persists_only_canonically_graded_completion(
+    release_pg, monkeypatch
+):
+    from app.models.learning import DailyChallengeUser
+    from app.routes import daily_challenge
+
+    factory, user_id = release_pg
+    problem = {
+        "id": "legacy-daily-pg", "type": "coding", "topic": "Arrays", "difficulty": "medium",
+        "visible_test_cases": [{"input": "1", "expected": "2"}],
+        "hidden_test_cases": [{"input": "2", "expected": "3"}],
+    }
+
+    async def grading_question(question_id, *, session):
+        return problem if question_id == problem["id"] else None
+
+    async def pick(config, day_key, session):
+        return problem
+
+    class Executor:
+        async def execute_code(self, code, language, stdin, timeout):
+            return {"success": True, "stdout": str(int(stdin) + 1)}
+
+    monkeypatch.setattr(daily_problem, "get_grading_question", grading_question)
+    monkeypatch.setattr(daily_problem, "_pick_problem", pick)
+    monkeypatch.setattr(daily_problem, "CodeExecutionEngine", Executor)
+
+    async with factory.begin() as session:
+        result = await daily_challenge.submit_daily_challenge(
+            payload=daily_challenge.DailyChallengeSubmission(
+                problem_id=problem["id"], code="print(int(input()) + 1)", language="python"
+            ),
+            user={"id": str(user_id), "role": "sde"},
+            session=session,
+        )
+        assert result["all_passed"] is True
+        assert result["status"] == "completed"
+        assert result["score"] == 100
+
+    async with factory() as session:
+        solve = await session.scalar(select(SolvedProblem).where(
+            SolvedProblem.user_id == user_id,
+            SolvedProblem.problem_id == problem["id"],
+            SolvedProblem.status == "solved",
+        ))
+        completion = await session.scalar(select(DailyChallengeUser).where(
+            DailyChallengeUser.user_id == user_id,
+            DailyChallengeUser.status == "completed",
+        ))
+        ledger = await session.scalar(select(func.count()).select_from(XPEventLedger).where(
+            XPEventLedger.user_id == user_id,
+            XPEventLedger.idempotency_key == f"daily-problem:{daily_problem._today_key()}:{problem['id']}",
+        ))
+    assert solve is not None
+    assert completion is not None and completion.score == 100
+    assert ledger == 1
