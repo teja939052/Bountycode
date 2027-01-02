@@ -234,4 +234,3 @@ class ExactOracleTests(TestCase):
                 bank.write_text(json.dumps([dict(raw, question="Changed after scan")]))
                 with self.assertRaises(ValueError):
                     write_private_repair_patches(report, base / "other_private")
-
