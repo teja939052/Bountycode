@@ -51,3 +51,22 @@ it("cancels playback and clears the old result when inputs change",()=>{
  expect(screen.getByText(/Inputs changed/)).toBeTruthy();
  expect(screen.queryByText(/Maximum complete-window sum/)).toBeNull();
 });
+
+
+it("opens the source-bound rolling-sum lesson and requires a prediction before replay",async()=>{
+ render(<ConceptExperiment skill="dsa.sliding_window" lessonId="kinetic.dsa.pattern.sliding-window.02.v3"/>);
+ const values=await screen.findByLabelText("Values in order");
+ expect(values).toHaveValue("2,5,1,7,3");
+ expect(screen.getByLabelText("Window length")).toHaveValue("3");
+ const button=screen.getByRole("button",{name:"Build and compare trace"});
+ expect(button).toBeDisabled();
+ fireEvent.change(screen.getByLabelText("Predict the maximum sum for the chosen window length"),{target:{value:"13"}});
+ fireEvent.click(button);
+ expect(screen.getByText(/Prediction matched.*Maximum window sum: 13/)).toBeTruthy();
+ fireEvent.change(values,{target:{value:"-5,-2,-8"}});
+ fireEvent.change(screen.getByLabelText("Window length"),{target:{value:"2"}});
+ fireEvent.change(screen.getByLabelText("Predict the maximum sum for the chosen window length"),{target:{value:"-7"}});
+ fireEvent.click(screen.getByRole("button",{name:"Build and compare trace"}));
+ expect(screen.getByText(/Prediction matched.*Maximum window sum: -7/)).toBeTruthy();
+ expect(screen.getByRole("region",{name:"Compare experiments"})).toBeTruthy();
+});
