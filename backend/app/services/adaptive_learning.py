@@ -145,7 +145,7 @@ async def detect_weak_areas(user_id: str) -> dict:
     skills = await _list_user_skills(user_id)
     weak_areas = [
         s["skill_id"] for s in skills
-        if s["mastery_probability"] < 0.60 and s["distinct_questions"] > 0
+        if s.get("status") in {"mastered", "developing"} and s["mastery_probability"] < 0.60
     ]
     return {"user_id": user_id, "weak_areas": weak_areas}
 
@@ -153,7 +153,8 @@ async def detect_weak_areas(user_id: str) -> dict:
 async def generate_personalized_recommendations(user_id: str) -> dict:
     """Generate personalized recommendations based on BKT mastery."""
     skills = await _list_user_skills(user_id)
-    weak = [s for s in skills if s["mastery_probability"] < 0.60]
+    weak = [s for s in skills if s.get("status") in {"mastered", "developing"}
+            and s["mastery_probability"] < 0.60]
     weak.sort(key=lambda s: s["mastery_probability"])
 
     recommendations = []
