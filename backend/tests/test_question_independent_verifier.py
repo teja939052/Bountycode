@@ -23,6 +23,29 @@ def source(prompt, **kw):
 
 
 class ExactOracleTests(TestCase):
+    def test_exact_savings_change_grammar_verifies_percentage_increase(self):
+        prompt = ("A man spends 75% of his income. Income increases by 20% and expenditure by 10%. "
+                  "What is the percentage increase in savings?")
+        oracle = exact_oracle(prompt)
+        self.assertIsNotNone(oracle)
+        self.assertEqual(oracle.kind, "savings_change_percent")
+        self.assertEqual(oracle.answer, Fraction(50))
+        self.assertIn("relative increase = 50%.", oracle.explanation)
+        payload = {"type": "mcq", "question": prompt,
+                   "options": ["40%", "45%", "50%", "55%"], "correct_index": 2,
+                   "correct_answer": "50%"}
+        verified = verify_payload("fixture-savings", payload)
+        self.assertEqual(verified["status"], "passed")
+        self.assertEqual(verified["oracle_kind"], "savings_change_percent")
+
+    def test_savings_change_grammar_rejects_unsupported_or_nonincrease_cases(self):
+        unsupported = "A woman spends 75% of her income. Income increases by 20% and expenditure by 10%. What is the percentage increase in savings?"
+        nonincrease = "A man spends 60% of his income. Income increases by 0% and expenditure by 100%. What is the percentage increase in savings?"
+        zero_baseline = "A man spends 100% of his income. Income increases by 20% and expenditure by 10%. What is the percentage increase in savings?"
+        self.assertIsNone(exact_oracle(unsupported))
+        self.assertIsNone(exact_oracle(nonincrease))
+        self.assertIsNone(exact_oracle(zero_baseline))
+
     def test_exact_numeric_grammars(self):
         cases = [
             ("What is 20% of 150?", Fraction(30)),

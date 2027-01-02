@@ -76,6 +76,26 @@ def exact_oracle(prompt: object) -> Oracle | None:
         return Oracle("percentage_of", answer, (base * rate, base + answer, base - answer, rate), "",
                       f"Multiply {_fmt(base)} by {_fmt(rate)}/100 = {_fmt(answer)}.",
                       ("Percent means parts per hundred.", "Multiply the base by the percentage divided by 100."))
+    m = _match(rf"a man spends ({NUM})\\s*% of his income\\. income increases by ({NUM})\\s*% and expenditure by ({NUM})\\s*%\\. what is the percentage increase in savings\\?", text)
+    if m:
+        spending_rate, income_rate, expenditure_rate = map(_number, m.groups())
+        if not 0 <= spending_rate < 100 or income_rate < 0 or expenditure_rate < 0:
+            return None
+        initial_savings = 100 - spending_rate
+        new_income = 100 * (1 + income_rate / 100)
+        new_expenditure = spending_rate * (1 + expenditure_rate / 100)
+        new_savings = new_income - new_expenditure
+        increase = new_savings - initial_savings
+        if new_savings < 0 or increase < 0:
+            return None
+        answer = increase / initial_savings * 100
+        return Oracle("savings_change_percent", answer,
+                      (increase, initial_savings, new_savings, income_rate + expenditure_rate), "%",
+                      f"Start with income 100: savings = 100 - {_fmt(spending_rate)} = {_fmt(initial_savings)}. "
+                      f"New income = {_fmt(new_income)} and spending = {_fmt(new_expenditure)}, so new savings = {_fmt(new_savings)}. "
+                      f"Increase = {_fmt(new_savings)} - {_fmt(initial_savings)} = {_fmt(increase)}; relative increase = {_fmt(answer)}%.",
+                      ("Choose 100 as the original income to express both percentages.",
+                       "Compute old and new savings before finding the increase relative to old savings."))
     m = _match(rf"(?:what is|calculate) ({NUM})\s*([+\-×*÷/])\s*({NUM})\?", text)
     if m:
         a, b = _number(m[1]), _number(m[3])

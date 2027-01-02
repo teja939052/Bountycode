@@ -201,8 +201,8 @@ class IntakeAuditTests(TestCase):
         self.assertEqual(relative_increase_percent, Fraction(50))
         self.assertEqual(row["correct_answer"], "50%")
         evidence = verify_placement_projection(row)
-        self.assertEqual(evidence["status"], "blocked")
-        self.assertEqual(evidence["blocked_reason"], "no_exact_deterministic_oracle")
+        self.assertEqual(evidence["status"], "passed")
+        self.assertEqual(evidence["oracle_kind"], "savings_change_percent")
 
     def test_placement_odd_one_out_row_has_unique_composite_option(self):
         row = next(item for item in placement_literal_rows() if item.get("id") == "pa-q-0018")
