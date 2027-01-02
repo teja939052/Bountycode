@@ -1,15 +1,45 @@
 """Synthetic contract fixtures; no student question or release creation."""
 from copy import deepcopy
+from fractions import Fraction
 from hashlib import sha256
 import json
+from pathlib import Path
+import ast
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest import TestCase
 
-from app.services.question_release import digest
+from app.services.question_independent_verifier import verify_payload
+from app.services.question_release import digest, normalize_question
 from scripts.audit_aptitude_intake import PACKS, audit_directory, audit_packs
 
 QA, LR, VA = PACKS
+
+PLACEMENT_SOURCE = Path(__file__).resolve().parents[1] / "app/data/placement_aptitude_questions.py"
+
+
+def placement_literal_rows():
+    tree = ast.parse(PLACEMENT_SOURCE.read_text(encoding="utf-8"))
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Assign) and any(
+            isinstance(target, ast.Name) and target.id == "PLACEMENT_APTITUDE_QUESTIONS"
+            for target in node.targets
+        ):
+            rows = ast.literal_eval(node.value)
+            if isinstance(rows, list):
+                return rows
+    raise AssertionError("placement literal source assignment not found")
+
+
+def verify_placement_projection(row):
+    options = row["options"]
+    projection = normalize_question({
+        "id": row["id"], "type": "mcq", "question": row["question"],
+        "topic": row["topic"], "difficulty": row["difficulty"],
+        "options": options, "correct_index": options.index(row["correct_answer"]),
+        "correct_answer": row["correct_answer"],
+    })
+    return verify_payload(row["id"], projection)
 
 
 def sample(pack=QA, **overrides):
@@ -28,6 +58,34 @@ def audit(*rows, pack=QA):
 
 
 class IntakeAuditTests(TestCase):
+    def test_placement_savings_row_matches_exact_fraction_arithmetic(self):
+        row = next(item for item in placement_literal_rows() if item.get("id") == "pa-q-0017")
+        original_income = Fraction(100)
+        original_spending = original_income * Fraction(3, 4)
+        new_income = original_income * Fraction(6, 5)
+        new_spending = original_spending * Fraction(11, 10)
+        increase = new_income - new_spending - (original_income - original_spending)
+        relative_increase_percent = increase / (original_income - original_spending) * 100
+        self.assertEqual(relative_increase_percent, Fraction(50))
+        self.assertEqual(row["correct_answer"], "50%")
+        evidence = verify_placement_projection(row)
+        self.assertEqual(evidence["status"], "blocked")
+        self.assertEqual(evidence["blocked_reason"], "no_exact_deterministic_oracle")
+
+    def test_placement_odd_one_out_row_has_unique_composite_option(self):
+        row = next(item for item in placement_literal_rows() if item.get("id") == "pa-q-0018")
+        values = [int(value) for value in row["options"]]
+
+        def is_prime(value):
+            return value > 1 and all(value % divisor for divisor in range(2, int(value**0.5) + 1))
+
+        composites = [value for value in values if not is_prime(value)]
+        self.assertEqual(composites, [9])
+        self.assertEqual(row["correct_answer"], str(composites[0]))
+        evidence = verify_placement_projection(row)
+        self.assertEqual(evidence["status"], "blocked")
+        self.assertEqual(evidence["blocked_reason"], "no_exact_deterministic_oracle")
+
     def test_source_digest_and_projection_not_exported(self):
         raw = sample()
         before = deepcopy(raw)
