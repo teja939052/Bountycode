@@ -515,6 +515,18 @@ def test_reasoning_hint_depth_preserves_rules_and_countermodels():
     assert "without a direct tool effect" in _load("reasoning.prism.causal.01").activities[4].hints[1]
 
 
+def test_verbal_hint_sequences_are_stage_specific_and_distinguish_evidence():
+    keys = ["english.email_etiquette.01", "english.grammar.subject_verb.01", "english.grammar.tenses.01", "english.para_jumbles.01", "english.reading_comp.02", "verbal.prism.memo.01", "verbal.prism.qualifier.01", "verbal.vocabulary_context.01"]
+    for key in keys:
+        package = _load(key)
+        assert package is not None
+        assert all(len(a.hints) >= 2 and len(set(a.hints)) == len(a.hints) for a in package.activities)
+    reading = _load("english.reading_comp.02")
+    qualifier = _load("verbal.prism.qualifier.01")
+    assert "Not established" in reading.activities[3].hints[1]
+    assert "300%" in qualifier.activities[4].hints[1]
+
+
 def test_percentage_existing_scene():
     view = teaching_view({"problem_type":"successive_percentage","base_value":100,"first_change":20,"second_change":-20})
     assert [n["value"] for n in view["nodes"]] == ["100","120","96"]
