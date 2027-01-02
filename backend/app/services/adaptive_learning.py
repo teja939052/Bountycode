@@ -118,6 +118,24 @@ async def _list_user_skills(user_id: str) -> List[dict]:
         return skills
 
 
+async def _canonical_observations(session, observations: dict) -> dict:
+    """Join persisted skill UUIDs to their canonical graph identities."""
+    from app.services.skill_taxonomy import is_canonical
+
+    ids = []
+    for key in observations:
+        try:
+            ids.append(UUID(str(key)))
+        except (ValueError, TypeError, AttributeError):
+            continue
+    skills = await SkillRepository(session).get_by_ids(ids)
+    return {
+        skill.name: observations[str(skill.id)]
+        for skill in skills
+        if is_canonical(skill.name) and str(skill.id) in observations
+    }
+
+
 async def get_learning_path(user_id: str, skill_id: str) -> list:
     """Get the learning path for a user and skill using prerequisite graph."""
     async with get_session_factory()() as session:
@@ -126,6 +144,7 @@ async def get_learning_path(user_id: str, skill_id: str) -> list:
             return []
 
         observations = await _skill_observations(session, user.id)
+        observations = await _canonical_observations(session, observations)
 
         # Aggregate evidence per skill for prerequisite plan
         evidence: Dict[str, Dict[str, Any]] = {}
@@ -202,6 +221,7 @@ async def get_next_action(
             raise HTTPException(status_code=404, detail="user_not_found")
 
         observations = await _skill_observations(session, user.id)
+        observations = await _canonical_observations(session, observations)
 
         # Normalize observations into skill-level BKT estimates
         obs_by_skill: Dict[str, List[dict]] = {}
