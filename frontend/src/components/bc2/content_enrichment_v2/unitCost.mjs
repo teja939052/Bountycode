@@ -1,5 +1,6 @@
 // Constant-cost formative model. Currency is parsed as integral paise and
 // results retain exact rational rupees-per-unit rather than floating arithmetic.
+import {ratioText} from './rationalMath.mjs';
 function money(raw,label,max) {
   if(typeof raw!=='string' && typeof raw!=='number')throw Error(`Enter ${label}.`);
   const match=String(raw).trim().match(/^(\d{1,7})(?:\.(\d{1,2}))?$/);
@@ -14,7 +15,6 @@ function volume(raw,label) {
   if(value<1||value>100000)throw Error(`${label} must be 1–100000: unit cost is undefined at zero output.`);
   return BigInt(value);
 }
-function gcd(a,b){while(b){[a,b]=[b,a%b]}return a;}
 function paiseText(p) {
   const whole=p/100n, remainder=p%100n;
   return remainder===0n?String(whole):`${whole}.${String(remainder).padStart(2,'0').replace(/0$/,'')}`;
@@ -23,8 +23,7 @@ function exactRupees(paise,units) {
   // Convert paise/unit to a reduced rupee rational. Prefer an exact decimal
   // only if it is representable to the nearest paise without any rounding.
   if(paise%units===0n)return paiseText(paise/units);
-  const denominator=100n*units, common=gcd(paise,denominator);
-  return `${paise/common}/${denominator/common}`;
+  return ratioText(paise,100n*units);
 }
 function roundedRupees(paise,units) {
   // Nonnegative money; explicitly round half a paise upwards.
