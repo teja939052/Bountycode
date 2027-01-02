@@ -67,3 +67,13 @@ export const computationalThinkingExperiments={
   ],
  },
 } satisfies Record<string,TeachingCapabilityProfile>;
+
+export const cStringExperiments={
+ "kinetic.c.025.v1":{
+  engine:"cNullTerminator",title:"Follow the first NUL through a C char array",predictionLabel:"Predict strlen and sizeof, such as [2,5]",resultLabel:"strlen, sizeof",
+  fields:[
+   {key:"before",label:"Letters before the first NUL",initial:"ab",help:"Use zero to six lowercase letters."},
+   {key:"after",label:"Letters after the first NUL",initial:"c",help:"Use zero to six lowercase letters; a final NUL is appended."},
+  ],
+ },
+} satisfies Record<string,TeachingCapabilityProfile>;

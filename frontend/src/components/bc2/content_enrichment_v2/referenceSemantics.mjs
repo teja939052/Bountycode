@@ -162,4 +162,18 @@ function prefixInvariant(input){
  const result=values.slice(0,next-1).reduce((a,b)=>a+b,0);
  return {source:lines.join('\n'),frames,result};
 }
-export const referenceSemantics={pythonComprehension:comprehension,pythonDefaultList:defaults,javaPassByValue,pythonNames,javaHashLookup,javaToolchain,reportDecomposition,prefixInvariant};
+function cNullTerminator(input){
+ const before=String(input.before??''),after=String(input.after??'');
+ if(!/^[a-z]{0,6}$/.test(before)||!/^[a-z]{0,6}$/.test(after))throw Error('Use up to six lowercase letters on each side.');
+ const chars=[...before,'\0',...after,'\0'];
+ const initializer=chars.map(c=>c==='\0'?"'\\0'":`'${c}'`).join(', ');
+ const source=`char s[${chars.length}] = {${initializer}};\nprintf("%zu %zu\\n", strlen(s), sizeof s);`;
+ const frames=[frame('Allocate the array','Every initializer occupies one byte in this char array.',1,{capacity:chars.length},['Index','Byte'],chars.map((c,i)=>[i,c==='\0'?'NUL':c]))];
+ for(let index=0;index<=before.length;index++){
+  const stop=chars[index]==='\0';
+  frames.push(frame(stop?'Stop at NUL':`Visit index ${index}`,stop?'strlen stops before the first NUL byte.':'Count this character and continue.',2,{index,byte:stop?'NUL':chars[index],length:index},['Index','Byte','Count'],[[index,stop?'NUL':chars[index],index]]));
+ }
+ frames.push(frame('Compare lengths','sizeof s counts all bytes of this array in the same scope, including both terminators and trailing bytes.',2,{strlen:before.length,sizeof:chars.length},['strlen','sizeof s'],[[before.length,chars.length]]));
+ return {source,frames,result:[before.length,chars.length]};
+}
+export const referenceSemantics={pythonComprehension:comprehension,pythonDefaultList:defaults,javaPassByValue,pythonNames,javaHashLookup,javaToolchain,reportDecomposition,prefixInvariant,cNullTerminator};

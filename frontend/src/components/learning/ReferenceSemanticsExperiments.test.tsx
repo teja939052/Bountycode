@@ -103,3 +103,15 @@ it("shows the invariant sum before the selected iteration",async()=>{
  fireEvent.click(screen.getByRole("button",{name:"Build and compare trace"}));
  expect(screen.getByRole("status")).toHaveTextContent("Prediction matched. Total before position: 0");
 });
+
+it("contrasts a C string's first NUL with the full array size",async()=>{
+ render(<ConceptExperiment lessonId="kinetic.c.025.v1" skill="c.strings_c"/>);
+ const answer=await screen.findByLabelText("Predict strlen and sizeof, such as [2,5]");
+ fireEvent.change(answer,{target:{value:"[2,5]"}});
+ fireEvent.click(screen.getByRole("button",{name:"Build and compare trace"}));
+ expect(screen.getByRole("status")).toHaveTextContent("Prediction matched. strlen, sizeof: [2,5]");
+ fireEvent.change(screen.getByLabelText("Letters before the first NUL"),{target:{value:""}});
+ fireEvent.change(answer,{target:{value:"[0,3]"}});
+ fireEvent.click(screen.getByRole("button",{name:"Build and compare trace"}));
+ expect(screen.getByRole("status")).toHaveTextContent("Prediction matched. strlen, sizeof: [0,3]");
+});

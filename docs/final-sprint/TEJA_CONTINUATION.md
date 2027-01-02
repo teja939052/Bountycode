@@ -1,5 +1,9 @@
 # Teja frontend continuation
 
+## C null terminator experiment — 2027-01-02 IST
+
+Remote base `80d893ffcaca6f708ff1fc9fe22a15b6761eb8bb`. Added source-bound `kinetic.c.025.v1` to shared replay: predict strlen and sizeof, scan the first NUL, and compare the actual array size, including empty and trailing-character examples. Three generated programs matched native GCC C11 output. Cohort bindings 43→44/100; scene quality, learning and release gates remain unverified. Native C oracle 1/1, frontend/registry 15/15, source/hash cohort 101/101; preceding typecheck passed and current typecheck was still running at checkpoint. No trust or learner data changed. Continue private assessment supply, schema v2 integration, remaining source-bound scenes, browser and PostgreSQL verification. Revert this commit for rollback.
+
 ## Prefix-sum invariant experiment — 2027-01-02 IST
 
 Remote base `b0cf40d164afd391e5b121063577d05d2a0aa50c`. Added source-bound `kinetic.ct.029.v1` using existing replay: learner predicts the sum before a selected iteration and steps through the processed prefix, including the initial empty prefix. Input is bounded and deterministic; pseudocode is illustrative rather than observed execution. Cohort model bindings 42→43/100; learning/review/release gates remain unverified. Focused model 9/9, frontend/registry 14/14 and source/hash cohort 101/101. Typecheck started but had not returned at checkpoint. No content approval or learner data changed. Continue private assessment supply, v2 integration, remaining source-bound scenes and real browser/PostgreSQL checks. Revert this commit to roll back.
