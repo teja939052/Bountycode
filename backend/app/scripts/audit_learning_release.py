@@ -329,6 +329,38 @@ def inspect_lesson(slug, row, *, registered, source):
     }
 
 
+def bank_source_inventory(backend_root):
+    """Count declared bank source files; do not imply release eligibility."""
+    from app.services.question_governance import BANK_OWNERSHIP
+    inventory = []
+    for declaration in BANK_OWNERSHIP:
+        relative = declaration.get("bank")
+        if not isinstance(relative, str) or not relative:
+            continue
+        path = (backend_root / relative).resolve()
+        if not path.is_relative_to(backend_root.resolve()):
+            inventory.append({"bank": relative, "status": "invalid_path", "records": None})
+            continue
+        row = {"bank": relative, "owner": declaration.get("owner"), "declared_trust": declaration.get("trust")}
+        if not path.is_file():
+            inventory.append({**row, "status": "missing_source", "records": None})
+            continue
+        try:
+            payload = json.loads(path.read_text(encoding="utf-8-sig"))
+            records = payload.get("questions") if isinstance(payload, dict) else payload
+            if not isinstance(records, list):
+                raise ValueError("unsupported bank envelope")
+        except (OSError, ValueError, TypeError, json.JSONDecodeError):
+            inventory.append({**row, "status": "invalid_source", "records": None})
+            continue
+        ids = {item.get("id") for item in records if isinstance(item, dict) and isinstance(item.get("id"), str) and item["id"]}
+        inventory.append({**row, "status": "present", "records": len(records), "unique_nonempty_ids": len(ids)})
+    return {"declared_banks": len(inventory),
+            "present_banks": sum(row["status"] == "present" for row in inventory),
+            "missing_banks": [row["bank"] for row in inventory if row["status"] == "missing_source"],
+            "bank_records": sum(row["records"] or 0 for row in inventory),
+            "banks": inventory, "release_eligible_count": None}
+
 def build_report():
     entries = []
     owners = defaultdict(set)
@@ -384,6 +416,7 @@ def build_report():
         "scope": "lesson_registry_world_and_kinetic_forge_staging_only",
         "question_bank_reconciled": False,
         "question_bank_reconciliation_status": "not_in_scope",
+        "question_bank_source_inventory": bank_source_inventory(Path(__file__).resolve().parents[2]),
         "registered_slugs": len(registered),
         "staged_kinetic_records": len(staged),
         "unregistered_staged_records": len(set(staged) - registered),
