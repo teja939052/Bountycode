@@ -5,6 +5,21 @@ import ConceptExperiment from "./ConceptExperiment";
 afterEach(cleanup);
 beforeAll(async()=>{await import("./ComputedModelExperiment")});
 
+it("compares diverged merge ancestry with a fast-forward",async()=>{
+ render(<ConceptExperiment skill="software_engineering.merge_rebase" lessonId="kinetic.git_se.005.v2"/>);
+ const history=await screen.findByLabelText("Branch history");
+ const prediction=screen.getByLabelText("Predict merge commit or fast-forward");
+ fireEvent.change(prediction,{target:{value:"merge commit"}});
+ fireEvent.click(screen.getByRole("button",{name:"Build and compare trace"}));
+ expect(screen.getByRole("status")).toHaveTextContent("Merge outcome: merge commit");
+ fireEvent.click(screen.getByRole("button",{name:"Next"}));
+ expect(screen.getByText("B, C")).toBeInTheDocument();
+ fireEvent.change(history,{target:{value:"linear"}});
+ fireEvent.change(prediction,{target:{value:"fast-forward"}});
+ fireEvent.click(screen.getByRole("button",{name:"Build and compare trace"}));
+ expect(screen.getByRole("status")).toHaveTextContent("Merge outcome: fast-forward");
+});
+
 it("creates a branch at the current commit and advances only the checked-out branch",async()=>{
  render(<ConceptExperiment skill="software_engineering.branching_strategies" lessonId="kinetic.git_se.004.v2"/>);
  const action=await screen.findByLabelText("Branch action");
