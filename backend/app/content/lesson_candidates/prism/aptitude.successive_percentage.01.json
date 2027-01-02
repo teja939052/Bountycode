@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "lesson_id": "aptitude.successive_percentage.01",
-  "content_version": 2,
+  "content_version": 3,
   "skill_id": "aptitude.successive_percentage",
   "title": "Successive Percentage Changes — The Changing Base",
   "estimated_minutes": 25,
@@ -151,13 +151,13 @@
       "widget_id": "math_slider",
       "simulation_engine_id": null,
       "scored": false,
-      "objective": "Contrast two models on ₹300 with +20% then −20%: use ₹300 twice, or use the updated base for the discount. Predict which model matches a real price update, then inspect the absolute changes.",
+      "objective": "After +20% on ₹300, apply −20% to the updated ₹360. Compare the absolute changes, +₹60 and −₹72; why does the final amount differ from ₹300?",
       "parameters": {
         "problem_type": "successive_percentage",
         "base_value": 300,
         "first_change": 20,
         "second_change": -20,
-        "contrast": "original_base_twice_vs_current_base"
+        "prompt": "After +20% on ₹300, apply −20% to the updated ₹360. Compare the absolute changes, +₹60 and −₹72; why does the final amount differ from ₹300?"
       },
       "allowed_actions": [
         "next_step",
