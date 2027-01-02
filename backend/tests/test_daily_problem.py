@@ -221,3 +221,30 @@ async def test_submit_records_only_real_test_results(
     assert practice[0]["metadata"]["total"] == 2
     assert practice[0]["idempotency_key"] == f"daily-problem:{daily_problem._today_key()}:released-code-1"
     assert result["xp_gained"] == 11
+
+
+@pytest.mark.asyncio
+async def test_today_projection_preserves_failed_attempt_status_and_real_score(monkeypatch):
+    problem = {"id": "released-code-1", "type": "coding", "topic": "Arrays",
+               "visible_test_cases": [{"input": "1", "expected": "1"}]}
+
+    async def pick(*args, **kwargs):
+        return problem
+
+    class Repo:
+        def __init__(self, session):
+            pass
+
+        async def list_by_user(self, *args, **kwargs):
+            return [type("Solved", (), {
+                "problem_id": "released-code-1", "status": "attempted", "score": 50,
+                "created_at": datetime.now(timezone.utc),
+            })()]
+
+    monkeypatch.setattr(daily_problem, "_pick_problem", pick)
+    monkeypatch.setattr(daily_problem, "SolvedProblemRepository", Repo)
+    result = await daily_problem.get_today_problem(user={"id": str(uuid4())}, session=object())
+    assert result["already_attempted"] is True
+    assert result["already_completed"] is False
+    assert result["score"] == 50
+    assert result["completed_at"] is None
