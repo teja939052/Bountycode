@@ -4,7 +4,7 @@ export const sqlExperiments={
     engine:"sqlActiveUsersView",
     title:"Read a reusable active users view",
     predictionLabel:"Predict the number of IDs exposed by the view",
-    resultLabel:"Active user IDs",
+    resultLabel:"Number of active user IDs",
     fields:[
       {key:"rows",label:"User ID:active rows",initial:"1:1,2:0,3:NULL,4:1",help:"Edit base rows using 1, 0 or NULL for active. The normal view filters active = 1 and exposes only ID."},
     ],
