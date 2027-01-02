@@ -7,6 +7,18 @@ from pathlib import Path
 LESSONS_DIR = Path(__file__).resolve().parents[1] / "app" / "data" / "lessons"
 
 
+def test_linked_list_assessment_is_fresh_and_answer_maps_agree():
+    from app.content.curriculum.linked_list import LINKED_LIST_LESSON
+
+    lesson = LINKED_LIST_LESSON
+    practice = {item["question"] for item in lesson["interactive_practice"]}
+    assessment = lesson["assessment"]["questions"]
+    assert practice.isdisjoint(item["question"] for item in assessment)
+    assert all(lesson["deterministic_answer_key"][item["id"]] == item["correct_index"]
+               for item in assessment)
+    assert lesson["review_state"] == "unverified"
+
+
 def test_all_step_based_lessons_have_valid_assessment_keys():
     seen_ids = set()
     lesson_count = 0
