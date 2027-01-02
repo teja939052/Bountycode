@@ -21,7 +21,7 @@ export const sqlExperiments={
     engine:"sqlJoin",
     title:"Match the complete order-line key",
     predictionLabel:'Predict matched order/line keys (JSON list such as ["1:2","2:1"])',
-    predictionProjection:"composite-join-keys" as const,
+    predictionProjection:"composite-join-keys" as const as const,
     resultLabel:"Composite order-line matches",
     fields:[
       {key:"left",label:"Order ID and line number in table A",initial:"1:1,1:2,2:1",help:"Enter order-id:line-number keys separated by commas."},
@@ -35,7 +35,7 @@ export const sqlExperiments={
     engine:"sqlJoin",
     title:"Trace one-to-many join rows",
     predictionLabel:"Predict the number of joined rows",
-    predictionProjection:"join-row-count" as const,
+    predictionProjection:"join-row-count" as const as const,
     resultLabel:"Joined row count",
     fields:[
       {key:"left",label:"Customer IDs in the parent table",initial:"1,2,3",help:"Enter one customer ID per parent row."},
@@ -48,7 +48,7 @@ export const sqlExperiments={
     engine:"sqlJoin",
     title:"Place scores in half-open bands",
     predictionLabel:"Predict scores that match a band (e.g. [50, 59, 60])",
-    predictionProjection:"group-keys" as const,
+    predictionProjection:"group-keys" as const as const,
     resultLabel:"Scores matched to bands",
     fields:[
       {key:"left",label:"Scores to match",initial:"49,50,59,60,75",help:"Enter scores separated by commas. A score can match more than one overlapping range."},
@@ -62,7 +62,7 @@ export const sqlExperiments={
     engine:"sqlJoin",
     title:"Use the customer relationship predicate",
     predictionLabel:"Predict joined row count",
-    predictionProjection:"join-row-count" as const,
+    predictionProjection:"join-row-count" as const as const,
     resultLabel:"Joined row count",
     fields:[
       {key:"left",label:"Customer IDs in customer table",initial:"1,2,3",help:"Enter one customer ID per customer row."},
@@ -75,7 +75,7 @@ export const sqlExperiments={
     engine:"sqlJoin",
     title:"Retain unmatched customers",
     predictionLabel:"Predict the number of customer rows retained",
-    predictionProjection:"join-row-count" as const,
+    predictionProjection:"join-row-count" as const as const,
     resultLabel:"Customer rows retained",
     fields:[
       {key:"left",label:"Customer IDs in the customer table",initial:"1,2,3",help:"Enter every customer ID; LEFT JOIN keeps all of these rows."},
@@ -88,7 +88,7 @@ export const sqlExperiments={
     engine:"sqlJoin",
     title:"Filter order matches while retaining customers",
     predictionLabel:"Predict the number of customer rows retained",
-    predictionProjection:"join-row-count" as const,
+    predictionProjection:"join-row-count" as const as const,
     resultLabel:"Customer rows retained",
     fields:[
       {key:"left",label:"Customer IDs",initial:"1,2,3,4",help:"Every customer row remains in a LEFT JOIN."},
@@ -103,7 +103,7 @@ export const sqlExperiments={
     engine:"sqlJoin",
     title:"See WHERE reject unmatched left rows",
     predictionLabel:"Predict customer rows after the WHERE filter",
-    predictionProjection:"join-row-count" as const,
+    predictionProjection:"join-row-count" as const as const,
     resultLabel:"Customer rows after WHERE",
     fields:[
       {key:"left",label:"Customer IDs",initial:"1,2,3,4",help:"Start with every customer in a LEFT JOIN."},
@@ -112,6 +112,82 @@ export const sqlExperiments={
       {key:"minimumRightAmount",label:"Minimum order amount",initial:"50",help:"The WHERE filter requires amount at least this value. NULL is not TRUE."},
       {key:"filterPlacement",label:"Predicate placement",initial:"WHERE",help:"WHERE removes NULL-extended left rows after the join. ON preserves them."},
       {key:"mode",label:"Join type",initial:"LEFT",help:"LEFT first keeps every customer, then WHERE can remove unmatched rows."},
+    ],
+  },,
+  "kinetic.sql.extension.053.v3":{
+    engine:"sqlJoin",
+    title:"Find customers without orders",
+    predictionLabel:"Predict customer IDs with no order (e.g. [3])",
+    predictionProjection:"group-keys" as const,
+    resultLabel:"Customers without orders",
+    fields:[
+      {key:"left",label:"Customer IDs",initial:"1,2,3,4",help:"Every customer starts in the LEFT JOIN."},
+      {key:"right",label:"Customer IDs in order rows",initial:"1,1,2,4",help:"Enter the non-null customer key from each order row."},
+      {key:"mode",label:"Join type",initial:"LEFT",help:"LEFT JOIN creates a NULL right key for customers with no matching order."},
+      {key:"filterPlacement",label:"Filter placement",initial:"WHERE",help:"Apply the anti-join condition after the LEFT JOIN."},
+      {key:"whereRightIsNull",label:"Keep unmatched rows",initial:"true",help:"WHERE right-key IS NULL keeps only rows with no order match."},
+    ],
+  },
+
+  "kinetic.sql.extension.054.v3":{
+    engine:"sqlJoin",
+    title:"Match employees with their managers",
+    predictionLabel:"Predict employee IDs that have a manager (e.g. [2, 3])",
+    predictionProjection:"self-join-reporting-ids" as const,
+    resultLabel:"Employees with a manager",
+    fields:[
+      {key:"employees",label:"Employee ID, manager ID and name",initial:"1:NULL:Asha,2:1:Ben,3:1:Chen,4:NULL:Dev",help:"Enter employee-id:manager-id-or-NULL:name rows. Manager IDs refer to employee IDs in this same table."},
+      {key:"mode",label:"Join type",initial:"LEFT",help:"LEFT keeps employees whose manager ID is NULL or does not match an employee."},
+    ],
+  },
+
+  "kinetic.sql.extension.055.v3":{
+    engine:"sqlJoin",
+    title:"Build the color and size catalog",
+    predictionLabel:"Predict the number of color/size pairs",
+    predictionProjection:"join-row-count" as const,
+    resultLabel:"Catalog combinations",
+    fields:[
+      {key:"left",label:"Colors",initial:"red,blue,green",help:"Three colors, one per input row."},
+      {key:"right",label:"Sizes",initial:"S,M,L,XL",help:"Four sizes, one per input row."},
+      {key:"mode",label:"Join type",initial:"CROSS",help:"CROSS pairs every color with every size."},
+    ],
+  },
+
+  "kinetic.sql.extension.058.v3":{
+    engine:"sqlScalarSubquery",
+    title:"Check scalar subquery cardinality",
+    predictionLabel:"Predict the scalar result (number, NULL, or ERROR)",
+    predictionProjection:"scalar-subquery-result" as const,
+    resultLabel:"Scalar subquery result",
+    fields:[
+      {key:"values",label:"One-column subquery result rows",initial:"42",help:"Use zero, one, or multiple comma-separated values to inspect scalar cardinality. An ungrouped AVG still returns one row, whose value is NULL when its input is empty."},
+    ],
+  },
+
+  "kinetic.sql.extension.057.v3":{
+    engine:"sqlJoin",
+    title:"Keep every customer",
+    predictionLabel:"Predict rows after keeping all customers",
+    predictionProjection:"join-row-count" as const,
+    resultLabel:"Right-preserved order/customer rows",
+    fields:[
+      {key:"left",label:"Order customer IDs",initial:"1,1,3",help:"Two orders match customer 1, one matches customer 3; order 5 has no customer in this input."},
+      {key:"right",label:"Customer IDs",initial:"1,2,3,4",help:"RIGHT preserves all four customer rows; customers 2 and 4 receive NULL on the order side."},
+      {key:"mode",label:"Join type",initial:"RIGHT",help:"Every right-side customer remains, with NULL on the left when no order matches. Without ORDER BY, SQL does not guarantee row order."},
+    ],
+  },
+
+  "kinetic.sql.extension.056.v3":{
+    engine:"sqlJoin",
+    title:"Reconcile both catalogs",
+    predictionLabel:"Predict rows in the full reconciliation",
+    predictionProjection:"join-row-count" as const,
+    resultLabel:"Reconciliation rows",
+    fields:[
+      {key:"left",label:"Inventory item IDs",initial:"A,B,C",help:"Every item appears in the FULL OUTER result."},
+      {key:"right",label:"Shipment item IDs",initial:"B,C,D",help:"Matched item IDs appear once; unmatched shipment IDs remain too."},
+      {key:"mode",label:"Join type",initial:"FULL",help:"FULL preserves matched rows and unmatched rows from both sides; the missing side is NULL."},
     ],
   },
 };
