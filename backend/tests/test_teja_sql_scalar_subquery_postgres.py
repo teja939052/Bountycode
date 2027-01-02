@@ -485,3 +485,67 @@ async def test_check_constraint_false_and_unknown_match_postgres_and_lesson_mode
     finally:
         await connection.execute(f"DROP SCHEMA IF EXISTS {schema} CASCADE")
         await connection.close()
+
+
+@pytest.mark.asyncio
+async def test_primary_and_foreign_key_acceptance_matches_postgres_and_models():
+    url=os.environ.get("SUPABASE_DB_URL","")
+    parsed=urlsplit(url)
+    cluster=os.environ.get("BOUNTYCODE_TEST_CLUSTER_NAME","")
+    if (parsed.scheme!="postgresql+asyncpg" or parsed.hostname not in {"127.0.0.1","localhost"}
+            or parsed.path!="/bountycode_test" or parsed.username!="bountyops_test"
+            or not cluster.startswith("bountycode-release-") or parsed.query or parsed.fragment):
+        pytest.fail("Use the maintained disposable PostgreSQL release runner")
+    connection=await asyncpg.connect(url.replace("postgresql+asyncpg://","postgresql://",1),timeout=10)
+    schema="teja_referential_keys_"+uuid4().hex
+    pk_rows="1:orderA,2:orderB,2:duplicate,NULL:missing,3:orderC"
+    fk_parents="1,2,3"
+    fk_children="a:1,b:NULL,c:4,d:2"
+    try:
+        identity=await connection.fetchrow(
+            "SELECT current_database(), current_user, host(inet_server_addr()), current_setting('cluster_name')")
+        assert tuple(identity)==("bountycode_test","bountyops_test",
+                                 os.environ["BOUNTYCODE_TEST_SERVER_ADDRESS"],cluster)
+        await connection.execute(f"CREATE SCHEMA {schema}")
+        await connection.execute(f"SET search_path TO {schema}")
+        await connection.execute("SET statement_timeout='5s'")
+        await connection.execute("CREATE TABLE pk_values(key integer PRIMARY KEY,value text NOT NULL)")
+        pk_accepted=[]
+        for entry in pk_rows.split(","):
+            raw_key,value=entry.split(":")
+            key=None if raw_key.upper()=="NULL" else int(raw_key)
+            try:
+                async with connection.transaction():
+                    await connection.execute("INSERT INTO pk_values VALUES ($1,$2)",key,value)
+            except asyncpg.PostgresError:
+                continue
+            pk_accepted.append((key,value))
+        await connection.execute("CREATE TABLE parents(id integer PRIMARY KEY)")
+        await connection.execute("CREATE TABLE children(id text PRIMARY KEY,parent_id integer REFERENCES parents(id))")
+        await connection.executemany("INSERT INTO parents VALUES ($1)",[(int(value),) for value in fk_parents.split(",")])
+        fk_accepted=[]
+        for entry in fk_children.split(","):
+            child,raw_parent=entry.split(":")
+            parent=None if raw_parent.upper()=="NULL" else int(raw_parent)
+            try:
+                async with connection.transaction():
+                    await connection.execute("INSERT INTO children VALUES ($1,$2)",child,parent)
+            except asyncpg.PostgresError:
+                continue
+            fk_accepted.append((child,parent))
+        cases=[
+            ("sqlPrimaryKey",{"rows":pk_rows}),
+            ("sqlForeignKey",{"parents":fk_parents,"children":fk_children}),
+        ]
+        proc=subprocess.run([
+            "node","--input-type=module","--eval",
+            "import fs from 'node:fs';const {runLab}=await import(process.argv[1]);"
+            "const cases=JSON.parse(fs.readFileSync(0,'utf8'));"
+            "console.log(JSON.stringify(cases.map(([engine,input])=>runLab(engine,input).rows)));",ENGINE.as_uri(),
+        ],input=json.dumps(cases),text=True,capture_output=True,check=True,timeout=15)
+        modeled_pk,modeled_fk=json.loads(proc.stdout)
+        assert pk_accepted==[(row["key"],row["value"]) for row in modeled_pk]==[(1,"orderA"),(2,"orderB"),(3,"orderC")]
+        assert fk_accepted==[(row["child"],None if row["parent"]=="NULL" else row["parent"]) for row in modeled_fk]==[("a",1),("b",None),("d",2)]
+    finally:
+        await connection.execute(f"DROP SCHEMA IF EXISTS {schema} CASCADE")
+        await connection.close()
