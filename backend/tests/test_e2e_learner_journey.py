@@ -68,3 +68,68 @@ def test_recommendations_deterministic(mastery, tier):
     assert first == decide_next_action("python", mastery, tier)
     assert first["estimated_minutes"] <= 30
     assert first["reason_codes"]
+
+
+@pytest.mark.asyncio
+async def test_bootstrap_identity_can_resume_its_own_released_runtime_session(release_pg, monkeypatch):
+    """Exercise the authenticated HTTP handoff with isolated data and mocked upstream identity."""
+    from fastapi import HTTPException
+    from app.middleware import auth as auth_middleware
+    from app.routes import lesson_runtime as runtime_routes
+    from app.services import lesson_runtime as runtime_module
+
+    factory, _ = release_pg
+    subjects = {"learner": uuid4(), "other": uuid4()}
+    emails = {name: name + "@example.invalid" for name in subjects}
+    async def claims(token):
+        if token not in subjects:
+            raise HTTPException(401, "Invalid fixture token")
+        return {"sub": str(subjects[token]), "email": emails[token]}
+    async def upstream(token):
+        return {"id": str(subjects[token]), "email": emails[token],
+                "email_confirmed_at": "2026-12-01T00:00:00Z", "user_metadata": {"name": token}}
+    monkeypatch.setattr(auth_routes.settings, "AUTH_PROVIDER", "supabase")
+    monkeypatch.setattr(auth_middleware.settings, "AUTH_PROVIDER", "supabase")
+    monkeypatch.setattr(supabase_identity, "verified_claims", claims)
+    monkeypatch.setattr(supabase_identity, "_fetch_identity", upstream)
+
+    slug = "fixture.authenticated.runtime"
+    lesson = {"id": slug, "version": "1", "skill_id": "python.variables",
+              "trust_status": "TRUSTED", "publication_status": "PUBLISHED",
+              "steps": [{"title": "First", "step_type": "explain", "content": "Fixture first step."},
+                        {"title": "Second", "step_type": "explain", "content": "Fixture second step."}]}
+    original_lookup = runtime_module.get_lesson_dict
+    monkeypatch.setattr(runtime_module, "get_lesson_dict",
+                        lambda key: lesson if key == slug else original_lookup(key))
+    monkeypatch.setattr(runtime_routes.LESSON_RUNTIME, "_session_factory", factory)
+    app = FastAPI()
+    app.include_router(auth_routes.router)
+    app.include_router(runtime_routes.router)
+    async def request_session():
+        async with factory.begin() as db:
+            yield db
+    app.dependency_overrides[get_session] = request_session
+    app.dependency_overrides[get_session_no_commit] = request_session
+    learner = {"Authorization": "Bearer learner"}
+    other = {"Authorization": "Bearer other"}
+    async with AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as client:
+        assert (await client.post("/api/v1/lesson-runtime/session", json={"lesson_id": slug})).status_code == 401
+        for headers in (learner, other):
+            bootstrap = await client.post("/api/v1/auth/supabase/session", headers=headers)
+            assert bootstrap.status_code == 200, bootstrap.text
+        started = await client.post("/api/v1/lesson-runtime/session", headers=learner, json={"lesson_id": slug})
+        assert started.status_code == 200, started.text
+        initial = started.json()
+        path = f"/api/v1/lesson-runtime/{initial['session_id']}/interact"
+        action = {"action": "continue", "submission_id": str(uuid4()),
+                  "expected_step_index": 0, "expected_revision": 0}
+        assert (await client.post(path, headers=other, json=action)).status_code == 403
+        changed = await client.post(path, headers=learner, json=action)
+        assert changed.status_code == 200, changed.text
+        assert changed.json()["current_step_index"] == 1
+    async with AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as restored:
+        resumed = await restored.post("/api/v1/lesson-runtime/session", headers=learner, json={"lesson_id": slug})
+        assert resumed.status_code == 200, resumed.text
+        assert resumed.json()["session_id"] == initial["session_id"]
+        assert resumed.json()["current_step_index"] == 1
+        assert resumed.json()["revision"] == 1
