@@ -23,6 +23,32 @@ def source(prompt, **kw):
 
 
 class ExactOracleTests(TestCase):
+    def test_exact_successive_discount_train_speed_and_work_grammars(self):
+        cases = [
+            ("A shop offers a 20% discount followed by a 10% discount. What is the effective discount?",
+             Fraction(28), "successive_discount"),
+            ("A train 180 m long crosses a pole in 12 seconds. What is its speed?",
+             Fraction(54), "train_pole_speed"),
+            ("If 6 men can finish a work in 15 days, how many days will 10 men take?",
+             Fraction(9), "inverse_work_rate"),
+        ]
+        for prompt, expected, kind in cases:
+            with self.subTest(kind=kind):
+                oracle = exact_oracle(prompt)
+                self.assertIsNotNone(oracle)
+                self.assertEqual((oracle.answer, oracle.kind), (expected, kind))
+
+    def test_successive_discount_speed_and_work_grammars_reject_invalid_variants(self):
+        invalid = [
+            "A shop offers a 120% discount followed by a 10% discount. What is the effective discount?",
+            "A train 180 m long crosses a pole in 0 seconds. What is its speed?",
+            "If 6 men can finish a work in 15 days, how many days will 0 men take?",
+            "A train 180 m long crosses a 30 m platform in 12 seconds. What is its speed?",
+        ]
+        for prompt in invalid:
+            with self.subTest(prompt=prompt):
+                self.assertIsNone(exact_oracle(prompt))
+
     def test_exact_savings_change_grammar_verifies_percentage_increase(self):
         prompt = ("A man spends 75% of his income. Income increases by 20% and expenditure by 10%. "
                   "What is the percentage increase in savings?")

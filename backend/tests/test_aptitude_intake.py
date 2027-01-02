@@ -185,10 +185,11 @@ class IntakeAuditTests(TestCase):
         self.assertEqual(Fraction(total_worker_days, 10), Fraction(9))
         self.assertEqual(work["correct_answer"], "9 days")
 
-        for row in (discount, train, work):
+        for row, kind in ((discount, "successive_discount"), (train, "train_pole_speed"),
+                          (work, "inverse_work_rate")):
             evidence = verify_placement_projection(row)
-            self.assertEqual(evidence["status"], "blocked")
-            self.assertEqual(evidence["blocked_reason"], "no_exact_deterministic_oracle")
+            self.assertEqual(evidence["status"], "passed")
+            self.assertEqual(evidence["oracle_kind"], kind)
 
     def test_placement_savings_row_matches_exact_fraction_arithmetic(self):
         row = next(item for item in placement_literal_rows() if item.get("id") == "pa-q-0017")

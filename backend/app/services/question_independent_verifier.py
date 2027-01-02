@@ -96,6 +96,60 @@ def exact_oracle(prompt: object) -> Oracle | None:
                       f"Increase = {_fmt(new_savings)} - {_fmt(initial_savings)} = {_fmt(increase)}; relative increase = {_fmt(answer)}%.",
                       ("Choose 100 as the original income to express both percentages.",
                        "Compute old and new savings before finding the increase relative to old savings."))
+    m = _match(rf"a shop offers a ({NUM})\\s*% discount followed by a ({NUM})\\s*% discount\\. what is the effective discount\\?", text)
+    if m:
+        first, second = map(_number, m.groups())
+        if not 0 <= first <= 100 or not 0 <= second <= 100:
+            return None
+        remaining = (1 - first / 100) * (1 - second / 100)
+        answer = (1 - remaining) * 100
+        return Oracle("successive_discount", answer, (first + second, 100 - answer, first * second / 100), "%",
+                      f"Apply each discount to the remaining price: 100 × (1 - {_fmt(first)}/100) × (1 - {_fmt(second)}/100) = {_fmt(remaining * 100)}. "
+                      f"Effective discount = 100 - {_fmt(remaining * 100)} = {_fmt(answer)}%.",
+                      ("The second discount applies after the first discount.",
+                       "Multiply the two remaining-price factors, then subtract from 100%."))
+    m = _match(rf"a train ({NUM})\\s*m long crosses a pole in ({NUM})\\s*seconds?\\. what is its speed\\?", text)
+    if m:
+        length, seconds = map(_number, m.groups())
+        if length <= 0 or seconds <= 0:
+            return None
+        answer = length / seconds * Fraction(18, 5)
+        return Oracle("train_pole_speed", answer, (length / seconds, length * seconds, seconds / length), "km/h",
+                      f"Crossing a pole covers the train length: speed = {_fmt(length)}/{_fmt(seconds)} = {_fmt(length / seconds)} m/s = {_fmt(answer, 'km/h')}.",
+                      ("At the instant it clears a pole, the train has travelled one train length.",
+                       "Convert metres per second to kilometres per hour by multiplying by 18/5."))
+    m = _match(rf"if ({NUM}) men can finish a work in ({NUM}) days?, how many days will ({NUM}) men take\\?", text)
+    if m:
+        first_workers, first_days, second_workers = map(_number, m.groups())
+        if (first_workers <= 0 or first_days <= 0 or second_workers <= 0
+                or any(value.denominator != 1 for value in (first_workers, second_workers))):
+            return None
+        answer = first_workers * first_days / second_workers
+        return Oracle("inverse_work_rate", answer, (first_workers * first_days, first_days, second_workers), "days",
+                      f"Fixed work = {_fmt(first_workers)} × {_fmt(first_days)} = {_fmt(first_workers * first_days)} worker-days. "
+                      f"At {_fmt(second_workers)} workers, time = {_fmt(first_workers * first_days)}/{_fmt(second_workers)} = {_fmt(answer, 'days')}.",
+                      ("For the same work and equal worker rates, worker-days stay constant.",
+                       "Multiply the first worker count by its days, then divide by the new count."))
+    m = _match(rf"a man spends ({NUM})\\s*% of his income\\. income increases by ({NUM})\\s*% and expenditure by ({NUM})\\s*%\\. what is the percentage increase in savings\\?", text)
+    if m:
+        spending_rate, income_rate, expenditure_rate = map(_number, m.groups())
+        if not 0 <= spending_rate < 100 or income_rate < 0 or expenditure_rate < 0:
+            return None
+        initial_savings = 100 - spending_rate
+        new_income = 100 * (1 + income_rate / 100)
+        new_expenditure = spending_rate * (1 + expenditure_rate / 100)
+        new_savings = new_income - new_expenditure
+        increase = new_savings - initial_savings
+        if new_savings < 0 or increase < 0:
+            return None
+        answer = increase / initial_savings * 100
+        return Oracle("savings_change_percent", answer,
+                      (increase, initial_savings, new_savings, income_rate + expenditure_rate), "%",
+                      f"Start with income 100: savings = 100 - {_fmt(spending_rate)} = {_fmt(initial_savings)}. "
+                      f"New income = {_fmt(new_income)} and spending = {_fmt(new_expenditure)}, so new savings = {_fmt(new_savings)}. "
+                      f"Increase = {_fmt(new_savings)} - {_fmt(initial_savings)} = {_fmt(increase)}; relative increase = {_fmt(answer)}%.",
+                      ("Choose 100 as the original income to express both percentages.",
+                       "Compute old and new savings before finding the increase relative to old savings."))
     m = _match(rf"(?:what is|calculate) ({NUM})\s*([+\-×*÷/])\s*({NUM})\?", text)
     if m:
         a, b = _number(m[1]), _number(m[3])
