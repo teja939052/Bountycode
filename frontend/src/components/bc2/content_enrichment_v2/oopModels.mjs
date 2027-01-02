@@ -119,4 +119,18 @@ function getterExposure(input) {
   ];
   return {frames,result:internal};
 }
-export const oopModels={getterExposure,javaMemberAccess,objectBalances:input=>objectMutation(input,false),instanceReceiver:input=>objectMutation(input,true),classCounter,guardedWithdrawal:withdrawal,javaAccessBoundary:accessBoundary};
+function orderCancel(input) {
+  const status=choice(input.status,["open","shipped","cancelled"]);
+  const requested=integer(input.time,1,1000000);
+  const previous=status==="cancelled"?integer(input.previousTime,1,1000000):null;
+  // Illustrative policy: only open orders can be cancelled.
+  const accepted=status==="open";
+  const nextStatus=accepted?"cancelled":status;
+  const cancelledAt=accepted?requested:previous;
+  return {frames:[
+    {title:"Inspect the order",detail:"This example policy allows cancellation only while an order is open. A cancelled order already has a cancellation time.",cells:[cell("Status",status),cell("Cancellation time",previous??"none")]},
+    {title:"Validate cancellation",detail:accepted?"The order is open, so the domain operation accepts the request.":"The operation rejects the request and leaves both fields unchanged.",cells:[cell("Decision",accepted?"accepted":"rejected")]},
+    {title:"Apply the transition",detail:"The model updates status and cancellation time as one in-memory operation. It does not model database transactions or concurrency.",cells:[cell("Status",nextStatus),cell("Cancellation time",cancelledAt??"none")]}
+  ],result:nextStatus+","+(cancelledAt??"none")};
+}
+export const oopModels={orderCancel,getterExposure,javaMemberAccess,objectBalances:input=>objectMutation(input,false),instanceReceiver:input=>objectMutation(input,true),classCounter,guardedWithdrawal:withdrawal,javaAccessBoundary:accessBoundary};
