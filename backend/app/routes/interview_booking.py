@@ -280,6 +280,7 @@ async def get_booking_detail(booking_id: str, user=Depends(get_current_user), se
         "scheduled_at": booking.scheduled_at.isoformat(),
         "duration_minutes": booking.duration_minutes,
         "score": booking.score,
+        "ai_feedback": booking.ai_feedback,
         "notes": booking.notes,
         "company_target": booking.company,
         "role_target": booking.role,
