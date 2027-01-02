@@ -22,14 +22,18 @@ def _norm_text(value: Any) -> str:
 
 def _grade_mcq(question: dict, answer: Any) -> Tuple[bool, str]:
     """Grade a multiple-choice question by correct_index."""
-    try:
-        selected = int(answer)
-    except (TypeError, ValueError):
+    if type(answer) is int:
+        selected = answer
+    elif isinstance(answer, str) and re.fullmatch(r"[+-]?\d+", answer.strip()):
+        selected = int(answer.strip())
+    else:
         return False, "No option selected."
     correct = question.get("correct_index")
-    if correct is None:
-        return False, "Question has no answer key on the server."
-    ok = selected == int(correct)
+    options = question.get("options")
+    if (type(correct) is not int or not isinstance(options, list)
+            or len(options) < 2 or not 0 <= correct < len(options)):
+        return False, "Question has no valid answer key on the server."
+    ok = selected == correct
     explanation = question.get("explanation") or ("Correct." if ok else "Incorrect.")
     return ok, explanation
 
