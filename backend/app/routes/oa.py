@@ -40,9 +40,9 @@ except Exception:
 from app.services.readiness_report import generate_readiness_pdf
 from app.services.readiness_engine import compute_readiness
 from app.services.observability import record_event
+from app.services.structured_logging import get_logger, log_context, request_id_var
 from sqlalchemy import update
 from sqlalchemy.ext.asyncio import AsyncSession
-from app.services.structured_logging import get_logger, log_context, request_id_var
 
 router = APIRouter(prefix="/api/v1/oa", tags=["oa"])
 logger = get_logger(__name__)
@@ -516,8 +516,6 @@ def _marking_for(company: str) -> dict:
 
 OA_FREE_LIMIT = 1  # mirrors FREE_TIER_COMPANY_MOCK_LIMIT
 OA_ENGINE_VERSION = "2026.11"
-# Stable FK target for all company OA attempts. Session-specific blueprints and
-# private question snapshots are stored on the owned attempt metadata.
 OA_ASSESSMENT_DEFINITION_ID = UUID("c4b3e517-1e2c-4a0f-ae52-aaa000000005")
 
 
@@ -887,7 +885,7 @@ async def _build_questions(dist: Dict[str, int], verified_only: bool = True, com
     return out
 
 
-def _correct_position(qdef: dict) -> int:
+def _correct_position(qdef: dict) -> Optional[int]:
     """Resolve a verified MCQ's answer key to a stable option index.
 
     The verified bank uses dict-style options ("A"/"B"/"C"/"D") with
@@ -896,33 +894,50 @@ def _correct_position(qdef: dict) -> int:
     position a student must pick — clients submit the option index, so this
     must match or every letter-answered question misgrades.
     """
-    options = qdef.get("options") or qdef.get("multiple_choice_options") or []
-    correct = qdef.get("_correct_index", qdef.get("correct_index", 0))
-    if isinstance(correct, int):
-        return correct
-    if isinstance(correct, str):
-        if correct.strip().isdigit():
-            return int(correct)
-        keys = list(options.keys()) if isinstance(options, dict) else []
-        if correct in keys:
-            return keys.index(correct)
-    ca = qdef.get("correct_answer")
-    if ca is not None:
-        if isinstance(options, dict):
-            match = next(
-                (k for k, v in options.items()
-                 if str(v).strip().lower() == str(ca).strip().lower()),
-                None,
-            )
-            if match is None:
-                match = ca if ca in options else None
-            if match is not None:
-                return list(options.keys()).index(match)
-        if isinstance(options, list):
-            tokens = [str(o).strip().lower() for o in options]
-            if str(ca).strip().lower() in tokens:
-                return tokens.index(str(ca).strip().lower())
-    return 0
+    options = qdef.get("options") or qdef.get("multiple_choice_options")
+    if isinstance(options, dict):
+        keys = list(options.keys())
+        values = list(options.values())
+    elif isinstance(options, list):
+        keys = []
+        values = options
+    else:
+        return None
+    if not values:
+        return None
+
+    has_key = any(key in qdef for key in ("_correct_index", "correct_index"))
+    correct = qdef.get("_correct_index", qdef.get("correct_index"))
+    if has_key:
+        if isinstance(correct, bool):
+            return None
+        if isinstance(correct, int):
+            return correct if 0 <= correct < len(values) else None
+        if not isinstance(correct, str) or not correct.strip():
+            return None
+        token = correct.strip()
+        if token.isdigit():
+            index = int(token)
+            return index if 0 <= index < len(values) else None
+        if keys:
+            matches = [i for i, key in enumerate(keys) if str(key).strip().lower() == token.lower()]
+            if len(matches) == 1:
+                return matches[0]
+        matches = [i for i, value in enumerate(values) if str(value).strip().lower() == token.lower()]
+        return matches[0] if len(matches) == 1 else None
+
+    correct = qdef.get("correct_answer")
+    if correct is None or isinstance(correct, bool):
+        return None
+    token = str(correct).strip().lower()
+    matches = [i for i, value in enumerate(values) if str(value).strip().lower() == token]
+    if len(matches) == 1:
+        return matches[0]
+    if keys:
+        key_matches = [i for i, key in enumerate(keys) if str(key).strip().lower() == token]
+        if len(key_matches) == 1:
+            return key_matches[0]
+    return None
 
 
 def _user_position(raw, qdef: dict) -> int:
@@ -955,6 +970,8 @@ def _score_mcq(item: SubmitOAItem, qdef: dict, scheme: dict = None) -> float:
     bit-identical to the legacy 100/0 scoring after normalization."""
     scheme = scheme or MARKING_SCHEMES["default"]
     correct = _correct_position(qdef)
+    if correct is None:
+        raise HTTPException(status_code=409, detail="Assessment question has no unambiguous answer key")
     raw = item.answer
     if raw is None or raw == "" or raw == -1:
         return float(scheme["skip"])
@@ -1284,18 +1301,14 @@ async def start_oa(
         "review_metadata": {},
     }
     safe_questions = [_public_oa_question(q) for q in questions]
-    # Use the canonical AssessmentAttempt owner used by answer, completion,
-    # history, result, and integrity routes. Session-specific private questions
-    # stay in metadata on the authenticated attempt.
+    # Keep the authenticated OA session and its private question snapshot on
+    # the AssessmentAttempt consumed by answer, completion, and history routes.
     assessment_service = PostgresAssessmentService(session)
-    definition = await assessment_service.definition_repo.get_by_id(
-        OA_ASSESSMENT_DEFINITION_ID
-    )
+    definition = await assessment_service.definition_repo.get_by_id(OA_ASSESSMENT_DEFINITION_ID)
     if not definition:
         raise HTTPException(503, "OA assessment definition is not provisioned")
     attempt, _deduplicated = await assessment_service.create_assessment_attempt(
-        user_id=UUID(user["id"]),
-        assessment_id=definition.id,
+        user_id=UUID(user["id"]), assessment_id=definition.id,
         variant_id=f"{company.lower()}:{req.role}",
     )
     session_id = str(attempt.id)
@@ -1394,7 +1407,6 @@ async def submit_oa_answer(
 
     # Late-submit guard: past ends_at the window is closed. Mark expired and
     # refuse (410); the client should call complete to score answered items.
-    ends_at = attempt.completed_at  # AssessmentAttempt doesn't have ends_at, use metadata
     metadata = attempt.attempt_metadata or {}
     if metadata.get("ends_at"):
         try:
