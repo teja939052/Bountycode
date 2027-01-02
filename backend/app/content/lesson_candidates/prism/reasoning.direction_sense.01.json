@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "lesson_id": "reasoning.direction_sense.01",
-  "content_version": 4,
+  "content_version": 5,
   "skill_id": "reasoning.direction_sense",
   "title": "Displacement versus total distance",
   "estimated_minutes": 20,
@@ -58,7 +58,8 @@
       ],
       "assessment_ref": null,
       "hints": [
-        "Use north as positive y and east as positive x; update heading before move."
+        "Path length adds every traveled segment; displacement compares only start and finish.",
+        "Turns change the facing direction before the next forward move."
       ],
       "misconception_ids": [],
       "completion_condition": "student_action_required",
@@ -106,7 +107,8 @@
       ],
       "assessment_ref": null,
       "hints": [
-        "Use north as positive y and east as positive x; update heading before move."
+        "Start at (0,0), facing north; update the facing after each turn.",
+        "Record signed x and y changes separately from total steps."
       ],
       "misconception_ids": [],
       "completion_condition": "student_action_required",
@@ -154,7 +156,8 @@
       ],
       "assessment_ref": null,
       "hints": [
-        "Identify the given facts and required result. Commit a prediction before revealing the model or using a rule hint."
+        "Walk 3 north, then turn right and walk 4 east.",
+        "The straight-line displacement is the diagonal of a 3-by-4 right triangle."
       ],
       "misconception_ids": [],
       "completion_condition": "student_action_required",
@@ -202,7 +205,8 @@
       ],
       "assessment_ref": null,
       "hints": [
-        "Use north as positive y and east as positive x; update heading before move."
+        "Total travel is 3+4 = 7 units, while displacement is √(3²+4²)=5.",
+        "Keep the signed endpoint coordinates to distinguish direction from path length."
       ],
       "misconception_ids": [],
       "completion_condition": "student_action_required",
@@ -258,7 +262,8 @@
       ],
       "assessment_ref": null,
       "hints": [
-        "Use north as positive y and east as positive x; update heading before move."
+        "Following the route back to the origin adds the same traveled distance again.",
+        "The final coordinate equals the start, so displacement is zero."
       ],
       "misconception_ids": [],
       "completion_condition": "student_action_required",
@@ -308,7 +313,8 @@
       ],
       "assessment_ref": null,
       "hints": [
-        "Use north as positive y and east as positive x; update heading before move."
+        "East 5 km and north 12 km gives 17 km of path.",
+        "Straight-line displacement is √(5²+12²)=13 km."
       ],
       "misconception_ids": [],
       "completion_condition": "student_action_required",
@@ -356,7 +362,8 @@
       ],
       "assessment_ref": null,
       "hints": [
-        "Use north as positive y and east as positive x; update heading before move."
+        "Left and right are relative to the current facing, not fixed map directions.",
+        "Recompute orientation after every turn before applying the next move."
       ],
       "misconception_ids": [],
       "completion_condition": "student_action_required",
