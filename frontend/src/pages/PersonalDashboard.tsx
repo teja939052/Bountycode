@@ -233,8 +233,8 @@ export default function PersonalDashboard() {
   const xpSpan = gamProfile?.xp_to_next_level || 100;
   const xpPct = Math.min(100, Math.max(0, ((xp - xpBase) / Math.max(xpSpan, 1)) * 100));
 
-  const curStreak = gamProfile?.streak ?? startup?.streak ?? streak?.current_streak ?? 0;
-  const longestStreak = gamProfile?.longest_streak ?? startup?.longest_streak ?? streak?.longest_streak ?? 0;
+  const curStreak = streak?.current_streak ?? gamProfile?.streak ?? startup?.streak ?? 0;
+  const longestStreak = streak?.longest_streak ?? gamProfile?.longest_streak ?? startup?.longest_streak ?? 0;
   const coins = gamProfile?.coins ?? tower?.coins ?? 0;
   const stars = gamProfile?.stars_total ?? tower?.stars_total ?? 0;
   const streakFreezes = gamProfile?.streak_freezes ?? startup?.streak_freezes ?? 0;
