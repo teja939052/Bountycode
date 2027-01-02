@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "lesson_id": "verbal.prism.memo.01",
-  "content_version": 2,
+  "content_version": 3,
   "skill_id": "verbal.business_communication",
   "title": "multi-source workplace memo",
   "estimated_minutes": 20,
@@ -427,7 +427,45 @@
       "objective": "Compare two shipment records with same deadline and incomplete readiness; state clarification needed.",
       "parameters": {
         "prompt": "Compare two shipment records with same deadline and incomplete readiness; state clarification needed.",
-        "model_inputs": {},
+        "model_inputs": {
+          "passage": "Memo: dispatch orders due Friday only when parts are ready. Table: order D is due Friday with parts status pending; order E is due Friday with parts status unknown.",
+          "columns": [
+            "order",
+            "due",
+            "parts"
+          ],
+          "rows": [
+            [
+              "D",
+              "Friday",
+              "pending"
+            ],
+            [
+              "E",
+              "Friday",
+              "unknown"
+            ]
+          ],
+          "model_name": "Transfer: same-deadline records with unresolved readiness",
+          "presentation_recipe": "language_evidence",
+          "decision_trace": {
+            "rows": [
+              {
+                "order": "D",
+                "deadline": "Friday",
+                "parts": "pending",
+                "interpretation": "The deadline matches, but pending parts are not confirmed ready."
+              },
+              {
+                "order": "E",
+                "deadline": "Friday",
+                "parts": "unknown",
+                "interpretation": "The deadline matches, but readiness is unknown; do not treat missing information as ready."
+              }
+            ],
+            "summary": "Neither order has confirmed ready parts. Ask for a readiness update before deciding what can be dispatched."
+          }
+        },
         "presentation_recipe": "language_evidence",
         "response_mode": "explain",
         "mode": "reading_comprehension",
