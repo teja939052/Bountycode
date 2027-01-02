@@ -4,6 +4,7 @@ AI Interview Terminal — multi-turn conversational interview with Captain Byte.
 Migrated to PostgreSQL: interview_sessions table.
 """
 from datetime import datetime, timezone
+import math
 from typing import Dict, List, Optional
 from uuid import UUID
 from fastapi import APIRouter, Depends, HTTPException
@@ -351,8 +352,11 @@ Product-round bias: reward depth, trade-off articulation, complexity analysis.""
             "verdict": "Logbook glitch. Run another drill to get clean numbers.",
         }
 
-    score = int(report.get("overall_score") or 60)
-    score = max(0, min(100, score))
+    raw_score = report.get("overall_score", 60)
+    if (isinstance(raw_score, bool) or not isinstance(raw_score, (int, float))
+            or not math.isfinite(raw_score)):
+        raw_score = 60
+    score = max(0, min(100, int(raw_score)))
     now = datetime.now(timezone.utc)
 
     # Store completion in metadata
@@ -391,7 +395,11 @@ Product-round bias: reward depth, trade-off articulation, complexity analysis.""
 
     gamification_result = {"xp_gained": 0}
     try:
-        gamification_result = await pg_record_practice(session, user["id"], "interview", float(score))
+        gamification_result = await pg_record_practice(
+            session, user["id"], "interview", score / 10.0,
+            role=user.get("role") or user.get("target_role") or "sde",
+            idempotency_key=f"interview-chat:{chat_session.id}",
+        )
     except Exception:
         pass
 
