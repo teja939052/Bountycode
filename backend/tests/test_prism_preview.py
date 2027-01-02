@@ -149,6 +149,43 @@ def test_syllogism_shows_countermodels_only_after_prediction():
         assert query_holds == (world["cells"][-1]["value"] == "yes")
 
 
+def test_syllogism_predict_and_transfer_models_match_their_premises():
+    package = _load("reasoning.syllogisms.01")
+    assert package is not None
+    activities = {activity.id: activity for activity in package.activities}
+
+    for activity_id, expected_premises, expected_query in (
+        ("predict", ["All A are B", "Some B are C"], "Some A are C"),
+        ("transfer", ["All reviewers are staff", "No staff are external"],
+         "Some reviewers are external"),
+    ):
+        activity = activities[activity_id]
+        model = activity.parameters["model_inputs"]
+        assert model["premises"] == expected_premises
+        assert model["query"] == expected_query
+        rules = model["membership_model"]
+        assert [
+            {"all": "All", "some": "Some", "no": "No"}[rule["kind"]]
+            + f" {rule['left']} are {rule['right']}"
+            for rule in rules["premise_rules"]
+        ] == expected_premises
+        query = rules["query_rule"]
+        assert f"Some {query['left']} are {query['right']}" == expected_query
+        assert expected_query.lower() in activity.parameters["prompt"].lower()
+
+    transfer = activities["transfer"]
+    step = {"id": "prism-preview.syllogisms_01_transfer", "title": "Transfer",
+            "simulation_parameters": transfer.parameters}
+    state, error = check_action(step, None, "prism_commit", {
+        "prism_step_id": step["id"], "prism_response": "No reviewer can be external",
+    })
+    assert error is None
+    examples = state["view"]["evidence_frames"][2:]
+    assert len(examples) == 1
+    assert examples[0]["cells"][-1]["value"] == "no"
+    assert examples[0]["cells"][0]["value"] == "All reviewers are staff; No staff are external"
+
+
 class TestPRISMReasoningReveal(unittest.TestCase):
     def test_number_series_continuation_waits_for_prediction(self):
         test_number_series_holds_continuation_until_prediction_commit()
@@ -689,3 +726,4 @@ def test_verbal_candidate_views_keep_answer_annotations_behind_reveal_boundary()
 class TestVerbalRevealBoundary(unittest.TestCase):
     def test_all_current_verbal_candidates_hide_answer_annotations_until_reveal(self):
         test_verbal_candidate_views_keep_answer_annotations_behind_reveal_boundary()
+
