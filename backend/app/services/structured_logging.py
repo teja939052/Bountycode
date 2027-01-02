@@ -11,8 +11,11 @@ import json
 _request_id_var: ContextVar[str] = ContextVar("request_id", default="")
 
 
-def set_request_id(rid: str) -> str:
-    """Set request ID for structured logging."""
+def set_request_id(rid: Optional[str] = None) -> str:
+    """Set or generate an async-local request ID."""
+    if rid is None:
+        from uuid import uuid4
+        rid = uuid4().hex
     _request_id_var.set(rid)
     return rid
 
@@ -136,21 +139,33 @@ def redact_sensitive_data(data: dict) -> dict:
     }
 
 
+# Only user-supplied LogRecord extras are included in the structured context.
+_LOG_RECORD_FIELDS = frozenset(logging.makeLogRecord({}).__dict__) | {"message", "asctime"}
+
+
+def _record_context(record: logging.LogRecord) -> dict:
+    extras = {key: value for key, value in record.__dict__.items() if key not in _LOG_RECORD_FIELDS}
+    return redact_sensitive_data(extras)
+
+
 class StructuredFormatter(logging.Formatter):
-    """JSON structured log formatter."""
+    """JSON logs with request correlation and sanitized structured fields."""
 
     def format(self, record: logging.LogRecord) -> str:
-        import json
-        log_entry = {
+        return json.dumps({
+            "timestamp": datetime.fromtimestamp(record.created, timezone.utc).isoformat(),
             "level": record.levelname,
             "message": record.getMessage(),
             "logger": record.name,
-        }
-        return json.dumps(log_entry)
+            "request_id": get_request_id(),
+            "context": _record_context(record),
+        }, default=str)
 
 
 class HumanReadableFormatter(logging.Formatter):
-    """Human-readable log formatter."""
+    """Readable development logs with the same context redaction."""
 
     def format(self, record: logging.LogRecord) -> str:
-        return f"[{record.levelname}] {record.name}: {record.getMessage()}"
+        context = _record_context(record)
+        details = " ".join(f"{key}={value}" for key, value in context.items())
+        return f"[{record.levelname}] {record.name} request_id={get_request_id()}: {record.getMessage()}" + (f" {details}" if details else "")

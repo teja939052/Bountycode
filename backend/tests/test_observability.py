@@ -455,3 +455,14 @@ def test_redaction_handles_nested_lists_and_secret_key_case():
     assert result["SECRET_KEY"] == "[REDACTED]"
     assert result["password"] == "[REDACTED]"
     assert result["detail"].endswith("...[TRUNCATED]")
+
+
+def test_formatter_redacts_raw_extra_fields_without_log_context():
+    logger, stream = _make_logger("test.raw.extra")
+    set_request_id("raw-context-test")
+    logger.info("login", extra={"secret_key": "hidden", "nested": [{"password": "hidden"}]})
+    parsed = json.loads(stream.getvalue())
+    assert parsed["request_id"] == "raw-context-test"
+    assert parsed["context"]["secret_key"] == "[REDACTED]"
+    assert parsed["context"]["nested"][0]["password"] == "[REDACTED]"
+    assert "hidden" not in stream.getvalue()
