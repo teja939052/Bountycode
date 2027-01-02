@@ -8,7 +8,7 @@ import {fileURLToPath} from "node:url";
 import {patchBrowserCc} from "./browsercc-patch.mjs";
 import {packSysroot} from "./sysroot-pack.mjs";
 import {patchJavaFileManager} from "./java/file-manager-patch.mjs";
-import {loadCertifiedCompiler,installCertifiedCompiler} from "./java/certified-static-compiler.mjs";
+import {loadCertifiedCompiler,installCertifiedCompiler,staticCompilerWorkerPath} from "./java/certified-static-compiler.mjs";
 import {matchCachedRunner, addNoJshellGuard} from "./java/runtime-stamp.mjs";
 const root=dirname(fileURLToPath(import.meta.url));
 const out=resolve(process.argv[2]||join(root,"dist"));
@@ -37,7 +37,8 @@ if(splitJava && skipJava) throw Error("Split Java requires Java runtime");
 const staticCertDir=process.env.BOUNTYFORGE_TEAVM_CERT_DIR;
 if(staticCertDir&&(!splitJava||skipJava||freshJava||shareJavaModules||profileJava||reuseJavaFileManager))throw Error("Static compiler requires persistent split Java without legacy compiler experiments");
 const staticCandidate=staticCertDir?loadCertifiedCompiler(staticCertDir,process.env.BOUNTYFORGE_NATIVE_ORACLE,process.env.BOUNTYFORGE_TEAVM_SDK_SHA256):null;
-const staticCompilerPath=staticCandidate?"./teavm-"+staticCandidate.inventorySha256+"/worker.mjs":null;
+const staticWorkerBytes=staticCandidate?readFileSync(join(root,"alternatives/teavm-compile-worker.mjs")):null;
+const staticCompilerPath=staticCandidate?"./"+staticCompilerWorkerPath(staticCandidate,staticWorkerBytes):null;
 const npmCommand=process.platform==="win32"?(process.env.ComSpec||"cmd.exe"):"npm";
 const npmPrefix=process.platform==="win32"?["/d","/s","/c","npm.cmd"]:[];
 const MAX_CHUNK_BYTES=16*1024*1024;
@@ -433,7 +434,7 @@ try {
         writeFileSync(javaEntry, html.replace("<meta charset=", '<script type="module" src="/runtime-register.mjs"></script>\n<meta charset='));
       }
     }
-    if(staticCandidate)installCertifiedCompiler(staticCandidate,join(out,"ristretto/bountyforge"),join(root,"alternatives/teavm-compile-worker.mjs"));
+    if(staticCandidate)installCertifiedCompiler(staticCandidate,join(out,"ristretto/bountyforge"),staticWorkerBytes);
     cpSync(rust,join(out,"ristretto","BOUNTYFORGE-modified-runner.rs"));
     required.push("ristretto/bountyforge/index.html");
   }

@@ -61,3 +61,50 @@ test("TeaVM adapter recovers from diagnostics and internal failure without guest
     await rm(root,{recursive:true,force:true});
   }
 });
+
+test("cold SDK fetch overlaps compiler module loading and failure cannot compile",async()=>{
+  const root=await mkdtemp(join(tmpdir(),"bountyforge-cold-adapter-"));
+  const previousSelf=globalThis.self,previousFetch=globalThis.fetch;
+  const messages=[];
+  let release,fetches=0,compileCalls=0;
+  const loading=new Promise(r=>{release=r;});
+  let fetchStarted;
+  const started=new Promise(r=>{fetchStarted=r;});
+  try{
+    await mkdir(join(root,"vendor"));
+    await writeFile(join(root,"package.json"),'{"type":"module"}');
+    await copyFile(new URL("./teavm-compile-worker.mjs",import.meta.url),join(root,"worker.mjs"));
+    globalThis.self={addEventListener(){},postMessage(m){messages.push(m)},loading,compiled(){compileCalls++}};
+    await writeFile(join(root,"vendor/compiler.js"),`
+      await self.loading;
+      export function createCompiler(){
+        return {setSdk(){},onDiagnostic(){},clearSourceFiles(){},clearInputClassFiles(){},clearOutputFiles(){},
+          addSourceFile(){},compile(){self.compiled();return true},listOutputFiles(){return ["Main.class"]},
+          getOutputFile(){return new Uint8Array([202,254,186,190,0,0,0,65,0,0])}};
+      }
+    `);
+    globalThis.fetch=async()=>{fetches++;fetchStarted();return new Response(null,{status:503})};
+    await import(pathToFileURL(join(root,"worker.mjs")).href);
+    const run=id=>self.onmessage({data:{id,source:"valid",backend:"js",reuse:true}});
+    const failed=run("fail");
+    let timer;
+    try{
+      await Promise.race([started,new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error("SDK waited for compiler module")),2000)})]);
+      await failed;
+      assert.equal(compileCalls,0);
+      assert.equal(messages.find(m=>m.id==="fail"&&m.type==="unavailable")?.type,"unavailable");
+    }finally{clearTimeout(timer);release();}
+    globalThis.fetch=async()=>{fetches++;return new Response(new Uint8Array([1,2,3]))};
+    await run("retry");
+    assert.equal(messages.find(m=>m.id==="retry"&&m.type==="class-files")?.sessionReused,false);
+    await run("warm");
+    assert.equal(messages.find(m=>m.id==="warm"&&m.type==="class-files")?.sessionReused,true);
+    assert.equal(fetches,2);
+    assert.equal(compileCalls,2);
+  }finally{
+    release();
+    if(previousSelf===undefined)delete globalThis.self;else globalThis.self=previousSelf;
+    globalThis.fetch=previousFetch;
+    await rm(root,{recursive:true,force:true});
+  }
+});

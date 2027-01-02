@@ -68,13 +68,19 @@ export function loadCertifiedCompiler(certDir,oracleFile,sdkHash){
  }
  return {assets,manifestBytes,inventorySha256,oracleSha256,sdkHash,profile:manifest.profile};
 }
-export function installCertifiedCompiler(candidate,entry,workerFile){
+// The service worker caches .mjs by URL. Bind the adapter to its own bytes,
+// independently of the certified vendor inventory, so an adapter update never
+// reuses stale code or invalidates the large unchanged vendor files.
+export function staticCompilerWorkerPath(candidate,workerBytes){
+ return "teavm-"+candidate.inventorySha256+"/worker-"+sha(workerBytes)+".mjs";
+}
+export function installCertifiedCompiler(candidate,entry,workerBytes){
  const dest=join(entry,"teavm-"+candidate.inventorySha256);
  mkdirSync(dest,{recursive:true});
  for(const [path,bytes] of candidate.assets){
   const target=join(dest,"vendor",path);mkdirSync(dirname(target),{recursive:true});writeFileSync(target,bytes);
  }
- writeFileSync(join(dest,"worker.mjs"),readFileSync(workerFile));
+ writeFileSync(join(entry,staticCompilerWorkerPath(candidate,workerBytes)),workerBytes);
  writeFileSync(join(dest,"probe-inventory.json"),candidate.manifestBytes);
- writeFileSync(join(dest,"qualification.json"),JSON.stringify({scope:"compile-only native-reference parity; runtime qualification still required",inventorySha256:candidate.inventorySha256,oracleSha256:candidate.oracleSha256,sdkHash:candidate.sdkHash,profile:candidate.profile},null,2));
+ writeFileSync(join(dest,"qualification.json"),JSON.stringify({scope:"compile-only native-reference parity; runtime qualification still required",inventorySha256:candidate.inventorySha256,oracleSha256:candidate.oracleSha256,sdkHash:candidate.sdkHash,profile:candidate.profile,workerSha256:sha(workerBytes)},null,2));
 }
