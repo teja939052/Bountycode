@@ -836,6 +836,19 @@ it("binds exact IPv4 width, subnet size and longest-prefix foundation examples",
  expect(()=>runLab(width.engine,{ip:"192.0.2.10",prefix:"33",mode:"width"})).toThrow(/0 to 32/);
 });
 
+it("resolves a local ARP MAC while keeping a remote IP destination separate",()=>{
+ const profile=capabilityProfiles()["kinetic.cn.005.v2"],values=Object.fromEntries(profile.fields.map(field=>[field.key,field.initial]));
+ expect(profile.engine).toBe("localNextHop");
+ const remote=runLab(profile.engine,values);
+ expect(remote.result).toBe("02:00:00:00:00:01");
+ expect(remote.frames[1].cells).toContainEqual({label:"ARP target IP",value:"192.168.1.1"});
+ expect(remote.frames[3].cells).toContainEqual({label:"IP destination",value:"203.0.113.9"});
+ const local=runLab(profile.engine,{...values,destination:"192.168.1.30"});
+ expect(local.result).toBe("02:00:00:00:00:30");
+ expect(local.frames[1].cells).toContainEqual({label:"ARP target IP",value:"192.168.1.30"});
+ expect(()=>runLab(profile.engine,{...values,gatewayMac:"bad"})).toThrow(/six-octet/);
+});
+
 it("checks network delivery, TCP and IPv4 forwarding boundaries",()=>{
  expect(runLab("byteAck",{start:"100",length:"50",gap:"yes"}).result).toBe(100);
  expect(runLab("retransmit",{delivered:"yes",acked:"yes"}).result).toBe(1);
