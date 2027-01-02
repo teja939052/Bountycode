@@ -40,6 +40,14 @@ export default function LeftJoinExperiment() {
   function reveal() {
     invalidate();
     try {
+      for (const [label, value] of [["Left", left], ["Right", right]] as const) {
+        const raw = value.trim();
+        if (!raw) continue;
+        const keys = raw.split(",").map(key => key.trim());
+        if (keys.length > 12 || keys.some(key => !/^[+-]?\d+$/.test(key))) {
+          throw new Error(`${label} keys must be up to 12 comma-separated whole numbers.`);
+        }
+      }
       setTrace(runLab("sqlJoin", {
         left, right, mode: "LEFT", filterPlacement: placement, minimumRightKey: minimum,
       }) as JoinTrace);
