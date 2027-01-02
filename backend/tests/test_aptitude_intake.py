@@ -408,3 +408,60 @@ def test_existing_age_source_uses_positive_ages_and_consistent_time_shifts():
     assert son > 0 and 3 * son + 12 == 2 * (son + 12)
     # The two ratio/shift prompts encode the same mathematical family.
     assert keyed_age("AGE-PRACTICE-005") == keyed_age("AGE-PRACTICE-006")
+
+
+def test_existing_percentage_source_reviews_are_hash_bound_and_exact():
+    """Audit four original draft rows without emitting their choices or keys."""
+    import re
+
+    pack = QA
+    source = PLACEMENT_SOURCE.parent / "intake" / "New folder" / pack
+    rows = json.loads(source.read_text(encoding="utf-8-sig"))["questions"]
+    # Source digests bind the positional quantities to the exact authored wording.
+    source_hashes = {
+        "QA-451": "3adea29873116ed2eaab3ecfe080244d5a43ec8e419693290c452e33959fab92",
+        "QA-452": "fe1b26938dc046c7ef2586514c36e27abab244a33418d6b879953747bd626e33",
+        "QA-453": "2c13a3ef103d20ae42c9f133e75778f809befb69da36a3721d1722cd857c5f90",
+        "QA-454": "55c5e01c77fd8ddb7416f82e386a6980d9f002421257e491e7f79f5c3772e13c",
+    }
+    from scripts.audit_aptitude_intake import _source_projection
+
+    for identifier, expected_hash in source_hashes.items():
+        selected = [row for row in rows if row.get("id") == identifier]
+        if len(selected) != 1 or digest(selected[0]) != expected_hash:
+            raise AssertionError(f"{identifier}: source identity changed or is ambiguous")
+        row = selected[0]
+        projection, error = _source_projection(row, pack)
+        if error or projection is None:
+            raise AssertionError(f"{identifier}: source choice envelope is invalid")
+        numbers = [Fraction(value.replace(",", "")) for value in re.findall(r"\d[\d,]*(?:\.\d+)?", row["question"])]
+        if identifier == "QA-451" and len(numbers) == 3:
+            increase, decrease, final = numbers
+            if not (0 <= increase <= 100 and 0 <= decrease < 100 and final > 0):
+                raise AssertionError(f"{identifier}: unsupported rate or final amount")
+            expected = final / ((1 + increase / 100) * (1 - decrease / 100))
+        elif identifier == "QA-452" and len(numbers) == 4:
+            population, share, first_rate, second_rate = numbers
+            if population <= 0 or not all(0 <= value <= 100 for value in (share, first_rate, second_rate)):
+                raise AssertionError(f"{identifier}: invalid population or rate")
+            expected = (share * first_rate + (100 - share) * second_rate) / 100
+        elif identifier == "QA-453" and len(numbers) == 2:
+            discount, profit = numbers
+            if not (0 <= discount < 100 and profit >= 0):
+                raise AssertionError(f"{identifier}: unsupported discount or profit")
+            expected = ((1 + profit / 100) / (1 - discount / 100) - 1) * 100
+        elif identifier == "QA-454" and len(numbers) == 3:
+            cost, selling, increase = numbers
+            if not (cost > 0 and selling > 0 and 0 <= increase <= 100):
+                raise AssertionError(f"{identifier}: invalid prices or rate")
+            expected = (selling - cost * (1 + increase / 100)) / selling * 100
+        else:
+            raise AssertionError(f"{identifier}: unexpected numeric structure")
+        choices = []
+        for choice in projection["options"]:
+            match = re.fullmatch(r"(?:Rs\.?\s*)?(-?[\d,]+(?:\.\d+)?)\s*%?", choice.strip())
+            if not match:
+                raise AssertionError(f"{identifier}: unsupported choice format")
+            choices.append(Fraction(match.group(1).replace(",", "")))
+        if len(set(choices)) != 4 or choices.count(expected) != 1 or choices[projection["correct_index"]] != expected:
+            raise AssertionError(f"{identifier}: source key does not match one unique exact result")
