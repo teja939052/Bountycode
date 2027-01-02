@@ -224,7 +224,7 @@ async def get_weak_areas(user_id: str) -> dict:
     skills = await get_user_skills(user_id)
     weak = [
         s for s in skills
-        if s["mastery_probability"] < 0.60 and s["distinct_questions"] > 0
+        if s.get("status") in {"mastered", "developing"} and s["mastery_probability"] < 0.60
     ]
     weak.sort(key=lambda s: s["mastery_probability"])
     return {
