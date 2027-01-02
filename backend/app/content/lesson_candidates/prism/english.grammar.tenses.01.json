@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "lesson_id": "english.grammar.tenses.01",
-  "content_version": 5,
+  "content_version": 6,
   "skill_id": "verbal.grammar",
   "title": "Past perfect ordering",
   "estimated_minutes": 20,
@@ -272,7 +272,24 @@
       "objective": "Complete: By the time the train arrived, the passengers ___ their tickets, assuming earlier purchase.",
       "parameters": {
         "prompt": "Complete: By the time the train arrived, the passengers ___ their tickets, assuming earlier purchase.",
-        "model_inputs": {},
+        "model_inputs": {
+          "sentence": "By the time the train arrived, the passengers ___ their tickets.",
+          "options": [
+            "had purchased",
+            "will purchase"
+          ],
+          "past_reference": "train arrived",
+          "earlier_event": "passengers purchased their tickets",
+          "model_name": "Past perfect ordering",
+          "presentation_recipe": "language_evidence",
+          "tense_model": {
+            "earlier_event": "passengers purchased their tickets",
+            "later_event": "the train arrived",
+            "correct_form": "had purchased",
+            "sentence_prefix": "By the time the train arrived, the passengers",
+            "sentence_suffix": "their tickets."
+          }
+        },
         "presentation_recipe": "language_evidence",
         "response_mode": "explain",
         "mode": "sentence_construction",
