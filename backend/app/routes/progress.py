@@ -20,12 +20,13 @@ router = APIRouter(prefix="/api/v1/progress", tags=["progress"])
 
 
 @router.get("/overview")
-async def get_progress_overview(user=Depends(get_current_user)):
-    """Get user's progress overview with real skill mastery data."""
+async def get_progress_overview(user=Depends(get_current_user), session: AsyncSession = Depends(get_session)):
+    """Get persisted learning activity and evidence-backed skill progress."""
     uid = user.get("id") or user.get("_id")
     if not uid:
         raise HTTPException(status_code=401, detail="Unauthenticated")
 
+    user_id = UUID(str(uid))
     skills = await get_user_skills(str(uid))
     readiness = await get_readiness_score(str(uid))
     due_reviews = await get_due_reviews(str(uid), limit=5)
@@ -34,6 +35,22 @@ async def get_progress_overview(user=Depends(get_current_user)):
     mastered = [s for s in skills if s.get("mastery_probability", 0) >= 0.80]
     developing = [s for s in skills if 0.30 <= s.get("mastery_probability", 0) < 0.80]
     not_assessed = [s for s in skills if s.get("status") == "insufficient_evidence"]
+    assessed_skills = int(readiness.get("assessed_skills") or 0)
+    recent_rows = (await session.execute(
+        select(LearningAttempt.id, LearningAttempt.question_id, LearningAttempt.activity_type,
+               LearningAttempt.score, LearningAttempt.passed, LearningAttempt.created_at)
+        .where(LearningAttempt.user_id == user_id)
+        .order_by(LearningAttempt.created_at.desc(), LearningAttempt.id.desc())
+        .limit(5)
+    )).all()
+    recent_activity = [{
+        "attempt_id": str(attempt_id),
+        "question_id": question_id,
+        "activity_type": activity_type,
+        "score": score,
+        "passed": bool(passed),
+        "created_at": created_at.isoformat() if created_at else None,
+    } for attempt_id, question_id, activity_type, score, passed, created_at in recent_rows]
 
     return {
         "user_id": str(uid),
@@ -41,11 +58,12 @@ async def get_progress_overview(user=Depends(get_current_user)):
         "skills_mastered": len(mastered),
         "skills_developing": len(developing),
         "skills_not_assessed": len(not_assessed),
-        "overall_readiness": readiness.get("overall_readiness", 0),
+        "overall_readiness": readiness.get("overall_readiness") if assessed_skills else None,
         "readiness_level": readiness.get("readiness_level", "not_assessed"),
+        "assessed_skills": assessed_skills,
         "due_reviews": due_reviews,
         "open_repairs": open_repairs,
-        "recent_activity": [],
+        "recent_activity": recent_activity,
     }
 
 
