@@ -58,6 +58,27 @@ def audit(*rows, pack=QA):
 
 
 class IntakeAuditTests(TestCase):
+    def test_placement_verbal_near_duplicates_and_missing_passage_remain_blocked(self):
+        root = PLACEMENT_SOURCE.parent
+        verbal = _static_assignment(root / "aptitude_question_bank.py", "VERBAL_QUESTIONS")
+        placement = {item["id"]: item for item in placement_literal_rows()}
+        for source_id, placement_id in (("VQ-001", "pa-q-0011"), ("VQ-002", "pa-q-0012")):
+            original = next(item for item in verbal if item.get("id") == source_id)
+            candidate = placement[placement_id]
+            normalize_prompt = lambda value: value.rstrip(":.!? ").casefold()
+            self.assertEqual(normalize_prompt(original["question"]), normalize_prompt(candidate["question"]))
+            self.assertEqual(original["options"], candidate["options"])
+            evidence = verify_placement_projection(candidate)
+            self.assertEqual(evidence["status"], "blocked")
+            self.assertEqual(evidence["blocked_reason"], "no_exact_deterministic_oracle")
+
+        reading = placement["pa-q-0013"]
+        self.assertNotIn("passage", reading)
+        self.assertIn("A short passage says", reading["question"])
+        evidence = verify_placement_projection(reading)
+        self.assertEqual(evidence["status"], "blocked")
+        self.assertEqual(evidence["blocked_reason"], "no_exact_deterministic_oracle")
+
     def test_placement_blood_relation_key_assumes_an_unstated_shared_mother(self):
         row = next(item for item in placement_literal_rows() if item.get("id") == "pa-q-0009")
         full_siblings = {"mother_of_A": "C", "mother_of_B": "C", "father_of_C": "D"}
