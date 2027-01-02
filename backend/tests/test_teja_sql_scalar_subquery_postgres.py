@@ -661,3 +661,66 @@ async def test_explicit_insert_update_and_delete_match_postgres_and_models():
     finally:
         await connection.execute(f"DROP SCHEMA IF EXISTS {schema} CASCADE")
         await connection.close()
+
+
+@pytest.mark.asyncio
+async def test_create_table_commit_and_rollback_match_postgres_and_models():
+    url=os.environ.get("SUPABASE_DB_URL","")
+    parsed=urlsplit(url)
+    cluster=os.environ.get("BOUNTYCODE_TEST_CLUSTER_NAME","")
+    if (parsed.scheme!="postgresql+asyncpg" or parsed.hostname not in {"127.0.0.1","localhost"}
+            or parsed.path!="/bountycode_test" or parsed.username!="bountyops_test"
+            or not cluster.startswith("bountycode-release-") or parsed.query or parsed.fragment):
+        pytest.fail("Use the maintained disposable PostgreSQL release runner")
+    connection=await asyncpg.connect(url.replace("postgresql+asyncpg://","postgresql://",1),timeout=10)
+    schema="teja_transaction_lifecycle_"+uuid4().hex
+    inputs={
+        "create":{"tableName":"items","columns":"id:INTEGER:PRIMARY KEY,name:VARCHAR(50):NOT NULL"},
+        "commit":{"accounts":"A:100,B:50","from":"A","to":"B","amount":"20","decision":"COMMIT"},
+        "rollback":{"accounts":"A:100,B:50","from":"A","to":"B","amount":"20","decision":"ROLLBACK"},
+    }
+    try:
+        identity=await connection.fetchrow(
+            "SELECT current_database(), current_user, host(inet_server_addr()), current_setting('cluster_name')")
+        assert tuple(identity)==("bountycode_test","bountyops_test",
+                                 os.environ["BOUNTYCODE_TEST_SERVER_ADDRESS"],cluster)
+        await connection.execute(f"CREATE SCHEMA {schema}")
+        await connection.execute(f"SET search_path TO {schema}")
+        await connection.execute("SET statement_timeout='5s'")
+        await connection.execute("CREATE TABLE items(id integer PRIMARY KEY,name varchar(50) NOT NULL)")
+        columns=await connection.fetch(
+            "SELECT column_name,data_type,is_nullable FROM information_schema.columns "
+            "WHERE table_schema=$1 AND table_name='items' ORDER BY ordinal_position",schema)
+        count_after_create=await connection.fetchval("SELECT count(*) FROM items")
+        await connection.execute("CREATE TABLE accounts(name text PRIMARY KEY,balance integer NOT NULL)")
+        await connection.executemany("INSERT INTO accounts VALUES ($1,$2)",[("A",100),("B",50)])
+        async with connection.transaction():
+            await connection.execute("UPDATE accounts SET balance=balance-20 WHERE name='A'")
+            await connection.execute("UPDATE accounts SET balance=balance+20 WHERE name='B'")
+        committed=await connection.fetch("SELECT name,balance FROM accounts ORDER BY name")
+        await connection.execute("UPDATE accounts SET balance=CASE name WHEN 'A' THEN 100 ELSE 50 END")
+        transaction=connection.transaction()
+        await transaction.start()
+        await connection.execute("UPDATE accounts SET balance=balance-20 WHERE name='A'")
+        await connection.execute("UPDATE accounts SET balance=balance+20 WHERE name='B'")
+        await transaction.rollback()
+        rolled_back=await connection.fetch("SELECT name,balance FROM accounts ORDER BY name")
+        proc=subprocess.run([
+            "node","--input-type=module","--eval",
+            "import fs from 'node:fs';const {runLab}=await import(process.argv[1]);"
+            "const input=JSON.parse(fs.readFileSync(0,'utf8'));"
+            "console.log(JSON.stringify({create:runLab('sqlCreateTable',input.create),"
+            "commit:runLab('sqlTransactionDecision',input.commit),"
+            "rollback:runLab('sqlTransactionDecision',input.rollback)}));",ENGINE.as_uri(),
+        ],input=json.dumps(inputs),text=True,capture_output=True,check=True,timeout=15)
+        modeled=json.loads(proc.stdout)
+        assert [(row["column_name"],row["data_type"],row["is_nullable"]) for row in columns]==[
+            ("id","integer","NO"),("name","character varying","NO")]
+        assert count_after_create==modeled["create"]["result"]==0
+        assert [(row["name"],row["balance"]) for row in committed]==[
+            (row["account"],row["balance"]) for row in modeled["commit"]["rows"]]==[("A",80),("B",70)]
+        assert [(row["name"],row["balance"]) for row in rolled_back]==[
+            (row["account"],row["balance"]) for row in modeled["rollback"]["rows"]]==[("A",100),("B",50)]
+    finally:
+        await connection.execute(f"DROP SCHEMA IF EXISTS {schema} CASCADE")
+        await connection.close()
