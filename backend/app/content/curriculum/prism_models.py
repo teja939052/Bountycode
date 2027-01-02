@@ -93,7 +93,11 @@ def quantitative_model(key: str, p: Mapping) -> list[dict]:
                       (f"Combined rate (jobs/{unit})",rate),(f"Completion time ({unit})",1/rate))
     if key == "pipes":
         a,b=_pos(p["fill_hours"]),_pos(p["drain_hours"]);rate=F(1,a)-F(1,b)
-        return _state(("Inflow per hour",F(1,a)),("Outflow per hour",F(-1,b)),("Net rate",rate),("Fill hours",1/rate if rate>0 else "cannot fill from empty"))
+        unit=p.get("rate_unit","tank/hour")
+        if unit!="tank/hour":
+            raise ValueError("unsupported authored tank-rate unit")
+        return _state((f"Inflow ({unit})",F(1,a)),(f"Outflow ({unit})",F(-1,b)),
+                      (f"Net rate ({unit})",rate),("Fill time (hours)",1/rate if rate>0 else "cannot fill from empty"))
     if key == "speed":
         a,b=_ints(p["distances"],2,positive=True);x,y=_ints(p["speeds"],2,positive=True);t,u=F(a,x),F(b,y)
         distance_unit=p.get("distance_unit","distance units")

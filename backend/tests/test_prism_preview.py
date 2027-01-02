@@ -547,3 +547,21 @@ def test_combined_work_trace_preserves_job_rate_time_units():
 class TestCombinedWorkUnits(unittest.TestCase):
     def test_sum_rates_then_invert_with_explicit_unit(self):
         test_combined_work_trace_preserves_job_rate_time_units()
+
+
+def test_pipes_net_rate_and_fill_time_keep_tank_units():
+    package = _load("aptitude.pipes_cisterns.01")
+    assert package is not None
+    view = teaching_view(package.activities[2].parameters, reveal_reasoning_models=True)
+    states = {item["label"]: item["value"] for item in view["states"]}
+    assert states == {
+        "Inflow (tank/hour)": "1/6",
+        "Outflow (tank/hour)": "-1/12",
+        "Net rate (tank/hour)": "1/12",
+        "Fill time (hours)": "12",
+    }
+
+
+class TestPipesRateUnits(unittest.TestCase):
+    def test_net_tank_rate_inverts_to_fill_hours(self):
+        test_pipes_net_rate_and_fill_time_keep_tank_units()
